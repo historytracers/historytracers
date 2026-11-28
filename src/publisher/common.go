@@ -547,6 +547,10 @@ func htAdjustAudioStringBeforeWrite(str string, lang string) string {
 	ret = htReplaceSocialMediaUrls(ret)
 	ret = htRemoveParentheticalGreekSymbols(ret, lang)
 	ret = htConvertDegrees(ret, lang)
+	// A spelled-out number followed by its numeric gloss ("one (1)") is a
+	// visual aid, not something to read twice. Strip the gloss before the
+	// remaining numerals are converted to words.
+	ret = htRemoveRedundantNumberParentheses(ret, lang)
 	// Convert numerals to words before dropping lines without letters so an
 	// ASCII-only numeric line is spoken instead of being discarded. This
 	// function also handles Arabic-Indic digits.

@@ -206,6 +206,57 @@ func TestHTAdjustAudioStringBeforeWrite(t *testing.T) {
 	}
 }
 
+func TestHTRemoveRedundantNumberParentheses(t *testing.T) {
+	cases := []struct {
+		name string
+		lang string
+		in   string
+		want string
+	}{
+		{name: "english", lang: "en-US", in: "We used one (1), two (2), and three (3).", want: "We used one, two, and three."},
+		{name: "english capitalized", lang: "en-US", in: "Multiplying by One (1).", want: "Multiplying by One."},
+		{name: "english multiword", lang: "en-US", in: "twenty-one (21) and one hundred (100).", want: "twenty-one and one hundred."},
+		{name: "spanish", lang: "es-ES", in: "Multiplicar por uno (1) y dos (2).", want: "Multiplicar por uno y dos."},
+		{name: "spanish apocopated", lang: "es-ES", in: "multiplicar por un (1).", want: "multiplicar por un."},
+		{name: "portuguese", lang: "pt-BR", in: "tabuada do zero (0) e do um (1).", want: "tabuada do zero e do um."},
+		{name: "portuguese decimal", lang: "pt-BR", in: "um vírgula cinco (1,5).", want: "um vírgula cinco."},
+		{name: "keeps unrelated parenthetical", lang: "en-US", in: "Table (1) shows one (1).", want: "Table (1) shows one."},
+		{name: "keeps mismatched number", lang: "en-US", in: "one (2).", want: "one (2)."},
+		{name: "keeps suffix of longer word", lang: "en-US", in: "someone (1).", want: "someone (1)."},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := htRemoveRedundantNumberParentheses(tc.in, tc.lang); got != tc.want {
+				t.Errorf("htRemoveRedundantNumberParentheses(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHTAdjustAudioStringBeforeWriteRemovesNumberGloss(t *testing.T) {
+	useRepoSource(t)
+
+	cases := []struct {
+		lang string
+		in   string
+		want string
+	}{
+		{lang: "en-US", in: "We counted one (1).", want: "We counted one."},
+		{lang: "es-ES", in: "Usamos uno (1).", want: "Usamos uno."},
+		{lang: "pt-BR", in: "Usamos um (1).", want: "Usamos um."},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.lang, func(t *testing.T) {
+			got := strings.TrimSpace(htAdjustAudioStringBeforeWrite(tc.in, tc.lang))
+			if got != tc.want {
+				t.Errorf("htAdjustAudioStringBeforeWrite(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestHTConvertArabicNumbersToWords(t *testing.T) {
 	cases := []struct {
 		lang string

@@ -1318,6 +1318,58 @@ func htEnglishOrdinalToWords(number string) string {
 	return strings.Join(words, " ")
 }
 
+// htNormalizeSpokenNumber lowercases a number phrase and unifies the
+// separators used in written numbers, so "twenty-one" and "twenty one" compare
+// equal.
+func htNormalizeSpokenNumber(text string) string {
+	text = strings.ToLower(text)
+	text = strings.ReplaceAll(text, "-", " ")
+	return strings.Join(strings.Fields(text), " ")
+}
+
+// htRemoveRedundantNumberParentheses drops the numeric gloss that follows a
+// spelled-out number ("one (1)", "dos (2)", "vinte e um (21)"). The gloss is a
+// visual aid only: audio files should say the number once. The written number
+// is matched against the spoken form produced for the same language, so an
+// unrelated parenthetical such as "Table (1)" is kept.
+func htRemoveRedundantNumberParentheses(text string, lang string) string {
+	// The horizontal whitespace before "(" is part of the match so removing
+	// the gloss does not leave a double space ("one ."). Newlines are kept to
+	// avoid joining separate lines of the audio file.
+	numberGlossRegex := regexp.MustCompile(`[^\S\r\n]*\(\s*([0-9]+(?:[.,][0-9]+)*)\s*\)`)
+	matches := numberGlossRegex.FindAllStringSubmatchIndex(text, -1)
+	if len(matches) == 0 {
+		return text
+	}
+
+	var builder strings.Builder
+	builder.Grow(len(text))
+	last := 0
+	for _, match := range matches {
+		start, end := match[0], match[1]
+		tokenStart, tokenEnd := match[2], match[3]
+		prefix := htNormalizeSpokenNumber(text[last:start])
+		spoken := htNormalizeSpokenNumber(htArabicNumberTokenToWords(text[tokenStart:tokenEnd], lang))
+
+		redundant := prefix == spoken || strings.HasSuffix(prefix, " "+spoken)
+		if !redundant && lang == "es-ES" {
+			apocopated := htNormalizeSpokenNumber(htArabicSpanishApocopate(spoken))
+			redundant = prefix == apocopated || strings.HasSuffix(prefix, " "+apocopated)
+		}
+
+		if redundant {
+			// Write everything before the gloss, skipping the parenthesis.
+			builder.WriteString(text[last:start])
+		} else {
+			builder.WriteString(text[last:end])
+		}
+		last = end
+	}
+	builder.WriteString(text[last:])
+
+	return builder.String()
+}
+
 // htConvertArabicNumbersToWords rewrites Arabic numerals as their spoken names
 // in Latin characters. Text-to-speech engines do not read bare digits reliably,
 // so the audio pipeline converts them before writing the text file instead of
