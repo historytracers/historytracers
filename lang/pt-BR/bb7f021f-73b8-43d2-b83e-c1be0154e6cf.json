@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795833155"
+      "1795962815"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>O que você precisa</h3><ul><li>Papel A4 e uma impressora.</li><li>Tesoura.</li><li>Opcional: um lápis, cola bastão ou fita adesiva.</li></ul><p>Imprima as seis folhas seguintes em papel A4 na orientação paisagem. Mantenha a folha do ábaco inteira. Recorte os círculos e os cartões pelas bordas tracejadas.</p>",
+               "text": "<h3>O que você precisa</h3><ul><li>Papel A4 e uma impressora.</li><li>Tesoura.</li><li>Opcional: um lápis, cola bastão ou fita adesiva.</li></ul><p>Imprima as nove folhas seguintes em papel A4 na orientação paisagem. Mantenha as folhas dos ábacos inteiras. Recorte os círculos, os cartões e a folha de multiplicação pelas bordas tracejadas.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -231,6 +231,61 @@
          ]
       },
       {
+         "id": "SECTION_multiplication",
+         "text": [
+            {
+               "text": "<h3>Como estudiar a tabuada</h3><p>A multiplicação é uma soma repetida: para estudar a tabuada de um número, escreva esse número no ábaco e some repetidamente a mesma quantidade. A lição online <i>Multiplicando com Soroban, Suanpan (算盤) e Schyoty (счёты)</i> (<htcite0>) mostra o mesmo algoritmo em um ábaco interativo; aqui você repete o processo com contas no tabuleiro impresso.</p><ol><li>Escolha uma linha da tabuada (de 1 a 9). Escreva o número da linha na haste das unidades e use também a das dezenas quando o total passar de nove.</li><li>Some novamente o número da linha. Empurre contas para a barra; sempre que cinco contas azuis tocarem a barra, troque-as por uma conta vermelha (o complemento de cinco).</li><li>Se uma haste fosse passar de nove, retire dessa haste contas que valham o complemento até dez e leve uma conta para a haste à esquerda. Na tabuada do 4 o complemento é 6, porque 4 + 6 = 10: para ir de 8 a 12, retire 6 da haste das unidades e empurre uma conta na haste das dezenas.</li><li>Leia as hastes após cada soma e compare o resultado com o produto da mesma linha da folha impressa. Continue até chegar ao décimo produto.</li></ol><p><b>Padrões para observar:</b> quanto menor o número, menos complementos você precisa. Ao somar 5 repetidamente, o algarismo das unidades segue 5, 0, 5, 0…, porque 15 + 5 = 20. A linha do 4 precisa do complemento 6 e a do 7 precisa do 3; todo vai-um retira o complemento da haste atual e acrescenta uma conta na haste à esquerda.</p><p>As folhas impressas da tabuada trazem a tabuada completa de 1 a 10 e os complementos até dez, para você mantê-las ao lado do ábaco enquanto pratica. Os passos são os mesmos no Sorobã e no Suanpan: muda apenas o número de contas disponíveis acima e abaixo da barra.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "a1da73b2-5d6a-4343-98e9-2d9be753b123",
+                     "text": "History Tracers Team",
+                     "page": "Multiplicando com Soroban, Suanpan (算盤) e Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_table",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\"><div class=\"htBoardSheetTitle\">Tabuada (de 1 a 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr></tbody></table><p class=\"htBoardSheetNote\">Cinco contas azuis na barra viram uma conta vermelha. Para vai-um, retire o complemento até dez na haste atual e empurre uma conta na haste à esquerda. Os mesmos passos valem para o Sorobã e para o Suanpan.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudando a multiplicação — Sorobã e Suanpan (算盤)</div><p class=\"htBoardSheetIntro\">A multiplicação é uma soma repetida. Escreva o número da linha no ábaco e some-o repetidamente; cada novo total é o próximo produto da tabuada.</p><p class=\"htBoardMultHint\"><b>Complementos até dez</b> (use-os quando uma haste passar de nove): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">A próxima folha traz a tabuada completa e os passos para o vai-um com as contas.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_credits",
          "text": [
             {
@@ -273,7 +328,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir as peças do jogo e as instruções (8 páginas)</button></p><p class=\"htBoardPartsNote\">A primeira página é o tabuleiro do Suanpan, a segunda é o tabuleiro do Sorobã, a terceira é a dos círculos, as páginas quatro a seis são os cartões de números básicos, a página sete traz as instruções e a página oito traz os cartões de números grandes.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir as peças do jogo e as instruções (10 páginas)</button></p><p class=\"htBoardPartsNote\">A primeira página é o tabuleiro do Suanpan, a segunda é o tabuleiro do Sorobã, a terceira é a dos círculos, as páginas quatro a seis são os cartões de números básicos, a página sete traz as instruções, a página oito traz a tabuada com os passos para usar as contas, a página nove apresenta a tabuada e os complementos até dez e resume as regras dos dois ábacos, e a página dez traz os cartões de números grandes.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,

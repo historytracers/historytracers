@@ -6,7 +6,8 @@
 // with empty bead positions: one Suanpan board (two upper, five lower) and one
 // Soroban board (one upper, four lower). The interactive tutor panel is not included.
 // The printed parts also include an instruction sheet built from the rendered
-// "How to write a number" and "How to add two numbers" sections.
+// "How to write a number" and "How to add two numbers" sections, plus separate
+// sheets for the multiplication table and the multiplication introduction.
 
 function htAbacusPrintablePrintHTML(html) {
     var iframe = document.createElement("iframe");
@@ -48,7 +49,7 @@ function htAbacusPrintablePrintHTML(html) {
     return false;
 }
 
-function htAbacusPrintableRulesPage() {
+function htAbacusPrintableRulesPage(overflowPage) {
     // Build the instructions sheet from the rendered sections so the printed
     // page always follows the language and the wording of the content.
     var sectionIds = ["SECTION_rules_0", "SECTION_addition_0"];
@@ -75,6 +76,20 @@ function htAbacusPrintableRulesPage() {
         return null;
     }
 
+    // The closing paragraph of the addition section is the part that Firefox
+    // pushes onto the following sheet. Move it explicitly to the multiplication
+    // sheet so it never overlaps the table or its title.
+    var overflow = parts[parts.length - 1];
+    if (overflow && overflow.tagName === "P") {
+        parts.pop();
+        if (overflowPage) {
+            var continuation = document.createElement("div");
+            continuation.className = "htBoardRulesContinuation";
+            continuation.appendChild(overflow);
+            overflowPage.appendChild(continuation);
+        }
+    }
+
     var page = document.createElement("div");
     page.className = "htBoardSheet htBoardRulesSheet";
 
@@ -96,6 +111,8 @@ function htAbacusPrintablePrintParts() {
         ".htBoardCardsUnitsSheet",
         ".htBoardCardsTensSheet",
         ".htBoardCardsHundredsSheet",
+        ".htBoardMultiplicationTableSheet",
+        ".htBoardMultiplicationSheet",
         ".htBoardCardsLargeSheet"
     ];
 
@@ -123,11 +140,17 @@ function htAbacusPrintablePrintParts() {
         });
     });
 
-    // The instruction sheet is page 7; the large-number cards stay as the last page.
-    var rulesPage = htAbacusPrintableRulesPage();
+    // Page 7 is the instruction sheet, page 8 is the multiplication table,
+    // page 9 introduces multiplication and the complements to ten, and the
+    // large-number cards stay as the last (tenth) page.
+    var largeCardsPage = clones.pop();
+    var multiplicationSheetPage = clones.pop();
+    var multiplicationTablePage = clones.pop();
+    var rulesPage = htAbacusPrintableRulesPage(multiplicationSheetPage);
     if (rulesPage) {
-        clones.splice(clones.length - 1, 0, rulesPage);
+        clones.push(rulesPage);
     }
+    clones.push(multiplicationTablePage, multiplicationSheetPage, largeCardsPage);
 
     var css =
         '<style>' +
@@ -183,6 +206,24 @@ function htAbacusPrintablePrintParts() {
         '.htBoardRules p { margin: 0 0 1.5mm; break-inside: avoid; }' +
         '.htBoardRules ul, .htBoardRules ol { margin: 0 0 2mm; padding-left: 5mm; }' +
         '.htBoardRules li { margin: 0 0 0.8mm; break-inside: avoid; }' +
+        '.htBoardRulesContinuation { box-sizing: border-box; width: 100%; ' +
+        'margin-top: 5mm; font-family: Arial, sans-serif; font-size: 9pt; ' +
+        'line-height: 1.3; color: #3b2a1d; text-align: left; }' +
+        '.htBoardRulesContinuation p { margin: 0; }' +
+        '.htBoardMultiplicationSheet, .htBoardMultiplicationTableSheet { display: block; padding: 0 4mm; }' +
+        '.htBoardMultiplicationSheet .htBoardSheetIntro { margin: 0 0 4mm; }' +
+        '.htBoardMultHint { font-family: Arial, sans-serif; font-size: 11pt; ' +
+        'line-height: 1.4; text-align: center; margin: 0 0 4mm; }' +
+        '.htBoardMultComplements { display: grid; grid-template-columns: repeat(9, 1fr); ' +
+        'gap: 1mm; margin-top: 2mm; }' +
+        '.htBoardMultComplement { background: #f4ead7; border-radius: 3px; ' +
+        'font-size: 9pt; padding: 1mm 0; text-align: center; white-space: nowrap; }' +
+        '.htBoardMultTable { border-collapse: collapse; font-family: Arial, sans-serif; ' +
+        'font-size: 13pt; margin: 6mm auto; table-layout: fixed; width: 100%; }' +
+        '.htBoardMultTable th, .htBoardMultTable td { border: 1px solid #b49b6e; ' +
+        'padding: 1.5mm 0; text-align: center; white-space: nowrap; }' +
+        '.htBoardMultTable thead th { background: #f4ead7; color: #3b2a1d; }' +
+        '.htBoardMultTable tbody th { background: #fbf5e8; color: #3b2a1d; }' +
         '</style>';
 
     var html = '<!DOCTYPE html><html><head><meta charset="utf-8">' + css +
