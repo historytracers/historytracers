@@ -823,6 +823,48 @@ var htGreekLetters = []string{
 	"ν", "ξ", "π", "ρ", "σ", "τ", "υ", "φ", "ϕ", "χ", "ψ", "ω",
 }
 
+// htRemoveParentheticalSymbolGlosses drops symbol-only glosses such as "plus
+// (+)" or "greater (>)" from generated audio. The preceding word already names
+// the idea, so reading the symbol repeats it. Parentheses containing letters or
+// numbers, such as "(a + b)" and "(-1)", are deliberately kept.
+func htRemoveParentheticalSymbolGlosses(text string) string {
+	symbolGlossRegex := regexp.MustCompile(`[^\S\r\n]*\([^\S\r\n]*([^()\r\n]*?)[^\S\r\n]*\)`)
+	matches := symbolGlossRegex.FindAllStringSubmatchIndex(text, -1)
+	if len(matches) == 0 {
+		return text
+	}
+
+	var builder strings.Builder
+	builder.Grow(len(text))
+	last := 0
+	for _, match := range matches {
+		start, end := match[0], match[1]
+		innerStart, innerEnd := match[2], match[3]
+		if !htIsSymbolOnlyGloss(text[innerStart:innerEnd]) {
+			continue
+		}
+		// The leading horizontal space is part of the match, so removing the
+		// gloss does not leave a double space. Newlines are never consumed.
+		builder.WriteString(text[last:start])
+		last = end
+	}
+	builder.WriteString(text[last:])
+
+	return builder.String()
+}
+
+func htIsSymbolOnlyGloss(inner string) bool {
+	if inner == "" {
+		return false
+	}
+	for _, r := range inner {
+		if unicode.IsLetter(r) || unicode.IsNumber(r) {
+			return false
+		}
+	}
+	return true
+}
+
 // htRemoveParentheticalGreekSymbols drops the visual parentheses around a
 // single Greek-letter name, and removes the name entirely when the same word
 // already appears immediately before the parentheses. For example,

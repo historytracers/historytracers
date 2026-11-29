@@ -546,6 +546,9 @@ func htAdjustAudioStringBeforeWrite(str string, lang string) string {
 	ret = htRemoveHTMLTags(ret)
 	ret = htReplaceSocialMediaUrls(ret)
 	ret = htRemoveParentheticalGreekSymbols(ret, lang)
+	// A symbol-only gloss after its spoken name ("plus (+)", "greater (>)")
+	// is a visual aid. Remove it so the audio does not say the idea twice.
+	ret = htRemoveParentheticalSymbolGlosses(ret)
 	ret = htConvertDegrees(ret, lang)
 	// A spelled-out number followed by its numeric gloss ("one (1)") is a
 	// visual aid, not something to read twice. Strip the gloss before the
