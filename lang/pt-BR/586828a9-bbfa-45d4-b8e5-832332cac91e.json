@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795833155"
+      "1795963763"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>O que você precisa</h3><ul><li>Papel A4 e uma impressora.</li><li>Tesoura.</li><li>Opcional: um lápis, cola bastão ou fita adesiva.</li></ul><p>Imprima as sete folhas seguintes em papel A4 na orientação paisagem. Mantenha a folha do Schyoty inteira. Recorte as contas e os cartões pelas bordas tracejadas.</p>",
+               "text": "<h3>O que você precisa</h3><ul><li>Papel A4 e uma impressora.</li><li>Tesoura.</li><li>Opcional: um lápis, cola bastão ou fita adesiva.</li></ul><p>Imprima as nove folhas seguintes em papel A4 na orientação paisagem. Mantenha inteiras a folha do Schyoty e as duas folhas de multiplicação. Recorte as contas e os cartões pelas bordas tracejadas.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -217,6 +217,34 @@
          ]
       },
       {
+         "id": "SECTION_multiplication_table",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\"><div class=\"htBoardSheetTitle\">Tabuada (de 1 a 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr></tbody></table><p class=\"htBoardSheetNote\">Quando uma haste chega a dez, devolva suas dez contas para o lado direito e mova uma conta para a haste acima. Repita o mesmo em cada casa decimal.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudando a multiplicação — Schyoty (счёты)</div><p class=\"htBoardSheetIntro\">A multiplicação é uma soma repetida. Escreva o número da linha no Schyoty e some-o repetidamente; cada novo total é o próximo produto da tabuada.</p><p class=\"htBoardMultHint\"><b>Complementos até dez</b> (use-os quando uma haste passar de nove): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">A folha anterior traz a tabuada completa. Deixe-a ao lado do tabuleiro e confira cada total enquanto soma.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_credits",
          "text": [
             {
@@ -259,7 +287,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir as peças do jogo e as instruções (7 páginas)</button></p><p class=\"htBoardPartsNote\">A primeira página é o tabuleiro do Schyoty, a segunda é a das contas, as páginas três a cinco são os cartões de números básicos, a página seis traz as instruções e a página sete traz os cartões de números grandes.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir as peças do jogo e as instruções (9 páginas)</button></p><p class=\"htBoardPartsNote\">A primeira página é o tabuleiro do Schyoty, a segunda é a das contas, as páginas três a cinco são os cartões de números básicos, a página seis traz as instruções, a página sete traz a tabuada com os passos para o vai-um no Schyoty, a página oito apresenta a multiplicação e os complementos até dez e repete o final da folha de instruções, e a página nove traz os cartões de números grandes.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,

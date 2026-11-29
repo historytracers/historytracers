@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795833128"
+      "1795963730"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>Qué necesitas</h3><ul><li>Papel A4 y una impresora.</li><li>Tijeras.</li><li>Opcional: un lápiz, un pegamento en barra o cinta adhesiva.</li></ul><p>Imprime las siete hojas siguientes en papel A4 en orientación horizontal. Mantén entera la hoja del Schyoty. Recorta las cuentas y las tarjetas por los bordes discontinuos.</p>",
+               "text": "<h3>Qué necesitas</h3><ul><li>Papel A4 y una impresora.</li><li>Tijeras.</li><li>Opcional: un lápiz, un pegamento en barra o cinta adhesiva.</li></ul><p>Imprime las nueve hojas siguientes en papel A4 en orientación horizontal. Mantén enteras la hoja del Schyoty y las dos hojas de multiplicación. Recorta las cuentas y las tarjetas por los bordes discontinuos.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -217,6 +217,34 @@
          ]
       },
       {
+         "id": "SECTION_multiplication_table",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\"><div class=\"htBoardSheetTitle\">Tabla de multiplicar (del 1 al 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr></tbody></table><p class=\"htBoardSheetNote\">Cuando una varilla llega a diez, devuelve sus diez cuentas al lado derecho y mueve una cuenta a la varilla de arriba. Repite lo mismo en cada posición decimal.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudiando la multiplicación — Schyoty (счёты)</div><p class=\"htBoardSheetIntro\">La multiplicación es una suma repetida. Escribe el número de la fila en el Schyoty y súmalo una y otra vez; cada total nuevo es el siguiente producto de la tabla.</p><p class=\"htBoardMultHint\"><b>Complementos hasta diez</b> (úsalos cuando una varilla pase de nueve): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">La hoja anterior tiene la tabla completa. Tenla junto al tablero y comprueba cada total mientras sumas.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_credits",
          "text": [
             {
@@ -259,7 +287,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir las piezas del juego y las instrucciones (7 páginas)</button></p><p class=\"htBoardPartsNote\">La primera página es el tablero del Schyoty, la segunda es la de las cuentas, las páginas tres a cinco son las tarjetas de números básicas, la página seis contiene las instrucciones y la página siete contiene las tarjetas de números grandes.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir las piezas del juego y las instrucciones (9 páginas)</button></p><p class=\"htBoardPartsNote\">La primera página es el tablero del Schyoty, la segunda es la de las cuentas, las páginas tres a cinco son las tarjetas de números básicas, la página seis contiene las instrucciones, la página siete es la tabla de multiplicar con los pasos para llevar en el Schyoty, la página ocho introduce la multiplicación y los complementos hasta diez y repite el final de la hoja de instrucciones, y la página nueve contiene las tarjetas de números grandes.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
