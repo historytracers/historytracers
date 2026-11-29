@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765768"
+      "1795912259"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -69,6 +71,45 @@
          ]
       },
       {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introduction\n\nAntarctica is the world's southernmost and fifth-largest continent. Often described as a continent of superlatives, it is also the highest, driest, windiest, coldest, and iciest continent on Earth. Its landmass is almost wholly covered by a vast ice sheet: thick ice covers about 98 percent of the land, and the continental ice sheet contains about 90 percent of the world's ice and 80 percent of its fresh water (<htcite0>).\n\nLying almost concentrically around the South Pole, Antarctica would be essentially circular except for the outflaring Antarctic Peninsula, which reaches toward the southern tip of South America, and for two principal embayments: the Ross Sea and the Weddell Sea. East Antarctica, largely a high ice-covered plateau, and West Antarctica, largely an ice sheet covering an archipelago of mountainous islands, are separated by the Transantarctic Mountains (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_local_content",
          "text": [
             {
@@ -94,18 +135,18 @@
                "PostMention": ""
             },
             {
-               "text": "<h3>Continent: Antarctica</h3>In this map, Antarctica is displayed at the southernmost part of the planet, with the regions of South America (<i>Abya Yala</i>), Africa, and Australia also visible",
+               "text": "In this map, Antarctica is displayed at the southernmost part of the planet, with the regions of South America (<i>Abya Yala</i>), Africa, and Australia also visible. The continent lies almost concentrically around the South Pole; its name means \"opposite to the Arctic,\" and the deep embayments of the Ross and Weddell seas give it a somewhat pear-shaped outline (<htcite0>).",
                "source": [
                   {
                      "type": 1,
-                     "uuid": "10cd855b-c2dc-4045-8a6c-f8486ef67cfa",
-                     "text": "Mapswire",
-                     "page": "",
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
                      "date_time": {
                         "type": "gregory",
-                        "year": "",
-                        "month": "",
-                        "day": ""
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
                      }
                   }
                ],
@@ -114,6 +155,175 @@
                "imgdesc": "",
                "format": "html",
                "PostMention": "."
+            }
+         ]
+      },
+      {
+         "id": "SECTION_history",
+         "text": [
+            {
+               "text": "### A brief history of exploration\n\nEuropean explorers first approached Antarctica in <htdate0>, when Ferdinand Magellan rounded South America during the voyage to circumnavigate the globe. In the 18th century, according to the Gregorian calendar, James Cook circumnavigated the globe in high southern latitudes, proving that Terra Australis, if it existed at all, lay beyond the ice packs. Who first saw the continent is controversial: Fabian Gottlieb von Bellingshausen, Edward Bransfield, and Nathaniel Palmer may all have sighted Antarctica in <htdate1> (<htcite0>).\n\nFrom the late 18th to the mid-20th century, according to the Gregorian calendar, whalers and sealers plied the rich seas around the continent. The \"heroic era\" of exploration followed in the first two decades of the 20th century, according to the Gregorian calendar. On <htdate2>, Roald Amundsen reached the South Pole; one month later, on <htdate3>, Robert Falcon Scott's party also arrived, only to perish on the return journey (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": [
+                  {
+                     "type": "gregory",
+                     "year": "1520",
+                     "month": "",
+                     "day": ""
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1820",
+                     "month": "",
+                     "day": ""
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1911",
+                     "month": "12",
+                     "day": "14"
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1912",
+                     "month": "1",
+                     "day": "17"
+                  }
+               ],
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "### From scientific cooperation to the Antarctic Treaty\n\nThe International Geophysical Year (IGY) of <htdate0>–<htdate1> marked the beginning of the present scale of scientific investigation in Antarctica: 12 nations established more than 50 overwintering stations and shared data freely (<htcite0>).\n\nOn <htdate2>, the twelve nations that had been active in Antarctica during the IGY signed the Antarctic Treaty in Washington, D.C. The treaty made the continent a demilitarized zone preserved for scientific research: it forbade military bases, maneuvers, weapons tests, and the disposal of radioactive wastes, while neither denying nor supporting national claims to territorial sovereignty. A protocol signed in <htdate3> — the Madrid Protocol — banned mineral and oil exploration and designated the continent a natural reserve (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "50f3e663-7e76-4592-ae71-c3167752f0af",
+                     "text": "Britannica Editors",
+                     "page": "Antarctic Treaty",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "24"
+                     }
+                  }
+               ],
+               "date_time": [
+                  {
+                     "type": "gregory",
+                     "year": "1957",
+                     "month": "",
+                     "day": ""
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1958",
+                     "month": "",
+                     "day": ""
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1959",
+                     "month": "12",
+                     "day": "1"
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1991",
+                     "month": "",
+                     "day": ""
+                  }
+               ],
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusion\n\nAntarctica remains a continent of superlatives: the coldest, driest, windiest, and iciest place on Earth, holding about 90 percent of the world's ice and 80 percent of its fresh water (<htcite0>). Yet its greatest distinction may be diplomatic. The Antarctic Treaty preserved the continent for nonmilitary scientific pursuits and holds all territorial claims in place for the treaty's duration, while the Madrid Protocol of <htdate0> banned mining and designated Antarctica a natural reserve (<htcite1>). As climate change continues to reshape its ice and international research goes on, Antarctica stands as a shared heritage of humanity — a natural reserve devoted to science and peace.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "9ed12538-c514-4dc1-aef7-e8fbac93c936",
+                     "text": "Watt, L.V.D.",
+                     "page": "Antarctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "50f3e663-7e76-4592-ae71-c3167752f0af",
+                     "text": "Britannica Editors",
+                     "page": "Antarctic Treaty",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "24"
+                     }
+                  }
+               ],
+               "date_time": [
+                  {
+                     "type": "gregory",
+                     "year": "1991",
+                     "month": "",
+                     "day": ""
+                  }
+               ],
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }
