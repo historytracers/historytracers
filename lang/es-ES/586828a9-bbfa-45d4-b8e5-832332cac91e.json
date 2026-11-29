@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795963730"
+      "1795967777"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>Qué necesitas</h3><ul><li>Papel A4 y una impresora.</li><li>Tijeras.</li><li>Opcional: un lápiz, un pegamento en barra o cinta adhesiva.</li></ul><p>Imprime las nueve hojas siguientes en papel A4 en orientación horizontal. Mantén enteras la hoja del Schyoty y las dos hojas de multiplicación. Recorta las cuentas y las tarjetas por los bordes discontinuos.</p>",
+               "text": "<h3>Qué necesitas</h3><ul><li>Papel A4 y una impresora.</li><li>Tijeras.</li><li>Opcional: un lápiz, un pegamento en barra o cinta adhesiva.</li></ul><p>Imprime las diez hojas siguientes en papel A4 en orientación horizontal. Mantén enteras la hoja del Schyoty y las hojas de multiplicación. Recorta las cuentas y las tarjetas por los bordes discontinuos.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -234,7 +234,48 @@
          "id": "SECTION_multiplication_sheet",
          "text": [
             {
-               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudiando la multiplicación — Schyoty (счёты)</div><p class=\"htBoardSheetIntro\">La multiplicación es una suma repetida. Escribe el número de la fila en el Schyoty y súmalo una y otra vez; cada total nuevo es el siguiente producto de la tabla.</p><p class=\"htBoardMultHint\"><b>Complementos hasta diez</b> (úsalos cuando una varilla pase de nueve): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">La hoja anterior tiene la tabla completa. Tenla junto al tablero y comprueba cada total mientras sumas.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudiando la multiplicación — Schyoty (счёты)</div><p class=\"htBoardSheetIntro\">La multiplicación es una suma repetida. Escribe el número de la fila en el Schyoty y súmalo una y otra vez; cada total nuevo es el siguiente producto de la tabla.</p><p class=\"htBoardMultHint\"><b>Complementos hasta diez</b> (úsalos cuando una varilla pase de nueve): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">La hoja anterior tiene la tabla completa. Tenla junto al tablero y comprueba cada total; la siguiente da los pasos para productos más largos.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps",
+         "text": [
+            {
+               "text": "<h3>Multiplicar un número de varias cifras por una cifra</h3><p>El juego de práctica paso a paso <i>Soroban, Suanpan (算盤) y Schyoty (счёты): la multiplicación en la práctica</i> (<htcite0>) usa el algoritmo siguiente. Puedes seguir los mismos pasos en un tablero impreso de Schyoty con las cuentas sueltas.</p><ol><li>Escribe el problema en papel: un número de varias cifras por una sola cifra (del 1 al 9). Lee las varillas del Schyoty de abajo arriba: unidades, decenas, centenas, etc.</li><li>Empieza por la cifra de mayor valor del primer número. Multiplícala por el multiplicador y coloca el producto moviendo cuentas en las varillas correspondientes. Ese es el total acumulado.</li><li>Sube una varilla. Multiplica la cifra siguiente por el multiplicador y suma las cifras de ese producto parcial en las varillas correspondientes, desde su posición más alta hasta las unidades.</li><li>Cuando una varilla mostraría más de nueve, quita de esa varilla cuentas que valgan el complemento hasta diez de la cifra que sumas y mueve una cuenta a la varilla de arriba. Por ejemplo, para sumar 6 cuando la varilla muestra 8, quita 4 (porque 6 + 4 = 10) y lleva uno arriba; la varilla muestra 4.</li><li>Si la varilla no tiene suficientes cuentas activas para quitar, mueve primero cuentas hasta llenarla hasta diez, devuelve las diez cuentas al lado inactivo, lleva una cuenta arriba y después mueve a la varilla las cuentas restantes.</li><li>Continúa con todas las cifras restantes del primer número, siempre de la posición más alta a las unidades, y lee las varillas de abajo arriba para obtener el producto final.</li></ol><p><b>Ejemplo: 26 × 4.</b> Primero coloca 2 decenas × 4 = 8 decenas (80) moviendo ocho cuentas en la varilla de las decenas. Después, 6 unidades × 4 = 24: suma 2 decenas, que dan diez decenas, así que quita el complemento 8 de la varilla de las decenas y lleva una cuenta a la de las centenas (100); luego suma 4 unidades para llegar a 104. El tablero muestra 104.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2bf58492-72be-4fbc-99b4-a0a3d4a0df31",
+                     "text": "History Tracers Team",
+                     "page": "Soroban, Suanpan (算盤) y Schyoty (счёты): la multiplicación en la práctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationStepsSheet\"><div class=\"htBoardSheetTitle\">Multiplicación paso a paso en el tablero</div><p class=\"htBoardSheetIntro\">Trabaja desde la cifra de mayor valor del primer número hasta las unidades. Cada producto de una cifra por el multiplicador es un producto parcial que sumas al total acumulado.</p><div class=\"htBoardMultSteps\"><ol><li>Escribe en papel el problema: un número de varias cifras por una cifra del 1 al 9.</li><li>Multiplica la cifra de mayor valor por el multiplicador y mueve cuentas en esa varilla para colocar el producto.</li><li>Sube una varilla; multiplica la cifra siguiente por el multiplicador.</li><li>Suma las cifras de ese producto parcial en las varillas correspondientes, desde su posición más alta hasta las unidades.</li><li>Si una varilla pasaría de nueve, quita el complemento hasta diez de la cifra que sumas y lleva una cuenta a la varilla de arriba.</li><li>Si la varilla tiene pocas cuentas activas, llénala hasta diez, devuelve las diez cuentas, lleva una arriba y después coloca el resto.</li><li>Repite hasta usar todas las cifras y lee las varillas de abajo arriba para obtener el producto.</li></ol></div><p class=\"htBoardMultExample\"><b>Ejemplo: 26 × 4.</b> Coloca 80 y suma 24. Sumar 2 decenas da diez decenas: quita el complemento 8 de la varilla de las decenas y lleva una cuenta a la de las centenas (100). Suma 4 unidades para llegar a <b>104</b>.</p><p class=\"htBoardSheetNote\">El mismo orden funciona en el Sorobán y el Suanpan: sus complementos hasta cinco y hasta diez sustituyen el acarreo de diez cuentas del Schyoty.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -287,7 +328,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir las piezas del juego y las instrucciones (9 páginas)</button></p><p class=\"htBoardPartsNote\">La primera página es el tablero del Schyoty, la segunda es la de las cuentas, las páginas tres a cinco son las tarjetas de números básicas, la página seis contiene las instrucciones, la página siete es la tabla de multiplicar con los pasos para llevar en el Schyoty, la página ocho introduce la multiplicación y los complementos hasta diez y repite el final de la hoja de instrucciones, y la página nueve contiene las tarjetas de números grandes.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir las piezas del juego y las instrucciones (10 páginas)</button></p><p class=\"htBoardPartsNote\">La primera página es el tablero del Schyoty, la segunda es la de las cuentas, las páginas tres a cinco son las tarjetas de números básicas, la página seis contiene las instrucciones, la página siete es la tabla de multiplicar con los pasos para llevar en el Schyoty, la página ocho introduce la multiplicación y los complementos hasta diez y repite el final de la hoja de instrucciones, la página nueve da el algoritmo paso a paso para multiplicar en el tablero, y la página diez contiene las tarjetas de números grandes.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,

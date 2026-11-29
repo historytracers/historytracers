@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795963763"
+      "1795967810"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>O que você precisa</h3><ul><li>Papel A4 e uma impressora.</li><li>Tesoura.</li><li>Opcional: um lápis, cola bastão ou fita adesiva.</li></ul><p>Imprima as nove folhas seguintes em papel A4 na orientação paisagem. Mantenha inteiras a folha do Schyoty e as duas folhas de multiplicação. Recorte as contas e os cartões pelas bordas tracejadas.</p>",
+               "text": "<h3>O que você precisa</h3><ul><li>Papel A4 e uma impressora.</li><li>Tesoura.</li><li>Opcional: um lápis, cola bastão ou fita adesiva.</li></ul><p>Imprima as dez folhas seguintes em papel A4 na orientação paisagem. Mantenha inteiras a folha do Schyoty e as folhas de multiplicação. Recorte as contas e os cartões pelas bordas tracejadas.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -234,7 +234,48 @@
          "id": "SECTION_multiplication_sheet",
          "text": [
             {
-               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudando a multiplicação — Schyoty (счёты)</div><p class=\"htBoardSheetIntro\">A multiplicação é uma soma repetida. Escreva o número da linha no Schyoty e some-o repetidamente; cada novo total é o próximo produto da tabuada.</p><p class=\"htBoardMultHint\"><b>Complementos até dez</b> (use-os quando uma haste passar de nove): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">A folha anterior traz a tabuada completa. Deixe-a ao lado do tabuleiro e confira cada total enquanto soma.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudando a multiplicação — Schyoty (счёты)</div><p class=\"htBoardSheetIntro\">A multiplicação é uma soma repetida. Escreva o número da linha no Schyoty e some-o repetidamente; cada novo total é o próximo produto da tabuada.</p><p class=\"htBoardMultHint\"><b>Complementos até dez</b> (use-os quando uma haste passar de nove): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">A folha anterior traz a tabuada completa. Deixe-a ao lado do tabuleiro e confira cada total; a próxima traz os passos para produtos maiores.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps",
+         "text": [
+            {
+               "text": "<h3>Multiplicar um número de vários algarismos por um algarismo</h3><p>O jogo de prática passo a passo <i>Soroban, Suanpan (算盤) e Schyoty (счёты): multiplicação na prática</i> (<htcite0>) usa o algoritmo abaixo. Você pode seguir os mesmos passos em um tabuleiro impresso de Schyoty com as contas soltas.</p><ol><li>Escreva o problema no papel: um número de vários algarismos por um único algarismo (de 1 a 9). Leia as hastes do Schyoty de baixo para cima: unidades, dezenas, centenas e assim por diante.</li><li>Comece pelo algarismo de maior valor do primeiro número. Multiplique-o pelo multiplicador e coloque o produto movendo contas nas hastes correspondentes. Esse é o total acumulado.</li><li>Suba uma haste. Multiplique o próximo algarismo pelo multiplicador e some os algarismos desse produto parcial nas hastes correspondentes, da casa mais alta até as unidades.</li><li>Quando uma haste mostraria mais de nove, retire dessa haste contas que valham o complemento até dez do algarismo que você está somando e mova uma conta para a haste acima. Por exemplo, para somar 6 quando a haste mostra 8, retire 4 (porque 6 + 4 = 10) e transporte um para cima; a haste mostra 4.</li><li>Se a haste não tiver contas ativas suficientes para retirar, primeiro mova contas para enchê-la até dez, devolva as dez contas para o lado inativo, transporte uma conta para cima e depois mova as contas restantes para a haste.</li><li>Continue com todos os algarismos restantes do primeiro número, sempre da casa mais alta até as unidades, e leia as hastes de baixo para cima para obter o produto final.</li></ol><p><b>Exemplo: 26 × 4.</b> Primeiro coloque 2 dezenas × 4 = 8 dezenas (80) movendo oito contas na haste das dezenas. Depois, 6 unidades × 4 = 24: some 2 dezenas, chegando a dez dezenas; retire o complemento 8 da haste das dezenas e transporte uma conta para a das centenas (100); depois some 4 unidades para chegar a 104. O tabuleiro mostra 104.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2bf58492-72be-4fbc-99b4-a0a3d4a0df31",
+                     "text": "History Tracers Team",
+                     "page": "Soroban, Suanpan (算盤) e Schyoty (счёты): multiplicação na prática",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationStepsSheet\"><div class=\"htBoardSheetTitle\">Multiplicação passo a passo no tabuleiro</div><p class=\"htBoardSheetIntro\">Trabalhe do algarismo de maior valor do primeiro número até as unidades. Cada produto de um algarismo pelo multiplicador é um produto parcial que você soma ao total acumulado.</p><div class=\"htBoardMultSteps\"><ol><li>Escreva no papel o problema: um número de vários algarismos por um algarismo de 1 a 9.</li><li>Multiplique o algarismo de maior valor pelo multiplicador e mova contas nessa haste para colocar o produto.</li><li>Suba uma haste; multiplique o próximo algarismo pelo multiplicador.</li><li>Some os algarismos desse produto parcial nas hastes correspondentes, da casa mais alta até as unidades.</li><li>Se uma haste passaria de nove, retire o complemento até dez do algarismo que está somando e transporte uma conta para a haste acima.</li><li>Se a haste tiver poucas contas ativas, encha-a até dez, devolva as dez contas, transporte uma para cima e depois coloque o restante.</li><li>Repita até usar todos os algarismos e leia as hastes de baixo para cima para obter o produto.</li></ol></div><p class=\"htBoardMultExample\"><b>Exemplo: 26 × 4.</b> Coloque 80 e some 24. Somar 2 dezenas dá dez dezenas: retire o complemento 8 da haste das dezenas e transporte uma conta para a das centenas (100). Some 4 unidades para chegar a <b>104</b>.</p><p class=\"htBoardSheetNote\">A mesma ordem funciona no Sorobã e no Suanpan: seus complementos até cinco e até dez substituem o transporte de dez contas do Schyoty.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -287,7 +328,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir as peças do jogo e as instruções (9 páginas)</button></p><p class=\"htBoardPartsNote\">A primeira página é o tabuleiro do Schyoty, a segunda é a das contas, as páginas três a cinco são os cartões de números básicos, a página seis traz as instruções, a página sete traz a tabuada com os passos para o vai-um no Schyoty, a página oito apresenta a multiplicação e os complementos até dez e repete o final da folha de instruções, e a página nove traz os cartões de números grandes.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir as peças do jogo e as instruções (10 páginas)</button></p><p class=\"htBoardPartsNote\">A primeira página é o tabuleiro do Schyoty, a segunda é a das contas, as páginas três a cinco são os cartões de números básicos, a página seis traz as instruções, a página sete traz a tabuada com os passos para o transporte no Schyoty, a página oito apresenta a multiplicação e os complementos até dez e repete o final da folha de instruções, a página nove traz o algoritmo passo a passo para multiplicar no tabuleiro, e a página dez traz os cartões de números grandes.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
