@@ -502,6 +502,22 @@ func TestViewerTabScrollRestore(t *testing.T) {
 	}
 }
 
+func TestViewerAltF4ClosesApp(t *testing.T) {
+	js := addressBarJS
+	if !strings.Contains(js, "__htIsAltF4") || !strings.Contains(js, "__htQuitViewer") {
+		t.Errorf("expected Alt+F4 handling in addressBarJS")
+	}
+	if !strings.Contains(js, "e.keyCode===115") {
+		t.Errorf("expected F4 key code check in addressBarJS")
+	}
+	if !strings.Contains(js, "closeWindow()") {
+		t.Errorf("expected Alt+F4 handler to end the viewer via closeWindow")
+	}
+	if !strings.Contains(welcomePage, "keyCode===115") {
+		t.Errorf("expected Alt+F4 handling in welcomePage")
+	}
+}
+
 func TestTokenRotationConcurrent(t *testing.T) {
 	// The token is rotated from request handlers and read on every
 	// authenticated request; concurrent access must not race (verified
