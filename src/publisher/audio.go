@@ -1327,6 +1327,94 @@ func htNormalizeSpokenNumber(text string) string {
 	return strings.Join(strings.Fields(text), " ")
 }
 
+// htSpokenNumberComparisonText normalizes a written number phrase for
+// comparison with the words produced by the number conversion. English
+// cardinals may be written with an optional "and" ("one hundred and five")
+// that the conversion omits ("one hundred five").
+func htSpokenNumberComparisonText(text, lang string) string {
+	text = htNormalizeSpokenNumber(text)
+	if htArabicNumberLang(lang) == "en-US" {
+		text = strings.Join(strings.Fields(strings.ReplaceAll(text, " and ", " ")), " ")
+	}
+	return text
+}
+
+// htSpokenNumberWordSet lists the words that can belong to a written number
+// in the given language. It is used to find the complete trailing number
+// phrase before a numeric gloss instead of matching a suffix such as "one"
+// inside "twenty-one".
+func htSpokenNumberWordSet(lang string) map[string]bool {
+	lang = htArabicNumberLang(lang)
+	words := make(map[string]bool)
+	add := func(value string) {
+		for _, word := range strings.Fields(value) {
+			words[word] = true
+		}
+	}
+
+	for _, group := range [][]string{
+		htArabicNumberOnes[lang],
+		htArabicNumberTens[lang],
+		htArabicNumberHundreds[lang],
+	} {
+		for _, value := range group {
+			add(value)
+		}
+	}
+	for _, scale := range htArabicScales[lang] {
+		add(scale.singular)
+		add(scale.plural)
+	}
+	add(htArabicNumberDecimalWord(lang))
+	if lang == "en-US" {
+		add("hundred")
+	}
+	if lang == "es-ES" {
+		add("un")
+		add("veintiún")
+	}
+
+	return words
+}
+
+func htSpokenNumberConnector(lang string) string {
+	switch htArabicNumberLang(lang) {
+	case "es-ES":
+		return "y"
+	case "pt-BR":
+		return "e"
+	default:
+		return "and"
+	}
+}
+
+// htTrailingSpokenNumber returns the complete number phrase at the end of
+// prefix. A leading connector is dropped so a phrase after an earlier gloss
+// ("... (21) and one hundred (100)") still compares against "one hundred",
+// while "twenty-one (1)" and "treinta y uno (1)" remain mismatches.
+func htTrailingSpokenNumber(prefix, lang string) string {
+	tokens := strings.Fields(htNormalizeSpokenNumber(prefix))
+	numberWords := htSpokenNumberWordSet(lang)
+	connector := htSpokenNumberConnector(lang)
+
+	start := len(tokens)
+	for start > 0 {
+		token := tokens[start-1]
+		if numberWords[token] || token == connector {
+			start--
+			continue
+		}
+		break
+	}
+
+	trailing := tokens[start:]
+	for len(trailing) > 0 && trailing[0] == connector {
+		trailing = trailing[1:]
+	}
+
+	return htSpokenNumberComparisonText(strings.Join(trailing, " "), lang)
+}
+
 // htRemoveRedundantNumberParentheses drops the numeric gloss that follows a
 // spelled-out number ("one (1)", "dos (2)", "vinte e um (21)"). The gloss is a
 // visual aid only: audio files should say the number once. The written number
@@ -1348,13 +1436,13 @@ func htRemoveRedundantNumberParentheses(text string, lang string) string {
 	for _, match := range matches {
 		start, end := match[0], match[1]
 		tokenStart, tokenEnd := match[2], match[3]
-		prefix := htNormalizeSpokenNumber(text[last:start])
+		written := htTrailingSpokenNumber(text[last:start], lang)
 		spoken := htNormalizeSpokenNumber(htArabicNumberTokenToWords(text[tokenStart:tokenEnd], lang))
 
-		redundant := prefix == spoken || strings.HasSuffix(prefix, " "+spoken)
+		redundant := written == spoken
 		if !redundant && lang == "es-ES" {
 			apocopated := htNormalizeSpokenNumber(htArabicSpanishApocopate(spoken))
-			redundant = prefix == apocopated || strings.HasSuffix(prefix, " "+apocopated)
+			redundant = written == apocopated
 		}
 
 		if redundant {
