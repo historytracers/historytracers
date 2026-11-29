@@ -7,7 +7,8 @@
 // Soroban board (one upper, four lower). The interactive tutor panel is not included.
 // The printed parts also include an instruction sheet built from the rendered
 // "How to write a number" and "How to add two numbers" sections, plus separate
-// sheets for the multiplication table and the multiplication introduction.
+// sheets for the multiplication table, the multiplication introduction and the
+// step-by-step algorithm for multiplying on a printed board.
 
 function htAbacusPrintablePrintHTML(html) {
     var iframe = document.createElement("iframe");
@@ -113,6 +114,7 @@ function htAbacusPrintablePrintParts() {
         ".htBoardCardsHundredsSheet",
         ".htBoardMultiplicationTableSheet",
         ".htBoardMultiplicationSheet",
+        ".htBoardMultiplicationStepsSheet",
         ".htBoardCardsLargeSheet"
     ];
 
@@ -141,16 +143,23 @@ function htAbacusPrintablePrintParts() {
     });
 
     // Page 7 is the instruction sheet, page 8 is the multiplication table,
-    // page 9 introduces multiplication and the complements to ten, and the
-    // large-number cards stay as the last (tenth) page.
+    // page 9 introduces multiplication and the complements to ten, page 10
+    // gives the step-by-step algorithm for the board, and the large-number
+    // cards stay as the last (eleventh) page.
     var largeCardsPage = clones.pop();
+    var multiplicationStepsPage = clones.pop();
     var multiplicationSheetPage = clones.pop();
     var multiplicationTablePage = clones.pop();
     var rulesPage = htAbacusPrintableRulesPage(multiplicationSheetPage);
     if (rulesPage) {
         clones.push(rulesPage);
     }
-    clones.push(multiplicationTablePage, multiplicationSheetPage, largeCardsPage);
+    clones.push(
+        multiplicationTablePage,
+        multiplicationSheetPage,
+        multiplicationStepsPage,
+        largeCardsPage
+    );
 
     var css =
         '<style>' +
@@ -210,7 +219,8 @@ function htAbacusPrintablePrintParts() {
         'margin-top: 5mm; font-family: Arial, sans-serif; font-size: 9pt; ' +
         'line-height: 1.3; color: #3b2a1d; text-align: left; }' +
         '.htBoardRulesContinuation p { margin: 0; }' +
-        '.htBoardMultiplicationSheet, .htBoardMultiplicationTableSheet { display: block; padding: 0 4mm; }' +
+        '.htBoardMultiplicationSheet, .htBoardMultiplicationTableSheet, ' +
+        '.htBoardMultiplicationStepsSheet { display: block; padding: 0 4mm; }' +
         '.htBoardMultiplicationSheet .htBoardSheetIntro { margin: 0 0 4mm; }' +
         '.htBoardMultHint { font-family: Arial, sans-serif; font-size: 11pt; ' +
         'line-height: 1.4; text-align: center; margin: 0 0 4mm; }' +
@@ -224,6 +234,13 @@ function htAbacusPrintablePrintParts() {
         'padding: 1.5mm 0; text-align: center; white-space: nowrap; }' +
         '.htBoardMultTable thead th { background: #f4ead7; color: #3b2a1d; }' +
         '.htBoardMultTable tbody th { background: #fbf5e8; color: #3b2a1d; }' +
+        '.htBoardMultSteps { box-sizing: border-box; width: 100%; column-count: 2; ' +
+        'column-gap: 10mm; font-family: Arial, sans-serif; font-size: 9pt; ' +
+        'line-height: 1.3; color: #3b2a1d; text-align: left; }' +
+        '.htBoardMultSteps ol { margin: 0; padding-left: 5mm; }' +
+        '.htBoardMultSteps li { margin: 0 0 1.5mm; break-inside: avoid; }' +
+        '.htBoardMultExample { font-family: Arial, sans-serif; font-size: 9pt; ' +
+        'line-height: 1.3; color: #3b2a1d; margin: 4mm 0 0; }' +
         '</style>';
 
     var html = '<!DOCTYPE html><html><head><meta charset="utf-8">' + css +

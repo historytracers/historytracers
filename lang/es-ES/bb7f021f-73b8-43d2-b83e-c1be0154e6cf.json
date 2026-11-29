@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795962791"
+      "1795966162"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>Qué necesitas</h3><ul><li>Papel A4 y una impresora.</li><li>Tijeras.</li><li>Opcional: un lápiz, un pegamento en barra o cinta adhesiva.</li></ul><p>Imprime las nueve hojas siguientes en papel A4 en orientación horizontal. Mantén enteras las hojas de los ábacos. Recorta los círculos, las tarjetas y la hoja de multiplicar por los bordes discontinuos.</p>",
+               "text": "<h3>Qué necesitas</h3><ul><li>Papel A4 y una impresora.</li><li>Tijeras.</li><li>Opcional: un lápiz, un pegamento en barra o cinta adhesiva.</li></ul><p>Imprime las once hojas siguientes en papel A4 en orientación horizontal. Mantén enteras las hojas de los ábacos y las hojas de multiplicación. Recorta los círculos y las tarjetas por los bordes discontinuos.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -234,7 +234,7 @@
          "id": "SECTION_multiplication",
          "text": [
             {
-               "text": "<h3>Cómo estudiar la tabla de multiplicar</h3><p>La multiplicación es una suma repetida: para estudiar la tabla de un número, escribe ese número en el ábaco y suma una y otra vez la misma cantidad. La lección en línea <i>Multiplicando con Soroban, Suanpan (算盤) y Schyoty (счёты)</i> (<htcite0>) muestra el mismo algoritmo en un ábaco interactivo; aquí puedes repetirlo con cuentas en el tablero impreso.</p><ol><li>Elige una fila de la tabla (del 1 al 9). Escribe el número de la fila en la varilla de las unidades y usa también la de las decenas cuando el total supere nueve.</li><li>Vuelve a sumar el número de la fila. Empuja cuentas hacia la barra; cuando cinco cuentas azules toquen la barra, cámbialas por una cuenta roja (el complemento de cinco).</li><li>Si una varilla fuera a pasar de nueve, quita de esa varilla cuentas que valgan el complemento hasta diez y lleva una cuenta a la varilla de la izquierda. En la tabla del 4 el complemento es 6, porque 4 + 6 = 10: para pasar de 8 a 12, quita 6 de la varilla de las unidades y empuja una cuenta en la de las decenas.</li><li>Lee las varillas después de cada suma y compara el resultado con el producto de la misma fila de la hoja imprimible. Continúa hasta llegar al décimo producto.</li></ol><p><b>Patrones que conviene observar:</b> cuanto menor sea el número, menos complementos necesitas. Al sumar 5 repetidamente, la cifra de unidades sigue 5, 0, 5, 0…, porque 15 + 5 = 20. La fila del 4 necesita el complemento 6 y la del 7 necesita el 3; cada lleva quita el complemento de la varilla actual y añade una cuenta en la varilla de la izquierda.</p><p>Las hojas imprimibles de multiplicar contienen la tabla completa del 1 al 10 y los complementos hasta diez, para que las tengas al lado del ábaco mientras practicas. Los pasos son los mismos en el Sorobán y en el Suanpan: solo cambia el número de cuentas disponibles arriba y abajo de la barra.</p>",
+               "text": "<h3>Cómo estudiar la tabla de multiplicar</h3><p>La multiplicación es una suma repetida: para estudiar la tabla de un número, escribe ese número en el ábaco y suma una y otra vez la misma cantidad. La lección en línea <i>Multiplicando con Soroban, Suanpan (算盤) y Schyoty (счёты)</i> (<htcite0>) muestra el mismo algoritmo en un ábaco interactivo; aquí puedes repetirlo con cuentas en el tablero impreso.</p><ol><li>Elige una fila de la tabla (del 1 al 9). Escribe el número de la fila en la varilla de las unidades y usa también la de las decenas cuando el total supere nueve.</li><li>Vuelve a sumar el número de la fila. Empuja cuentas hacia la barra; cuando cinco cuentas azules toquen la barra, cámbialas por una cuenta roja (el complemento de cinco).</li><li>Si una varilla fuera a pasar de nueve, quita de esa varilla cuentas que valgan el complemento hasta diez y lleva una cuenta a la varilla de la izquierda. En la tabla del 4 el complemento es 6, porque 4 + 6 = 10: para pasar de 8 a 12, quita 6 de la varilla de las unidades y empuja una cuenta en la de las decenas.</li><li>Lee las varillas después de cada suma y compara el resultado con el producto de la misma fila de la hoja imprimible. Continúa hasta llegar al décimo producto.</li></ol><p><b>Patrones que conviene observar:</b> cuanto menor sea el número, menos complementos necesitas. Al sumar 5 repetidamente, la cifra de unidades sigue 5, 0, 5, 0…, porque 15 + 5 = 20. La fila del 4 necesita el complemento 6 y la del 7 necesita el 3; cada lleva quita el complemento de la varilla actual y añade una cuenta en la varilla de la izquierda.</p><p>Las hojas imprimibles de multiplicar contienen la tabla completa del 1 al 10 y los complementos hasta diez, para que las tengas al lado del ábaco mientras practicas. Los pasos son los mismos en el Sorobán y en el Suanpan: solo cambia el número de cuentas disponibles arriba y abajo de la barra.</p> Para productos con decenas, centenas y más, usa el método paso a paso de abajo.",
                "source": [
                   {
                      "type": 1,
@@ -275,7 +275,48 @@
          "id": "SECTION_multiplication_sheet",
          "text": [
             {
-               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudiando la multiplicación — Sorobán y Suanpan (算盤)</div><p class=\"htBoardSheetIntro\">La multiplicación es una suma repetida. Escribe el número de la fila en el ábaco y súmalo una y otra vez; cada total nuevo es el siguiente producto de la tabla.</p><p class=\"htBoardMultHint\"><b>Complementos hasta diez</b> (úsalos cuando una varilla pase de nueve): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">La siguiente hoja tiene la tabla completa y los pasos para llevar con las cuentas.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Estudiando la multiplicación — Sorobán y Suanpan (算盤)</div><p class=\"htBoardSheetIntro\">La multiplicación es una suma repetida. Escribe el número de la fila en el ábaco y súmalo una y otra vez; cada total nuevo es el siguiente producto de la tabla.</p><p class=\"htBoardMultHint\"><b>Complementos hasta diez</b> (úsalos cuando una varilla pase de nueve): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">La hoja anterior tiene la tabla completa; la siguiente da los pasos para productos más largos.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps",
+         "text": [
+            {
+               "text": "<h3>Multiplicar un número de varias cifras por una cifra</h3><p>El juego de práctica paso a paso <i>Soroban, Suanpan (算盤) y Schyoty (счёты): la multiplicación en la práctica</i> (<htcite0>) usa el algoritmo siguiente. Puedes seguir los mismos pasos en un tablero impreso de Sorobán o Suanpan con las cuentas sueltas.</p><ol><li>Escribe el problema en papel: un número de varias cifras por una sola cifra (del 1 al 9). Lee las varillas por valor posicional de derecha a izquierda: unidades, decenas, centenas, etc.</li><li>Empieza por la cifra de mayor valor del primer número. Multiplícala por el multiplicador y coloca el producto en las varillas correspondientes. Ese es el total acumulado.</li><li>Avanza una posición a la derecha. Multiplica la cifra siguiente por el multiplicador y suma las cifras de ese producto parcial en las varillas correspondientes, desde su posición más alta hasta las unidades.</li><li>Cuando una varilla pasaría de nueve, lleva: quita de esa varilla cuentas que valgan el complemento de la cifra que sumas y empuja una cuenta en la varilla de la izquierda. Por ejemplo, para sumar 6 cuando la varilla muestra 8, quita 4 (porque 6 + 4 = 10) y lleva 1 a la izquierda.</li><li>En el Sorobán y el Suanpan usa también el complemento hasta cinco: cinco cuentas azules en la barra se cambian por una cuenta roja. En el Schyoty, el mismo orden funciona devolviendo diez cuentas al lado inactivo y moviendo una cuenta a la varilla de arriba.</li><li>Continúa con todas las cifras restantes del primer número, siempre de la posición más alta a las unidades, y lee las varillas para obtener el producto final.</li></ol><p><b>Ejemplo: 26 × 4.</b> Primero coloca 2 decenas × 4 = 8 decenas (80). Después, 6 unidades × 4 = 24: suma 2 decenas, que dan diez decenas, así que quita el complemento 8 de la varilla de las decenas y lleva 1 a la de las centenas (100); luego suma 4 unidades para llegar a 104. El tablero muestra 104.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2bf58492-72be-4fbc-99b4-a0a3d4a0df31",
+                     "text": "History Tracers Team",
+                     "page": "Soroban, Suanpan (算盤) y Schyoty (счёты): la multiplicación en la práctica",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationStepsSheet\"><div class=\"htBoardSheetTitle\">Multiplicación paso a paso en el tablero</div><p class=\"htBoardSheetIntro\">Trabaja desde la cifra de mayor valor del primer número hasta las unidades. Cada producto de una cifra por el multiplicador es un producto parcial que sumas al total acumulado.</p><div class=\"htBoardMultSteps\"><ol><li>Escribe en papel el problema: un número de varias cifras por una cifra del 1 al 9.</li><li>Multiplica la cifra de mayor valor por el multiplicador y coloca ese producto en el tablero.</li><li>Avanza una posición a la derecha; multiplica la cifra siguiente por el multiplicador.</li><li>Suma las cifras de ese producto parcial en las varillas correspondientes, desde su posición más alta hasta las unidades.</li><li>Si una varilla pasaría de nueve, quita el complemento de la cifra que sumas y lleva una cuenta a la varilla de la izquierda.</li><li>En el Sorobán o el Suanpan, cambia cinco cuentas azules en la barra por una cuenta roja cuando haga falta.</li><li>Repite hasta usar todas las cifras y lee las varillas para obtener el producto.</li></ol></div><p class=\"htBoardMultExample\"><b>Ejemplo: 26 × 4.</b> Coloca 80 y suma 24. Sumar 2 decenas da diez decenas: quita el complemento 8 de la varilla de las decenas y lleva 1 a la de las centenas (100). Suma 4 unidades para llegar a <b>104</b>.</p><p class=\"htBoardSheetNote\">El mismo orden también funciona en un Schyoty: cuando una varilla llega a diez, devuelve sus diez cuentas al lado inactivo y mueve una cuenta a la varilla de arriba.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -328,7 +369,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir las piezas del juego y las instrucciones (10 páginas)</button></p><p class=\"htBoardPartsNote\">La primera página es el tablero del Suanpan, la segunda es el tablero del Sorobán, la tercera es la de los círculos, las páginas cuatro a seis son las tarjetas de números básicas, la página siete contiene las instrucciones, la página ocho es la tabla de multiplicar con los pasos para usar las cuentas, la página nueve introduce la tabla de multiplicar y los complementos hasta diez y resume las reglas de ambos ábacos, y la página diez contiene las tarjetas de números grandes.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Imprimir las piezas del juego y las instrucciones (11 páginas)</button></p><p class=\"htBoardPartsNote\">La primera página es el tablero del Suanpan, la segunda es el tablero del Sorobán, la tercera es la de los círculos, las páginas cuatro a seis son las tarjetas de números básicas, la página siete contiene las instrucciones, la página ocho es la tabla de multiplicar con las notas para llevar, la página nueve introduce la multiplicación y los complementos hasta diez y resume las reglas de ambos ábacos, la página diez da el algoritmo paso a paso para multiplicar en el tablero, y la página once contiene las tarjetas de números grandes.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,

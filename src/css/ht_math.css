@@ -6319,6 +6319,28 @@ p.desc svg {
   color: #3b2a1d;
 }
 
+.htBoardMultSteps {
+  color: #3b2a1d;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.htBoardMultSteps ol {
+  margin: 0 0 0.75em;
+  padding-left: 1.5em;
+}
+
+.htBoardMultSteps li {
+  margin: 0 0 0.4em;
+}
+
+.htBoardMultExample {
+  color: #3b2a1d;
+  font-size: 0.9em;
+  line-height: 1.4;
+  margin: 0.5em 0 0;
+}
+
 @media (max-width: 600px) {
   .htBoardMultComplements {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6400,7 +6422,8 @@ p.desc svg {
   }
 
   .htBoardMultiplicationSheet,
-  .htBoardMultiplicationTableSheet {
+  .htBoardMultiplicationTableSheet,
+  .htBoardMultiplicationStepsSheet {
     display: block;
     padding: 0 4mm;
   }
@@ -6428,6 +6451,34 @@ p.desc svg {
   .htBoardMultTable th,
   .htBoardMultTable td {
     padding: 1.5mm 0;
+  }
+
+  .htBoardMultiplicationStepsSheet {
+    display: block;
+    padding: 0 4mm;
+  }
+
+  .htBoardMultSteps {
+    column-count: 2;
+    column-gap: 10mm;
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+
+  .htBoardMultSteps ol {
+    margin: 0;
+    padding-left: 5mm;
+  }
+
+  .htBoardMultSteps li {
+    break-inside: avoid;
+    margin: 0 0 1.5mm;
+  }
+
+  .htBoardMultExample {
+    font-size: 9pt;
+    line-height: 1.3;
+    margin-top: 4mm;
   }
 }
 
