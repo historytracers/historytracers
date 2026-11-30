@@ -539,6 +539,11 @@ func htAdjustAudioStringBeforeWrite(str string, lang string) string {
 	ret = strings.ReplaceAll(ret, "*", "")
 	ret = strings.ReplaceAll(ret, "( )", "")
 	ret = htReplaceAllExceptions(ret, lang)
+	// A symbol-only gloss after its spoken name ("plus (+)", "greater (>)")
+	// is a visual aid. Remove it so the audio does not say the idea twice.
+	// Run this before htReplaceMath turns the symbols into words, otherwise the
+	// gloss no longer looks symbol-only and is spoken twice.
+	ret = htRemoveParentheticalSymbolGlosses(ret)
 	ret = htReplaceMath(ret, lang)
 	ret = htConvertSuperscript(ret, lang)
 	ret = htConvertFunctionAbbreviation(ret, lang)

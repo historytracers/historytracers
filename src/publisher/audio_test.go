@@ -360,6 +360,64 @@ func TestHTRemoveParentheticalGreekSymbols(t *testing.T) {
 	}
 }
 
+func TestHTRemoveParentheticalSymbolGlosses(t *testing.T) {
+	cases := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{name: "plus sign", in: "the plus sign (+)", want: "the plus sign"},
+		{name: "minus sign", in: "the minus sign (-)", want: "the minus sign"},
+		{name: "unicode minus", in: "the negative sign (−)", want: "the negative sign"},
+		{name: "multiplication", in: "the multiplication symbol (×)", want: "the multiplication symbol"},
+		{name: "division", in: "divided by (÷)", want: "divided by"},
+		{name: "equality", in: "the equal sign (=)", want: "the equal sign"},
+		{name: "comparison", in: "greater (>), smaller (<)", want: "greater, smaller"},
+		{name: "much greater", in: "much greater (≫) symbol", want: "much greater symbol"},
+		{name: "en dash minus", in: "minus sign (–)", want: "minus sign"},
+		{name: "summation symbol", in: "summation symbol (∑)", want: "summation symbol"},
+		{name: "button glyph", in: "press play (▶)", want: "press play"},
+		{name: "question mark", in: "question (?)", want: "question"},
+		{name: "list", in: "addition (+) and equality (=)", want: "addition and equality"},
+		{name: "keeps expression", in: "2 x (3 + 4)", want: "2 x (3 + 4)"},
+		{name: "keeps negative number", in: "the value (-1)", want: "the value (-1)"},
+		{name: "keeps greek letter", in: "the angle (phi)", want: "the angle (phi)"},
+		{name: "keeps label", in: "from her mother (X)", want: "from her mother (X)"},
+		{name: "keeps number", in: "Table (1) shows one (1)", want: "Table (1) shows one (1)"},
+		{name: "preserves lines", in: "plus (+)\nminus (-)", want: "plus\nminus"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := htRemoveParentheticalSymbolGlosses(tc.in); got != tc.want {
+				t.Errorf("htRemoveParentheticalSymbolGlosses(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHTAdjustAudioStringBeforeWriteRemovesParentheticalSymbolGlosses(t *testing.T) {
+	useRepoSource(t)
+
+	cases := []struct {
+		lang string
+		in   string
+		want string
+	}{
+		{lang: "en-US", in: "The plus sign (+)", want: "The plus sign."},
+		{lang: "es-ES", in: "El signo más (+)", want: "El signo más."},
+		{lang: "pt-BR", in: "O sinal de mais (+)", want: "O sinal de mais."},
+		{lang: "en-US", in: "We use greater (>), smaller (<)", want: "We use greater, smaller."},
+	}
+	for _, tc := range cases {
+		t.Run(tc.lang+"/"+tc.in, func(t *testing.T) {
+			got := strings.TrimSpace(htAdjustAudioStringBeforeWrite(tc.in, tc.lang))
+			if got != tc.want {
+				t.Errorf("htAdjustAudioStringBeforeWrite(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestHTConvertDegrees(t *testing.T) {
 	cases := []struct {
 		lang string

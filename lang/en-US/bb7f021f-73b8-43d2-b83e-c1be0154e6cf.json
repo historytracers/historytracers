@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795833087"
+      "1795993871"
    ],
    "authors": null,
    "reviewers": [
@@ -94,7 +94,7 @@
          "id": "SECTION_materials",
          "text": [
             {
-               "text": "<h3>What you need</h3><ul><li>A4 paper and a printer.</li><li>Scissors.</li><li>Optional: a pencil, a glue stick or tape.</li></ul><p>Print the six sheets that follow on A4 paper in landscape orientation. Keep the abacus sheet whole. Cut out the circles and the cards along the dashed borders.</p>",
+               "text": "<h3>What you need</h3><ul><li>A4 paper and a printer.</li><li>Scissors.</li><li>Optional: a pencil, a glue stick or tape.</li></ul><p>Print the eleven sheets that follow on A4 paper in landscape orientation. Keep the abacus sheets and the multiplication sheets whole. Cut out the circles and the cards along the dashed borders.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -231,6 +231,102 @@
          ]
       },
       {
+         "id": "SECTION_multiplication",
+         "text": [
+            {
+               "text": "<h3>How to study the multiplication table</h3><p>Multiplication is repeated addition: to study the table of a number, write that number on the abacus and add the same number over and over. The online lesson <i>Multiplying with Soroban, Suanpan (算盤) and Schyoty (счёты)</i> (<htcite0>) demonstrates the same algorithm on an interactive abacus; here you repeat it with discs on the printed board.</p><ol><li>Choose a row of the table (from 1 to 9). Write the row number on the units rod, using the tens rod as well when the running total is greater than nine.</li><li>Add the row number once more. Push discs to the bar; whenever five blue discs meet the bar, exchange them for one red disc (the complement of five).</li><li>If a rod would pass nine, take away from that rod discs worth the complement to ten and carry one disc to the rod on its left. In the table of 4 the complement is 6, because 4 + 6 = 10: to go from 8 to 12, remove 6 from the units rod and push one disc in the tens rod.</li><li>Read the rods after each addition and compare the result with the product in the same row of the printable sheet. Continue until the tenth product is reached.</li></ol><p><b>Patterns to notice:</b> the smaller the number, the fewer complements you need. When you add 5 repeatedly, the units digit goes 5, 0, 5, 0…, because 15 + 5 = 20. The row of 4 needs the complement 6 and the row of 7 needs 3; every carry removes the complement of the current rod and adds one disc in the rod to its left.</p><p>The printable multiplication sheets have the complete table from 1 to 10 and the complements to ten, so you can keep them beside the abacus while you practise. The steps are the same on the Soroban and on the Suanpan: only the number of spare discs above and below the bar changes.</p> For products with tens, hundreds and more, use the step-by-step method below.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "a1da73b2-5d6a-4343-98e9-2d9be753b123",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying with Soroban, Suanpan (算盤) and Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_table",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\"><div class=\"htBoardSheetTitle\">Multiplication table (1 to 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><th scope=\"row\">10</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></tbody></table><p class=\"htBoardSheetNote\">Five blue discs on the bar become one red disc. For a carry, remove the complement to ten in the current rod and push one disc in the rod to the left. The same steps work on the Soroban and the Suanpan.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationSheet\"><div class=\"htBoardSheetTitle\">Studying multiplication — Soroban and Suanpan (算盤)</div><p class=\"htBoardSheetIntro\">Multiplication is repeated addition. Write the row number on the abacus and add it again and again; each new total is the next product in the table.</p><p class=\"htBoardMultHint\"><b>Complements to ten</b> (use them when a rod passes nine): <span class=\"htBoardMultComplements\"><span class=\"htBoardMultComplement\">1 + 9 = 10</span><span class=\"htBoardMultComplement\">2 + 8 = 10</span><span class=\"htBoardMultComplement\">3 + 7 = 10</span><span class=\"htBoardMultComplement\">4 + 6 = 10</span><span class=\"htBoardMultComplement\">5 + 5 = 10</span><span class=\"htBoardMultComplement\">6 + 4 = 10</span><span class=\"htBoardMultComplement\">7 + 3 = 10</span><span class=\"htBoardMultComplement\">8 + 2 = 10</span><span class=\"htBoardMultComplement\">9 + 1 = 10</span></span></p><p class=\"htBoardSheetNote\">The previous sheet has the complete table; the next sheet gives the steps for longer products.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps",
+         "text": [
+            {
+               "text": "<h3>Multiplying a multi-digit number by a one-digit number</h3><p>The step-by-step practice game <i>Soroban, Suanpan (算盤) and Schyoty (счёты): multiplication in practice</i> (<htcite0>) uses the algorithm below. You can follow the same steps on a printed Soroban or Suanpan board with the loose discs.</p><ol><li>Write the problem on paper: a multi-digit number times a single digit (1 to 9). Read the place-value rods of the board from right to left: units, tens, hundreds, and so on.</li><li>Start with the highest place-value digit of the first number. Multiply that digit by the multiplier and set the product on the corresponding rods. This is the running total.</li><li>Move one place to the right. Multiply the next digit by the multiplier and add the digits of that partial product to the matching rods, from its highest place down to the units.</li><li>When a rod would show more than nine, carry: remove from that rod discs worth the complement of the digit you are adding and push one disc in the rod to the left. For example, to add 6 when the rod shows 8, remove 4 (because 6 + 4 = 10) and carry one to the left.</li><li>On the Soroban and the Suanpan, use the complement to five as well: five blue discs on the bar become one red disc. On the Schyoty, the same order works by returning ten beads to the inactive side and moving one bead to the rod above.</li><li>Continue with every remaining digit of the first number, always from the highest place to the units, and read the rods to obtain the final product.</li></ol><p><b>Example: 26 × 4.</b> First set 2 tens × 4 = 8 tens (80). Then 6 units × 4 = 24: add 2 tens, which makes ten tens, so remove the complement 8 from the tens rod and carry 1 to the hundreds rod (100); then add 4 units to reach 104. The board shows 104.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2bf58492-72be-4fbc-99b4-a0a3d4a0df31",
+                     "text": "History Tracers Team",
+                     "page": "Soroban, Suanpan (算盤) and Schyoty (счёты): multiplication in practice",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_steps_sheet",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationStepsSheet\"><div class=\"htBoardSheetTitle\">Step-by-step multiplication on the board</div><p class=\"htBoardSheetIntro\">Work from the highest place-value digit of the first number down to the units. Each product of a digit by the multiplier is a partial product that you add to the running total.</p><div class=\"htBoardMultSteps\"><ol><li>Write the problem on paper: a multi-digit number times a digit from 1 to 9.</li><li>Multiply the highest-place digit by the multiplier and set that product on the board.</li><li>Move one place to the right; multiply the next digit by the multiplier.</li><li>Add the digits of this partial product to the matching rods, from its highest place down to the units.</li><li>If a rod would pass nine, remove the complement of the digit being added and carry one disc to the rod on the left.</li><li>On a Soroban or Suanpan, exchange five blue discs on the bar for one red disc when needed.</li><li>Repeat until every digit has been used, then read the rods to obtain the product.</li></ol></div><p class=\"htBoardMultExample\"><b>Example: 26 × 4.</b> Set 80, then add 24. Adding 2 tens makes ten tens: remove the complement 8 from the tens rod and carry 1 to the hundreds rod (100). Add 4 units to reach <b>104</b>.</p><p class=\"htBoardSheetNote\">The same order also works on a Schyoty: when a rod reaches ten, return its ten beads to the inactive side and move one bead to the rod above.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_credits",
          "text": [
             {
@@ -273,7 +369,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Print the game parts and instructions (8 pages)</button></p><p class=\"htBoardPartsNote\">The first page is the Suanpan board, the second page is the Soroban board, the third page is the circles, pages four to six are the basic number cards, page seven has the instructions, and page eight has the large-number cards.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htAbacusPrintablePrintParts(); return false;\">Print the game parts and instructions (11 pages)</button></p><p class=\"htBoardPartsNote\">The first page is the Suanpan board, the second page is the Soroban board, the third page is the circles, pages four to six are the basic number cards, page seven has the instructions, page eight is the multiplication table with the carrying notes, page nine introduces multiplication and the complements to ten and summarises the rules for both abaci, page ten gives the step-by-step algorithm for multiplying on the board, and page eleven has the large-number cards.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,

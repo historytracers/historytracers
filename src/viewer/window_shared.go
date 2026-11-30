@@ -22,6 +22,7 @@ L['en']=L['en-US'];
 var l=L[loc]||L[loc.substring(0,2)]||L['en-US'];
 document.getElementById('msg').textContent=l.msg;
 document.querySelector('button').textContent=l.close;
+document.addEventListener('keydown',function(e){if(e.altKey&&(e.key==='F4'||e.keyCode===115)){e.preventDefault();closeWindow()}});
 function closeWin(){closeWindow()}
 </script>
 </body>
@@ -107,6 +108,41 @@ var addressBarJS = `
 		try{window.htLocalImgSrc=true;window.__ht_localImgSrc=true;}catch(e){}
 		return;
 	}
+	// Alt+F4 is normally handled by the window manager, but in environments
+	// without that binding (kiosk sessions, bare X servers) the key reaches the
+	// web view and the app would stay open. End the viewer explicitly instead.
+	function __htQuitViewer(){
+		try{ if(typeof closeWindow==='function'){ closeWindow(); return; } }catch(e){}
+		try{ if(window.top && window.top!==window && typeof window.top.closeWindow==='function'){ window.top.closeWindow(); } }catch(e){}
+	}
+	function __htIsAltF4(e){
+		return !!(e && e.altKey && (e.key==='F4' || e.keyCode===115));
+	}
+	// Auxiliary iframes (Dev panel, print preview) are not tabs, so their
+	// keydown events never reach the handlers above. Attach the same Alt+F4
+	// handling to each such document once it has loaded.
+	function __htAttachAltF4(doc){
+		try{
+			if(!doc || doc.__htAltF4Attached) return;
+			doc.__htAltF4Attached=true;
+			doc.addEventListener('keydown', function(e){
+				if(__htIsAltF4(e)){
+					e.preventDefault();
+					e.stopPropagation();
+					__htQuitViewer();
+				}
+			}, true);
+		}catch(e){}
+	}
+	try{
+		document.addEventListener('keydown', function(e){
+			if(__htIsAltF4(e)){
+				e.preventDefault();
+				e.stopPropagation();
+				__htQuitViewer();
+			}
+		}, true);
+	}catch(e){}
 	function addBar(){
 		try{window.htLocalImgSrc=true;window.__ht_localImgSrc=true;}catch(e){}
 		if(!document.documentElement||!document.body){setTimeout(addBar,1);return}
@@ -1217,6 +1253,7 @@ L['en']=L['en-US'];
 				f.id='__ht_print_frame';
 				f.style.cssText='position:fixed;top:'+BAR_H+'px;left:0;right:0;bottom:0;width:100%;height:calc(100vh - '+BAR_H+'px);border:none;z-index:2147483646;background:#fff;';
 				document.documentElement.appendChild(f);
+				f.addEventListener('load', function(){ try{__htAttachAltF4(f.contentDocument||f.contentWindow.document);}catch(e){} });
 				var iw=f.contentWindow;
 				var _html='';
 				var _onload=null;
@@ -1307,6 +1344,7 @@ L['en']=L['en-US'];
 			var fi=document.createElement('iframe');
 			fi.src=window.location.origin+'/api/dev/page?lang='+encodeURIComponent(getLang())+'&cal='+encodeURIComponent(getCal());
 			fi.style.cssText='flex:1;border:none;width:100%;';
+			fi.addEventListener('load', function(){ try{__htAttachAltF4(fi.contentDocument||fi.contentWindow.document);}catch(e){} });
 			dp.appendChild(fi);
 			document.documentElement.appendChild(dp);
 		}
@@ -1590,6 +1628,15 @@ L['en']=L['en-US'];
 					}
 				}catch(e){}
 				doc.addEventListener('keydown', function(e){
+					if(__htIsAltF4(e)){
+						e.preventDefault();
+						e.stopPropagation();
+						try{
+							if(window.top && window.top!==window && typeof window.top.__htQuitViewer==='function') window.top.__htQuitViewer();
+							else __htQuitViewer();
+						}catch(ex){ try{ __htQuitViewer(); }catch(e2){} }
+						return;
+					}
 					if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='w'){
 						e.preventDefault();
 						try{

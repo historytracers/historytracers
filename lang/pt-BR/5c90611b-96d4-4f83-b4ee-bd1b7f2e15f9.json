@@ -12,6 +12,11 @@
          "url": "https://www.historytracers.org/audios/5c90611b-96d4-4f83-b4ee-bd1b7f2e15f9_pt-BR.ogg",
          "external": true,
          "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/4JS8MjM31PzmcwIc6LJPTa?si=geJgWvPCTUyq_EDweBo45w",
+         "external": true,
+         "spotify": true
       }
    ],
    "index": [
@@ -22,12 +27,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765779"
+      "1796002002"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -45,18 +52,57 @@
                "PostMention": ""
             },
             {
-               "text": "### Pré-requisitos\n\nRecomendamos ler o texto anterior primeiro para melhorar a compreensão (<htcite0>).",
+               "text": "### Pré-requisitos\n\nAntes de começar, recomendamos ler o texto sobre as placas tectônicas. Ele vai ajudar você a entender melhor este (<htcite0>).",
                "source": [
                   {
                      "type": 1,
-                     "uuid": "c448788e-aa86-9756-8161-95861c593648",
-                     "text": "History Tracers Atlas",
-                     "page": "América: Mesoamérica (Outras Fronteiras)",
+                     "uuid": "9ba0eaa0-b7fd-46f4-aacf-862cbbfd50bd",
+                     "text": "History Tracers Team",
+                     "page": "A Terra: Um Planeta \"Vivo\"",
                      "date_time": {
                         "type": "gregory",
-                        "year": "2024",
+                        "year": "2026",
                         "month": "",
                         "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introdução\n\nA Europa é um dos continentes menores da Terra. Ela cobre cerca de 4 milhões de milhas quadradas (10,4 milhões de km²) — cerca de 7% de toda a terra do planeta (<htcite0>).\n\nOlhe um mapa-múndi e você pode seguir suas bordas: o oceano Ártico ao norte, o oceano Atlântico a oeste e o mar Mediterrâneo ao sul. A leste, ela se junta à Ásia, e a noroeste se aproxima da Groenlândia e da América do Norte (<i>Abya Yala</i>) (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "26d7467f-aae6-4d81-983b-de797a8b54bb",
+                     "text": "Berentsen, W.H. et al.",
+                     "page": "Europe",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "27"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "26d7467f-aae6-4d81-983b-de797a8b54bb",
+                     "text": "Berentsen, W.H. et al.",
+                     "page": "Europe",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "27"
                      }
                   }
                ],
@@ -72,7 +118,7 @@
          "id": "SECTION_local_content",
          "text": [
             {
-               "text": "<p class=\"desc\"><img id=\"imgGeo15\" onclick=\"htImageZoom('imgGeo15', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figura 1</b>: Neste mapa, o continente está destacado © Mapswire (<htcite0>)</p>",
+               "text": "<p class=\"desc\"><img id=\"imgGeo15\" onclick=\"htImageZoom('imgGeo15', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figura 1</b>: Este mapa destaca o continente. © Mapswire (<htcite0>)</p>",
                "source": [
                   {
                      "type": 1,
@@ -94,7 +140,7 @@
                "PostMention": ""
             },
             {
-               "text": "<h3>Continente: Europa</h3>Neste mapa, o continente europeu se destaca, enquanto as regiões da América (<i>Abya Yala</i>), África e Ásia também estão representadas",
+               "text": "<h3>Continente: Europa</h3>Neste mapa, o continente europeu está destacado. Também dá para ver as Américas (<i>Abya Yala</i>), a África e a Ásia por perto (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -103,7 +149,7 @@
                      "page": "",
                      "date_time": {
                         "type": "gregory",
-                        "year": "",
+                        "year": "2024",
                         "month": "",
                         "day": ""
                      }
@@ -113,7 +159,199 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_geology",
+         "text": [
+            {
+               "text": "### Placas tectônicas e dados geológicos\n\nA Europa se apoia sobretudo em uma peça gigante da crosta terrestre chamada placa euroasiática. Ao sul, ela também toca a placa africana. Imagine a crosta como um quebra-cabeça enorme: onde as peças empurram e se raspam, podem se formar montanhas e vulcões (<htcite0>).\n\nPor isso o sul da Europa tem cadeias de montanhas altas como os Alpes, e vulcões ativos como o Etna, na Itália. A terra também conta sua história em camadas: rochas muito antigas formam o Escudo Báltico ao norte, enquanto sedimentos espessos constroem a Grande Planície Europeia no centro do continente (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "26d7467f-aae6-4d81-983b-de797a8b54bb",
+                     "text": "Berentsen, W.H. et al.",
+                     "page": "Europe",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "27"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "26d7467f-aae6-4d81-983b-de797a8b54bb",
+                     "text": "Berentsen, W.H. et al.",
+                     "page": "Europe",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "27"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_greenland",
+         "text": [
+            {
+               "text": "### Groenlândia\n\nA Groenlândia é a maior ilha do mundo. Geograficamente, ela pertence à América do Norte (<i>Abya Yala</i>): fica perto do Canadá e do resto da massa continental americana, separada só por mares estreitos (<htcite0>).\n\nAqui há uma reviravolta importante. Mesmo que a Groenlândia esteja perto da América (<i>Abya Yala</i>), ela é uma parte autônoma do Reino da Dinamarca, um país europeu. Assim, uma ilha pode estar em um continente e ainda fazer parte de uma comunidade política do outro lado do oceano. A Groenlândia também é famosa por sua enorme camada de gelo, que guarda tanta água congelada que o derretimento pode elevar o nível do mar no mundo inteiro (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "e948081e-22e8-4a0a-8213-5934032d79d7",
+                     "text": "Rasmussen, R.O.",
+                     "page": "Greenland",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "e948081e-22e8-4a0a-8213-5934032d79d7",
+                     "text": "Rasmussen, R.O.",
+                     "page": "Greenland",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_homo_sapiens",
+         "text": [
+            {
+               "text": "### Homo sapiens\n\nA Europa também faz parte da história da nossa própria espécie, *Homo sapiens*. Estudos de humanos modernos antigos — incluindo o trabalho de Wu Liu e da equipe dele sobre fósseis do sul da China — nos ajudam a entender quando e onde a nossa espécie se tornou claramente \"moderna\" (<htcite0>).\n\nMas a Europa não estava vazia quando o *Homo sapiens* chegou. Outra espécie humana, *Homo neanderthalensis*, já vivia lá. No texto *Humanos*, aprendemos que os neandertais podem ter funcionado como uma barreira: provavelmente ajudaram a bloquear a entrada do *Homo sapiens* na Europa por muito tempo, então a nossa espécie pode ter estado na Ásia milhares de anos antes de se estabelecer no continente europeu (<htcite1>; <htcite2>).\n\nIsso não significa que as duas espécies nunca se encontraram. Estudos genéticos mostraram que elas se encontraram e se misturaram. Ainda assim, a \"porta\" neandertal para a Europa pode ter ficado fechada mais tempo do que a porta para outras regiões — um lembrete de que ocupar um continente nunca é automático (<htcite3>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "746da08f-640b-44dc-8b1b-7b714afd3039",
+                     "text": "Liu, W., Martinón-Torres, M., Cai, Y. J., Xing, S., Tong, H. W., Pei, S. W., ... & Wu, X. J.",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "746da08f-640b-44dc-8b1b-7b714afd3039",
+                     "text": "Liu, W., Martinón-Torres, M., Cai, Y. J., Xing, S., Tong, H. W., Pei, S. W., ... & Wu, X. J.",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "746da08f-640b-44dc-8b1b-7b714afd3039",
+                     "text": "Liu, W., Martinón-Torres, M., Cai, Y. J., Xing, S., Tong, H. W., Pei, S. W., ... & Wu, X. J.",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusão\n\nO que acrescentamos ao mapa da Europa? Quatro peças claras: o tamanho do continente e onde estão suas bordas; como as placas euroasiática e africana moldam suas montanhas e planícies; como a Groenlândia fica perto da América (<i>Abya Yala</i>) mas pertence a um país europeu; e como o *Homo sapiens* enfrentou uma barreira neandertal antes de a Europa se abrir para a nossa espécie (<htcite0>; <htcite1>; <htcite2>).\n\nA Europa não é uma ilha isolada do resto do mundo. Sua geologia a liga à África e à Ásia, seu mapa político se estende do outro lado do oceano até a Groenlândia, e sua história humana é compartilhada com o *Homo neanderthalensis* e com os povos da América (<i>Abya Yala</i>). Ler este continente é mais um passo para entender como todos esses lugares se encaixam.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "26d7467f-aae6-4d81-983b-de797a8b54bb",
+                     "text": "Berentsen, W.H. et al.",
+                     "page": "Europe",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "27"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "e948081e-22e8-4a0a-8213-5934032d79d7",
+                     "text": "Rasmussen, R.O.",
+                     "page": "Greenland",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "746da08f-640b-44dc-8b1b-7b714afd3039",
+                     "text": "Liu, W., Martinón-Torres, M., Cai, Y. J., Xing, S., Tong, H. W., Pei, S. W., ... & Wu, X. J.",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }
