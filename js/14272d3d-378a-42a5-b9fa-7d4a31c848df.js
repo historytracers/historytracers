@@ -1,494 +1,435 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 //
-// Schyoty (счёты) with a quarter wire and three decimal wires.
-// The board keeps the wire-and-knot design of the Schyoty practice:
-// every wire is a row of knot positions, and the active knots are the
-// ones that have been moved to the counting side.
+// Schyoty (счёты) practice board with a quarter wire and three decimal wires.
+// Rows are stored from the bottom up: thousandths, hundredths, tenths,
+// quarters, units, tens, and the remaining whole-number orders.
 //
 
-var htKnotsAbacusState = null;
-
-var htKnotsAbacusRows = [
-    { key: "thousands",   label: "txt_thousands",   max: 10 },
-    { key: "hundreds",    label: "txt_hundreds",    max: 10 },
-    { key: "tens",        label: "txt_tens",        max: 10 },
-    { key: "units",       label: "txt_units",       max: 10 },
-    { key: "quarters",    label: "txt_quarters",    max: 4 },
-    { key: "tenths",      label: "txt_tenths",      max: 10 },
-    { key: "hundredths",  label: "txt_hundredths",  max: 10 },
-    { key: "thousandths", label: "txt_thousandths", max: 10 }
-];
-
-function htKnotsAbacusText(id) {
-    var element = document.getElementById(id);
-    return element ? element.innerHTML : "";
-}
-
-function htKnotsAbacusFill(template, values) {
-    var result = template;
-    for (var key in values) {
-        if (Object.prototype.hasOwnProperty.call(values, key)) {
-            result = result.split("{" + key + "}").join(values[key]);
-        }
-    }
-    return result;
-}
-
-function htKnotsAbacusPad(number) {
-    var text = String(number);
-    while (text.length < 3) {
-        text = "0" + text;
-    }
-    return text;
-}
-
-function htKnotsAbacusTotalText(value) {
-    var text = value.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
-    return text === "-0" ? "0" : text;
-}
-
-function htKnotsAbacusRowValue(row) {
-    var count = htKnotsAbacusState[row.key];
-
-    if (row.key === "quarters") {
-        return count === 4 ? htKnotsAbacusText("txt_quartersFull") : count + "/4";
-    }
-
-    return String(count);
-}
-
-function htKnotsAbacusCellLabel(row, index) {
-    if (row.key === "quarters") {
-        return (index + 1) + "/4";
-    }
-    return String(index + 1);
-}
-
-function htKnotsAbacusBuildGrid() {
-    var html = "";
-
-    for (var r = 0; r < htKnotsAbacusRows.length; r++) {
-        var row = htKnotsAbacusRows[r];
-        var cells = "";
-
-        for (var i = 0; i < row.max; i++) {
-            cells += '<span class="htKnotsCell" data-knots-row="' + row.key +
-                     '" data-knots-index="' + i + '"><span class="htKnotsKnot">' +
-                     htKnotsAbacusCellLabel(row, i) + "</span></span>";
-        }
-
-        html += '<span class="htKnotsRowLabel">' + htKnotsAbacusText(row.label) + "</span>" +
-                '<button type="button" class="htKnotsBtn" data-knots-row="' + row.key +
-                '" data-knots-delta="-1" aria-label="− ' + htKnotsAbacusText(row.label) + '">−</button>' +
-                '<span class="htKnotsTrack">' + cells + "</span>" +
-                '<button type="button" class="htKnotsBtn" data-knots-row="' + row.key +
-                '" data-knots-delta="1" aria-label="+ ' + htKnotsAbacusText(row.label) + '">+</button>' +
-                '<span class="htKnotsRowValue">' + htKnotsAbacusRowValue(row) + "</span>";
-    }
-
-    document.getElementById("htKnotsAbacusGrid").innerHTML = html;
-}
-
-function htKnotsAbacusRender() {
-    var cells = document.querySelectorAll("#htKnotsAbacusGrid .htKnotsCell");
-
-    for (var c = 0; c < cells.length; c++) {
-        var cell = cells[c];
-        var key = cell.getAttribute("data-knots-row");
-        var index = parseInt(cell.getAttribute("data-knots-index"), 10);
-        var active = index < htKnotsAbacusState[key];
-        cell.className = active ? "htKnotsCell htKnotsCellActive" : "htKnotsCell";
-        cell.setAttribute("aria-pressed", active ? "true" : "false");
-    }
-
-    var values = document.querySelectorAll("#htKnotsAbacusGrid .htKnotsRowValue");
-    for (var v = 0; v < values.length; v++) {
-        values[v].innerHTML = htKnotsAbacusRowValue(htKnotsAbacusRows[v]);
-    }
-
-    var whole = htKnotsAbacusState.thousands * 1000 +
-                htKnotsAbacusState.hundreds * 100 +
-                htKnotsAbacusState.tens * 10 +
-                htKnotsAbacusState.units +
-                (htKnotsAbacusState.quarters === 4 ? 1 : 0);
-    var quarter = htKnotsAbacusState.quarters % 4;
-    var decimals = htKnotsAbacusState.tenths * 100 +
-                   htKnotsAbacusState.hundredths * 10 +
-                   htKnotsAbacusState.thousandths;
-    var total = whole + quarter / 4 + decimals / 1000;
-
-    var template = htKnotsAbacusText("txt_readout");
-    var readout = htKnotsAbacusFill(template, {
-        whole: String(whole),
-        quarter: quarter + "/4",
-        decimal: "0." + htKnotsAbacusPad(decimals),
-        total: htKnotsAbacusTotalText(total)
-    });
-
-    document.getElementById("htKnotsAbacusReadout").innerHTML = readout;
-}
-
-function htKnotsAbacusSet(key, value) {
-    var row = null;
-
-    for (var r = 0; r < htKnotsAbacusRows.length; r++) {
-        if (htKnotsAbacusRows[r].key === key) {
-            row = htKnotsAbacusRows[r];
-            break;
-        }
-    }
-
-    if (!row) {
-        return;
-    }
-
-    if (value < 0) {
-        value = 0;
-    } else if (value > row.max) {
-        value = row.max;
-    }
-
-    htKnotsAbacusState[key] = value;
-    htKnotsAbacusRender();
-}
-
-function htKnotsAbacusBindEvents() {
-    $("#htKnotsAbacusGrid").on("click", ".htKnotsBtn", function() {
-        var key = $(this).attr("data-knots-row");
-        var delta = parseInt($(this).attr("data-knots-delta"), 10);
-        htKnotsAbacusSet(key, htKnotsAbacusState[key] + delta);
-    });
-
-    $("#htKnotsAbacusGrid").on("click", ".htKnotsCell", function() {
-        var key = $(this).attr("data-knots-row");
-        var index = parseInt($(this).attr("data-knots-index"), 10);
-        htKnotsAbacusSet(key, index + 1);
-    });
-
-    $("#htKnotsAbacusReset").on("click", function() {
-        for (var i = 0; i < htKnotsAbacusRows.length; i++) {
-            htKnotsAbacusState[htKnotsAbacusRows[i].key] = 0;
-        }
-        htKnotsAbacusRender();
-    });
-}
-
-// ----- Original Schyoty practice controller (kept for the copied text) -----
-// ----- Horizontal Schyoty (счёты) Abacus Controller -----
 var htQuarterSchyotyController = {};
 
-htQuarterSchyotyController.ROWS = 9;
-htQuarterSchyotyController.BEADS_PER_ROW = 10;
+htQuarterSchyotyController.ROWS = 13;
+htQuarterSchyotyController.LEVELS = 5;
+htQuarterSchyotyController.BEADS = [10, 10, 10, 4, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+htQuarterSchyotyController.LABELS = [
+    "txt_schyotyThousandths",
+    "txt_schyotyHundredths",
+    "txt_schyotyTenths",
+    "txt_schyotyQuarters",
+    "txt_schyotyUnits",
+    "txt_schyotyTens",
+    "txt_schyotyHundreds",
+    "txt_schyotyThousands",
+    "txt_schyotyTenThousands",
+    "txt_schyotyHundredThousands",
+    "txt_schyotyMillions",
+    "txt_schyotyTenMillions",
+    "txt_schyotyHundredMillions"
+];
+
+function htQuarterSchyotyText(id) {
+    var element = document.getElementById(id);
+    if (!element) return "";
+    return element.textContent || element.innerText || element.innerHTML;
+}
+
+function htQuarterSchyotyFormatThousandths(value) {
+    var sign = value < 0 ? "-" : "";
+    var abs = Math.abs(value);
+    var whole = Math.floor(abs / 1000);
+    var frac = String(abs % 1000).padStart(3, "0").replace(/0+$/, "");
+    return sign + String(whole) + (frac ? "." + frac : "");
+}
 
 function htQuarterSchyotyInitState() {
     htQuarterSchyotyController.state = [];
-    for (let r = 0; r < htQuarterSchyotyController.ROWS; r++) {
+    for (var r = 0; r < htQuarterSchyotyController.ROWS; r++) {
         htQuarterSchyotyController.state.push(0);
     }
 }
 
 function htQuarterSchyotyComputeLayout() {
-    const cvs = htQuarterSchyotyController.canvas;
+    var cvs = htQuarterSchyotyController.canvas;
     if (!cvs) return;
     htQuarterSchyotyController.W = cvs.width;
     htQuarterSchyotyController.H = cvs.height;
 
-    // Landscape board with compact rows, matching the Schyoty layout in
-    // f91d9720-3085-4e71-ae5d-7e7cf6b7b7b2 and the chosen-number game.
-    const topMargin = 20;
-    const bottomMargin = 30;
-    const wireL = 14;
-    const wireR = htQuarterSchyotyController.W - wireL;
+    var topMargin = 24;
+    var bottomMargin = 30;
+    var wireL = 14;
+    var wireR = htQuarterSchyotyController.W - wireL;
     htQuarterSchyotyController.wireL = wireL;
     htQuarterSchyotyController.wireR = wireR;
 
-    const rowSp = (htQuarterSchyotyController.H - topMargin - bottomMargin) / (htQuarterSchyotyController.ROWS - 1);
+    var rowSp = (htQuarterSchyotyController.H - topMargin - bottomMargin) /
+                (htQuarterSchyotyController.ROWS - 1);
     htQuarterSchyotyController.rowSp = rowSp;
     htQuarterSchyotyController.rowY = [];
-    for (let r = 0; r < htQuarterSchyotyController.ROWS; r++) {
-        htQuarterSchyotyController.rowY.push(htQuarterSchyotyController.H - bottomMargin - r * rowSp);
+    for (var r = 0; r < htQuarterSchyotyController.ROWS; r++) {
+        htQuarterSchyotyController.rowY.push(
+            htQuarterSchyotyController.H - bottomMargin - r * rowSp
+        );
     }
 
-    const beadSpace = (wireR - wireL) / (htQuarterSchyotyController.BEADS_PER_ROW + 1);
-    let rMax = Math.min(beadSpace * 0.4, rowSp * 0.4, 18);
-    rMax = Math.max(rMax, 8);
-    htQuarterSchyotyController.beadR = rMax;
-    htQuarterSchyotyController.beadStep = rMax * 2;
+    var beadSpace = (wireR - wireL) / 11;
+    var radius = Math.min(beadSpace * 0.4, rowSp * 0.4, 18);
+    radius = Math.max(radius, 8);
+    htQuarterSchyotyController.beadR = radius;
+    htQuarterSchyotyController.beadStep = radius * 2;
 
-    htQuarterSchyotyController.activeX0 = wireL + rMax + 2;
-    htQuarterSchyotyController.inactiveX0 = wireR - rMax - 2;
+    htQuarterSchyotyController.activeX0 = wireL + radius + 2;
+    htQuarterSchyotyController.inactiveX0 = wireR - radius - 2;
 }
 
-function htQuarterSchyotyTotalValue() {
-    let v = 0;
-    for (let r = 0; r < htQuarterSchyotyController.ROWS; r++) {
-        v += htQuarterSchyotyController.state[r] * Math.pow(10, r);
+function htQuarterSchyotyTotalThousandths() {
+    var total = 0;
+    for (var r = 4; r < htQuarterSchyotyController.ROWS; r++) {
+        total += htQuarterSchyotyController.state[r] *
+                 Math.pow(10, r - 4) * 1000;
     }
-    return v;
+    total += htQuarterSchyotyController.state[3] * 250;
+    total += htQuarterSchyotyController.state[2] * 100;
+    total += htQuarterSchyotyController.state[1] * 10;
+    total += htQuarterSchyotyController.state[0];
+    return total;
 }
 
 function htQuarterSchyotyUpdateDisplay() {
-    const sp = document.getElementById('schyotyValue');
-    if (sp) sp.innerText = htQuarterSchyotyTotalValue().toString();
+    var value = htQuarterSchyotyFormatThousandths(
+        htQuarterSchyotyController.totalThousandths
+    );
+    var sp = document.getElementById("schyotyValue");
+    if (sp) sp.innerText = value;
 
-    const cmp = document.getElementById('schyotyCMP');
+    var cmp = document.getElementById("schyotyCMP");
     if (!cmp) return;
 
-    const val = htQuarterSchyotyTotalValue();
-    const target = cmp.innerText.trim();
-    const sv = document.getElementById('schyotySuccess');
-    const fb = document.getElementById('feedbackArea');
+    var sv = document.getElementById("schyotySuccess");
+    var fb = document.getElementById("feedbackArea");
 
-    if (val.toString() === target) {
-        if (sv) { sv.style.display = 'inline'; sv.style.visibility = 'visible'; }
+    if (value === cmp.innerText.trim()) {
+        if (sv) {
+            sv.style.display = "inline";
+            sv.style.visibility = "visible";
+        }
         if (fb) {
-            const isFinal = htQuarterSchyotyController.currentTargetLevel === htQuarterSchyotyController.ROWS - 1;
-            const msg = document.getElementById(isFinal ? 'txt_finalLevelMessage' : 'txt_congratsMessage');
+            var isFinal = htQuarterSchyotyController.currentTargetLevel ===
+                          htQuarterSchyotyController.LEVELS - 1;
+            var msg = document.getElementById(
+                isFinal ? "txt_finalLevelMessage" : "txt_congratsMessage"
+            );
             if (msg) {
-                fb.innerHTML = '<div class="congrats">' + msg.innerHTML.replace('{number}', target) + '</div>';
+                fb.innerHTML = '<div class="congrats">' +
+                    msg.innerHTML.replace("{number}", cmp.innerText.trim()) +
+                    "</div>";
             }
         }
     } else {
-        if (sv) { sv.style.display = 'none'; sv.style.visibility = 'hidden'; }
-        if (fb) fb.innerHTML = '';
+        if (sv) {
+            sv.style.display = "none";
+            sv.style.visibility = "hidden";
+        }
+        if (fb) fb.innerHTML = "";
     }
 }
 
 function htQuarterSchyotyRender() {
-    const ctx = htQuarterSchyotyController.ctx;
+    var ctx = htQuarterSchyotyController.ctx;
     if (!ctx) return;
-    const W = htQuarterSchyotyController.W;
-    const H = htQuarterSchyotyController.H;
+    var W = htQuarterSchyotyController.W;
+    var H = htQuarterSchyotyController.H;
 
     ctx.clearRect(0, 0, W, H);
-
-    ctx.fillStyle = '#fef5e0';
+    ctx.fillStyle = "#fef5e0";
     ctx.fillRect(0, 0, W, H);
 
     ctx.globalAlpha = 0.07;
-    for (let i = 0; i < 50; i++) {
+    for (var i = 0; i < 62; i++) {
         ctx.beginPath();
         ctx.moveTo(0, i * 9);
         ctx.lineTo(W, i * 9 + 3);
-        ctx.strokeStyle = '#c8b280';
+        ctx.strokeStyle = "#c8b280";
         ctx.lineWidth = 1;
         ctx.stroke();
     }
     ctx.globalAlpha = 1;
 
-    ctx.strokeStyle = '#b48b5a';
+    ctx.strokeStyle = "#b48b5a";
     ctx.lineWidth = 2;
     ctx.strokeRect(2, 2, W - 4, H - 4);
-    ctx.strokeStyle = '#f9eec7';
+    ctx.strokeStyle = "#f9eec7";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(5, 5, W - 10, H - 10);
 
-    for (let r = 0; r < htQuarterSchyotyController.ROWS; r++) {
+    var dividerY = (htQuarterSchyotyController.rowY[3] +
+                    htQuarterSchyotyController.rowY[4]) / 2;
+    ctx.beginPath();
+    ctx.moveTo(htQuarterSchyotyController.wireL, dividerY);
+    ctx.lineTo(htQuarterSchyotyController.wireR, dividerY);
+    ctx.strokeStyle = "rgba(138, 107, 63, 0.45)";
+    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (var r = 0; r < htQuarterSchyotyController.ROWS; r++) {
         htQuarterSchyotyDrawRow(r, ctx);
     }
 }
 
 function htQuarterSchyotyDrawRow(r, ctx) {
-    const y = htQuarterSchyotyController.rowY[r];
+    var y = htQuarterSchyotyController.rowY[r];
+    var radius = htQuarterSchyotyController.beadR;
 
-    ctx.beginPath();
-    ctx.moveTo(htQuarterSchyotyController.wireL, y);
-    ctx.lineTo(htQuarterSchyotyController.wireR, y);
-    ctx.strokeStyle = '#b08054';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.strokeStyle = '#e9c48b';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    const cnt = htQuarterSchyotyController.state[r];
-
-    for (let p = 0; p < cnt; p++) {
-        const x = htQuarterSchyotyController.activeX0 + p * htQuarterSchyotyController.beadStep;
-        htQuarterSchyotyDrawBead(ctx, x, y, true, p);
+    {
+        ctx.beginPath();
+        ctx.moveTo(htQuarterSchyotyController.wireL, y);
+        ctx.lineTo(htQuarterSchyotyController.wireR, y);
+        ctx.strokeStyle = r === 3 ? "#4f7a3a" : (r < 3 ? "#3f6f8f" : "#b08054");
+        ctx.lineWidth = r < 4 ? 3 : 2;
+        ctx.stroke();
+        ctx.strokeStyle = "#e9c48b";
+        ctx.lineWidth = 1;
+        ctx.stroke();
     }
 
-    for (let p = 0; p < htQuarterSchyotyController.BEADS_PER_ROW - cnt; p++) {
-        const x = htQuarterSchyotyController.inactiveX0 - p * htQuarterSchyotyController.beadStep;
-        htQuarterSchyotyDrawBead(ctx, x, y, false, 9 - p);
+    var beadCount = htQuarterSchyotyController.BEADS[r];
+    var count = htQuarterSchyotyController.state[r];
+
+    for (var p = 0; p < count; p++) {
+        var activeX = htQuarterSchyotyController.activeX0 +
+                      p * htQuarterSchyotyController.beadStep;
+        htQuarterSchyotyDrawBead(ctx, activeX, y, true, p, r);
+    }
+    for (var q = 0; q < beadCount - count; q++) {
+        var inactiveX = htQuarterSchyotyController.inactiveX0 -
+                        q * htQuarterSchyotyController.beadStep;
+        htQuarterSchyotyDrawBead(ctx, inactiveX, y, false, beadCount - q - 1, r);
     }
 
-    ctx.fillStyle = '#3a2a1a';
-    ctx.font = 'bold 11px monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(cnt.toString(), htQuarterSchyotyController.wireL + 3, y - htQuarterSchyotyController.rowSp * 0.28);
+    ctx.fillStyle = r < 4 ? "#244d63" : "#3a2a1a";
+    ctx.font = "bold 10px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(htQuarterSchyotyText(htQuarterSchyotyController.LABELS[r]),
+                 htQuarterSchyotyController.W / 2, y - radius - 4);
+
+    ctx.fillStyle = "#3a2a1a";
+    ctx.font = "bold 10px monospace";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText(count + "/" + beadCount,
+                 htQuarterSchyotyController.wireL + 3, y + radius + 4);
 }
 
-function htQuarterSchyotyDrawBead(ctx, x, y, active, idx) {
-    const r = htQuarterSchyotyController.beadR;
-    const isSpecial = idx === 4 || idx === 5;
-    ctx.shadowBlur = active ? 3 : 1;
-    ctx.shadowColor = 'rgba(0,0,0,0.25)';
+function htQuarterSchyotyDrawBead(ctx, x, y, active, idx, row) {
+    var radius = htQuarterSchyotyController.beadR;
+    var isWhole = row >= 4;
+    var isQuarter = row === 3;
+    var isFiveBead = isWhole && (idx === 4 || idx === 5);
 
-    const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-    if (isSpecial) {
-        grad.addColorStop(0, active ? '#d0d0d0' : '#a0a0a0');
-        grad.addColorStop(1, active ? '#808080' : '#606060');
+    ctx.shadowBlur = active ? 3 : 1;
+    ctx.shadowColor = "rgba(0,0,0,0.25)";
+
+    var grad = ctx.createRadialGradient(
+        x - radius * 0.3, y - radius * 0.3, radius * 0.1, x, y, radius
+    );
+    if (isQuarter) {
+        grad.addColorStop(0, active ? "#9ed886" : "#7fa46f");
+        grad.addColorStop(1, active ? "#4f8a3e" : "#496c3d");
+    } else if (!isWhole) {
+        grad.addColorStop(0, active ? "#9dcdea" : "#85a8bd");
+        grad.addColorStop(1, active ? "#3f7fa6" : "#476c82");
+    } else if (isFiveBead) {
+        grad.addColorStop(0, active ? "#d0d0d0" : "#a0a0a0");
+        grad.addColorStop(1, active ? "#808080" : "#606060");
     } else if (active) {
-        grad.addColorStop(0, '#f5c860');
-        grad.addColorStop(1, '#b08030');
+        grad.addColorStop(0, "#f5c860");
+        grad.addColorStop(1, "#b08030");
     } else {
-        grad.addColorStop(0, '#d4bc98');
-        grad.addColorStop(1, '#8a7050');
+        grad.addColorStop(0, "#d4bc98");
+        grad.addColorStop(1, "#8a7050");
     }
 
     ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fillStyle = grad;
     ctx.fill();
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = isSpecial ? (active ? '#3a3a3a' : '#2a2a2a') : (active ? '#6a4a1a' : '#5a4030');
+    ctx.strokeStyle = active ? "#6a4a1a" : "#5a4030";
     ctx.lineWidth = active ? 1.5 : 1;
     ctx.stroke();
+
     ctx.beginPath();
-    ctx.arc(x - r * 0.25, y - r * 0.25, r * 0.25, 0, Math.PI * 2);
-    if (isSpecial) {
-        ctx.fillStyle = active ? 'rgba(230,230,230,0.6)' : 'rgba(180,180,180,0.35)';
-    } else {
-        ctx.fillStyle = active ? 'rgba(255,235,190,0.6)' : 'rgba(240,225,205,0.35)';
-    }
+    ctx.arc(x - radius * 0.25, y - radius * 0.25, radius * 0.25, 0, Math.PI * 2);
+    ctx.fillStyle = active ? "rgba(255,235,190,0.6)" : "rgba(240,225,205,0.35)";
     ctx.fill();
 }
 
 function htQuarterSchyotyHitTest(mx, my) {
-    const r = htQuarterSchyotyController.beadR;
-
-    // Find the row nearest the click first, so a click can only select one row.
-    let row = -1;
-    let nearest = Infinity;
-    for (let i = 0; i < htQuarterSchyotyController.ROWS; i++) {
-        const d = Math.abs(my - htQuarterSchyotyController.rowY[i]);
-        if (d < nearest) {
-            nearest = d;
+    var radius = htQuarterSchyotyController.beadR;
+    var row = -1;
+    var nearest = Infinity;
+    for (var i = 0; i < htQuarterSchyotyController.ROWS; i++) {
+        var distance = Math.abs(my - htQuarterSchyotyController.rowY[i]);
+        if (distance < nearest) {
+            nearest = distance;
             row = i;
         }
     }
-    if (row < 0 || nearest > r + 10) return null;
+    if (row < 0) return null;
+    var tolerance = Math.min(radius + 6, htQuarterSchyotyController.rowSp * 0.45);
+    if (nearest > tolerance) return null;
 
-    const cnt = htQuarterSchyotyController.state[row];
+    var beadCount = htQuarterSchyotyController.BEADS[row];
+    var count = htQuarterSchyotyController.state[row];
 
-    for (let p = 0; p < cnt; p++) {
-        const x = htQuarterSchyotyController.activeX0 + p * htQuarterSchyotyController.beadStep;
-        if (Math.abs(mx - x) < r + 5) return { row, pos: p, side: 'active' };
+    for (var p = 0; p < count; p++) {
+        var activeX = htQuarterSchyotyController.activeX0 +
+                      p * htQuarterSchyotyController.beadStep;
+        if (Math.abs(mx - activeX) < radius + 5) {
+            return { row: row, pos: p, side: "active" };
+        }
     }
-
-    for (let p = 0; p < htQuarterSchyotyController.BEADS_PER_ROW - cnt; p++) {
-        const x = htQuarterSchyotyController.inactiveX0 - p * htQuarterSchyotyController.beadStep;
-        if (Math.abs(mx - x) < r + 5) return { row, pos: p, side: 'inactive' };
+    for (var q = 0; q < beadCount - count; q++) {
+        var inactiveX = htQuarterSchyotyController.inactiveX0 -
+                        q * htQuarterSchyotyController.beadStep;
+        if (Math.abs(mx - inactiveX) < radius + 5) {
+            return { row: row, pos: q, side: "inactive" };
+        }
     }
     return null;
 }
 
 function htQuarterSchyotyToggle(hit) {
-    const cnt = htQuarterSchyotyController.state[hit.row];
-    if (hit.side === 'active') {
+    var beadCount = htQuarterSchyotyController.BEADS[hit.row];
+    if (hit.side === "active") {
         htQuarterSchyotyController.state[hit.row] = hit.pos;
     } else {
-        htQuarterSchyotyController.state[hit.row] = htQuarterSchyotyController.BEADS_PER_ROW - hit.pos;
+        htQuarterSchyotyController.state[hit.row] = beadCount - hit.pos;
     }
+    htQuarterSchyotyController.totalThousandths =
+        htQuarterSchyotyTotalThousandths();
     htQuarterSchyotyRender();
     htQuarterSchyotyUpdateDisplay();
 }
 
 function htQuarterSchyotyReset() {
-    for (let r = 0; r < htQuarterSchyotyController.ROWS; r++) {
+    for (var r = 0; r < htQuarterSchyotyController.ROWS; r++) {
         htQuarterSchyotyController.state[r] = 0;
     }
-    const fb = document.getElementById('feedbackArea');
-    if (fb) fb.innerHTML = '';
-    const cmp = document.getElementById('schyotyCMP');
-    if (cmp) {
-        const sv = document.getElementById('schyotySuccess');
-        if (sv) { sv.style.display = 'none'; sv.style.visibility = 'hidden'; }
-        htQuarterSchyotyFillGame();
+    htQuarterSchyotyController.totalThousandths = 0;
+    var fb = document.getElementById("feedbackArea");
+    if (fb) fb.innerHTML = "";
+    var sv = document.getElementById("schyotySuccess");
+    if (sv) {
+        sv.style.display = "none";
+        sv.style.visibility = "hidden";
     }
+    htQuarterSchyotyFillGame();
     htQuarterSchyotyRender();
     htQuarterSchyotyUpdateDisplay();
 }
 
 function htQuarterSchyotyFillGame() {
-    const cmp = document.getElementById('schyotyCMP');
+    var cmp = document.getElementById("schyotyCMP");
     if (!cmp) return;
 
-    const sv = document.getElementById('schyotySuccess');
-    if (sv) { sv.style.display = 'none'; sv.style.visibility = 'hidden'; }
+    var sv = document.getElementById("schyotySuccess");
+    if (sv) {
+        sv.style.display = "none";
+        sv.style.visibility = "hidden";
+    }
 
-    const lvl = htQuarterSchyotyController.gameLvl || 0;
-    htQuarterSchyotyController.currentTargetLevel = lvl;
-    const minV = Math.pow(10, lvl);
-    const maxV = Math.pow(10, lvl + 1) - 1;
-    cmp.innerText = Math.floor(Math.random() * (maxV - minV + 1)) + minV;
+    var level = htQuarterSchyotyController.gameLevel || 0;
+    htQuarterSchyotyController.currentTargetLevel = level;
+    var target;
 
-    htQuarterSchyotyController.gameLvl = lvl + 1;
-    if (htQuarterSchyotyController.gameLvl >= htQuarterSchyotyController.ROWS) htQuarterSchyotyController.gameLvl = 0;
+    switch (level) {
+        case 0:
+            target = (1 + Math.floor(Math.random() * 3)) * 250;
+            break;
+        case 1:
+            target = (1 + Math.floor(Math.random() * 9)) * 100;
+            break;
+        case 2:
+            target = (1 + Math.floor(Math.random() * 99)) * 10;
+            break;
+        case 3:
+            target = 1 + Math.floor(Math.random() * 999);
+            break;
+        default:
+            target = (1 + Math.floor(Math.random() * 9)) * 1000 +
+                     (Math.floor(Math.random() * 4) * 250) +
+                     Math.floor(Math.random() * 1000);
+            break;
+    }
+
+    htQuarterSchyotyController.gameLevel =
+        (level + 1) % htQuarterSchyotyController.LEVELS;
+    cmp.innerText = htQuarterSchyotyFormatThousandths(target);
 }
 
-function htQuarterSchyotyHandleClick(e) {
-    const cvs = htQuarterSchyotyController.canvas;
+function htQuarterSchyotyHandleClick(event) {
+    var cvs = htQuarterSchyotyController.canvas;
     if (!cvs) return;
-    const rect = cvs.getBoundingClientRect();
-    const sx = cvs.width / rect.width;
-    const sy = cvs.height / rect.height;
-    let cx, cy;
-    if (e.touches) {
-        cx = e.touches[0].clientX;
-        cy = e.touches[0].clientY;
-        e.preventDefault();
+    var rect = cvs.getBoundingClientRect();
+    var sx = cvs.width / rect.width;
+    var sy = cvs.height / rect.height;
+    var cx;
+    var cy;
+    if (event.touches) {
+        cx = event.touches[0].clientX;
+        cy = event.touches[0].clientY;
+        event.preventDefault();
     } else {
-        cx = e.clientX;
-        cy = e.clientY;
+        cx = event.clientX;
+        cy = event.clientY;
     }
-    const hit = htQuarterSchyotyHitTest((cx - rect.left) * sx, (cy - rect.top) * sy);
+    var hit = htQuarterSchyotyHitTest(
+        (cx - rect.left) * sx, (cy - rect.top) * sy
+    );
     if (hit) htQuarterSchyotyToggle(hit);
 }
 
 function htQuarterSchyotyBindEvents() {
-    const cvs = htQuarterSchyotyController.canvas;
+    var cvs = htQuarterSchyotyController.canvas;
     if (!cvs) return;
-    cvs.addEventListener('click', htQuarterSchyotyHandleClick);
-    cvs.addEventListener('touchstart', htQuarterSchyotyHandleClick, { passive: false });
+    cvs.addEventListener("click", htQuarterSchyotyHandleClick);
+    cvs.addEventListener("touchstart", htQuarterSchyotyHandleClick, { passive: false });
 
-    const rb = document.getElementById('schyotyResetBtn');
-    if (rb) rb.addEventListener('click', htQuarterSchyotyReset);
+    var resetButton = document.getElementById("schyotyResetBtn");
+    if (resetButton) {
+        resetButton.addEventListener("click", htQuarterSchyotyReset);
+    }
 
-    window.addEventListener('resize', function () {
+    window.addEventListener("resize", function () {
         htQuarterSchyotyComputeLayout();
         htQuarterSchyotyRender();
     });
 }
 
 function htQuarterSchyotyInit() {
-    htQuarterSchyotyController.currentTargetLevel = 0;
-    htQuarterSchyotyController.canvas = document.getElementById('schyotyCanvas');
+    htQuarterSchyotyController.gameLevel = 0;
+    htQuarterSchyotyController.canvas = document.getElementById("schyotyCanvas");
     if (!htQuarterSchyotyController.canvas) return;
-    htQuarterSchyotyController.ctx = htQuarterSchyotyController.canvas.getContext('2d');
+    htQuarterSchyotyController.ctx =
+        htQuarterSchyotyController.canvas.getContext("2d");
     if (!htQuarterSchyotyController.ctx) return;
-
-    const cols = document.getElementById('schyotyCols');
-    if (cols) {
-        const v = parseInt(cols.innerText);
-        if (!isNaN(v) && v > 0) htQuarterSchyotyController.ROWS = Math.min(v, 12);
-    }
 
     htQuarterSchyotyInitState();
     htQuarterSchyotyComputeLayout();
     htQuarterSchyotyBindEvents();
-    htQuarterSchyotyRender();
     htQuarterSchyotyFillGame();
+    htQuarterSchyotyController.totalThousandths =
+        htQuarterSchyotyTotalThousandths();
+    htQuarterSchyotyRender();
     htQuarterSchyotyUpdateDisplay();
 }
 
 function htQuarterSchyotyLoadContent() {
-    htQuarterSchyotyController.gameLvl = 0;
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', htQuarterSchyotyInit);
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", htQuarterSchyotyInit);
     } else {
         htQuarterSchyotyInit();
     }
@@ -496,30 +437,7 @@ function htQuarterSchyotyLoadContent() {
 
 function htLoadContent() {
     htWriteNavigation();
-
-    htSetImageSrc("abacus", "images/BritishMuseum/289044001.jpg");
     htSetImageSrc("imgQuarterAbacus", "images/BritishMuseum/289044001.jpg");
     htQuarterSchyotyLoadContent();
-
-    htKnotsAbacusState = {
-        thousands: 0,
-        hundreds: 0,
-        tens: 0,
-        units: 0,
-        quarters: 0,
-        tenths: 0,
-        hundredths: 0,
-        thousandths: 0
-    };
-
-    $("#htKnotsAbacusTitle").html(htKnotsAbacusText("txt_knotsTitle"));
-    $("#htKnotsAbacusIntro").html(htKnotsAbacusText("txt_knotsIntro"));
-    $("#htKnotsAbacusValueLabel").html(htKnotsAbacusText("txt_valueLabel"));
-    $("#htKnotsAbacusReset").html(htKnotsAbacusText("txt_reset"));
-
-    htKnotsAbacusBuildGrid();
-    htKnotsAbacusRender();
-    htKnotsAbacusBindEvents();
-
     return false;
 }

@@ -17,7 +17,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796047403"
+      "1796048702"
    ],
    "authors": null,
    "reviewers": [
@@ -140,7 +140,7 @@
          "id": "SECTION_practicing",
          "text": [
             {
-               "text": "### Representando no Schyoty (счёты)\n\nNo *History Tracers*, não utilizaremos o ábaco conforme apresentado por Jessica Amarteifio. Apesar disso, gostaríamos de compartilhar seu método de ensino, informando que, quando todos os marcadores estiverem posicionados na parte superior, o ábaco representará o número zero. À medida que baixarmos os marcadores em direção à parte inferior, passaremos a representar outros números (<htcite0>).\n\nDe maneira análoga, quando o ábaco estiver na posição vertical e todos os marcadores estiverem no lado direito, estaremos representando o número zero. À medida que movermos os marcadores para a esquerda, representaremos outros números.\n\nPara tornar isso mais claro, faça o exercício a seguir, representando o número solicitado. Ao clicar em **Reiniciar**, um novo número será exibido, e você poderá praticar novamente.",
+               "text": "### Representando no Schyoty (счёты)\n\nNo *History Tracers*, não utilizaremos o ábaco conforme apresentado por Jessica Amarteifio. Apesar disso, gostaríamos de compartilhar seu método de ensino, informando que, quando todos os marcadores estiverem posicionados na parte superior, o ábaco representará o número zero. À medida que baixarmos os marcadores em direção à parte inferior, passaremos a representar outros números (<htcite0>).\n\nDe maneira análoga, quando o ábaco estiver na posição vertical e todos os marcadores estiverem no lado direito, estaremos representando o número zero. À medida que movermos os marcadores para a esquerda, representaremos outros números.",
                "source": [
                   {
                      "type": 1,
@@ -159,24 +159,6 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
-               "PostMention": ""
-            },
-            {
-               "text": "<style>.schyoty-container { background: #c4b896; border-radius: clamp(1.5rem, 5vw, 3.5rem); box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3), inset 0 1px 3px rgba(255, 255, 255, 0.6); padding: clamp(0.8rem, 3vw, 1.8rem) clamp(1rem, 4vw, 2rem) clamp(1rem, 4vw, 2rem) clamp(1rem, 4vw, 2rem); width: 100%; max-width: 1100px; transition: all 0.2s ease; margin: 0 auto; } .schyoty-frame { background: #e9ddb0; border-radius: clamp(1rem, 3vw, 1.8rem); padding: clamp(8px, 2vw, 16px); box-shadow: inset 0 0 0 2px #fcf3cf, inset 0 0 0 6px #b49b6e, 0 8px 18px rgba(0,0,0,0.2); position: relative; } #schyotyCanvas { display: block; margin: 0 auto; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); cursor: pointer; background-color: #fef7e0; width: 100%; height: auto; aspect-ratio: 860 / 400; max-width: 688px; } .schyoty-panel { margin-top: clamp(0.8rem, 4vw, 1.8rem); background: #2e241f; border-radius: 60px; padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 24px); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: inset 0 2px 3px rgba(0,0,0,0.4), 0 3px 6px rgba(255,245,190,0.3); } .schyoty-panel-left { display: flex; align-items: center; gap: clamp(8px, 2vw, 18px); flex-wrap: wrap; flex: 1; } .schyoty-readout { background: #f2ecd8; padding: 0.4rem 1rem; border-radius: 40px; font-family: 'Courier New', 'SF Mono', monospace; font-weight: bold; font-size: clamp(1rem, 5vw, 1.9rem); letter-spacing: 1px; color: #1f2a0e; box-shadow: inset 0 1px 4px rgba(0,0,0,0.1), 0 1px 2px white; white-space: nowrap; } .schyoty-readout span { font-size: clamp(0.7rem, 3.5vw, 1.2rem); font-weight: normal; background: #4a3929; color: #ffecb3; padding: 0.2rem 0.7rem; border-radius: 30px; margin-left: 8px; white-space: nowrap; } .schyoty-reset { background: #846b4e; border: none; color: #ffefcf; font-weight: bold; font-size: clamp(0.85rem, 4vw, 1.2rem); font-family: inherit; padding: 0.5rem 1.2rem; border-radius: 60px; cursor: pointer; transition: 0.08s linear; box-shadow: 0 3px 0 #4f3822, 0 4px 10px rgba(0,0,0,0.3); border-bottom: 1px solid #b49466; } .schyoty-reset:active { transform: translateY(3px); box-shadow: 0 1px 0 #4f3822; } .schyoty-success { display: none; visibility: hidden; background: #3a7a3a; color: #e0ffd0; padding: 0.3rem 1rem; border-radius: 30px; font-size: clamp(0.8rem, 3vw, 1rem); font-weight: bold; } .schyoty-game-area { margin-top: 0.6rem; display: flex; align-items: center; gap: clamp(6px, 2vw, 14px); flex-wrap: wrap; justify-content: center; } .schyoty-game-label { color: #ffecb3; font-size: clamp(0.8rem, 3.5vw, 1.1rem); font-weight: bold; background: #4a3929; padding: 0.2rem 0.8rem; border-radius: 30px; white-space: nowrap; } .schyoty-game-target { background: #f2ecd8; padding: 0.2rem 0.8rem; border-radius: 30px; font-family: 'Courier New', monospace; font-weight: bold; font-size: clamp(0.9rem, 4vw, 1.3rem); color: #1f2a0e; } .congrats { background: #ffcf4a; color: #2c1c0c; font-weight: bold; text-align: center; padding: 10px; border-radius: 40px; font-size: 1.1rem; margin-top: 8px; }</style>",
-               "source": null,
-               "date_time": null,
-               "isTable": false,
-               "imgdesc": "",
-               "format": "html",
-               "PostMention": ""
-            },
-            {
-               "text": "<div class=\"schyoty-container\"><div class=\"schyoty-frame\"><canvas id=\"schyotyCanvas\" width=\"860\" height=\"400\" style=\"width:100%; height:auto; max-width:688px; aspect-ratio:860/400\"></canvas></div><div class=\"schyoty-panel\"><div class=\"schyoty-panel-left\"><div class=\"schyoty-readout\">Valor: <span id=\"schyotyValue\">0</span></div><div id=\"schyotySuccess\" class=\"schyoty-success\">&#10003; Correto!</div></div><button id=\"schyotyResetBtn\" class=\"schyoty-reset\">&#8634; Reiniciar</button></div><div class=\"schyoty-game-area\"><span class=\"schyoty-game-label\">Represente o n&#250;mero:</span><span id=\"schyotyCMP\" class=\"schyoty-game-target\">0</span></div><div id=\"feedbackArea\"></div><div class=\"text-store\" style=\"display:none\"><span id=\"txt_congratsMessage\">🎉🎉🎉 PARABÉNS! 🎉🎉🎉<br>Você colocou {number} no schyoty!<br>Escolha outro número para praticar mais!</span><span id=\"txt_finalLevelMessage\">&#127881;&#127942; TODOS OS N&#205;VEIS CONCLU&#205;DOS! &#127942;&#127881;<br>Voc&#234; dominou o &#225;baco Schyoty! Clique em \"Reiniciar\" para come&#231;ar novamente no n&#237;vel 1.</span></div></div>",
-               "source": null,
-               "date_time": null,
-               "isTable": false,
-               "imgdesc": "",
-               "format": "html",
                "PostMention": ""
             }
          ]
@@ -257,7 +239,7 @@
          "id": "SECTION_abacus",
          "text": [
             {
-               "text": "### Prática no Schyoty\n\nO tabuleiro abaixo mantém o desenho de fios da prática do Schyoty, mas agora inclui também o fio dos quartos e os três fios decimais. Clique em um nó para definir quantos nós estão ativos, ou use os botões + e −. O leitor mostra as unidades inteiras, os quartos, os decimais e o total.",
+               "text": "### Prática no Schyoty\n\nPara tornar isso mais claro, faça o exercício a seguir, representando o número solicitado. Ao clicar em **Reiniciar**, um novo número será exibido, e você poderá praticar novamente.\n\nO tabuleiro mantém o desenho de fios da prática do Schyoty. Abaixo do fio das unidades, ele também traz o fio dos quartos e três fios decimais: décimos, centésimos e milésimos. Clique em um marcador para movê-lo ao lado da contagem; o leitor mostra o valor representado.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -266,7 +248,7 @@
                "PostMention": ""
             },
             {
-               "text": "<div class=\"text-store\"> <span id=\"txt_knotsTitle\">Schyoty (счёты) — quartos e decimais</span> <span id=\"txt_knotsIntro\">Clique em um nó ou use + e − para alterar a quantidade em cada fio.</span> <span id=\"txt_valueLabel\">Valor:</span> <span id=\"txt_readout\">Inteiros {whole} · quartos {quarter} · decimais {decimal} · total {total}</span> <span id=\"txt_reset\">⟳ Reiniciar ábaco</span> <span id=\"txt_thousands\">Milhares</span> <span id=\"txt_hundreds\">Centenas</span> <span id=\"txt_tens\">Dezenas</span> <span id=\"txt_units\">Unidades</span> <span id=\"txt_quarters\">Fio dos quartos (4 nós)</span> <span id=\"txt_tenths\">Décimos</span> <span id=\"txt_hundredths\">Centésimos</span> <span id=\"txt_thousandths\">Milésimos</span> <span id=\"txt_quartersFull\">4/4 = 1 unidade</span> </div><div class=\"htKnotsAbacus\" id=\"htKnotsAbacusApp\"><div class=\"htKnotsAbacusHeader\" id=\"htKnotsAbacusTitle\"></div><div class=\"htKnotsAbacusIntro\" id=\"htKnotsAbacusIntro\"></div><div class=\"htKnotsAbacusReadout\"><span class=\"htKnotsAbacusValueLabel\" id=\"htKnotsAbacusValueLabel\"></span> <span id=\"htKnotsAbacusReadout\"></span></div><div class=\"htKnotsAbacusGrid\" id=\"htKnotsAbacusGrid\"></div><button type=\"button\" class=\"htKnotsAbacusReset\" id=\"htKnotsAbacusReset\"></button></div>",
+               "text": "<div class=\"schyoty-container\"><div class=\"schyoty-frame\"><canvas id=\"schyotyCanvas\" width=\"860\" height=\"560\" style=\"width:100%; height:auto; max-width:688px; aspect-ratio:860/560\"></canvas></div><div class=\"schyoty-panel\"><div class=\"schyoty-panel-left\"><div class=\"schyoty-readout\">Valor: <span id=\"schyotyValue\">0</span></div><div id=\"schyotySuccess\" class=\"schyoty-success\">&#10003; Correto!</div></div><button id=\"schyotyResetBtn\" class=\"schyoty-reset\">&#8634; Reiniciar</button></div><div class=\"schyoty-game-area\"><span class=\"schyoty-game-label\">Represente o n&#250;mero:</span><span id=\"schyotyCMP\" class=\"schyoty-game-target\">0</span></div><div id=\"feedbackArea\"></div><div class=\"text-store\" style=\"display:none\"><span id=\"txt_schyotyThousandths\">Milésimos</span><span id=\"txt_schyotyHundredths\">Centésimos</span><span id=\"txt_schyotyTenths\">Décimos</span><span id=\"txt_schyotyQuarters\">Quartos</span><span id=\"txt_schyotyUnits\">Unidades</span><span id=\"txt_schyotyTens\">Dezenas</span><span id=\"txt_schyotyHundreds\">Centenas</span><span id=\"txt_schyotyThousands\">Milhares</span><span id=\"txt_schyotyTenThousands\">Dezenas de milhar</span><span id=\"txt_schyotyHundredThousands\">Centenas de milhar</span><span id=\"txt_schyotyMillions\">Milhões</span><span id=\"txt_schyotyTenMillions\">Dezenas de milhões</span><span id=\"txt_schyotyHundredMillions\">Centenas de milhões</span><span id=\"txt_congratsMessage\">🎉🎉🎉 PARABÉNS! 🎉🎉🎉<br>Você colocou {number} no schyoty!<br>Escolha outro número para praticar mais!</span><span id=\"txt_finalLevelMessage\">&#127881;&#127942; TODOS OS N&#205;VEIS CONCLU&#205;DOS! &#127942;&#127881;<br>Voc&#234; dominou o &#225;baco Schyoty! Clique em \"Reiniciar\" para come&#231;ar novamente no n&#237;vel 1.</span></div></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
