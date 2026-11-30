@@ -6645,3 +6645,149 @@ p.desc svg {
     flex: 1 1 100%;
   }
 }
+
+/*
+ * Russian abacus with quarter and decimal cords (content 14272d3d-...).
+ */
+.htKnotsAbacus {
+  margin: 1em auto;
+  max-width: 44em;
+  padding: 0.75em;
+  box-sizing: border-box;
+  background: #fff8e1;
+  border: 1px solid #d9c48a;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.htKnotsAbacusHeader {
+  font-weight: bold;
+  margin-bottom: 0.4em;
+}
+
+.htKnotsAbacusIntro,
+.htKnotsAbacusReadout {
+  margin: 0.4em 0;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.htKnotsAbacusValueLabel {
+  font-weight: bold;
+}
+
+.htKnotsAbacusGrid {
+  display: grid;
+  grid-template-columns: 5.2em 1.8em minmax(0, 1fr) 1.8em 2.2em;
+  align-items: center;
+  column-gap: 0.3em;
+  row-gap: 0.3em;
+  max-width: 40em;
+  margin: 0.75em auto;
+}
+
+.htKnotsRowLabel {
+  font-weight: bold;
+  font-size: 0.75em;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.htKnotsBtn {
+  width: 100%;
+  height: 1.9em;
+  padding: 0;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #222;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.htKnotsBtn:hover {
+  background: #e0e0e0;
+}
+
+.htKnotsTrack {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border-left: 1px solid #999;
+}
+
+.htKnotsCell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 2em;
+  box-sizing: border-box;
+  border-right: 1px solid #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.65em;
+}
+
+.htKnotsKnot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1.7em;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+}
+
+.htKnotsCellActive .htKnotsKnot {
+  background: #2f6fb3;
+  border-color: #2f6fb3;
+  color: #fff;
+}
+
+.htKnotsRowValue {
+  font-size: 0.75em;
+  font-weight: bold;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.htKnotsAbacusReset {
+  padding: 0.35em 0.9em;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #222;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 480px) {
+  .htKnotsAbacus {
+    padding: 0.5em;
+  }
+
+  .htKnotsAbacusGrid {
+    grid-template-columns: 3.6em 1.5em minmax(0, 1fr) 1.5em 1.8em;
+    column-gap: 0.15em;
+    row-gap: 0.25em;
+  }
+
+  .htKnotsCell {
+    font-size: 0.55em;
+  }
+
+  .htKnotsRowLabel,
+  .htKnotsRowValue {
+    font-size: 0.65em;
+  }
+}
