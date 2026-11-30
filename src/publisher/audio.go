@@ -573,6 +573,7 @@ func htConvertClassesToAudio(pages []string, lang string) {
 		equal, err := HTAreFilesEqual(newFile, localPath)
 		if !equal && err == nil || updateDateFlag == true {
 			ctf.LastUpdate[0] = HTUpdateTimestamp()
+			htUpdateSitemapLastmod(page, ctf.LastUpdate[0])
 			err = os.Remove(newFile)
 			if err != nil {
 				panic(err)
