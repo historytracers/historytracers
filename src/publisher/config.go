@@ -41,6 +41,7 @@ var (
 	smGameTemplate        string
 	langTestFlag          string
 	checkSourcesFlag      bool
+	jsCheckFlag           bool
 	CreateDBFlag          bool
 	GalleryFlag           bool
 	dbFileFlag            string
@@ -73,6 +74,7 @@ func HTParseArg() {
 	flag.BoolVar(&globalLangTestFlag, "globalangtest", false, "Test all UUID files in lang/??-??/. Validates JSON and compares line counts across all languages.")
 	flag.StringVar(&dbFileFlag, "db", "", "Path to the SQLite database file. (default: history_tracers.db)")
 	flag.BoolVar(&checkSourcesFlag, "checksources", false, "Check and fix date_time.year mismatches in UUID files against published field in lang/sources/.")
+	flag.BoolVar(&jsCheckFlag, "jscheck", false, "Check JavaScript sources with Semgrep and JSHunter when available (PATH and ~/go/bin). Findings are reported, not fatal. (default: false)")
 	flag.BoolVar(&CreateDBFlag, "createdb", false, "Create a local SQLite database with all sources from lang/sources/. (default: false)")
 	flag.BoolVar(&GalleryFlag, "gallery", false, "Generate and update gallery index from images directory. (default: false)")
 

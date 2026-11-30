@@ -104,6 +104,11 @@ func htRunStopFlags() {
 		stopRun = true
 	}
 
+	if jsCheckFlag {
+		htJSCheck()
+		stopRun = true
+	}
+
 	if dbFileFlag != "" {
 		if _, err := os.Stat(dbFileFlag); err == nil {
 			htReadDatabase(dbFileFlag)
