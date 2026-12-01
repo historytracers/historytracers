@@ -107,7 +107,11 @@ function htQuarterSchyotyUpdateDisplay() {
     var sv = document.getElementById("schyotySuccess");
     var fb = document.getElementById("feedbackArea");
 
-    if (value === cmp.innerText.trim()) {
+    // Use the target text computed by htQuarterSchyotyFillGame rather than
+    // reading it back from the DOM: DOM text must not be reinterpreted as
+    // HTML when it is inserted into the success message below.
+    var targetText = htQuarterSchyotyController.currentTargetText;
+    if (value === targetText) {
         if (sv) {
             sv.style.display = "inline";
             sv.style.visibility = "visible";
@@ -120,7 +124,7 @@ function htQuarterSchyotyUpdateDisplay() {
             );
             if (msg) {
                 fb.innerHTML = '<div class="congrats">' +
-                    msg.innerHTML.replace("{number}", cmp.innerText.trim()) +
+                    msg.innerHTML.replace("{number}", targetText) +
                     "</div>";
             }
         }
@@ -459,7 +463,9 @@ function htQuarterSchyotyFillGame() {
 
     htQuarterSchyotyController.gameLevel =
         (level + 1) % htQuarterSchyotyController.LEVELS;
-    cmp.innerText = htQuarterSchyotyFormatThousandths(target);
+    htQuarterSchyotyController.currentTargetText =
+        htQuarterSchyotyFormatThousandths(target);
+    cmp.innerText = htQuarterSchyotyController.currentTargetText;
 }
 
 function htQuarterSchyotyHandleClick(event) {
