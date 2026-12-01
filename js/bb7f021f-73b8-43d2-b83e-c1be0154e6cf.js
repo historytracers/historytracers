@@ -6,9 +6,10 @@
 // with empty bead positions: one Suanpan board (two upper, five lower) and one
 // Soroban board (one upper, four lower). The interactive tutor panel is not included.
 // The printed parts also include an instruction sheet built from the rendered
-// "How to write a number" and "How to add two numbers" sections, plus separate
-// sheets for the multiplication table, the multiplication introduction and the
-// step-by-step algorithm for multiplying on a printed board.
+// "How to write a number", "How to write a decimal number" and "How to add two
+// numbers" sections, plus separate sheets for the decimal number cards, the
+// multiplication table, the multiplication introduction and the step-by-step
+// algorithm for multiplying on a printed board.
 
 function htAbacusPrintablePrintHTML(html) {
     var iframe = document.createElement("iframe");
@@ -53,7 +54,7 @@ function htAbacusPrintablePrintHTML(html) {
 function htAbacusPrintableRulesPage(overflowPage) {
     // Build the instructions sheet from the rendered sections so the printed
     // page always follows the language and the wording of the content.
-    var sectionIds = ["SECTION_rules_0", "SECTION_addition_0"];
+    var sectionIds = ["SECTION_rules_0", "SECTION_decimals_0", "SECTION_addition_0"];
     var parts = [];
 
     sectionIds.forEach(function (id) {
@@ -112,6 +113,10 @@ function htAbacusPrintablePrintParts() {
         ".htBoardCardsUnitsSheet",
         ".htBoardCardsTensSheet",
         ".htBoardCardsHundredsSheet",
+        ".htBoardCardsTenthsSheet",
+        ".htBoardCardsHundredthsSheet",
+        ".htBoardCardsThousandthsSheet",
+        ".htBoardCardsDecimalsSheet",
         ".htBoardMultiplicationTableSheet",
         ".htBoardMultiplicationSheet",
         ".htBoardMultiplicationStepsSheet",
@@ -142,10 +147,11 @@ function htAbacusPrintablePrintParts() {
         });
     });
 
-    // Page 7 is the instruction sheet, page 8 is the multiplication table,
-    // page 9 introduces multiplication and the complements to ten, page 10
-    // gives the step-by-step algorithm for the board, and the large-number
-    // cards stay as the last (eleventh) page.
+    // Pages 7 to 10 are the decimal cards (tenths, hundredths, thousandths
+    // and mixed decimal numbers), page 11 is the instruction sheet, page 12
+    // is the multiplication table, page 13 introduces multiplication and the
+    // complements to ten, page 14 gives the step-by-step algorithm for the
+    // board, and the large-number cards stay as the last (fifteenth) page.
     var largeCardsPage = clones.pop();
     var multiplicationStepsPage = clones.pop();
     var multiplicationSheetPage = clones.pop();
@@ -221,6 +227,9 @@ function htAbacusPrintablePrintParts() {
         '.htBoardRulesContinuation p { margin: 0; }' +
         '.htBoardMultiplicationSheet, .htBoardMultiplicationTableSheet, ' +
         '.htBoardMultiplicationStepsSheet { display: block; padding: 0 4mm; }' +
+        // Give the table sheet room for text that some renderers flow onto the
+        // top of the page; only this sheet is shifted, so later pages stay put.
+        '.htBoardMultiplicationTableSheet { padding-top: 30mm; }' +
         '.htBoardMultiplicationSheet .htBoardSheetIntro { margin: 0 0 4mm; }' +
         '.htBoardMultHint { font-family: Arial, sans-serif; font-size: 11pt; ' +
         'line-height: 1.4; text-align: center; margin: 0 0 4mm; }' +

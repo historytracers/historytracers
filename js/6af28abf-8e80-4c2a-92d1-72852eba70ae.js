@@ -219,6 +219,9 @@ function htAbacusPrintablePrintParts() {
         '.htBoardRulesContinuation p { margin: 0; }' +
         '.htBoardMultiplicationSheet, .htBoardMultiplicationTableSheet, ' +
         '.htBoardMultiplicationStepsSheet { display: block; padding: 0 4mm; }' +
+        // Give the table sheet room for text that some renderers flow onto the
+        // top of the page; only this sheet is shifted, so later pages stay put.
+        '.htBoardMultiplicationTableSheet { padding-top: 30mm; }' +
         '.htBoardMultiplicationSheet .htBoardSheetIntro { margin: 0 0 4mm; }' +
         '.htBoardMultHint { font-family: Arial, sans-serif; font-size: 11pt; ' +
         'line-height: 1.4; text-align: center; margin: 0 0 4mm; }' +
