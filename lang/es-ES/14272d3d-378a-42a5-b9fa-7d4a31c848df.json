@@ -1,0 +1,277 @@
+{
+   "title": "Schyoty (счёты), el ábaco en vertical: cuartos y decimales",
+   "header": "Schyoty (счёты), el ábaco en vertical: cuartos y decimales",
+   "sources": [
+      "14272d3d-378a-42a5-b9fa-7d4a31c848df"
+   ],
+   "scripts": [
+      "14272d3d-378a-42a5-b9fa-7d4a31c848df"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/14272d3d-378a-42a5-b9fa-7d4a31c848df_es-ES.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/5wFORiM9mo2QwfEI9UUYOx?si=TVhyeYF5Tfe0XnWB_j8sIA",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "first_steps_volume2",
+      "math_games"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796091313"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Prerrequisitos\n\nAntes de estudiar esta continuación, recomendamos leer primero **Schyoty (счёты), el ábaco en vertical** (<htcite0>). Explica cómo funciona el ábaco ruso y cómo se representan los números enteros con sus marcadores, base de los alambres de cuartos y decimales que se introducen aquí.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1aad8822-1ace-45fd-954e-833799836d1a",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), el ábaco en vertical",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introducción\n\nEn Occidente, actualmente utilizamos números cuyos valores aumentan de derecha a izquierda: las unidades están a la derecha y, a medida que se añaden nuevos dígitos, los valores de las órdenes aumentan (<htcite0>).\n\nPero, como también hemos visto, los indígenas de *Abya Yala* (América) representan sus números en vertical, con los números de menor valor en la parte inferior y los de mayor valor en la parte superior (<htcite1>). En **Decimales con Soroban y Suanpan (算盤)** aprendimos que el marcador decimal puede deslizarse y convertir columnas en décimos, centésimos y milésimos (<htcite2>).\n\nAl estudiar los ábacos hasta ahora, siempre hemos representado los números de derecha a izquierda, como generalmente hacemos con nuestros números. Basándonos en lo que hemos aprendido sobre los indígenas de *Abya Yala* y en lo que ahora sabemos sobre los lugares decimales, reflexionemos:",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "b1a262fc-0148-489b-8b70-5266a85c1e67",
+                     "text": "History Tracers Team",
+                     "page": "Familias numéricas (Parte II)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6fd2997b-caf1-4620-a58f-1140388ab8c1",
+                     "text": "History Tracers Team",
+                     "page": "Cambio de dirección (Parte II)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "52cd093d-0d66-4039-b0f8-30a7c5664201",
+                     "text": "History Tracers Team",
+                     "page": "Decimales con Soroban y Suanpan (算盤)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 1: Decimales en el Schyoty</b><br /><br />¿Podríamos representar decimales en el <i>Schyoty (счёты)</i>, aunque sus alambres no tengan un marcador decimal móvil?</div></div></center></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_practicing",
+         "text": [
+            {
+               "text": "### Representando en el Schyoty (счёты)\n\nEn *History Tracers*, no utilizaremos el ábaco tal como lo presenta Jessica Amarteifio. A pesar de ello, nos gustaría compartir su método de enseñanza, informando que, cuando todos los marcadores estén colocados en la parte superior, el ábaco representará el número cero. A medida que bajemos los marcadores hacia la parte inferior, pasaremos a representar otros números (<htcite0>).\n\nDe manera análoga, cuando el ábaco esté en posición vertical y todos los marcadores se encuentren en el lado derecho, estaremos representando el número cero. A medida que movamos los marcadores hacia la izquierda, representaremos otros números.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "957755a4-793d-46d1-b3f8-bd3ea721415d",
+                     "text": "Amarteifio, Jessica",
+                     "page": "pp. 4 - 9",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_quarters",
+         "text": [
+            {
+               "text": "### El alambre de los cuartos en el Schyoty\n\nEl Schyoty (счёты) que estudiamos escribe los números enteros en alambres horizontales: el alambre más bajo lleva las unidades, el de arriba las decenas, y así sucesivamente (<htcite0>). Cada uno de esos alambres lleva diez marcadores, todos con valor uno, así que mover *n* marcadores escribe la cifra *n*.\n\nUn alambre con solo **cuatro nudos** sigue una regla distinta. Los cuatro nudos dividen una unidad en cuatro partes iguales. Mueve un nudo al lado activo y escribes **1/4**; dos dan **2/4**; tres dan **3/4**; los cuatro dan **4/4**, una unidad entera.\n\nEste es el alambre de los cuartos. Sus nudos valen un cuarto cada uno, y cuatro cuartos son exactamente lo mismo que una unidad en el alambre de arriba.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1aad8822-1ace-45fd-954e-833799836d1a",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), el ábaco en vertical",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img id=\"imgQuarterAbacus\" class=\"imgcenter\" onclick=\"htImageZoom('imgQuarterAbacus', '0%')\" style=\"width: 40%;\"/><b>Figura 2</b>: Un ábaco usado en Rusia, el instrumento presentado en el texto del Schyoty. El alambre de cuatro nudos es el que representa los cuartos (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 0,
+                     "uuid": "fd0438ef-781b-498f-9f8d-fd7fbfb9c458",
+                     "text": "British Museum",
+                     "page": "Abacus",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "#### Leer el alambre de los cuartos\n\nComo el alambre de los cuartos divide la unidad, también podemos escribir sus valores como decimales: 1/4 = 0.25, 2/4 = 0.5, 3/4 = 0.75 y 4/4 = 1. El alambre no sustituye al de las unidades: 4/4 se lleva como una unidad más y el alambre de los cuartos vuelve a 0/4.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_decimals",
+         "text": [
+            {
+               "text": "### Debajo del alambre de los cuartos: décimas, centésimas y milésimas\n\nBajo el alambre de cuatro nudos, el Schyoty continúa con tres alambres más. El primero es el alambre de las **décimas**: cada uno de sus diez nudos vale 1/10. Debajo viene el alambre de las **centésimas**, que vale 1/100 por nudo, y después el de las **milésimas**, que vale 1/1000 por nudo.\n\nLee los alambres de arriba abajo: miles, centenas, decenas, unidades, cuartos, décimas, centésimas y milésimas. Por ejemplo, 2 unidades, 3 nudos en el alambre de los cuartos, 4 en el de las décimas, 5 en el de las centésimas y 6 en el de las milésimas dan 2 + 3/4 + 0.456 = 3.206.\n\nSe aplica la misma regla de llevada: diez milésimas forman una centésima, diez centésimas forman una décima, diez décimas forman una unidad y cuatro cuartos también forman una unidad.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_abacus",
+         "text": [
+            {
+               "text": "### Práctica en el Schyoty\n\nPara aclarar esto, realice el siguiente ejercicio representando el número solicitado. Al hacer clic en **Reiniciar**, se mostrará un nuevo número y podrá practicar nuevamente.\n\nEl tablero mantiene el diseño de alambres de la práctica del Schyoty. Debajo del alambre de las unidades también tiene el alambre de los cuartos y tres alambres decimales: décimos, centésimos y milésimos. Haz clic en un marcador para moverlo al lado de conteo; el lector muestra el valor representado.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"schyoty-container\"><div class=\"schyoty-frame\"><canvas id=\"schyotyCanvas\" width=\"860\" height=\"560\" style=\"width:100%; height:auto; max-width:688px; aspect-ratio:860/560\"></canvas></div><div class=\"schyoty-panel\"><div class=\"schyoty-panel-left\"><div class=\"schyoty-readout\">Valor: <span id=\"schyotyValue\">0</span></div><div id=\"schyotySuccess\" class=\"schyoty-success\">&#10003; &#161;Correcto!</div></div><button id=\"schyotyResetBtn\" class=\"schyoty-reset\">&#8634; Reiniciar</button></div><div class=\"schyoty-game-area\"><span class=\"schyoty-game-label\">Representa el n&#250;mero:</span><span id=\"schyotyCMP\" class=\"schyoty-game-target\">0</span></div><div id=\"feedbackArea\"></div><div class=\"text-store\" style=\"display:none\"><span id=\"txt_schyotyThousandths\">Milésimos</span><span id=\"txt_schyotyHundredths\">Centésimos</span><span id=\"txt_schyotyTenths\">Décimos</span><span id=\"txt_schyotyQuarters\">Cuartos</span><span id=\"txt_schyotyUnits\">Unidades</span><span id=\"txt_schyotyTens\">Decenas</span><span id=\"txt_schyotyHundreds\">Centenas</span><span id=\"txt_schyotyThousands\">Millares</span><span id=\"txt_schyotyTenThousands\">Decenas de millar</span><span id=\"txt_schyotyHundredThousands\">Centenas de millar</span><span id=\"txt_schyotyMillions\">Millones</span><span id=\"txt_schyotyTenMillions\">Decenas de millones</span><span id=\"txt_schyotyHundredMillions\">Centenas de millones</span><span id=\"txt_congratsMessage\">🎉🎉🎉 ¡FELICIDADES! 🎉🎉🎉<br>Colocaste {number} en el schyoty.<br>¡Elige otro número para practicar más!</span><span id=\"txt_finalLevelMessage\">&#127881;&#127942; &#161;TODOS LOS NIVELES COMPLETADOS! &#127942;&#127881;<br>&#161;Dominaste el &#225;baco Schyoty! Haz clic en \"Reiniciar\" para empezar de nuevo en el nivel 1.</span></div></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusión\n\nEn este texto respondimos a la reflexión de la introducción: sí, podemos representar decimales en el Schyoty (счёты), aunque sus alambres no tengan un marcador decimal móvil. El alambre de cuatro nudos divide una unidad en cuartos — 1/4 = 0.25, 2/4 = 0.5, 3/4 = 0.75 y 4/4 = 1 — y cuatro cuartos se llevan como una unidad en el alambre de las unidades.\n\nDebajo del alambre de los cuartos, los alambres de las décimas, centésimas y milésimas completan el panorama. Leyendo miles, centenas, decenas, unidades, cuartos, décimas, centésimas y milésimas de arriba abajo, podemos construir valores como 3.206, y las reglas de llevada de los alambres de números enteros siguen valiendo — diez milésimas forman una centésima, diez centésimas forman una décima, diez décimas forman una unidad y cuatro cuartos también forman una unidad. Con el tablero de práctica, ahora podemos colocar números enteros y decimales en el ábaco vertical.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}

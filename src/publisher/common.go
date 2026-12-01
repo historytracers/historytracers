@@ -799,6 +799,9 @@ func htLoadClassFileFormat(cf *ClassTemplateFile, name string, lang string) (str
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if fileWasModified {
 		cf.LastUpdate[0] = HTUpdateTimestamp()
+		if err := htUpdateSitemapLastmod(name, cf.LastUpdate[0]); err != nil {
+			return "", err
+		}
 	}
 
 	return fileName, nil

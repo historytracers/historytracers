@@ -1,0 +1,277 @@
+{
+   "title": "Schyoty (счёты), o ábaco na vertical: quartos e decimais",
+   "header": "Schyoty (счёты), o ábaco na vertical: quartos e decimais",
+   "sources": [
+      "14272d3d-378a-42a5-b9fa-7d4a31c848df"
+   ],
+   "scripts": [
+      "14272d3d-378a-42a5-b9fa-7d4a31c848df"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/14272d3d-378a-42a5-b9fa-7d4a31c848df_pt-BR.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/58KDBgWEI3rL6QslEGkhvQ?si=ausKXs7vSj-vI1CWZTIzZg",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "first_steps_volume2",
+      "math_games"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796091366"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Pré-requisitos\n\nAntes de estudiar esta continuação, recomendamos ler primeiro **Schyoty (счёты), o ábaco na vertical** (<htcite0>). Ele explica como funciona o ábaco russo e como os números inteiros são representados com seus marcadores, base dos fios de quartos e decimais introduzidos aqui.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1aad8822-1ace-45fd-954e-833799836d1a",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), o ábaco na vertical",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introdução\n\nNo Ocidente, atualmente utilizamos números cujos valores aumentam da direita para a esquerda: as unidades ficam à direita e, à medida que novos algarismos são adicionados, os valores das ordens aumentam (<htcite0>).\n\nMas, como também vimos, os indígenas de *Abya Yala* (América) representam seus números na vertical, com os números de menor valor na parte inferior e os de maior valor na parte superior (<htcite1>). Em **Decimais com Soroban e Suanpan (算盤)** aprendemos que o marcador decimal pode deslizar e transformar colunas em décimos, centésimos e milésimos (<htcite2>).\n\nAo estudarmos os ábacos até agora, sempre representamos os números da direita para a esquerda, como geralmente fazemos com nossos números. Com base no que aprendemos sobre os indígenas de *Abya Yala* e no que agora sabemos sobre as casas decimais, façamos uma reflexão:",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "b1a262fc-0148-489b-8b70-5266a85c1e67",
+                     "text": "History Tracers Team",
+                     "page": "Famílias Numéricas (Parte II)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6fd2997b-caf1-4620-a58f-1140388ab8c1",
+                     "text": "History Tracers Team",
+                     "page": "Mudança de direção (Parte II)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "52cd093d-0d66-4039-b0f8-30a7c5664201",
+                     "text": "History Tracers Team",
+                     "page": "Decimais com Soroban e Suanpan (算盤)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 1: Decimais no Schyoty</b><br /><br />Poderíamos representar decimais no <i>Schyoty (счёты)</i>, mesmo que seus fios não tenham um marcador decimal móvel?</div></div></center></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_practicing",
+         "text": [
+            {
+               "text": "### Representando no Schyoty (счёты)\n\nNo *History Tracers*, não utilizaremos o ábaco conforme apresentado por Jessica Amarteifio. Apesar disso, gostaríamos de compartilhar seu método de ensino, informando que, quando todos os marcadores estiverem posicionados na parte superior, o ábaco representará o número zero. À medida que baixarmos os marcadores em direção à parte inferior, passaremos a representar outros números (<htcite0>).\n\nDe maneira análoga, quando o ábaco estiver na posição vertical e todos os marcadores estiverem no lado direito, estaremos representando o número zero. À medida que movermos os marcadores para a esquerda, representaremos outros números.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "957755a4-793d-46d1-b3f8-bd3ea721415d",
+                     "text": "Amarteifio, Jessica",
+                     "page": "pp. 4 - 9",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_quarters",
+         "text": [
+            {
+               "text": "### O fio dos quartos no Schyoty\n\nO Schyoty (счёты) que estudamos escreve os números inteiros em fios horizontais: o fio mais baixo traz as unidades, o de cima as dezenas, e assim por diante (<htcite0>). Cada um desses fios traz dez marcadores, todos com valor um, então mover *n* marcadores escreve o algarismo *n*.\n\nUm fio com apenas **quatro nós** segue uma regra diferente. Os quatro nós dividem uma unidade em quatro partes iguais. Mova um nó para o lado ativo e você escreve **1/4**; dois dão **2/4**; três dão **3/4**; os quatro dão **4/4**, uma unidade inteira.\n\nEste é o fio dos quartos. Seus nós valem um quarto cada um, e quatro quartos são exatamente o mesmo que uma unidade no fio de cima.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1aad8822-1ace-45fd-954e-833799836d1a",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), o ábaco na vertical",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img id=\"imgQuarterAbacus\" class=\"imgcenter\" onclick=\"htImageZoom('imgQuarterAbacus', '0%')\" style=\"width: 40%;\"/><b>Figura 2</b>: Um ábaco usado na Rússia, o instrumento apresentado no texto do Schyoty. O fio de quatro nós é o que representa os quartos (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 0,
+                     "uuid": "fd0438ef-781b-498f-9f8d-fd7fbfb9c458",
+                     "text": "British Museum",
+                     "page": "Abacus",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "#### Ler o fio dos quartos\n\nComo o fio dos quartos divide a unidade, também podemos escrever seus valores como decimais: 1/4 = 0.25, 2/4 = 0.5, 3/4 = 0.75 e 4/4 = 1. O fio não substitui o das unidades: 4/4 é levado como mais uma unidade e o fio dos quartos volta a 0/4.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_decimals",
+         "text": [
+            {
+               "text": "### Abaixo do fio dos quartos: décimos, centésimos e milésimos\n\nAbaixo do fio de quatro nós, o Schyoty continua com mais três fios. O primeiro é o fio dos **décimos**: cada um de seus dez nós vale 1/10. Vem depois o fio dos **centésimos**, que vale 1/100 por nó, e então o fio dos **milésimos**, que vale 1/1000 por nó.\n\nLeia os fios de cima para baixo: milhares, centenas, dezenas, unidades, quartos, décimos, centésimos e milésimos. Por exemplo, 2 unidades, 3 nós no fio dos quartos, 4 no dos décimos, 5 no dos centésimos e 6 no dos milésimos dão 2 + 3/4 + 0.456 = 3.206.\n\nVale a mesma regra de transporte: dez milésimos formam um centésimo, dez centésimos formam um décimo, dez décimos formam uma unidade e quatro quartos também formam uma unidade.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_abacus",
+         "text": [
+            {
+               "text": "### Prática no Schyoty\n\nPara tornar isso mais claro, faça o exercício a seguir, representando o número solicitado. Ao clicar em **Reiniciar**, um novo número será exibido, e você poderá praticar novamente.\n\nO tabuleiro mantém o desenho de fios da prática do Schyoty. Abaixo do fio das unidades, ele também traz o fio dos quartos e três fios decimais: décimos, centésimos e milésimos. Clique em um marcador para movê-lo ao lado da contagem; o leitor mostra o valor representado.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"schyoty-container\"><div class=\"schyoty-frame\"><canvas id=\"schyotyCanvas\" width=\"860\" height=\"560\" style=\"width:100%; height:auto; max-width:688px; aspect-ratio:860/560\"></canvas></div><div class=\"schyoty-panel\"><div class=\"schyoty-panel-left\"><div class=\"schyoty-readout\">Valor: <span id=\"schyotyValue\">0</span></div><div id=\"schyotySuccess\" class=\"schyoty-success\">&#10003; Correto!</div></div><button id=\"schyotyResetBtn\" class=\"schyoty-reset\">&#8634; Reiniciar</button></div><div class=\"schyoty-game-area\"><span class=\"schyoty-game-label\">Represente o n&#250;mero:</span><span id=\"schyotyCMP\" class=\"schyoty-game-target\">0</span></div><div id=\"feedbackArea\"></div><div class=\"text-store\" style=\"display:none\"><span id=\"txt_schyotyThousandths\">Milésimos</span><span id=\"txt_schyotyHundredths\">Centésimos</span><span id=\"txt_schyotyTenths\">Décimos</span><span id=\"txt_schyotyQuarters\">Quartos</span><span id=\"txt_schyotyUnits\">Unidades</span><span id=\"txt_schyotyTens\">Dezenas</span><span id=\"txt_schyotyHundreds\">Centenas</span><span id=\"txt_schyotyThousands\">Milhares</span><span id=\"txt_schyotyTenThousands\">Dezenas de milhar</span><span id=\"txt_schyotyHundredThousands\">Centenas de milhar</span><span id=\"txt_schyotyMillions\">Milhões</span><span id=\"txt_schyotyTenMillions\">Dezenas de milhões</span><span id=\"txt_schyotyHundredMillions\">Centenas de milhões</span><span id=\"txt_congratsMessage\">🎉🎉🎉 PARABÉNS! 🎉🎉🎉<br>Você colocou {number} no schyoty!<br>Escolha outro número para praticar mais!</span><span id=\"txt_finalLevelMessage\">&#127881;&#127942; TODOS OS N&#205;VEIS CONCLU&#205;DOS! &#127942;&#127881;<br>Voc&#234; dominou o &#225;baco Schyoty! Clique em \"Reiniciar\" para come&#231;ar novamente no n&#237;vel 1.</span></div></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusão\n\nNeste texto respondemos à reflexão da introdução: sim, podemos representar decimais no Schyoty (счёты), mesmo que seus fios não tenham um marcador decimal móvel. O fio de quatro nós divide uma unidade em quartos — 1/4 = 0.25, 2/4 = 0.5, 3/4 = 0.75 e 4/4 = 1 — e quatro quartos são transportados como uma unidade no fio das unidades.\n\nAbaixo do fio dos quartos, os fios dos décimos, centésimos e milésimos completam o quadro. Lendo milhares, centenas, dezenas, unidades, quartos, décimos, centésimos e milésimos de cima para baixo, podemos construir valores como 3.206, e as regras de transporte dos fios de números inteiros continuam valendo — dez milésimos formam um centésimo, dez centésimos formam um décimo, dez décimos formam uma unidade e quatro quartos também formam uma unidade. Com o tabuleiro de prática, agora podemos colocar números inteiros e decimais no ábaco vertical.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}

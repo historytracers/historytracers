@@ -119,6 +119,11 @@ compile() {
     echo "=== pre-validating UUID files across languages ==="
     ./build/$PUBLISHER_BIN -globalangtest -src "${LOCALPATH}/" 2>&1 | tee -a historytracers.log || echo "WARNING: globalangtest found issues"
 
+    if [ "$JS_CHECK" = "1" ]; then
+        echo "=== checking JavaScript sources with semgrep/jshunter ==="
+        ./build/$PUBLISHER_BIN -jscheck -src "${LOCALPATH}/" 2>&1 | tee -a historytracers.log || echo "WARNING: jscheck found issues"
+    fi
+
 #    echo "=== generating gallery index ==="
 #    ./build/$PUBLISHER_BIN -gallery -src "${LOCALPATH}/" 2>&1 | tee -a historytracers.log || echo "WARNING: gallery generation found issues"
 
@@ -128,6 +133,7 @@ compile() {
 
 DISABLE_EDITOR=0
 DISABLE_VIEWER=0
+JS_CHECK=0
 
 for arg in "$@"; do
     case "$arg" in
@@ -140,9 +146,12 @@ for arg in "$@"; do
         --disable-viewer)
             DISABLE_VIEWER=1
             ;;
+        --jscheck|-j)
+            JS_CHECK=1
+            ;;
         *)
             echo "Unknown option: $arg"
-            echo "Usage: $0 [--update-submodules|-u] [--disable-editor] [--disable-viewer]"
+            echo "Usage: $0 [--update-submodules|-u] [--disable-editor] [--disable-viewer] [--jscheck|-j]"
             exit 1
             ;;
     esac
