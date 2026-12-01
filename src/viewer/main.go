@@ -1776,11 +1776,15 @@ func writeHistoryLocked(entries []historyEntry) error {
 	return f.Close()
 }
 
-var projectFiles map[string]bool
+// projectFiles maps every URL path served from the content directory to the
+// on-disk path recorded while scanning it. The value never derives from a
+// request, so serving a file looks up a path computed here instead of
+// building one from the request path.
+var projectFiles map[string]string
 var projectFilesOnce sync.Once
 
 func initProjectFiles() {
-	projectFiles = make(map[string]bool)
+	projectFiles = make(map[string]string)
 	err := filepath.Walk(contentDir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -1792,7 +1796,7 @@ func initProjectFiles() {
 		if err != nil {
 			return nil
 		}
-		projectFiles["/"+filepath.ToSlash(rel)] = true
+		projectFiles["/"+filepath.ToSlash(rel)] = path
 		return nil
 	})
 	if err != nil {
@@ -1802,7 +1806,7 @@ func initProjectFiles() {
 
 func isAllowedProjectFile(name string) bool {
 	clean := path.Clean(name)
-	if projectFiles[clean] {
+	if _, ok := projectFiles[clean]; ok {
 		return true
 	}
 	// Allow directory listing for root so FileServer can find index.html
@@ -1810,10 +1814,21 @@ func isAllowedProjectFile(name string) bool {
 		return true
 	}
 	// http.FileServer may request bare filename for root directory
-	if clean == "index.html" && projectFiles["/index.html"] {
-		return true
+	if clean == "index.html" {
+		if _, ok := projectFiles["/index.html"]; ok {
+			return true
+		}
 	}
 	return false
+}
+
+// projectFilePath returns the on-disk path recorded for an allowed request
+// path. Lookups go through projectFiles, so a request that tries to escape
+// the content directory (or asks for any file that was not shipped with it)
+// yields no path at all.
+func projectFilePath(name string) (string, bool) {
+	full, ok := projectFiles[path.Clean(name)]
+	return full, ok
 }
 
 type projectFS struct{}
@@ -2157,22 +2172,22 @@ func newMux() *http.ServeMux {
 	mux.HandleFunc("/print/view", printViewHandler)
 	mux.HandleFunc("/metrics", metricsHandler)
 	mux.Handle("/csv/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		clean := path.Clean(r.URL.Path)
-		if !isAllowedProjectFile(clean) {
+		full, ok := projectFilePath(r.URL.Path)
+		if !ok {
 			http.Error(w, "not found", http.StatusNotFound)
 			return
 		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		http.ServeFile(w, r, filepath.Join(contentDir, clean))
+		http.ServeFile(w, r, full)
 	}))
 	mux.Handle("/gedcom/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		clean := path.Clean(r.URL.Path)
-		if !isAllowedProjectFile(clean) {
+		full, ok := projectFilePath(r.URL.Path)
+		if !ok {
 			http.Error(w, "not found", http.StatusNotFound)
 			return
 		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		http.ServeFile(w, r, filepath.Join(contentDir, clean))
+		http.ServeFile(w, r, full)
 	}))
 	mux.Handle("/", metricsMiddleware(logMiddleware(cacheControlMiddleware(http.FileServer(projectFS{})))))
 	return mux
