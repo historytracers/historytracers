@@ -175,6 +175,7 @@ function htQuarterSchyotyRender() {
     for (var r = 0; r < htQuarterSchyotyController.ROWS; r++) {
         htQuarterSchyotyDrawRow(r, ctx);
     }
+    htQuarterSchyotyDrawKeyboardFocus(ctx);
 }
 
 function htQuarterSchyotyDrawRow(r, ctx) {
@@ -314,6 +315,97 @@ function htQuarterSchyotyToggle(hit) {
     htQuarterSchyotyUpdateDisplay();
 }
 
+// Keyboard focus: the canvas itself is focusable, and the arrow keys move a
+// row/bead cursor so the board can be operated without a pointer. The cursor
+// reuses htQuarterSchyotyToggle, so keyboard changes go through the same state,
+// total and display-update flow as pointer clicks.
+function htQuarterSchyotyFocusedBeadX() {
+    var ctl = htQuarterSchyotyController;
+    var row = ctl.focusedRow;
+    var pos = ctl.focusedPos;
+    if (pos < ctl.state[row]) {
+        return ctl.activeX0 + pos * ctl.beadStep;
+    }
+    var inactivePos = ctl.BEADS[row] - 1 - pos;
+    return ctl.inactiveX0 - inactivePos * ctl.beadStep;
+}
+
+function htQuarterSchyotyDrawKeyboardFocus(ctx) {
+    var ctl = htQuarterSchyotyController;
+    if (!ctl.keyboardFocused) return;
+    var row = ctl.focusedRow;
+    if (row < 0 || row >= ctl.ROWS) return;
+    var y = ctl.rowY[row];
+    var half = ctl.rowSp * 0.45;
+    ctx.save();
+    ctx.fillStyle = "rgba(247, 179, 43, 0.16)";
+    ctx.strokeStyle = "#f7b32b";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(ctl.wireL - 6, y - half, ctl.wireR - ctl.wireL + 12, half * 2, 8);
+    } else {
+        ctx.rect(ctl.wireL - 6, y - half, ctl.wireR - ctl.wireL + 12, half * 2);
+    }
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(htQuarterSchyotyFocusedBeadX(), y, ctl.beadR + 4, 0, Math.PI * 2);
+    ctx.strokeStyle = "#1f2a0e";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.restore();
+}
+
+function htQuarterSchyotyToggleFocusedBead() {
+    var ctl = htQuarterSchyotyController;
+    var row = ctl.focusedRow;
+    var pos = ctl.focusedPos;
+    if (pos < ctl.state[row]) {
+        htQuarterSchyotyToggle({ row: row, pos: pos, side: "active" });
+    } else {
+        htQuarterSchyotyToggle({
+            row: row,
+            pos: ctl.BEADS[row] - 1 - pos,
+            side: "inactive"
+        });
+    }
+}
+
+function htQuarterSchyotyHandleKeydown(event) {
+    var ctl = htQuarterSchyotyController;
+    if (event.key === "ArrowUp") {
+        ctl.focusedRow = Math.min(ctl.ROWS - 1, ctl.focusedRow + 1);
+        ctl.focusedPos = Math.min(ctl.focusedPos, ctl.BEADS[ctl.focusedRow] - 1);
+    } else if (event.key === "ArrowDown") {
+        ctl.focusedRow = Math.max(0, ctl.focusedRow - 1);
+        ctl.focusedPos = Math.min(ctl.focusedPos, ctl.BEADS[ctl.focusedRow] - 1);
+    } else if (event.key === "ArrowLeft") {
+        ctl.focusedPos = Math.max(0, ctl.focusedPos - 1);
+    } else if (event.key === "ArrowRight") {
+        ctl.focusedPos = Math.min(ctl.BEADS[ctl.focusedRow] - 1, ctl.focusedPos + 1);
+    } else if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+        htQuarterSchyotyToggleFocusedBead();
+        event.preventDefault();
+        return;
+    } else {
+        return;
+    }
+    event.preventDefault();
+    htQuarterSchyotyRender();
+}
+
+function htQuarterSchyotyHandleFocus() {
+    htQuarterSchyotyController.keyboardFocused = true;
+    htQuarterSchyotyRender();
+}
+
+function htQuarterSchyotyHandleBlur() {
+    htQuarterSchyotyController.keyboardFocused = false;
+    htQuarterSchyotyRender();
+}
+
 function htQuarterSchyotyReset() {
     for (var r = 0; r < htQuarterSchyotyController.ROWS; r++) {
         htQuarterSchyotyController.state[r] = 0;
@@ -397,6 +489,14 @@ function htQuarterSchyotyBindEvents() {
     if (!cvs) return;
     cvs.addEventListener("click", htQuarterSchyotyHandleClick);
     cvs.addEventListener("touchstart", htQuarterSchyotyHandleClick, { passive: false });
+    cvs.addEventListener("keydown", htQuarterSchyotyHandleKeydown);
+    cvs.addEventListener("focus", htQuarterSchyotyHandleFocus);
+    cvs.addEventListener("blur", htQuarterSchyotyHandleBlur);
+    if (!cvs.hasAttribute("tabindex")) cvs.setAttribute("tabindex", "0");
+    if (!cvs.hasAttribute("role")) cvs.setAttribute("role", "application");
+    if (!cvs.hasAttribute("aria-label")) {
+        cvs.setAttribute("aria-label", "Interactive schyoty abacus with thousandths, hundredths, tenths, quarter, units and higher whole-number wires. Use the Up and Down arrow keys to choose a row, the Left and Right arrow keys to choose a bead, and Enter or Space to move the selected bead to the other side.");
+    }
 
     var resetButton = document.getElementById("schyotyResetBtn");
     if (resetButton) {
@@ -417,6 +517,9 @@ function htQuarterSchyotyInit() {
         htQuarterSchyotyController.canvas.getContext("2d");
     if (!htQuarterSchyotyController.ctx) return;
 
+    htQuarterSchyotyController.focusedRow = 0;
+    htQuarterSchyotyController.focusedPos = 0;
+    htQuarterSchyotyController.keyboardFocused = false;
     htQuarterSchyotyInitState();
     htQuarterSchyotyComputeLayout();
     htQuarterSchyotyBindEvents();

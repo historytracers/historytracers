@@ -836,21 +836,24 @@ var sitemapURLLastmod = regexp.MustCompile(`<url><loc>([^<]+)</loc><lastmod>([^<
 // is refreshed, the <lastmod> of the matching sitemap <url> (the one whose
 // <loc> carries arg=<uuid>) is replaced with the same instant, formatted as
 // RFC3339 UTC. Files that have no sitemap entry, or sitemaps that have not
-// been generated yet, are left untouched.
-func htUpdateSitemapLastmod(name string, timestamp string) {
+// been generated yet, are left untouched. A failed write is returned to the
+// caller so the run is not reported as successful while the source and
+// published sitemap copies are out of sync.
+func htUpdateSitemapLastmod(name string, timestamp string) error {
 	if _, err := uuid.Parse(name); err != nil {
-		return
+		return nil
 	}
 
 	seconds, err := strconv.ParseInt(timestamp, 10, 64)
 	if err != nil {
-		return
+		return nil
 	}
 	lastmod := time.Unix(seconds, 0).UTC().Format(time.RFC3339)
 
 	pattern := regexp.MustCompile(`(<url><loc>[^<]*arg=` + regexp.QuoteMeta(name) + `[^<]*</loc><lastmod>)([^<]*)(</lastmod></url>)`)
 	replacement := []byte("${1}" + lastmod + "${3}")
 
+	var writeErr error
 	for _, path := range []string{CFG.SrcPath + "sitemap.xml", CFG.ContentPath + "sitemap.xml"} {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -864,8 +867,12 @@ func htUpdateSitemapLastmod(name string, timestamp string) {
 
 		if err := os.WriteFile(path, updated, 0644); err != nil {
 			fmt.Fprintf(os.Stderr, "ERROR updating sitemap lastmod in %s: %v\n", path, err)
+			if writeErr == nil {
+				writeErr = err
+			}
 		}
 	}
+	return writeErr
 }
 
 // htGenerateSitemap lists every page that should be available to search

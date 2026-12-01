@@ -54,23 +54,26 @@ func htIsExecutable(path string) bool {
 // `ls js/*.js src/js/*.js`. Paths are relative to the repository root so the
 // commands can be run from there, exactly as documented.
 func htCollectJSFiles(rootDir string) []string {
-	patterns := []string{
-		filepath.Join(rootDir, "js", "*.js"),
-		filepath.Join(rootDir, "src", "js", "*.js"),
+	// The directories are literal, so read them directly instead of passing
+	// their paths to filepath.Glob (which would interpret metacharacters in
+	// rootDir as part of the pattern).
+	dirs := []string{
+		filepath.Join(rootDir, "js"),
+		filepath.Join(rootDir, "src", "js"),
 	}
 
 	var files []string
 	seen := make(map[string]bool)
-	for _, pattern := range patterns {
-		matches, err := filepath.Glob(pattern)
+	for _, dir := range dirs {
+		entries, err := os.ReadDir(dir)
 		if err != nil {
 			continue
 		}
-		for _, match := range matches {
-			info, err := os.Stat(match)
-			if err != nil || info.IsDir() {
+		for _, entry := range entries {
+			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".js") {
 				continue
 			}
+			match := filepath.Join(dir, entry.Name())
 			rel, err := filepath.Rel(rootDir, match)
 			if err != nil {
 				continue

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -107,7 +108,14 @@ func TestHTLoadClassFileFormatUpdatesSitemapLastmod(t *testing.T) {
 	if _, err := htLoadClassFileFormat(&cf, name, lang); err != nil {
 		t.Fatal(err)
 	}
-	lastmod := time.Unix(time.Now().Unix(), 0).UTC().Format(time.RFC3339)
+	// Use the exact timestamp written to the class JSON instead of a second
+	// time.Now() call, which could tick into the next second and make the
+	// assertion flaky.
+	seconds, err := strconv.ParseInt(cf.LastUpdate[0], 10, 64)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lastmod := time.Unix(seconds, 0).UTC().Format(time.RFC3339)
 
 	for _, sitemapPath := range []string{srcSitemap, wwwSitemap} {
 		data, err := os.ReadFile(sitemapPath)

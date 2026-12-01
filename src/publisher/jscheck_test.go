@@ -19,6 +19,10 @@ func writeFakeTool(t *testing.T, path string) {
 }
 
 func TestHTFindHostTool(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("fake tool uses a POSIX shell script and a Unix home directory")
+	}
+
 	home := t.TempDir()
 	goBin := filepath.Join(home, "go", "bin")
 	if err := os.MkdirAll(goBin, 0755); err != nil {

@@ -665,7 +665,9 @@ func htParseFamily(fileName string, lang string, rewrite bool) (string, string, 
 	_, fileWasModified := htGitModifiedMap[localPath]
 	if familyUpdated == true || updateDateFlag == true || fileWasModified {
 		family.LastUpdate[0] = HTUpdateTimestamp()
-		htUpdateSitemapLastmod(fileName, family.LastUpdate[0])
+		if err := htUpdateSitemapLastmod(fileName, family.LastUpdate[0]); err != nil {
+			return "", "", err
+		}
 	}
 	htParseFamilySetDefaultValues(&family, lang, localPath)
 
