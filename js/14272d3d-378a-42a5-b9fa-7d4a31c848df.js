@@ -487,7 +487,16 @@ function htQuarterSchyotyHandleClick(event) {
     var hit = htQuarterSchyotyHitTest(
         (cx - rect.left) * sx, (cy - rect.top) * sy
     );
-    if (hit) htQuarterSchyotyToggle(hit);
+    if (hit) {
+        // Move the visible focus cursor to the row/bead that was clicked, so
+        // the highlight follows the pointer instead of staying on the row
+        // that was last selected with the keyboard.
+        htQuarterSchyotyController.focusedRow = hit.row;
+        htQuarterSchyotyController.focusedPos =
+            hit.side === "active" ? hit.pos :
+            htQuarterSchyotyController.BEADS[hit.row] - 1 - hit.pos;
+        htQuarterSchyotyToggle(hit);
+    }
 }
 
 function htQuarterSchyotyBindEvents() {
