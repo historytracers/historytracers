@@ -94,10 +94,12 @@ type optionsData struct {
 	MyName          string `json:"my_name"`
 	OpenLastPage    bool   `json:"open_last_page"`
 	OpenLastPageSet bool   `json:"-"`
-	// MetricsDisabled hides the /metrics endpoint. It is false by default so
-	// external monitoring keeps working unless the user opts out.
-	MetricsDisabled bool   `json:"metrics_disabled"`
-	LastPage        string `json:"last_page"`
+	// MetricsDisabled hides the /metrics endpoint. It is true by default (the
+	// endpoint is opt-in) and the Set flag distinguishes "chosen" from the
+	// zero value of older options files.
+	MetricsDisabled    bool   `json:"metrics_disabled"`
+	MetricsDisabledSet bool   `json:"-"`
+	LastPage           string `json:"last_page"`
 }
 
 var validLangs = map[string]bool{
@@ -755,12 +757,14 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 			data.OpenLastPageSet = true
 		}
 		// The settings checkbox always submits the field, so an explicit
-		// "0" disables the /metrics lockdown while an absent field (partial
+		// "1" hides the /metrics endpoint while an absent field (partial
 		// updates such as mtobj) leaves the stored value untouched.
 		if v := r.FormValue("metrics_disabled"); v != "" {
 			data.MetricsDisabled = v == "1" || v == "true" || v == "on"
+			data.MetricsDisabledSet = true
 		} else if _, ok := r.Form["metrics_disabled"]; ok {
 			data.MetricsDisabled = false
+			data.MetricsDisabledSet = true
 		}
 		if v := r.FormValue("tls_cert"); v != "" {
 			data.TLSCert = sanitizeLabelPath(clampLen(v, 1024))
@@ -1004,12 +1008,12 @@ func isOpenLastPage(d optionsData) bool {
 	return d.OpenLastPage
 }
 
-// metricsEndpointDisabled reports whether the user turned off the /metrics
-// endpoint in the options page. Defaults to false (metrics reachable).
+// metricsEndpointDisabled reports whether the /metrics endpoint is hidden.
+// It stays hidden unless the user explicitly enables it in the options page.
 func metricsEndpointDisabled() bool {
 	optionsMu.Lock()
 	defer optionsMu.Unlock()
-	return savedOptions.MetricsDisabled
+	return !savedOptions.MetricsDisabledSet || savedOptions.MetricsDisabled
 }
 
 func validateOptions(data *optionsData) {
@@ -1048,6 +1052,11 @@ func validateOptions(data *optionsData) {
 	if !data.OpenLastPageSet {
 		data.OpenLastPage = true
 		data.OpenLastPageSet = true
+	}
+	if !data.MetricsDisabledSet {
+		// /metrics is opt-in: hide it unless the user enabled it.
+		data.MetricsDisabled = true
+		data.MetricsDisabledSet = true
 	}
 	if data.LastPage != "" {
 		if !isValidHomeOrLastPage(data.LastPage) {

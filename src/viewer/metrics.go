@@ -176,9 +176,8 @@ func metricsMiddleware(next http.Handler) http.Handler {
 }
 
 func metricsHandler(w http.ResponseWriter, r *http.Request) {
-	// The endpoint is public by default (external monitoring); the options
-	// page can hide it. Reply 404 so a disabled endpoint is indistinguishable
-	// from an absent one.
+	// /metrics is hidden by default; the options page can enable it. Reply 404
+	// so a hidden endpoint is indistinguishable from an absent one.
 	if metricsEndpointDisabled() {
 		http.NotFound(w, r)
 		return
