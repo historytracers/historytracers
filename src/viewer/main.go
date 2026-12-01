@@ -4,6 +4,7 @@ package main
 import (
 	"crypto/rand"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/csv"
 	"encoding/gob"
 	"encoding/hex"
@@ -70,6 +71,7 @@ var (
 	savedOptions  optionsData
 	tokenMu       sync.RWMutex
 	viewerToken   string
+	viewerCookie  string
 	uuidFile      string
 	instanceUUID  []byte
 )
@@ -234,8 +236,51 @@ func sanitizeMetricsLabel(s string) string {
 
 func checkToken(r *http.Request) bool {
 	tokenMu.RLock()
+	tok := viewerToken
+	cookie := viewerCookie
+	tokenMu.RUnlock()
+	// The header token is used by JavaScript running in the webview; the
+	// cookie is set by the viewer chrome (addressBarJS) so plain document
+	// navigations (iframes, print previews) are authenticated too. Neither is
+	// ever handed to an external browser, so a copied /api URL stays locked.
+	if tok != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-HT-Token")), []byte(tok)) == 1 {
+		return true
+	}
+	if cookie != "" {
+		// The name carries a per-run prefix so two viewer instances sharing a
+		// cookie store cannot overwrite each other's value.
+		for _, c := range r.Cookies() {
+			if !strings.HasPrefix(c.Name, "__ht_viewer_") {
+				continue
+			}
+			if subtle.ConstantTimeCompare([]byte(c.Value), []byte(cookie)) == 1 {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// currentCookie returns the viewer-session cookie value. Unlike the rotating
+// header token it is generated once per viewer run, because navigations cannot
+// learn a rotated value (they have no response header to react to).
+func currentCookie() string {
+	tokenMu.RLock()
 	defer tokenMu.RUnlock()
-	return r.Header.Get("X-HT-Token") == viewerToken
+	return viewerCookie
+}
+
+// initViewerCookie creates the stable secret injected into the viewer chrome
+// and mirrored in the "__ht_viewer_<run>" cookie.
+func initViewerCookie() string {
+	buf := make([]byte, 32)
+	if _, err := rand.Read(buf); err != nil {
+		log.Fatalf("Cannot generate secure cookie: %v", err)
+	}
+	tokenMu.Lock()
+	defer tokenMu.Unlock()
+	viewerCookie = hex.EncodeToString(buf)
+	return viewerCookie
 }
 
 // currentToken returns the active token under a read lock. Use it for
@@ -466,7 +511,7 @@ func printStoreHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	printMu.Unlock()
 	w.Header().Set("Content-Type", "text/plain")
-	fmt.Fprint(w, "/api/print/view?id="+url.QueryEscape(id))
+	fmt.Fprint(w, "/print/view?id="+url.QueryEscape(id))
 }
 
 func printViewHandler(w http.ResponseWriter, r *http.Request) {
@@ -1921,7 +1966,9 @@ func main() {
 	}
 	{
 		rotateToken()
-		tokenJS := "window.__ht_token=" + jsString(currentToken()) + ";"
+		initViewerCookie()
+		tokenJS := "window.__ht_token=" + jsString(currentToken()) + ";" +
+			"window.__ht_cookie=" + jsString(currentCookie()) + ";"
 		welcomePage = tokenJS + welcomePage
 		addressBarJS = tokenJS + addressBarJS
 	}
@@ -1929,43 +1976,9 @@ func main() {
 	initHistory()
 	initFavorites()
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("/api/history/add", historyAddHandler)
-	mux.HandleFunc("/api/history/list", historyListHandler)
-	mux.HandleFunc("/api/history/page", historyPageHandler)
-	mux.HandleFunc("/api/favorites/add", favoritesAddHandler)
-	mux.HandleFunc("/api/favorites/list", favoritesListHandler)
-	mux.HandleFunc("/api/favorites/page", favoritesPageHandler)
-	mux.HandleFunc("/api/open/external", openExternalHandler)
-	mux.HandleFunc("/api/print/store", printStoreHandler)
-	mux.HandleFunc("/api/print/view", printViewHandler)
-	mux.HandleFunc("/api/dev/log", devLogHandler)
-	mux.HandleFunc("/api/dev/page", devPageHandler)
-	mux.HandleFunc("/api/options/page", optionsPageHandler)
-	mux.HandleFunc("/api/options", optionsHandler)
-	mux.HandleFunc("/api/version", versionHandler)
-	mux.HandleFunc("/metrics", metricsHandler)
-	mux.Handle("/csv/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		clean := path.Clean(r.URL.Path)
-		if !isAllowedProjectFile(clean) {
-			http.Error(w, "not found", http.StatusNotFound)
-			return
-		}
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		http.ServeFile(w, r, filepath.Join(contentDir, clean))
-	}))
-	mux.Handle("/gedcom/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		clean := path.Clean(r.URL.Path)
-		if !isAllowedProjectFile(clean) {
-			http.Error(w, "not found", http.StatusNotFound)
-			return
-		}
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		http.ServeFile(w, r, filepath.Join(contentDir, clean))
-	}))
-	mux.Handle("/", metricsMiddleware(logMiddleware(cacheControlMiddleware(http.FileServer(projectFS{})))))
+	mux := newMux()
 
-	srv = &http.Server{Addr: addr, Handler: mux}
+	srv = &http.Server{Addr: addr, Handler: requireAPIToken(mux)}
 
 	go func() {
 		var err error
@@ -2081,6 +2094,67 @@ func (w *statusWriter) WriteHeader(code int) {
 		w.wroteHeader = true
 	}
 	w.ResponseWriter.WriteHeader(code)
+}
+
+// newMux builds the viewer HTTP routes. Every /api route is gated by
+// requireAPIToken. /print/view is registered outside /api on purpose: the
+// "Open in browser" print action hands that URL to the system browser, and it
+// must keep working there (its ids are unguessable random handles).
+func newMux() *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/history/add", historyAddHandler)
+	mux.HandleFunc("/api/history/list", historyListHandler)
+	mux.HandleFunc("/api/history/page", historyPageHandler)
+	mux.HandleFunc("/api/favorites/add", favoritesAddHandler)
+	mux.HandleFunc("/api/favorites/list", favoritesListHandler)
+	mux.HandleFunc("/api/favorites/page", favoritesPageHandler)
+	mux.HandleFunc("/api/open/external", openExternalHandler)
+	mux.HandleFunc("/api/print/store", printStoreHandler)
+	mux.HandleFunc("/api/dev/log", devLogHandler)
+	mux.HandleFunc("/api/dev/page", devPageHandler)
+	mux.HandleFunc("/api/options/page", optionsPageHandler)
+	mux.HandleFunc("/api/options", optionsHandler)
+	mux.HandleFunc("/api/version", versionHandler)
+	mux.HandleFunc("/print/view", printViewHandler)
+	mux.HandleFunc("/metrics", metricsHandler)
+	mux.Handle("/csv/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		clean := path.Clean(r.URL.Path)
+		if !isAllowedProjectFile(clean) {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		http.ServeFile(w, r, filepath.Join(contentDir, clean))
+	}))
+	mux.Handle("/gedcom/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		clean := path.Clean(r.URL.Path)
+		if !isAllowedProjectFile(clean) {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		http.ServeFile(w, r, filepath.Join(contentDir, clean))
+	}))
+	mux.Handle("/", metricsMiddleware(logMiddleware(cacheControlMiddleware(http.FileServer(projectFS{})))))
+	return mux
+}
+
+// requireAPIToken refuses every /api request that did not come from the
+// viewer webview. The injected viewer chrome supplies the rotating header
+// token plus the stable "__ht_viewer_<run>" cookie (needed for document
+// navigations, which cannot set headers). Regular pages (and /metrics, which
+// must stay reachable from outside for monitoring) are not gated, so a
+// copied content URL still opens in another browser.
+func requireAPIToken(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api" || strings.HasPrefix(r.URL.Path, "/api/") {
+			if !checkToken(r) {
+				http.Error(w, "Forbidden", http.StatusForbidden)
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 // cacheControlMiddleware marks page assets as revalidatable on every use.

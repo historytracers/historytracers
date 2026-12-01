@@ -33,6 +33,11 @@ var addressBarJS = `
 	(function(){
 		try{var _ht_ss=sessionStorage.__ht_token;if(_ht_ss)window.__ht_token=_ht_ss}catch(e){}
 		try{sessionStorage.__ht_token=window.__ht_token}catch(e){}
+		// Stable per-run secret (injected at startup next to the token) mirrored
+		// into a cookie so plain document navigations to /api/* (history,
+		// favorites, options, dev, print preview) authenticate. External
+		// browsers never receive this value, so copied /api URLs stay locked.
+		try{if(window.__ht_cookie)document.cookie='__ht_viewer_'+String(window.__ht_cookie).slice(0,16)+'='+window.__ht_cookie+'; path=/; SameSite=Strict';}catch(e){}
 		if(window.__ht_dev||window.location.pathname==='/api/dev/page'||window.location.pathname==='/api/history/page'||window.location.pathname==='/api/favorites/page')return;
 		window.__ht_dev=true;
 		var _ce=console.error;
@@ -1166,11 +1171,11 @@ L['en']=L['en-US'];
 					return;
 				}
 				var p=u.pathname;
-				if(p.indexOf('/api/print/view')===0){
+				if(p.indexOf('/print/view')===0){
 					openTab(url);
 					return;
 				}
-				if(p.indexOf('/index.html')!==0&&p.indexOf('index.html')!==0&&p.indexOf('/csv/')!==0&&p.indexOf('/gedcom/')!==0){
+				if(p.indexOf('/index.html')!==0&&p.indexOf('index.html')!==0&&p.indexOf('/csv/')!==0&&p.indexOf('/gedcom/')!==0&&p.indexOf('/print/')!==0){
 					_htOpenExternal(url);
 					return;
 				}

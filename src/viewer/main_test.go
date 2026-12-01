@@ -3,6 +3,7 @@ package main
 
 import (
 	"bytes"
+	"io"
 	"log"
 	"net/http"
 	"net/http/httptest"
@@ -548,6 +549,155 @@ func TestTokenRotationConcurrent(t *testing.T) {
 	r.Header.Set("X-HT-Token", "wrong")
 	if checkToken(r) {
 		t.Error("checkToken accepted a wrong token")
+	}
+}
+
+func TestCheckTokenAcceptsViewerCookie(t *testing.T) {
+	rotateToken()
+	initViewerCookie()
+	if len(currentCookie()) != 64 {
+		t.Fatalf("cookie has length %d, want 64 hex chars", len(currentCookie()))
+	}
+
+	// No credentials at all: refused.
+	r, _ := http.NewRequest("GET", "/api/version", nil)
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a request without credentials")
+	}
+
+	// Rotating header token (used by webview JavaScript).
+	r.Header.Set("X-HT-Token", currentToken())
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected the current header token")
+	}
+
+	// Stable cookie (used by document navigations).
+	r, _ = http.NewRequest("GET", "/api/version", nil)
+	r.AddCookie(&http.Cookie{Name: "__ht_viewer_" + currentCookie()[:16], Value: currentCookie()})
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected the viewer cookie")
+	}
+
+	r, _ = http.NewRequest("GET", "/api/version", nil)
+	r.AddCookie(&http.Cookie{Name: "__ht_viewer_" + currentCookie()[:16], Value: "wrong"})
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a wrong viewer cookie")
+	}
+}
+
+func TestRequireAPIToken(t *testing.T) {
+	rotateToken()
+	initViewerCookie()
+	oldLog := accessLog
+	accessLog = log.New(io.Discard, "", 0)
+	defer func() { accessLog = oldLog }()
+	h := requireAPIToken(newMux())
+
+	apiPaths := []string{
+		"/api/version",
+		"/api/options",
+		"/api/history/list",
+		"/api/history/page",
+		"/api/favorites/list",
+		"/api/favorites/page",
+		"/api/dev/log",
+		"/api/dev/page",
+		"/api/options/page",
+		"/api/print/store",
+	}
+	for _, p := range apiPaths {
+		req := httptest.NewRequest(http.MethodGet, p, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		if rec.Code != http.StatusForbidden {
+			t.Errorf("%s without credentials: status=%d, want 403", p, rec.Code)
+		}
+	}
+
+	// The cookie authenticates document navigations inside the webview.
+	req := httptest.NewRequest(http.MethodGet, "/api/version", nil)
+	req.AddCookie(&http.Cookie{Name: "__ht_viewer_" + currentCookie()[:16], Value: currentCookie()})
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/api/version with cookie: status=%d, want 200", rec.Code)
+	}
+
+	// The header authenticates JavaScript requests.
+	req = httptest.NewRequest(http.MethodGet, "/api/version", nil)
+	req.Header.Set("X-HT-Token", currentToken())
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/api/version with header token: status=%d, want 200", rec.Code)
+	}
+
+	// Regular pages stay reachable so copied URLs open in other browsers.
+	req = httptest.NewRequest(http.MethodGet, "/index.html", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code == http.StatusForbidden {
+		t.Fatal("/index.html must not require viewer credentials")
+	}
+
+	// /metrics stays reachable from outside the viewer for monitoring.
+	req = httptest.NewRequest(http.MethodGet, "/metrics", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/metrics without credentials: status=%d, want 200", rec.Code)
+	}
+
+	// The print preview is intentionally outside /api (opened externally).
+	req = httptest.NewRequest(http.MethodGet, "/print/view?id=", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code == http.StatusForbidden {
+		t.Fatal("/print/view must not require viewer credentials")
+	}
+}
+
+func TestPrintStoreReturnsNonAPIViewPath(t *testing.T) {
+	rotateToken()
+	initViewerCookie()
+	req := httptest.NewRequest(http.MethodPost, "/api/print/store", strings.NewReader("<html><body>test</body></html>"))
+	req.Header.Set("X-HT-Token", currentToken())
+	rec := httptest.NewRecorder()
+	printStoreHandler(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("print store failed: status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	if !strings.HasPrefix(body, "/print/view?id=") {
+		t.Fatalf("print store returned %q, want a /print/view?id= path", body)
+	}
+	if strings.Contains(body, "/api/") {
+		t.Fatalf("print store must not return an /api path: %q", body)
+	}
+
+	// The moved route resolves without viewer credentials (it is opened in
+	// the system browser on purpose) but still serves the stored document.
+	id := strings.TrimPrefix(body, "/print/view?id=")
+	req = httptest.NewRequest(http.MethodGet, "/print/view?id="+id, nil)
+	rec = httptest.NewRecorder()
+	requireAPIToken(newMux()).ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/print/view: status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), "test") {
+		t.Fatalf("/print/view did not serve the stored document: %q", rec.Body.String())
+	}
+}
+
+func TestAddressBarSetsViewerCookie(t *testing.T) {
+	if !strings.Contains(addressBarJS, "window.__ht_cookie") {
+		t.Error("expected the viewer cookie secret in addressBarJS")
+	}
+	if !strings.Contains(addressBarJS, "document.cookie='__ht_viewer_'") {
+		t.Error("expected addressBarJS to set the __ht_viewer_ cookie")
+	}
+	if strings.Contains(addressBarJS, "'/api/print/view'") {
+		t.Error("print preview must be opened through /print/view, not /api/print/view")
 	}
 }
 
