@@ -71,7 +71,6 @@ var (
 	savedOptions  optionsData
 	tokenMu       sync.RWMutex
 	viewerToken   string
-	viewerCookie  string
 	uuidFile      string
 	instanceUUID  []byte
 )
@@ -242,50 +241,60 @@ func sanitizeMetricsLabel(s string) string {
 func checkToken(r *http.Request) bool {
 	tokenMu.RLock()
 	tok := viewerToken
-	cookie := viewerCookie
 	tokenMu.RUnlock()
-	// The header token is used by JavaScript running in the webview; the
-	// cookie is set by the viewer chrome (addressBarJS) so plain document
-	// navigations (iframes, print previews) are authenticated too. Neither is
-	// ever handed to an external browser, so a copied /api URL stays locked.
+	// The header token is used by JavaScript running in the webview; it is
+	// only ever sent to this viewer's own origin, so an external browser
+	// holding a copied /api URL stays locked.
 	if tok != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-HT-Token")), []byte(tok)) == 1 {
 		return true
 	}
-	if cookie != "" {
-		// The name carries a per-run prefix so two viewer instances sharing a
-		// cookie store cannot overwrite each other's value.
-		for _, c := range r.Cookies() {
-			if !strings.HasPrefix(c.Name, "__ht_viewer_") {
-				continue
-			}
-			if subtle.ConstantTimeCompare([]byte(c.Value), []byte(cookie)) == 1 {
-				return true
-			}
+	// Document navigations (iframes, history/favorites/options pages) cannot
+	// set headers, so they rely on the viewer-origin condition instead.
+	return viewerOriginMatch(r)
+}
+
+// viewerOriginMatch reports whether the request was initiated by a document
+// served by this viewer. Browsers attach Origin/Referer carrying the
+// initiating page's scheme, host and port: the host:port must equal the one
+// the request was addressed to (so a page on another loopback port fails)
+// and must itself be loopback (so a remote origin that rebinds to this
+// machine fails). A navigation with neither header — a typed URL in an
+// external browser — is refused. Cookies cannot express this condition:
+// they are scoped to the host but ignore the port, so any page on the same
+// host could read and replay them.
+func viewerOriginMatch(r *http.Request) bool {
+	if !isLoopbackHostPort(r.Host) {
+		return false
+	}
+	for _, header := range []string{"Origin", "Referer"} {
+		value := r.Header.Get(header)
+		if value == "" {
+			continue
+		}
+		u, err := url.Parse(value)
+		if err != nil || u.Host == "" {
+			continue
+		}
+		if u.Host == r.Host {
+			return true
 		}
 	}
 	return false
 }
 
-// currentCookie returns the viewer-session cookie value. Unlike the rotating
-// header token it is generated once per viewer run, because navigations cannot
-// learn a rotated value (they have no response header to react to).
-func currentCookie() string {
-	tokenMu.RLock()
-	defer tokenMu.RUnlock()
-	return viewerCookie
-}
-
-// initViewerCookie creates the stable secret injected into the viewer chrome
-// and mirrored in the "__ht_viewer_<run>" cookie.
-func initViewerCookie() string {
-	buf := make([]byte, 32)
-	if _, err := rand.Read(buf); err != nil {
-		log.Fatalf("Cannot generate secure cookie: %v", err)
+// isLoopbackHostPort reports whether hostport (Host-header form, with an
+// optional port) names the loopback interface.
+func isLoopbackHostPort(hostport string) bool {
+	host := hostport
+	if h, _, err := net.SplitHostPort(hostport); err == nil {
+		host = h
 	}
-	tokenMu.Lock()
-	defer tokenMu.Unlock()
-	viewerCookie = hex.EncodeToString(buf)
-	return viewerCookie
+	host = strings.Trim(host, "[]")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 // currentToken returns the active token under a read lock. Use it for
@@ -1998,9 +2007,7 @@ func main() {
 	}
 	{
 		rotateToken()
-		initViewerCookie()
-		tokenJS := "window.__ht_token=" + jsString(currentToken()) + ";" +
-			"window.__ht_cookie=" + jsString(currentCookie()) + ";"
+		tokenJS := "window.__ht_token=" + jsString(currentToken()) + ";"
 		welcomePage = tokenJS + welcomePage
 		addressBarJS = tokenJS + addressBarJS
 	}
@@ -2173,8 +2180,9 @@ func newMux() *http.ServeMux {
 
 // requireAPIToken refuses every /api request that did not come from the
 // viewer webview. The injected viewer chrome supplies the rotating header
-// token plus the stable "__ht_viewer_<run>" cookie (needed for document
-// navigations, which cannot set headers). Regular pages (and /metrics, which
+// token for requests JavaScript can annotate; plain document navigations,
+// which cannot set headers, are authenticated by the viewer-origin
+// condition in checkToken instead. Regular pages (and /metrics, which
 // must stay reachable from outside for monitoring) are not gated, so a
 // copied content URL still opens in another browser.
 func requireAPIToken(next http.Handler) http.Handler {

@@ -33,11 +33,14 @@ var addressBarJS = `
 	(function(){
 		try{var _ht_ss=sessionStorage.__ht_token;if(_ht_ss)window.__ht_token=_ht_ss}catch(e){}
 		try{sessionStorage.__ht_token=window.__ht_token}catch(e){}
-		// Stable per-run secret (injected at startup next to the token) mirrored
-		// into a cookie so plain document navigations to /api/* (history,
-		// favorites, options, dev, print preview) authenticate. External
-		// browsers never receive this value, so copied /api URLs stay locked.
-		try{if(window.__ht_cookie)document.cookie='__ht_viewer_'+String(window.__ht_cookie).slice(0,16)+'='+window.__ht_cookie+'; path=/; SameSite=Strict';}catch(e){}
+		// Plain document navigations to /api/* (history, favorites, options,
+		// dev, print preview) cannot set headers. They are authenticated by
+		// the server's viewer-origin check: the browser attaches
+		// Origin/Referer carrying the initiating page's host:port, which a
+		// page served from another loopback port cannot fake, and a typed
+		// URL with no referrer is refused — so copied /api URLs stay locked.
+		// The injected header token stays the credential for requests
+		// JavaScript can annotate; it never reaches an external browser.
 		if(window.__ht_dev||window.location.pathname==='/api/dev/page'||window.location.pathname==='/api/history/page'||window.location.pathname==='/api/favorites/page')return;
 		window.__ht_dev=true;
 		var _ce=console.error;

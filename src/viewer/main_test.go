@@ -564,15 +564,11 @@ func TestTokenRotationConcurrent(t *testing.T) {
 	}
 }
 
-func TestCheckTokenAcceptsViewerCookie(t *testing.T) {
+func TestCheckTokenAcceptsViewerOrigin(t *testing.T) {
 	rotateToken()
-	initViewerCookie()
-	if len(currentCookie()) != 64 {
-		t.Fatalf("cookie has length %d, want 64 hex chars", len(currentCookie()))
-	}
 
 	// No credentials at all: refused.
-	r, _ := http.NewRequest("GET", "/api/version", nil)
+	r, _ := http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
 	if checkToken(r) {
 		t.Fatal("checkToken accepted a request without credentials")
 	}
@@ -583,23 +579,50 @@ func TestCheckTokenAcceptsViewerCookie(t *testing.T) {
 		t.Fatal("checkToken rejected the current header token")
 	}
 
-	// Stable cookie (used by document navigations).
-	r, _ = http.NewRequest("GET", "/api/version", nil)
-	r.AddCookie(&http.Cookie{Name: "__ht_viewer_" + currentCookie()[:16], Value: currentCookie()})
-	if !checkToken(r) {
-		t.Fatal("checkToken rejected the viewer cookie")
+	// Wrong header token without any origin headers: refused.
+	r.Header.Set("X-HT-Token", "wrong")
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a wrong token")
 	}
 
-	r, _ = http.NewRequest("GET", "/api/version", nil)
-	r.AddCookie(&http.Cookie{Name: "__ht_viewer_" + currentCookie()[:16], Value: "wrong"})
+	// Document navigation carrying the viewer's own origin: accepted.
+	r, _ = http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	r.Header.Set("Referer", "http://127.0.0.1:8080/index.html?page=history")
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected a navigation from the viewer origin")
+	}
+
+	// Same-origin request carrying Origin instead of Referer: accepted.
+	r, _ = http.NewRequest("POST", "http://127.0.0.1:8080/api/options", nil)
+	r.Header.Set("Origin", "http://127.0.0.1:8080")
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected a same-origin request with Origin")
+	}
+
+	// Another loopback port (same host, different origin): refused.
+	r, _ = http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	r.Header.Set("Referer", "http://127.0.0.1:9999/evil.html")
 	if checkToken(r) {
-		t.Fatal("checkToken accepted a wrong viewer cookie")
+		t.Fatal("checkToken accepted a Referer from another loopback port")
+	}
+
+	// A remote origin whose host matches the request target (DNS rebinding)
+	// is not loopback: refused.
+	r, _ = http.NewRequest("GET", "http://attacker.example:8080/api/version", nil)
+	r.Header.Set("Referer", "http://attacker.example:8080/")
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a non-loopback host with a matching Referer")
+	}
+
+	// Typed URL in an external browser (no Origin, no Referer): refused.
+	r, _ = http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a request without any origin headers")
 	}
 }
 
 func TestRequireAPIToken(t *testing.T) {
 	rotateToken()
-	initViewerCookie()
 	oldLog := accessLog
 	accessLog = log.New(io.Discard, "", 0)
 	defer func() { accessLog = oldLog }()
@@ -626,13 +649,23 @@ func TestRequireAPIToken(t *testing.T) {
 		}
 	}
 
-	// The cookie authenticates document navigations inside the webview.
-	req := httptest.NewRequest(http.MethodGet, "/api/version", nil)
-	req.AddCookie(&http.Cookie{Name: "__ht_viewer_" + currentCookie()[:16], Value: currentCookie()})
+	// A document navigation inside the webview is authenticated by the
+	// viewer origin it is initiated from.
+	req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/version", nil)
+	req.Header.Set("Referer", "http://127.0.0.1/index.html")
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("/api/version with cookie: status=%d, want 200", rec.Code)
+		t.Fatalf("/api/version with viewer Referer: status=%d, want 200", rec.Code)
+	}
+
+	// The same navigation from another loopback port is refused.
+	req = httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/version", nil)
+	req.Header.Set("Referer", "http://127.0.0.1:9999/evil.html")
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("/api/version with foreign-port Referer: status=%d, want 403", rec.Code)
 	}
 
 	// The header authenticates JavaScript requests.
@@ -682,7 +715,6 @@ func TestRequireAPIToken(t *testing.T) {
 
 func TestPrintStoreReturnsNonAPIViewPath(t *testing.T) {
 	rotateToken()
-	initViewerCookie()
 	req := httptest.NewRequest(http.MethodPost, "/api/print/store", strings.NewReader("<html><body>test</body></html>"))
 	req.Header.Set("X-HT-Token", currentToken())
 	rec := httptest.NewRecorder()
@@ -712,12 +744,12 @@ func TestPrintStoreReturnsNonAPIViewPath(t *testing.T) {
 	}
 }
 
-func TestAddressBarSetsViewerCookie(t *testing.T) {
-	if !strings.Contains(addressBarJS, "window.__ht_cookie") {
-		t.Error("expected the viewer cookie secret in addressBarJS")
+func TestAddressBarOmitsViewerCookie(t *testing.T) {
+	if strings.Contains(addressBarJS, "document.cookie='__ht_viewer_'") {
+		t.Error("the viewer bootstrap must not set the __ht_viewer_ cookie")
 	}
-	if !strings.Contains(addressBarJS, "document.cookie='__ht_viewer_'") {
-		t.Error("expected addressBarJS to set the __ht_viewer_ cookie")
+	if strings.Contains(addressBarJS, "__ht_cookie") {
+		t.Error("the viewer bootstrap must not reference the cookie secret")
 	}
 	if strings.Contains(addressBarJS, "'/api/print/view'") {
 		t.Error("print preview must be opened through /print/view, not /api/print/view")
