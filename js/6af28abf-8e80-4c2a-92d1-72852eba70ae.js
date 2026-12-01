@@ -49,7 +49,7 @@ function htAbacusPrintablePrintHTML(html) {
 }
 
 function htAbacusPrintableRulesPage(overflowPage) {
-    var sectionIds = ["SECTION_rules_0", "SECTION_addition_0", "SECTION_decimals_0"];
+    var sectionIds = ["SECTION_rules_0", "SECTION_decimals_0", "SECTION_addition_0"];
     var parts = [];
 
     sectionIds.forEach(function (id) {
