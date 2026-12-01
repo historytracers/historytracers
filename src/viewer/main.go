@@ -94,6 +94,9 @@ type optionsData struct {
 	MyName          string `json:"my_name"`
 	OpenLastPage    bool   `json:"open_last_page"`
 	OpenLastPageSet bool   `json:"-"`
+	// MetricsDisabled hides the /metrics endpoint. It is false by default so
+	// external monitoring keeps working unless the user opts out.
+	MetricsDisabled bool   `json:"metrics_disabled"`
 	LastPage        string `json:"last_page"`
 }
 
@@ -751,6 +754,14 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 			data.OpenLastPage = b
 			data.OpenLastPageSet = true
 		}
+		// The settings checkbox always submits the field, so an explicit
+		// "0" disables the /metrics lockdown while an absent field (partial
+		// updates such as mtobj) leaves the stored value untouched.
+		if v := r.FormValue("metrics_disabled"); v != "" {
+			data.MetricsDisabled = v == "1" || v == "true" || v == "on"
+		} else if _, ok := r.Form["metrics_disabled"]; ok {
+			data.MetricsDisabled = false
+		}
 		if v := r.FormValue("tls_cert"); v != "" {
 			data.TLSCert = sanitizeLabelPath(clampLen(v, 1024))
 		} else if _, ok := r.Form["tls_cert"]; ok {
@@ -854,6 +865,7 @@ func optionsPageHandler(w http.ResponseWriter, r *http.Request) {
 	tlsCertVal := sanitizeLabelPath(data.TLSCert)
 	tlsKeyVal := sanitizeLabelPath(data.TLSKey)
 	curOpenLast := isOpenLastPage(data)
+	curMetricsDisabled := data.MetricsDisabled
 
 	defaultTLSDir := "/etc/historytracers/"
 	if runtime.GOOS == "windows" {
@@ -897,11 +909,11 @@ select{height:30px}
 var lang=%s;
 var cal=%s;
 var L={};
-L['pt-BR']={title:'Op\u00e7\u00f5es',langLabel:'Idioma',calLabel:'Calend\u00e1rio',recreioLabel:'Recreio',recreioM:'min',fontLabel:'Tamanho da letra',fontSmall:'Pequena',fontDefault:'Padr\u00e3o',fontLarge:'Grande',listenLabel:'Porta',homeLabel:'P\u00e1gina inicial',openLastLabel:'Abrir \u00faltima p\u00e1gina visitada ao iniciar',tlsLabel:'Certificado TLS',tlsKeyLabel:'Chave TLS',tlsNote:'Rein\u00edcio necess\u00e1rio para aplicar',apply:'Aplicar',saved:'Op\u00e7\u00f5es salvas!',err:'Erro ao salvar: ',back:'\u00ab Voltar'};
+L['pt-BR']={title:'Op\u00e7\u00f5es',langLabel:'Idioma',calLabel:'Calend\u00e1rio',recreioLabel:'Recreio',recreioM:'min',fontLabel:'Tamanho da letra',fontSmall:'Pequena',fontDefault:'Padr\u00e3o',fontLarge:'Grande',listenLabel:'Porta',homeLabel:'P\u00e1gina inicial',openLastLabel:'Abrir \u00faltima p\u00e1gina visitada ao iniciar',metricsDisableLabel:'Desativar o endpoint /metrics',tlsLabel:'Certificado TLS',tlsKeyLabel:'Chave TLS',tlsNote:'Rein\u00edcio necess\u00e1rio para aplicar',apply:'Aplicar',saved:'Op\u00e7\u00f5es salvas!',err:'Erro ao salvar: ',back:'\u00ab Voltar'};
 L['pt']=L['pt-BR'];
-L['es-ES']={title:'Opciones',langLabel:'Idioma',calLabel:'Calendario',recreioLabel:'Recreo',recreioM:'min',fontLabel:'Tama\u00f1o de letra',fontSmall:'Peque\u00f1a',fontDefault:'Predeterminada',fontLarge:'Grande',listenLabel:'Puerto',homeLabel:'P\u00e1gina de inicio',openLastLabel:'Abrir la \u00faltima p\u00e1gina visitada al iniciar',tlsLabel:'Certificado TLS',tlsKeyLabel:'Clave TLS',tlsNote:'Reinicio necesario para aplicar',apply:'Aplicar',saved:'\u00a1Opciones guardadas!',err:'Error al guardar: ',back:'\u00ab Volver'};
+L['es-ES']={title:'Opciones',langLabel:'Idioma',calLabel:'Calendario',recreioLabel:'Recreo',recreioM:'min',fontLabel:'Tama\u00f1o de letra',fontSmall:'Peque\u00f1a',fontDefault:'Predeterminada',fontLarge:'Grande',listenLabel:'Puerto',homeLabel:'P\u00e1gina de inicio',openLastLabel:'Abrir la \u00faltima p\u00e1gina visitada al iniciar',metricsDisableLabel:'Desactivar el endpoint /metrics',tlsLabel:'Certificado TLS',tlsKeyLabel:'Clave TLS',tlsNote:'Reinicio necesario para aplicar',apply:'Aplicar',saved:'\u00a1Opciones guardadas!',err:'Error al guardar: ',back:'\u00ab Volver'};
 L['es']=L['es-ES'];
-L['en-US']={title:'Options',langLabel:'Language',calLabel:'Calendar',recreioLabel:'Break',recreioM:'min',fontLabel:'Letter size',fontSmall:'Small',fontDefault:'Default',fontLarge:'Large',listenLabel:'Listen port',homeLabel:'Home page',openLastLabel:'Open last visited page on startup',tlsLabel:'TLS Certificate',tlsKeyLabel:'TLS Key',tlsNote:'Restart required to apply',apply:'Apply',saved:'Options saved!',err:'Error saving: ',back:'\u00ab Go back'};
+L['en-US']={title:'Options',langLabel:'Language',calLabel:'Calendar',recreioLabel:'Break',recreioM:'min',fontLabel:'Letter size',fontSmall:'Small',fontDefault:'Default',fontLarge:'Large',listenLabel:'Listen port',homeLabel:'Home page',openLastLabel:'Open last visited page on startup',metricsDisableLabel:'Disable the /metrics endpoint',tlsLabel:'TLS Certificate',tlsKeyLabel:'TLS Key',tlsNote:'Restart required to apply',apply:'Apply',saved:'Options saved!',err:'Error saving: ',back:'\u00ab Go back'};
 L['en']=L['en-US'];
 var l=L[lang]||L[lang.substring(0,2)]||L['en-US'];
 document.title=l.title;
@@ -914,6 +926,7 @@ var tlsCertVal=%s;
 var tlsKeyVal=%s;
 var certDir=%s;
 var openLastVal=%v;
+var metricsDisabledVal=%v;
 function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
@@ -944,6 +957,7 @@ html+='</select></div>';
 html+='<div class="form-group"><label>'+l.listenLabel+'</label><input type="number" id="opt_port" min="1" max="65535" placeholder="-1" value="'+escAttr(portVal)+'"></div>';
 html+='<div class="form-group"><label>'+l.homeLabel+'</label><input type="text" id="opt_home" readonly value="'+escAttr(homeVal)+'"></div>';
 html+='<div class="form-group"><label><input type="checkbox" id="opt_open_last" '+(openLastVal?'checked':'')+'> '+l.openLastLabel+'</label></div>';
+html+='<div class="form-group"><label><input type="checkbox" id="opt_metrics_disabled" '+(metricsDisabledVal?'checked':'')+'> '+l.metricsDisableLabel+'</label></div>';
 html+='<div class="form-group"><label>'+l.tlsLabel+'</label><input type="text" id="opt_tls_cert" placeholder="'+escAttr(certDir)+'cert.pem" value="'+escAttr(tlsCertVal)+'"></div>';
 html+='<div class="form-group"><label>'+l.tlsKeyLabel+'</label><input type="text" id="opt_tls_key" placeholder="'+escAttr(certDir)+'key.pem" value="'+escAttr(tlsKeyVal)+'"></div>';
 html+='<div style="font-size:12px;color:#999;margin:-8px 0 14px 0">'+l.tlsNote+'</div>';
@@ -970,7 +984,8 @@ document.getElementById('opt_apply').onclick=function(){
 	var nm=document.getElementById('opt_my_name').value;
 	localStorage.setItem('ht_my_name',nm);
 	var ol=document.getElementById('opt_open_last').checked?'1':'0';
-	fetch('/api/options',{method:'POST',headers:hdr,body:'lang='+encodeURIComponent(nl)+'&cal='+encodeURIComponent(nc)+'&recreio='+encodeURIComponent(nr)+'&font='+encodeURIComponent(nf)+'&port='+encodeURIComponent(np)+'&home='+encodeURIComponent(nh)+'&tls_cert='+encodeURIComponent(tc)+'&tls_key='+encodeURIComponent(tk)+'&my_name='+encodeURIComponent(nm)+'&open_last_page='+ol}).then(function(r){
+	var md=document.getElementById('opt_metrics_disabled').checked?'1':'0';
+	fetch('/api/options',{method:'POST',headers:hdr,body:'lang='+encodeURIComponent(nl)+'&cal='+encodeURIComponent(nc)+'&recreio='+encodeURIComponent(nr)+'&font='+encodeURIComponent(nf)+'&port='+encodeURIComponent(np)+'&home='+encodeURIComponent(nh)+'&tls_cert='+encodeURIComponent(tc)+'&tls_key='+encodeURIComponent(tk)+'&my_name='+encodeURIComponent(nm)+'&open_last_page='+ol+'&metrics_disabled='+md}).then(function(r){
 		if(!r.ok)throw new Error(r.status);
 		s.className='status';s.textContent=l.saved;
 		try{var pu=new URL(parent.location.href);pu.searchParams.set('lang',nl);pu.searchParams.set('cal',nc);pu.searchParams.set('font',nf);parent.location.href=pu.toString()}catch(e){}
@@ -979,7 +994,7 @@ document.getElementById('opt_apply').onclick=function(){
 	});
 };
 </script>
-</body></html>`, tokenJSVal, langJS, calJS, recJS, fontJSVal, portJS, homeJSVal, tlsCertJS, tlsKeyJS, certDirJS, curOpenLast)
+</body></html>`, tokenJSVal, langJS, calJS, recJS, fontJSVal, portJS, homeJSVal, tlsCertJS, tlsKeyJS, certDirJS, curOpenLast, curMetricsDisabled)
 }
 
 func isOpenLastPage(d optionsData) bool {
@@ -987,6 +1002,14 @@ func isOpenLastPage(d optionsData) bool {
 		return true
 	}
 	return d.OpenLastPage
+}
+
+// metricsEndpointDisabled reports whether the user turned off the /metrics
+// endpoint in the options page. Defaults to false (metrics reachable).
+func metricsEndpointDisabled() bool {
+	optionsMu.Lock()
+	defer optionsMu.Unlock()
+	return savedOptions.MetricsDisabled
 }
 
 func validateOptions(data *optionsData) {

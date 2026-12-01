@@ -795,6 +795,113 @@ func TestMetricsNegativeSizesClamped(t *testing.T) {
 	}
 }
 
+func TestMetricsEndpointToggle(t *testing.T) {
+	optionsMu.Lock()
+	old := savedOptions
+	savedOptions.MetricsDisabled = false
+	optionsMu.Unlock()
+	defer func() {
+		optionsMu.Lock()
+		savedOptions = old
+		optionsMu.Unlock()
+	}()
+
+	// Enabled by default: monitoring clients can read it.
+	rec := httptest.NewRecorder()
+	metricsHandler(rec, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("metrics enabled: status=%d, want 200", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), "# HELP") {
+		t.Fatal("metrics enabled: expected Prometheus output")
+	}
+
+	// Opted out in the settings page: the endpoint disappears.
+	optionsMu.Lock()
+	savedOptions.MetricsDisabled = true
+	optionsMu.Unlock()
+	rec = httptest.NewRecorder()
+	metricsHandler(rec, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("metrics disabled: status=%d, want 404", rec.Code)
+	}
+}
+
+func TestOptionsHandlerMetricsDisabled(t *testing.T) {
+	dir := t.TempDir()
+	oldOptionsFile := optionsFile
+	optionsFile = filepath.Join(dir, "options.gob")
+	defer func() { optionsFile = oldOptionsFile }()
+
+	rotateToken()
+	post := func(body string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, "/api/options", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("X-HT-Token", currentToken())
+		rec := httptest.NewRecorder()
+		optionsHandler(rec, req)
+		return rec
+	}
+
+	if rec := post("metrics_disabled=1"); rec.Code != http.StatusNoContent {
+		t.Fatalf("enabling metrics lockdown failed: status=%d", rec.Code)
+	}
+	data, err := readOptions()
+	if err != nil {
+		t.Fatalf("cannot read options: %v", err)
+	}
+	if !data.MetricsDisabled {
+		t.Fatal("metrics_disabled=1 was not persisted")
+	}
+
+	// A partial update (mtobj only) must not clear the flag.
+	if rec := post("mtobj=3"); rec.Code != http.StatusNoContent {
+		t.Fatalf("partial options update failed: status=%d", rec.Code)
+	}
+	data, _ = readOptions()
+	if !data.MetricsDisabled {
+		t.Fatal("partial update cleared metrics_disabled")
+	}
+
+	// Explicitly unchecking the option restores the public endpoint.
+	if rec := post("metrics_disabled=0"); rec.Code != http.StatusNoContent {
+		t.Fatalf("disabling metrics lockdown failed: status=%d", rec.Code)
+	}
+	data, _ = readOptions()
+	if data.MetricsDisabled {
+		t.Fatal("metrics_disabled=0 did not clear the flag")
+	}
+}
+
+func TestOptionsPageRendersMetricsToggle(t *testing.T) {
+	dir := t.TempDir()
+	oldOptionsFile := optionsFile
+	optionsFile = filepath.Join(dir, "options.gob")
+	defer func() { optionsFile = oldOptionsFile }()
+
+	if err := writeOptionsLocked(optionsData{MetricsDisabled: true}); err != nil {
+		t.Fatalf("cannot seed options: %v", err)
+	}
+	rec := httptest.NewRecorder()
+	optionsPageHandler(rec, httptest.NewRequest(http.MethodGet, "/api/options/page", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("options page failed: status=%d", rec.Code)
+	}
+	body := rec.Body.String()
+	if !strings.Contains(body, "id=\"opt_metrics_disabled\"") {
+		t.Error("options page is missing the /metrics checkbox")
+	}
+	if !strings.Contains(body, "var metricsDisabledVal=true;") {
+		t.Error("options page does not reflect the stored metrics value")
+	}
+	if !strings.Contains(body, "metrics_disabled='+md") {
+		t.Error("options page does not submit metrics_disabled")
+	}
+	if !strings.Contains(body, "Disable the /metrics endpoint") {
+		t.Error("options page is missing the localized /metrics label")
+	}
+}
+
 func TestValidateOptionsMtObj(t *testing.T) {
 	d := optionsData{MtObj: "19"}
 	validateOptions(&d)
