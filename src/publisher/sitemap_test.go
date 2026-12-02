@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"testing"
@@ -119,7 +120,7 @@ func TestHTUpdateSitemapLastmodUpdatesNonUUIDPage(t *testing.T) {
 	}
 }
 
-func TestHTGenerateSitemapUsesIndexLastUpdate(t *testing.T) {
+func TestHTGenerateSitemapUpdatesOnlyModifiedIndexes(t *testing.T) {
 	dir := useTempSource(t)
 
 	langDir := filepath.Join(dir, "lang", "en-US")
@@ -139,8 +140,9 @@ func TestHTGenerateSitemapUsesIndexLastUpdate(t *testing.T) {
 		}
 	}
 
-	// first_steps_volume2 is newer than the preserved sitemap date and must
-	// move forward. math_games is older and must keep the preserved date.
+	// first_steps_volume2 has a newer last_update but was not modified in
+	// this run, so its published date must stay. math_games was modified and
+	// must receive a fresh timestamp.
 	writeIndex("first_steps_volume2", "1788576533") // 2026-09-05T02:48:53Z
 	writeIndex("math_games", "1000000000")          // 2001-09-09T01:46:40Z
 
@@ -149,8 +151,17 @@ func TestHTGenerateSitemapUsesIndexLastUpdate(t *testing.T) {
 	writeTestSitemap(t, srcSitemap)
 	writeTestSitemap(t, wwwSitemap)
 
-	htGenerateSitemap()
+	previous := htGitModifiedMap
+	htGitModifiedMap = map[string]bool{
+		filepath.Join(langDir, "math_games.json"): true,
+	}
+	t.Cleanup(func() { htGitModifiedMap = previous })
 
+	before := time.Now().UTC().Add(-time.Second)
+	htGenerateSitemap()
+	after := time.Now().UTC().Add(time.Second)
+
+	lastmodPattern := regexp.MustCompile(`<loc>https://www\.historytracers\.org/index\.html\?page=math_games</loc><lastmod>([^<]+)</lastmod>`)
 	for _, path := range []string{srcSitemap, wwwSitemap} {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -158,14 +169,21 @@ func TestHTGenerateSitemapUsesIndexLastUpdate(t *testing.T) {
 		}
 		text := string(data)
 
-		updated := `<url><loc>https://www.historytracers.org/index.html?page=first_steps_volume2</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
-		if !strings.Contains(text, updated) {
-			t.Errorf("%s: expected index last_update entry %q in:\n%s", path, updated, text)
+		untouched := `<url><loc>https://www.historytracers.org/index.html?page=first_steps_volume2</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
+		if !strings.Contains(text, untouched) {
+			t.Errorf("%s: unmodified index date must not change in:\n%s", path, text)
 		}
 
-		untouched := `<url><loc>https://www.historytracers.org/index.html?page=math_games</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
-		if !strings.Contains(text, untouched) {
-			t.Errorf("%s: older index date must not replace the sitemap date in:\n%s", path, text)
+		match := lastmodPattern.FindStringSubmatch(text)
+		if match == nil {
+			t.Fatalf("%s: modified index entry not found in:\n%s", path, text)
+		}
+		updated, err := time.Parse(time.RFC3339, match[1])
+		if err != nil {
+			t.Fatalf("%s: invalid lastmod %q: %v", path, match[1], err)
+		}
+		if updated.Before(before) || updated.After(after) {
+			t.Errorf("%s: modified index lastmod = %s, want between %s and %s", path, updated, before, after)
 		}
 	}
 }

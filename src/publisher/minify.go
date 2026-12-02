@@ -851,6 +851,21 @@ func htIsIndexName(name string) bool {
 	return false
 }
 
+// htIndexFileWasModified reports whether any language copy of an index was
+// modified in the working tree for this run.
+func htIndexFileWasModified(name string) bool {
+	if htGitModifiedMap == nil {
+		return false
+	}
+	for _, lang := range htLangPaths {
+		path := fmt.Sprintf("%slang/%s/%s.json", CFG.SrcPath, lang, name)
+		if htGitModifiedMap[path] {
+			return true
+		}
+	}
+	return false
+}
+
 // htSitemapTimestamp converts a last_update value (Unix seconds as text) into
 // the RFC3339 UTC format used by the sitemap.
 func htSitemapTimestamp(timestamp string) (string, bool) {
@@ -917,15 +932,15 @@ func htUpdateSitemapLastmod(name string, timestamp string) error {
 // htGenerateSitemap lists every page that should be available to search
 // engines and agents. It is regenerated during every minify run so new
 // content is picked up automatically; <lastmod> is only refreshed when a new
-// entry is added or an index has a newer last_update, existing entries keep
-// their last known date unless the -timestamp flag is also set.
+// entry is added or an index file was modified in this run, existing entries
+// keep their last known date unless the -timestamp flag is also set.
 func htGenerateSitemap() {
 	urlSet := map[string]bool{
 		"/":                       true,
 		"index.html?page=license": true,
 	}
 
-	indexLastmods := map[string]string{}
+	modifiedIndexes := map[string]bool{}
 
 	langPath := fmt.Sprintf("%slang/en-US/", CFG.SrcPath)
 	entries, err := os.ReadDir(langPath)
@@ -945,8 +960,7 @@ func htGenerateSitemap() {
 		}
 
 		var doc struct {
-			Type       string   `json:"type"`
-			LastUpdate []string `json:"last_update"`
+			Type string `json:"type"`
 		}
 		if err := json.Unmarshal(data, &doc); err != nil {
 			continue
@@ -955,12 +969,10 @@ func htGenerateSitemap() {
 		if page, ok := htSitemapPathForFile(id, strings.TrimSpace(doc.Type)); ok {
 			urlSet[page] = true
 
-			// Indexes keep their own last_update in the JSON file. Use it as
-			// the sitemap <lastmod> when it is newer than the preserved value.
-			if htIsIndexName(id) && len(doc.LastUpdate) > 0 {
-				if lastmod, ok := htSitemapTimestamp(doc.LastUpdate[0]); ok {
-					indexLastmods[htSitemapAbsolute(page)] = lastmod
-				}
+			// Only touch an index <lastmod> when one of its language files
+			// was modified in this run. Otherwise the published date stays.
+			if htIsIndexName(id) && htIndexFileWasModified(id) {
+				modifiedIndexes[htSitemapAbsolute(page)] = true
 			}
 		}
 	}
@@ -995,10 +1007,8 @@ func htGenerateSitemap() {
 		if existingLastmod, ok := existing[loc]; ok {
 			lastmod = existingLastmod
 		}
-		if !updateDateFlag {
-			if indexLastmod, ok := indexLastmods[page]; ok && indexLastmod > lastmod {
-				lastmod = indexLastmod
-			}
+		if modifiedIndexes[page] {
+			lastmod = now.Format(time.RFC3339)
 		}
 		sitemap.WriteString("  <url><loc>" + loc + "</loc><lastmod>" + lastmod + "</lastmod></url>\n")
 	}
