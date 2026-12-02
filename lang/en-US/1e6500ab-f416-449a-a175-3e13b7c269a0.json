@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796251434"
+      "1796252563"
    ],
    "authors": [
       ""
@@ -147,7 +147,7 @@
          "id": "SECTION_mercator",
          "text": [
             {
-               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like a cylinder of paper wrapped around the globe: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>).",
+               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like the cylinder of paper wrapped around the globe in Figure 2: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -166,6 +166,28 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 560\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"A dashed red sphere inside a blue cylinder that touches it along the equator, with dashed rays projecting points from the center of the sphere onto the cylinder, illustrating the Mercator projection\"><title>Projection of the earth through a cylinder</title><path d=\"M 190 60 L 190 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 410 60 L 410 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"60\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"500\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 280 L 410 216.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 89.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 343.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 470.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><circle cx=\"300\" cy=\"280\" r=\"110\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 224 410 280\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 336 410 280\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><circle cx=\"410\" cy=\"216.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"89.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"343.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"470.5\" r=\"4\" fill=\"#2f6fb3\"/></svg><b>Figure 2</b>: Projection of the earth through a cylinder (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ba08dccb-8b97-451b-a94f-b8f94a7895a9",
+                     "text": "Britannica Editors",
+                     "page": "Mercator projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "18"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
                "PostMention": ""
             }
          ]

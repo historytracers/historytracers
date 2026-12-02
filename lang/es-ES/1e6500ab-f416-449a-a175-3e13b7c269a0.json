@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796251469"
+      "1796252592"
    ],
    "authors": [
       ""
@@ -147,7 +147,7 @@
          "id": "SECTION_mercator",
          "text": [
             {
-               "text": "### Proyección de Mercator\n\nLa **proyección de Mercator** fue creada por el geógrafo Gerardus Mercator en 1569 para ayudar a los marineros a navegar en el mar. Funciona como un cilindro de papel envuelto alrededor del globo: el globo toca el cilindro a lo largo del ecuador y, cuando se desenrolla el cilindro, queda plano.\n\nSu gran ventaja es que conserva los ángulos y las direcciones. Una línea recta dibujada en un mapa de Mercator mantiene una dirección constante, de modo que un navegante puede seguirla con una brújula. Gracias a esta propiedad, la proyección de Mercator se convirtió en la proyección estándar para la navegación y, más tarde, para la mayoría de los mapas mundiales.\n\nEl precio de esta ventaja es la distorsión del tamaño. Cerca del ecuador las tierras conservan casi su tamaño real, pero cuanto más lejos está un lugar del ecuador, más se estira. Por eso, en un mapa mundial de Mercator, Groenlandia parece tan grande como África, aunque África es mucho mayor (<htcite0>).",
+               "text": "### Proyección de Mercator\n\nLa **proyección de Mercator** fue creada por el geógrafo Gerardus Mercator en 1569 para ayudar a los marineros a navegar en el mar. Funciona como el cilindro de papel envuelto alrededor del globo de la Figura 2: el globo toca el cilindro a lo largo del ecuador y, cuando se desenrolla el cilindro, queda plano.\n\nSu gran ventaja es que conserva los ángulos y las direcciones. Una línea recta dibujada en un mapa de Mercator mantiene una dirección constante, de modo que un navegante puede seguirla con una brújula. Gracias a esta propiedad, la proyección de Mercator se convirtió en la proyección estándar para la navegación y, más tarde, para la mayoría de los mapas mundiales.\n\nEl precio de esta ventaja es la distorsión del tamaño. Cerca del ecuador las tierras conservan casi su tamaño real, pero cuanto más lejos está un lugar del ecuador, más se estira. Por eso, en un mapa mundial de Mercator, Groenlandia parece tan grande como África, aunque África es mucho mayor (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -166,6 +166,28 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 560\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Una esfera roja discontinua dentro de un cilindro azul que la toca a lo largo del ecuador, con rayos discontinuos que proyectan puntos desde el centro de la esfera hasta el cilindro, ilustrando la proyección de Mercator\"><title>Proyección de la Tierra sobre un cilindro</title><path d=\"M 190 60 L 190 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 410 60 L 410 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"60\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"500\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 280 L 410 216.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 89.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 343.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 470.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><circle cx=\"300\" cy=\"280\" r=\"110\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 224 410 280\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 336 410 280\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><circle cx=\"410\" cy=\"216.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"89.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"343.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"470.5\" r=\"4\" fill=\"#2f6fb3\"/></svg><b>Figura 2</b>: Proyección de la Tierra sobre un cilindro (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ba08dccb-8b97-451b-a94f-b8f94a7895a9",
+                     "text": "Britannica Editors",
+                     "page": "Mercator projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "18"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
                "PostMention": ""
             }
          ]
