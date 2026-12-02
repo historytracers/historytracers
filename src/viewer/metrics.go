@@ -176,6 +176,12 @@ func metricsMiddleware(next http.Handler) http.Handler {
 }
 
 func metricsHandler(w http.ResponseWriter, r *http.Request) {
+	// /metrics is hidden by default; the options page can enable it. Reply 404
+	// so a hidden endpoint is indistinguishable from an absent one.
+	if metricsEndpointDisabled() {
+		http.NotFound(w, r)
+		return
+	}
 	uptime := time.Since(metricsStartTime).Seconds()
 
 	metricsMu.Lock()

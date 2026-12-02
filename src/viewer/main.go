@@ -4,6 +4,7 @@ package main
 import (
 	"crypto/rand"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/csv"
 	"encoding/gob"
 	"encoding/hex"
@@ -92,7 +93,12 @@ type optionsData struct {
 	MyName          string `json:"my_name"`
 	OpenLastPage    bool   `json:"open_last_page"`
 	OpenLastPageSet bool   `json:"-"`
-	LastPage        string `json:"last_page"`
+	// MetricsDisabled hides the /metrics endpoint. It is true by default (the
+	// endpoint is opt-in) and the Set flag distinguishes "chosen" from the
+	// zero value of older options files.
+	MetricsDisabled    bool   `json:"metrics_disabled"`
+	MetricsDisabledSet bool   `json:"-"`
+	LastPage           string `json:"last_page"`
 }
 
 var validLangs = map[string]bool{
@@ -234,8 +240,61 @@ func sanitizeMetricsLabel(s string) string {
 
 func checkToken(r *http.Request) bool {
 	tokenMu.RLock()
-	defer tokenMu.RUnlock()
-	return r.Header.Get("X-HT-Token") == viewerToken
+	tok := viewerToken
+	tokenMu.RUnlock()
+	// The header token is used by JavaScript running in the webview; it is
+	// only ever sent to this viewer's own origin, so an external browser
+	// holding a copied /api URL stays locked.
+	if tok != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-HT-Token")), []byte(tok)) == 1 {
+		return true
+	}
+	// Document navigations (iframes, history/favorites/options pages) cannot
+	// set headers, so they rely on the viewer-origin condition instead.
+	return viewerOriginMatch(r)
+}
+
+// viewerOriginMatch reports whether the request was initiated by a document
+// served by this viewer. Browsers attach Origin/Referer carrying the
+// initiating page's scheme, host and port: the host:port must equal the one
+// the request was addressed to (so a page on another loopback port fails)
+// and must itself be loopback (so a remote origin that rebinds to this
+// machine fails). A navigation with neither header — a typed URL in an
+// external browser — is refused. Cookies cannot express this condition:
+// they are scoped to the host but ignore the port, so any page on the same
+// host could read and replay them.
+func viewerOriginMatch(r *http.Request) bool {
+	if !isLoopbackHostPort(r.Host) {
+		return false
+	}
+	for _, header := range []string{"Origin", "Referer"} {
+		value := r.Header.Get(header)
+		if value == "" {
+			continue
+		}
+		u, err := url.Parse(value)
+		if err != nil || u.Host == "" {
+			continue
+		}
+		if u.Host == r.Host {
+			return true
+		}
+	}
+	return false
+}
+
+// isLoopbackHostPort reports whether hostport (Host-header form, with an
+// optional port) names the loopback interface.
+func isLoopbackHostPort(hostport string) bool {
+	host := hostport
+	if h, _, err := net.SplitHostPort(hostport); err == nil {
+		host = h
+	}
+	host = strings.Trim(host, "[]")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 // currentToken returns the active token under a read lock. Use it for
@@ -466,7 +525,7 @@ func printStoreHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	printMu.Unlock()
 	w.Header().Set("Content-Type", "text/plain")
-	fmt.Fprint(w, "/api/print/view?id="+url.QueryEscape(id))
+	fmt.Fprint(w, "/print/view?id="+url.QueryEscape(id))
 }
 
 func printViewHandler(w http.ResponseWriter, r *http.Request) {
@@ -706,6 +765,16 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 			data.OpenLastPage = b
 			data.OpenLastPageSet = true
 		}
+		// The settings checkbox always submits the field, so an explicit
+		// "1" hides the /metrics endpoint while an absent field (partial
+		// updates such as mtobj) leaves the stored value untouched.
+		if v := r.FormValue("metrics_disabled"); v != "" {
+			data.MetricsDisabled = v == "1" || v == "true" || v == "on"
+			data.MetricsDisabledSet = true
+		} else if _, ok := r.Form["metrics_disabled"]; ok {
+			data.MetricsDisabled = false
+			data.MetricsDisabledSet = true
+		}
 		if v := r.FormValue("tls_cert"); v != "" {
 			data.TLSCert = sanitizeLabelPath(clampLen(v, 1024))
 		} else if _, ok := r.Form["tls_cert"]; ok {
@@ -809,6 +878,7 @@ func optionsPageHandler(w http.ResponseWriter, r *http.Request) {
 	tlsCertVal := sanitizeLabelPath(data.TLSCert)
 	tlsKeyVal := sanitizeLabelPath(data.TLSKey)
 	curOpenLast := isOpenLastPage(data)
+	curMetricsDisabled := data.MetricsDisabled
 
 	defaultTLSDir := "/etc/historytracers/"
 	if runtime.GOOS == "windows" {
@@ -852,11 +922,11 @@ select{height:30px}
 var lang=%s;
 var cal=%s;
 var L={};
-L['pt-BR']={title:'Op\u00e7\u00f5es',langLabel:'Idioma',calLabel:'Calend\u00e1rio',recreioLabel:'Recreio',recreioM:'min',fontLabel:'Tamanho da letra',fontSmall:'Pequena',fontDefault:'Padr\u00e3o',fontLarge:'Grande',listenLabel:'Porta',homeLabel:'P\u00e1gina inicial',openLastLabel:'Abrir \u00faltima p\u00e1gina visitada ao iniciar',tlsLabel:'Certificado TLS',tlsKeyLabel:'Chave TLS',tlsNote:'Rein\u00edcio necess\u00e1rio para aplicar',apply:'Aplicar',saved:'Op\u00e7\u00f5es salvas!',err:'Erro ao salvar: ',back:'\u00ab Voltar'};
+L['pt-BR']={title:'Op\u00e7\u00f5es',langLabel:'Idioma',calLabel:'Calend\u00e1rio',recreioLabel:'Recreio',recreioM:'min',fontLabel:'Tamanho da letra',fontSmall:'Pequena',fontDefault:'Padr\u00e3o',fontLarge:'Grande',listenLabel:'Porta',homeLabel:'P\u00e1gina inicial',openLastLabel:'Abrir \u00faltima p\u00e1gina visitada ao iniciar',metricsDisableLabel:'Desativar o endpoint /metrics',tlsLabel:'Certificado TLS',tlsKeyLabel:'Chave TLS',tlsNote:'Rein\u00edcio necess\u00e1rio para aplicar',apply:'Aplicar',saved:'Op\u00e7\u00f5es salvas!',err:'Erro ao salvar: ',back:'\u00ab Voltar'};
 L['pt']=L['pt-BR'];
-L['es-ES']={title:'Opciones',langLabel:'Idioma',calLabel:'Calendario',recreioLabel:'Recreo',recreioM:'min',fontLabel:'Tama\u00f1o de letra',fontSmall:'Peque\u00f1a',fontDefault:'Predeterminada',fontLarge:'Grande',listenLabel:'Puerto',homeLabel:'P\u00e1gina de inicio',openLastLabel:'Abrir la \u00faltima p\u00e1gina visitada al iniciar',tlsLabel:'Certificado TLS',tlsKeyLabel:'Clave TLS',tlsNote:'Reinicio necesario para aplicar',apply:'Aplicar',saved:'\u00a1Opciones guardadas!',err:'Error al guardar: ',back:'\u00ab Volver'};
+L['es-ES']={title:'Opciones',langLabel:'Idioma',calLabel:'Calendario',recreioLabel:'Recreo',recreioM:'min',fontLabel:'Tama\u00f1o de letra',fontSmall:'Peque\u00f1a',fontDefault:'Predeterminada',fontLarge:'Grande',listenLabel:'Puerto',homeLabel:'P\u00e1gina de inicio',openLastLabel:'Abrir la \u00faltima p\u00e1gina visitada al iniciar',metricsDisableLabel:'Desactivar el endpoint /metrics',tlsLabel:'Certificado TLS',tlsKeyLabel:'Clave TLS',tlsNote:'Reinicio necesario para aplicar',apply:'Aplicar',saved:'\u00a1Opciones guardadas!',err:'Error al guardar: ',back:'\u00ab Volver'};
 L['es']=L['es-ES'];
-L['en-US']={title:'Options',langLabel:'Language',calLabel:'Calendar',recreioLabel:'Break',recreioM:'min',fontLabel:'Letter size',fontSmall:'Small',fontDefault:'Default',fontLarge:'Large',listenLabel:'Listen port',homeLabel:'Home page',openLastLabel:'Open last visited page on startup',tlsLabel:'TLS Certificate',tlsKeyLabel:'TLS Key',tlsNote:'Restart required to apply',apply:'Apply',saved:'Options saved!',err:'Error saving: ',back:'\u00ab Go back'};
+L['en-US']={title:'Options',langLabel:'Language',calLabel:'Calendar',recreioLabel:'Break',recreioM:'min',fontLabel:'Letter size',fontSmall:'Small',fontDefault:'Default',fontLarge:'Large',listenLabel:'Listen port',homeLabel:'Home page',openLastLabel:'Open last visited page on startup',metricsDisableLabel:'Disable the /metrics endpoint',tlsLabel:'TLS Certificate',tlsKeyLabel:'TLS Key',tlsNote:'Restart required to apply',apply:'Apply',saved:'Options saved!',err:'Error saving: ',back:'\u00ab Go back'};
 L['en']=L['en-US'];
 var l=L[lang]||L[lang.substring(0,2)]||L['en-US'];
 document.title=l.title;
@@ -869,6 +939,7 @@ var tlsCertVal=%s;
 var tlsKeyVal=%s;
 var certDir=%s;
 var openLastVal=%v;
+var metricsDisabledVal=%v;
 function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
@@ -899,6 +970,7 @@ html+='</select></div>';
 html+='<div class="form-group"><label>'+l.listenLabel+'</label><input type="number" id="opt_port" min="1" max="65535" placeholder="-1" value="'+escAttr(portVal)+'"></div>';
 html+='<div class="form-group"><label>'+l.homeLabel+'</label><input type="text" id="opt_home" readonly value="'+escAttr(homeVal)+'"></div>';
 html+='<div class="form-group"><label><input type="checkbox" id="opt_open_last" '+(openLastVal?'checked':'')+'> '+l.openLastLabel+'</label></div>';
+html+='<div class="form-group"><label><input type="checkbox" id="opt_metrics_disabled" '+(metricsDisabledVal?'checked':'')+'> '+l.metricsDisableLabel+'</label></div>';
 html+='<div class="form-group"><label>'+l.tlsLabel+'</label><input type="text" id="opt_tls_cert" placeholder="'+escAttr(certDir)+'cert.pem" value="'+escAttr(tlsCertVal)+'"></div>';
 html+='<div class="form-group"><label>'+l.tlsKeyLabel+'</label><input type="text" id="opt_tls_key" placeholder="'+escAttr(certDir)+'key.pem" value="'+escAttr(tlsKeyVal)+'"></div>';
 html+='<div style="font-size:12px;color:#999;margin:-8px 0 14px 0">'+l.tlsNote+'</div>';
@@ -925,7 +997,8 @@ document.getElementById('opt_apply').onclick=function(){
 	var nm=document.getElementById('opt_my_name').value;
 	localStorage.setItem('ht_my_name',nm);
 	var ol=document.getElementById('opt_open_last').checked?'1':'0';
-	fetch('/api/options',{method:'POST',headers:hdr,body:'lang='+encodeURIComponent(nl)+'&cal='+encodeURIComponent(nc)+'&recreio='+encodeURIComponent(nr)+'&font='+encodeURIComponent(nf)+'&port='+encodeURIComponent(np)+'&home='+encodeURIComponent(nh)+'&tls_cert='+encodeURIComponent(tc)+'&tls_key='+encodeURIComponent(tk)+'&my_name='+encodeURIComponent(nm)+'&open_last_page='+ol}).then(function(r){
+	var md=document.getElementById('opt_metrics_disabled').checked?'1':'0';
+	fetch('/api/options',{method:'POST',headers:hdr,body:'lang='+encodeURIComponent(nl)+'&cal='+encodeURIComponent(nc)+'&recreio='+encodeURIComponent(nr)+'&font='+encodeURIComponent(nf)+'&port='+encodeURIComponent(np)+'&home='+encodeURIComponent(nh)+'&tls_cert='+encodeURIComponent(tc)+'&tls_key='+encodeURIComponent(tk)+'&my_name='+encodeURIComponent(nm)+'&open_last_page='+ol+'&metrics_disabled='+md}).then(function(r){
 		if(!r.ok)throw new Error(r.status);
 		s.className='status';s.textContent=l.saved;
 		try{var pu=new URL(parent.location.href);pu.searchParams.set('lang',nl);pu.searchParams.set('cal',nc);pu.searchParams.set('font',nf);parent.location.href=pu.toString()}catch(e){}
@@ -934,7 +1007,7 @@ document.getElementById('opt_apply').onclick=function(){
 	});
 };
 </script>
-</body></html>`, tokenJSVal, langJS, calJS, recJS, fontJSVal, portJS, homeJSVal, tlsCertJS, tlsKeyJS, certDirJS, curOpenLast)
+</body></html>`, tokenJSVal, langJS, calJS, recJS, fontJSVal, portJS, homeJSVal, tlsCertJS, tlsKeyJS, certDirJS, curOpenLast, curMetricsDisabled)
 }
 
 func isOpenLastPage(d optionsData) bool {
@@ -942,6 +1015,14 @@ func isOpenLastPage(d optionsData) bool {
 		return true
 	}
 	return d.OpenLastPage
+}
+
+// metricsEndpointDisabled reports whether the /metrics endpoint is hidden.
+// It stays hidden unless the user explicitly enables it in the options page.
+func metricsEndpointDisabled() bool {
+	optionsMu.Lock()
+	defer optionsMu.Unlock()
+	return !savedOptions.MetricsDisabledSet || savedOptions.MetricsDisabled
 }
 
 func validateOptions(data *optionsData) {
@@ -980,6 +1061,11 @@ func validateOptions(data *optionsData) {
 	if !data.OpenLastPageSet {
 		data.OpenLastPage = true
 		data.OpenLastPageSet = true
+	}
+	if !data.MetricsDisabledSet {
+		// /metrics is opt-in: hide it unless the user enabled it.
+		data.MetricsDisabled = true
+		data.MetricsDisabledSet = true
 	}
 	if data.LastPage != "" {
 		if !isValidHomeOrLastPage(data.LastPage) {
@@ -1690,11 +1776,15 @@ func writeHistoryLocked(entries []historyEntry) error {
 	return f.Close()
 }
 
-var projectFiles map[string]bool
+// projectFiles maps every URL path served from the content directory to the
+// on-disk path recorded while scanning it. The value never derives from a
+// request, so serving a file looks up a path computed here instead of
+// building one from the request path.
+var projectFiles map[string]string
 var projectFilesOnce sync.Once
 
 func initProjectFiles() {
-	projectFiles = make(map[string]bool)
+	projectFiles = make(map[string]string)
 	err := filepath.Walk(contentDir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -1706,7 +1796,7 @@ func initProjectFiles() {
 		if err != nil {
 			return nil
 		}
-		projectFiles["/"+filepath.ToSlash(rel)] = true
+		projectFiles["/"+filepath.ToSlash(rel)] = path
 		return nil
 	})
 	if err != nil {
@@ -1716,7 +1806,7 @@ func initProjectFiles() {
 
 func isAllowedProjectFile(name string) bool {
 	clean := path.Clean(name)
-	if projectFiles[clean] {
+	if _, ok := projectFiles[clean]; ok {
 		return true
 	}
 	// Allow directory listing for root so FileServer can find index.html
@@ -1724,10 +1814,21 @@ func isAllowedProjectFile(name string) bool {
 		return true
 	}
 	// http.FileServer may request bare filename for root directory
-	if clean == "index.html" && projectFiles["/index.html"] {
-		return true
+	if clean == "index.html" {
+		if _, ok := projectFiles["/index.html"]; ok {
+			return true
+		}
 	}
 	return false
+}
+
+// projectFilePath returns the on-disk path recorded for an allowed request
+// path. Lookups go through projectFiles, so a request that tries to escape
+// the content directory (or asks for any file that was not shipped with it)
+// yields no path at all.
+func projectFilePath(name string) (string, bool) {
+	full, ok := projectFiles[path.Clean(name)]
+	return full, ok
 }
 
 type projectFS struct{}
@@ -1929,43 +2030,9 @@ func main() {
 	initHistory()
 	initFavorites()
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("/api/history/add", historyAddHandler)
-	mux.HandleFunc("/api/history/list", historyListHandler)
-	mux.HandleFunc("/api/history/page", historyPageHandler)
-	mux.HandleFunc("/api/favorites/add", favoritesAddHandler)
-	mux.HandleFunc("/api/favorites/list", favoritesListHandler)
-	mux.HandleFunc("/api/favorites/page", favoritesPageHandler)
-	mux.HandleFunc("/api/open/external", openExternalHandler)
-	mux.HandleFunc("/api/print/store", printStoreHandler)
-	mux.HandleFunc("/api/print/view", printViewHandler)
-	mux.HandleFunc("/api/dev/log", devLogHandler)
-	mux.HandleFunc("/api/dev/page", devPageHandler)
-	mux.HandleFunc("/api/options/page", optionsPageHandler)
-	mux.HandleFunc("/api/options", optionsHandler)
-	mux.HandleFunc("/api/version", versionHandler)
-	mux.HandleFunc("/metrics", metricsHandler)
-	mux.Handle("/csv/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		clean := path.Clean(r.URL.Path)
-		if !isAllowedProjectFile(clean) {
-			http.Error(w, "not found", http.StatusNotFound)
-			return
-		}
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		http.ServeFile(w, r, filepath.Join(contentDir, clean))
-	}))
-	mux.Handle("/gedcom/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		clean := path.Clean(r.URL.Path)
-		if !isAllowedProjectFile(clean) {
-			http.Error(w, "not found", http.StatusNotFound)
-			return
-		}
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		http.ServeFile(w, r, filepath.Join(contentDir, clean))
-	}))
-	mux.Handle("/", metricsMiddleware(logMiddleware(cacheControlMiddleware(http.FileServer(projectFS{})))))
+	mux := newMux()
 
-	srv = &http.Server{Addr: addr, Handler: mux}
+	srv = &http.Server{Addr: addr, Handler: requireAPIToken(mux)}
 
 	go func() {
 		var err error
@@ -2081,6 +2148,68 @@ func (w *statusWriter) WriteHeader(code int) {
 		w.wroteHeader = true
 	}
 	w.ResponseWriter.WriteHeader(code)
+}
+
+// newMux builds the viewer HTTP routes. Every /api route is gated by
+// requireAPIToken. /print/view is registered outside /api on purpose: the
+// "Open in browser" print action hands that URL to the system browser, and it
+// must keep working there (its ids are unguessable random handles).
+func newMux() *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/history/add", historyAddHandler)
+	mux.HandleFunc("/api/history/list", historyListHandler)
+	mux.HandleFunc("/api/history/page", historyPageHandler)
+	mux.HandleFunc("/api/favorites/add", favoritesAddHandler)
+	mux.HandleFunc("/api/favorites/list", favoritesListHandler)
+	mux.HandleFunc("/api/favorites/page", favoritesPageHandler)
+	mux.HandleFunc("/api/open/external", openExternalHandler)
+	mux.HandleFunc("/api/print/store", printStoreHandler)
+	mux.HandleFunc("/api/dev/log", devLogHandler)
+	mux.HandleFunc("/api/dev/page", devPageHandler)
+	mux.HandleFunc("/api/options/page", optionsPageHandler)
+	mux.HandleFunc("/api/options", optionsHandler)
+	mux.HandleFunc("/api/version", versionHandler)
+	mux.HandleFunc("/print/view", printViewHandler)
+	mux.HandleFunc("/metrics", metricsHandler)
+	mux.Handle("/csv/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		full, ok := projectFilePath(r.URL.Path)
+		if !ok {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		http.ServeFile(w, r, full)
+	}))
+	mux.Handle("/gedcom/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		full, ok := projectFilePath(r.URL.Path)
+		if !ok {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		http.ServeFile(w, r, full)
+	}))
+	mux.Handle("/", metricsMiddleware(logMiddleware(cacheControlMiddleware(http.FileServer(projectFS{})))))
+	return mux
+}
+
+// requireAPIToken refuses every /api request that did not come from the
+// viewer webview. The injected viewer chrome supplies the rotating header
+// token for requests JavaScript can annotate; plain document navigations,
+// which cannot set headers, are authenticated by the viewer-origin
+// condition in checkToken instead. Regular pages (and /metrics, which
+// must stay reachable from outside for monitoring) are not gated, so a
+// copied content URL still opens in another browser.
+func requireAPIToken(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api" || strings.HasPrefix(r.URL.Path, "/api/") {
+			if !checkToken(r) {
+				http.Error(w, "Forbidden", http.StatusForbidden)
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 // cacheControlMiddleware marks page assets as revalidatable on every use.

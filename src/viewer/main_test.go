@@ -3,6 +3,7 @@ package main
 
 import (
 	"bytes"
+	"io"
 	"log"
 	"net/http"
 	"net/http/httptest"
@@ -321,6 +322,18 @@ func TestContentVersionTracksIndex(t *testing.T) {
 }
 
 func TestMetricsHandler(t *testing.T) {
+	// The endpoint is opt-in; enable it for this test and restore afterwards.
+	optionsMu.Lock()
+	oldOptions := savedOptions
+	savedOptions.MetricsDisabled = false
+	savedOptions.MetricsDisabledSet = true
+	optionsMu.Unlock()
+	defer func() {
+		optionsMu.Lock()
+		savedOptions = oldOptions
+		optionsMu.Unlock()
+	}()
+
 	// Record a few metric entries to populate counters
 	metricsRecord("GET", "/index.html", 200, 50*time.Millisecond, 0, 2048)
 	metricsRecord("GET", "/index.html?page=main", 200, 30*time.Millisecond, 0, 1024)
@@ -551,6 +564,198 @@ func TestTokenRotationConcurrent(t *testing.T) {
 	}
 }
 
+func TestCheckTokenAcceptsViewerOrigin(t *testing.T) {
+	rotateToken()
+
+	// No credentials at all: refused.
+	r, _ := http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a request without credentials")
+	}
+
+	// Rotating header token (used by webview JavaScript).
+	r.Header.Set("X-HT-Token", currentToken())
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected the current header token")
+	}
+
+	// Wrong header token without any origin headers: refused.
+	r.Header.Set("X-HT-Token", "wrong")
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a wrong token")
+	}
+
+	// Document navigation carrying the viewer's own origin: accepted.
+	r, _ = http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	r.Header.Set("Referer", "http://127.0.0.1:8080/index.html?page=history")
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected a navigation from the viewer origin")
+	}
+
+	// Same-origin request carrying Origin instead of Referer: accepted.
+	r, _ = http.NewRequest("POST", "http://127.0.0.1:8080/api/options", nil)
+	r.Header.Set("Origin", "http://127.0.0.1:8080")
+	if !checkToken(r) {
+		t.Fatal("checkToken rejected a same-origin request with Origin")
+	}
+
+	// Another loopback port (same host, different origin): refused.
+	r, _ = http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	r.Header.Set("Referer", "http://127.0.0.1:9999/evil.html")
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a Referer from another loopback port")
+	}
+
+	// A remote origin whose host matches the request target (DNS rebinding)
+	// is not loopback: refused.
+	r, _ = http.NewRequest("GET", "http://attacker.example:8080/api/version", nil)
+	r.Header.Set("Referer", "http://attacker.example:8080/")
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a non-loopback host with a matching Referer")
+	}
+
+	// Typed URL in an external browser (no Origin, no Referer): refused.
+	r, _ = http.NewRequest("GET", "http://127.0.0.1:8080/api/version", nil)
+	if checkToken(r) {
+		t.Fatal("checkToken accepted a request without any origin headers")
+	}
+}
+
+func TestRequireAPIToken(t *testing.T) {
+	rotateToken()
+	oldLog := accessLog
+	accessLog = log.New(io.Discard, "", 0)
+	defer func() { accessLog = oldLog }()
+	h := requireAPIToken(newMux())
+
+	apiPaths := []string{
+		"/api/version",
+		"/api/options",
+		"/api/history/list",
+		"/api/history/page",
+		"/api/favorites/list",
+		"/api/favorites/page",
+		"/api/dev/log",
+		"/api/dev/page",
+		"/api/options/page",
+		"/api/print/store",
+	}
+	for _, p := range apiPaths {
+		req := httptest.NewRequest(http.MethodGet, p, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		if rec.Code != http.StatusForbidden {
+			t.Errorf("%s without credentials: status=%d, want 403", p, rec.Code)
+		}
+	}
+
+	// A document navigation inside the webview is authenticated by the
+	// viewer origin it is initiated from.
+	req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/version", nil)
+	req.Header.Set("Referer", "http://127.0.0.1/index.html")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/api/version with viewer Referer: status=%d, want 200", rec.Code)
+	}
+
+	// The same navigation from another loopback port is refused.
+	req = httptest.NewRequest(http.MethodGet, "http://127.0.0.1/api/version", nil)
+	req.Header.Set("Referer", "http://127.0.0.1:9999/evil.html")
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("/api/version with foreign-port Referer: status=%d, want 403", rec.Code)
+	}
+
+	// The header authenticates JavaScript requests.
+	req = httptest.NewRequest(http.MethodGet, "/api/version", nil)
+	req.Header.Set("X-HT-Token", currentToken())
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/api/version with header token: status=%d, want 200", rec.Code)
+	}
+
+	// Regular pages stay reachable so copied URLs open in other browsers.
+	req = httptest.NewRequest(http.MethodGet, "/index.html", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code == http.StatusForbidden {
+		t.Fatal("/index.html must not require viewer credentials")
+	}
+
+	// /metrics is not gated by the /api auth (it has its own settings
+	// toggle). Force it enabled here and restore the previous state.
+	optionsMu.Lock()
+	oldSavedOptions := savedOptions
+	savedOptions.MetricsDisabled = false
+	savedOptions.MetricsDisabledSet = true
+	optionsMu.Unlock()
+	defer func() {
+		optionsMu.Lock()
+		savedOptions = oldSavedOptions
+		optionsMu.Unlock()
+	}()
+	req = httptest.NewRequest(http.MethodGet, "/metrics", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/metrics without credentials: status=%d, want 200", rec.Code)
+	}
+
+	// The print preview is intentionally outside /api (opened externally).
+	req = httptest.NewRequest(http.MethodGet, "/print/view?id=", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code == http.StatusForbidden {
+		t.Fatal("/print/view must not require viewer credentials")
+	}
+}
+
+func TestPrintStoreReturnsNonAPIViewPath(t *testing.T) {
+	rotateToken()
+	req := httptest.NewRequest(http.MethodPost, "/api/print/store", strings.NewReader("<html><body>test</body></html>"))
+	req.Header.Set("X-HT-Token", currentToken())
+	rec := httptest.NewRecorder()
+	printStoreHandler(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("print store failed: status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	body := rec.Body.String()
+	if !strings.HasPrefix(body, "/print/view?id=") {
+		t.Fatalf("print store returned %q, want a /print/view?id= path", body)
+	}
+	if strings.Contains(body, "/api/") {
+		t.Fatalf("print store must not return an /api path: %q", body)
+	}
+
+	// The moved route resolves without viewer credentials (it is opened in
+	// the system browser on purpose) but still serves the stored document.
+	id := strings.TrimPrefix(body, "/print/view?id=")
+	req = httptest.NewRequest(http.MethodGet, "/print/view?id="+id, nil)
+	rec = httptest.NewRecorder()
+	requireAPIToken(newMux()).ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/print/view: status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), "test") {
+		t.Fatalf("/print/view did not serve the stored document: %q", rec.Body.String())
+	}
+}
+
+func TestAddressBarOmitsViewerCookie(t *testing.T) {
+	if strings.Contains(addressBarJS, "document.cookie='__ht_viewer_'") {
+		t.Error("the viewer bootstrap must not set the __ht_viewer_ cookie")
+	}
+	if strings.Contains(addressBarJS, "__ht_cookie") {
+		t.Error("the viewer bootstrap must not reference the cookie secret")
+	}
+	if strings.Contains(addressBarJS, "'/api/print/view'") {
+		t.Error("print preview must be opened through /print/view, not /api/print/view")
+	}
+}
+
 func TestParseInt64Strict(t *testing.T) {
 	cases := []struct {
 		in   string
@@ -642,6 +847,126 @@ func TestMetricsNegativeSizesClamped(t *testing.T) {
 	metricsMu.Unlock()
 	if dReq != 0 || dRes != 0 {
 		t.Fatalf("negative sizes changed counters by req=%d res=%d, want 0,0", dReq, dRes)
+	}
+}
+
+func TestMetricsEndpointToggle(t *testing.T) {
+	optionsMu.Lock()
+	old := savedOptions
+	// Unset (fresh/legacy options) hides the endpoint by default.
+	savedOptions = optionsData{}
+	optionsMu.Unlock()
+	defer func() {
+		optionsMu.Lock()
+		savedOptions = old
+		optionsMu.Unlock()
+	}()
+
+	// Disabled by default: the endpoint is not exposed.
+	rec := httptest.NewRecorder()
+	metricsHandler(rec, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("metrics disabled by default: status=%d, want 404", rec.Code)
+	}
+
+	// Explicitly enabled in the settings page: monitoring clients can read it.
+	optionsMu.Lock()
+	savedOptions.MetricsDisabled = false
+	savedOptions.MetricsDisabledSet = true
+	optionsMu.Unlock()
+	rec = httptest.NewRecorder()
+	metricsHandler(rec, httptest.NewRequest(http.MethodGet, "/metrics", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("metrics enabled: status=%d, want 200", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), "# HELP") {
+		t.Fatal("metrics enabled: expected Prometheus output")
+	}
+}
+
+func TestOptionsHandlerMetricsDisabled(t *testing.T) {
+	dir := t.TempDir()
+	oldOptionsFile := optionsFile
+	optionsFile = filepath.Join(dir, "options.gob")
+	defer func() { optionsFile = oldOptionsFile }()
+
+	rotateToken()
+	post := func(body string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, "/api/options", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("X-HT-Token", currentToken())
+		rec := httptest.NewRecorder()
+		optionsHandler(rec, req)
+		return rec
+	}
+
+	// A partial update on fresh options keeps the default (hidden).
+	if rec := post("mtobj=3"); rec.Code != http.StatusNoContent {
+		t.Fatalf("partial options update failed: status=%d", rec.Code)
+	}
+	data, err := readOptions()
+	if err != nil {
+		t.Fatalf("cannot read options: %v", err)
+	}
+	if !data.MetricsDisabled {
+		t.Fatal("/metrics must be disabled by default")
+	}
+
+	// Unchecking the option enables the endpoint.
+	if rec := post("metrics_disabled=0"); rec.Code != http.StatusNoContent {
+		t.Fatalf("enabling metrics failed: status=%d", rec.Code)
+	}
+	data, _ = readOptions()
+	if data.MetricsDisabled {
+		t.Fatal("metrics_disabled=0 did not enable the endpoint")
+	}
+
+	// A partial update (lang only) must not re-disable it.
+	if rec := post("lang=pt-BR"); rec.Code != http.StatusNoContent {
+		t.Fatalf("partial options update failed: status=%d", rec.Code)
+	}
+	data, _ = readOptions()
+	if data.MetricsDisabled {
+		t.Fatal("partial update re-disabled /metrics")
+	}
+
+	// Checking the option hides it again.
+	if rec := post("metrics_disabled=1"); rec.Code != http.StatusNoContent {
+		t.Fatalf("disabling metrics failed: status=%d", rec.Code)
+	}
+	data, _ = readOptions()
+	if !data.MetricsDisabled {
+		t.Fatal("metrics_disabled=1 did not hide the endpoint")
+	}
+}
+
+func TestOptionsPageRendersMetricsToggle(t *testing.T) {
+	dir := t.TempDir()
+	oldOptionsFile := optionsFile
+	optionsFile = filepath.Join(dir, "options.gob")
+	defer func() { optionsFile = oldOptionsFile }()
+
+	// Zero-value options render with the toggle checked (default hidden).
+	if err := writeOptionsLocked(optionsData{}); err != nil {
+		t.Fatalf("cannot seed options: %v", err)
+	}
+	rec := httptest.NewRecorder()
+	optionsPageHandler(rec, httptest.NewRequest(http.MethodGet, "/api/options/page", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("options page failed: status=%d", rec.Code)
+	}
+	body := rec.Body.String()
+	if !strings.Contains(body, "id=\"opt_metrics_disabled\"") {
+		t.Error("options page is missing the /metrics checkbox")
+	}
+	if !strings.Contains(body, "var metricsDisabledVal=true;") {
+		t.Error("options page does not show /metrics disabled by default")
+	}
+	if !strings.Contains(body, "metrics_disabled='+md") {
+		t.Error("options page does not submit metrics_disabled")
+	}
+	if !strings.Contains(body, "Disable the /metrics endpoint") {
+		t.Error("options page is missing the localized /metrics label")
 	}
 }
 
