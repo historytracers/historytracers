@@ -1,0 +1,120 @@
+{
+   "title": "Representing chosen numbers with Schyoty (счёты), or the vertical abacus",
+   "header": "Representing chosen numbers with Schyoty (счёты), or the vertical abacus",
+   "sources": [
+      "46cc9cd7-a2d6-459e-a522-e9f713abded5"
+   ],
+   "scripts": [
+      "46cc9cd7-a2d6-459e-a522-e9f713abded5"
+   ],
+   "audio": null,
+   "index": [
+      "first_steps_volume2",
+      "math_games"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796153294"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Prerequisites\n\nBefore using this practice, read **Schyoty (счёты), or the vertical abacus: quarters and decimals** first (<htcite0>). It explains the wires of the vertical abacus and how quarters, tenths, hundredths and thousandths are represented.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "14272d3d-378a-42a5-b9fa-7d4a31c848df",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), or the vertical abacus: quarters and decimals",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### Representing the number you choose\n\nThis game uses the same practice board as the previous Schyoty text. The difference is simple: the app no longer draws the number at random. You type the number you want to practice, and only then does the board appear (<htcite0>).\n\nType any value from **0.001** to **999999999**, using a period (.) as the decimal separator. You may use up to three decimal places, because the lowest wire counts thousandths. Numbers such as `0.001`, `3.206`, `12345.678` and `999999999` are valid.\n\nClick **Represent** to start. Move the markers to the counting side until the readout shows your number. The quarter wire can replace 0.25, 0.5 or 0.75 with one, two or three knots; the tenths, hundredths and thousandths wires let you write any other decimal part. When the board matches your number, you receive the congratulations.\n\n**Reset board** clears the markers but keeps your number. **New number** returns to the input box so you can choose another value.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "14272d3d-378a-42a5-b9fa-7d4a31c848df",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), or the vertical abacus: quarters and decimals",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<div id=\"schyotyChooserSetup\" class=\"chooser-setup\"><div class=\"tutor-panel\"><div class=\"tutor-header\"><span id=\"schyotySetupBadge\" class=\"level-badge\">🎯 0.001 – 999999999</span></div><div class=\"choose-number-panel\"><label id=\"schyotyChooseLabel\" for=\"chosenSchyotyInput\">🎯 Choose a number (0.001 – 999999999; up to 3 decimal places):</label><div class=\"choose-number-row\"><input id=\"chosenSchyotyInput\" type=\"text\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"123.456\" aria-describedby=\"schyotyChooseLabel\" /><button id=\"schyotyRepresentBtn\" class=\"step-btn primary\">🎯 Represent</button></div><div id=\"schyotyChooseError\" class=\"choose-error\"></div></div><div id=\"schyotySetupMessage\" class=\"step-message\">First choose the number, then represent it on the Schyoty.</div></div></div><div id=\"schyotyChooserGame\" class=\"htChooserHidden\"><div class=\"schyoty-container\"><div class=\"schyoty-frame\"><canvas id=\"schyotyCanvas\" width=\"860\" height=\"560\" tabindex=\"0\" role=\"application\" aria-label=\"Interactive chosen-number Schyoty abacus with thousandths, hundredths, tenths, quarter, units and higher whole-number wires. Use the Up and Down arrow keys to choose a row, the Left and Right arrow keys to choose a bead, and Enter or Space to move the selected bead to the other side.\" style=\"width:100%; height:auto; max-width:688px; aspect-ratio:860/560\"></canvas></div><div class=\"schyoty-panel\"><div class=\"schyoty-panel-left\"><div class=\"schyoty-readout\">Value: <span id=\"schyotyValue\">0</span></div><div id=\"schyotySuccess\" class=\"schyoty-success\">&#10003; Correct!</div></div><button id=\"schyotyResetBtn\" class=\"schyoty-reset\">&#8634; Reset board</button><button id=\"schyotyNewNumberBtn\" class=\"schyoty-reset\">&#9998; New number</button></div><div class=\"schyoty-game-area\"><span class=\"schyoty-game-label\">Represent the number:</span><span id=\"schyotyCMP\" class=\"schyoty-game-target\"></span></div><div id=\"feedbackArea\"></div><div class=\"text-store\" style=\"display:none\"><span id=\"txt_schyotyThousandths\">Thousandths</span><span id=\"txt_schyotyHundredths\">Hundredths</span><span id=\"txt_schyotyTenths\">Tenths</span><span id=\"txt_schyotyQuarters\">Quarters</span><span id=\"txt_schyotyUnits\">Units</span><span id=\"txt_schyotyTens\">Tens</span><span id=\"txt_schyotyHundreds\">Hundreds</span><span id=\"txt_schyotyThousands\">Thousands</span><span id=\"txt_schyotyTenThousands\">Ten thousands</span><span id=\"txt_schyotyHundredThousands\">Hundred thousands</span><span id=\"txt_schyotyMillions\">Millions</span><span id=\"txt_schyotyTenMillions\">Ten millions</span><span id=\"txt_schyotyHundredMillions\">Hundred millions</span><span id=\"txt_chosenSchyotyCongrats\">🎉🎉🎉 CONGRATULATIONS! 🎉🎉🎉<br>You set {number} on the Schyoty!<br>Choose another number to practice more!</span><span id=\"txt_chosenSchyotyInvalidFormat\">⚠ Enter a number using digits and at most one decimal point (from {min} to {max}).</span><span id=\"txt_chosenSchyotyInvalidDecimals\">⚠ Use at most three decimal places: the board has thousandths.</span><span id=\"txt_chosenSchyotyInvalidRange\">⚠ Choose a number between {min} and {max}.</span></div></div></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusion\n\nChoosing the number turns the practice into a deliberate exercise: you decide the whole and decimal parts, then build them wire by wire on the Schyoty. The same carrying rules apply — ten thousandths make one hundredth, ten hundredths make one tenth, ten tenths make one unit and four quarters make one unit. Any value from 0.001 to 999999999 with up to three decimal places can be represented on this board.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}
