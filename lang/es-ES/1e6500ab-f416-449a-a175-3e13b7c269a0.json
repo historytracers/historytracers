@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796234453"
+      "1796251469"
    ],
    "authors": [
       ""
@@ -69,41 +69,24 @@
          ]
       },
       {
-         "id": "SECTION_local_content",
+         "id": "SECTION_introduction",
          "text": [
             {
-               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Una esfera con contorno rojo discontinuo, mitad dentro de un cono azul y mitad debajo de su base, con la mitad interior tocando los lados del cono, ilustrando la proyección a través de un cono\"><title>Proyección de la tierra a través de un cono</title><circle cx=\"300\" cy=\"360\" r=\"141.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 340 460 360\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 380 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 140 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/></svg><b>Figura 1</b>: Proyección de la tierra a través de un cono (<htcite0>).</p>",
-               "source": [
-                  {
-                     "type": 1,
-                     "uuid": "2c731ac7-93ae-4e9b-98d6-6f28c7681735",
-                     "text": "National Concil of Education Research and Training",
-                     "page": "",
-                     "date_time": {
-                        "type": "gregory",
-                        "year": "2024",
-                        "month": "",
-                        "day": ""
-                     }
-                  }
-               ],
-               "date_time": null,
-               "isTable": false,
-               "imgdesc": "",
-               "format": "html",
-               "PostMention": ""
-            },
-            {
-               "text": "<p><h3>Proyección en el Plano</h3>El hecho de que la Tierra no sea plana no impide que podamos representarla en un plano. Esto se logra mediante técnicas de proyección.</p>",
+               "text": "### Introducción\n\nLa Tierra no es plana: es casi una esfera. Entonces, ¿cómo podemos dibujar un mapa plano de ella? Una **proyección en el plano** es una técnica que transfiere la representación de la Tierra esférica a una superficie plana, como una hoja de papel o una pantalla.\n\nPara hacer una proyección, los cartógrafos primero construyen un modelo del globo terrestre a escala y después eligen una técnica para transferir los puntos de ese modelo a la superficie plana. Ninguna proyección puede mantener todo perfecto al mismo tiempo: cuando aplanamos la esfera, algo siempre cambia — el tamaño de los países, sus formas, las distancias entre ellos o las direcciones.\n\nPor eso los cartógrafos eligen la proyección que mejor se adapta al propósito de cada mapa. En esta lección estudiaremos tres proyecciones: la **proyección cónica**, la **proyección de Mercator** y la **proyección conforme de Lambert**.",
                "source": [],
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
-               "format": "html",
+               "format": "markdown",
                "PostMention": ""
-            },
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conic",
+         "text": [
             {
-               "text": "Para realizar una proyección, primero necesitamos un modelo del globo terrestre que conserve las proporciones. Con este modelo, elegimos una técnica para transferir esa representación esférica a un formato bidimensional, como el papel. La imagen en esta sección ilustra la técnica de \"Superficie Desarrollable\", que se puede aplicar a través de la Proyección Canónica con Paralelo Estándar. Sin embargo, esta no es la única técnica de proyección disponible. En el trabajo del <i>National Council of Educational Research and Training</i>, también se describen la proyección de Lambert y la proyección de Mercator, ampliamente utilizada para crear mapas mundiales",
+               "text": "### Proyección cónica\n\nUna **proyección cónica** se hace como muestra la Figura 1: se coloca un cono sobre el modelo del globo a escala, tocando la esfera a lo largo de una línea llamada paralelo estándar. Los puntos del globo se transfieren después a la superficie del cono y luego se desenrolla el cono hasta que queda plano. Como el cono se puede desenrollar de esta manera, se llama **superficie desarrollable**, y las proyecciones hechas con un cono se llaman proyecciones cónicas (<htcite0> ; <htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -133,8 +116,98 @@
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Una esfera con contorno rojo discontinuo, mitad dentro de un cono azul y mitad debajo de su base, con la mitad interior tocando los lados del cono, ilustrando la proyección a través de un cono\"><title>Proyección de la tierra a través de un cono</title><circle cx=\"300\" cy=\"360\" r=\"141.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 340 460 360\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 380 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 140 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/></svg><b>Figura 1</b>: Proyección de la tierra a través de un cono (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2c731ac7-93ae-4e9b-98d6-6f28c7681735",
+                     "text": "National Concil of Education Research and Training",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_mercator",
+         "text": [
+            {
+               "text": "### Proyección de Mercator\n\nLa **proyección de Mercator** fue creada por el geógrafo Gerardus Mercator en 1569 para ayudar a los marineros a navegar en el mar. Funciona como un cilindro de papel envuelto alrededor del globo: el globo toca el cilindro a lo largo del ecuador y, cuando se desenrolla el cilindro, queda plano.\n\nSu gran ventaja es que conserva los ángulos y las direcciones. Una línea recta dibujada en un mapa de Mercator mantiene una dirección constante, de modo que un navegante puede seguirla con una brújula. Gracias a esta propiedad, la proyección de Mercator se convirtió en la proyección estándar para la navegación y, más tarde, para la mayoría de los mapas mundiales.\n\nEl precio de esta ventaja es la distorsión del tamaño. Cerca del ecuador las tierras conservan casi su tamaño real, pero cuanto más lejos está un lugar del ecuador, más se estira. Por eso, en un mapa mundial de Mercator, Groenlandia parece tan grande como África, aunque África es mucho mayor (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ba08dccb-8b97-451b-a94f-b8f94a7895a9",
+                     "text": "Britannica Editors",
+                     "page": "Mercator projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "18"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_lambert",
+         "text": [
+            {
+               "text": "### Proyección conforme de Lambert\n\nLa **proyección conforme de Lambert** fue propuesta por el matemático Johann Heinrich Lambert en 1772. Es una proyección *conforme*: conserva los ángulos y las formas, de modo que las regiones pequeñas mantienen su forma verdadera y los países se ven como realmente son. Por esta razón, los cartógrafos la usan para mapas de regiones de las latitudes medias que se extienden de este a oeste (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1f72c16a-5775-4d56-877e-7f5cb22ef433",
+                     "text": "Britannica Editors",
+                     "page": "Lambert conformal projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "04",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusión\n\nEn esta lección aprendimos que dibujar un mapa plano de una Tierra redonda siempre implica tomar decisiones. Una **proyección en el plano** transfiere la Tierra esférica a una superficie plana, y toda proyección distorsiona algo: tamaños, formas, distancias o direcciones.\n\nLa **proyección de Mercator** conserva los ángulos y las direcciones, lo que la hace excelente para la navegación y para los mapas mundiales, pero estira las tierras cerca de los polos. La **proyección conforme de Lambert** usa un cono y conserva los ángulos y las formas, lo que la hace útil para mapas de regiones de las latitudes medias.\n\nNo existe una sola mejor proyección. La proyección correcta es la que mejor sirve al propósito de cada mapa.",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }

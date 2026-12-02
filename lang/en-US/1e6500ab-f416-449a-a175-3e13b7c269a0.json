@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796234423"
+      "1796251434"
    ],
    "authors": [
       ""
@@ -69,41 +69,24 @@
          ]
       },
       {
-         "id": "SECTION_local_content",
+         "id": "SECTION_introduction",
          "text": [
             {
-               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"A dashed red sphere half inside a blue cone and half below its base, with the inside half touching the cone sides, illustrating projection through a cone\"><title>Projection of the earth through a cone</title><circle cx=\"300\" cy=\"360\" r=\"141.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 340 460 360\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 380 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 140 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/></svg><b>Figure 1</b>: Projection of the earth through a cone (<htcite0>).</p>",
-               "source": [
-                  {
-                     "type": 1,
-                     "uuid": "2c731ac7-93ae-4e9b-98d6-6f28c7681735",
-                     "text": "National Concil of Education Research and Training",
-                     "page": "",
-                     "date_time": {
-                        "type": "gregory",
-                        "year": "2024",
-                        "month": "",
-                        "day": ""
-                     }
-                  }
-               ],
-               "date_time": null,
-               "isTable": false,
-               "imgdesc": "",
-               "format": "html",
-               "PostMention": ""
-            },
-            {
-               "text": "<p><h3>Map Projections</h3>The fact that Earth is not flat does not mean we cannot represent it on a plane.</p>",
+               "text": "### Introduction\n\nEarth is not flat: it is almost a sphere. So how can we draw a flat map of it? A **map projection** is a technique that transfers the representation of the spherical Earth onto a flat surface, such as a sheet of paper or a screen.\n\nTo make a projection, cartographers first build a scaled globe model of Earth and then choose a technique to transfer the points of that model onto the flat surface. No projection can keep everything perfect at the same time: when we flatten the sphere, something always changes — the size of the countries, their shapes, the distances between them, or the directions.\n\nThat is why cartographers choose the projection that best fits the purpose of each map. In this lesson we will study three projections: the **conic projection**, the **Mercator projection**, and the **Lambert conformal projection**.",
                "source": [],
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
-               "format": "html",
+               "format": "markdown",
                "PostMention": ""
-            },
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conic",
+         "text": [
             {
-               "text": "To create a map projection, we first need a scaled globe model of Earth. Using this model, we select a technique to transfer the spherical representation onto a two-dimensional surface, such as paper. The image in this section demonstrates the \"Developable Surface\", technique, which is used with projections like the Conic Projection with a Standard Parallel. However, this is just one of many available techniques. In the work by the National Council of Educational Research and Training, Lambert’s projection and Mercator’s projection are also discussed; these are widely used for creating world maps",
+               "text": "### Conic Projection\n\nA **conic projection** is made the way Figure 1 shows: a cone is placed over the scaled globe model, touching the sphere along a line called a standard parallel. The points of the globe are then transferred onto the surface of the cone, and afterwards the cone is unrolled until it lies flat. Because the cone can be unrolled in this way, it is called a **developable surface**, and projections built with a cone are called conic projections (<htcite0> ; <htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -133,8 +116,98 @@
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"A dashed red sphere half inside a blue cone and half below its base, with the inside half touching the cone sides, illustrating projection through a cone\"><title>Projection of the earth through a cone</title><circle cx=\"300\" cy=\"360\" r=\"141.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 340 460 360\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 140 360 Q 300 380 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 140 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 460 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 360\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/></svg><b>Figure 1</b>: Projection of the earth through a cone (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2c731ac7-93ae-4e9b-98d6-6f28c7681735",
+                     "text": "National Concil of Education Research and Training",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_mercator",
+         "text": [
+            {
+               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like a cylinder of paper wrapped around the globe: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ba08dccb-8b97-451b-a94f-b8f94a7895a9",
+                     "text": "Britannica Editors",
+                     "page": "Mercator projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "11",
+                        "day": "18"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_lambert",
+         "text": [
+            {
+               "text": "### Lambert conformal projection\n\nThe **Lambert conformal projection** was proposed by the mathematician Johann Heinrich Lambert in 1772. It is a *conformal* projection: it preserves angles and shapes, so small regions keep their true form and countries look the way they really are. For this reason, cartographers use it for maps of regions in the middle latitudes that stretch from east to west (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1f72c16a-5775-4d56-877e-7f5cb22ef433",
+                     "text": "Britannica Editors",
+                     "page": "Lambert conformal projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "04",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusion\n\nIn this lesson we learned that drawing a flat map of a round Earth always means making choices. A **map projection** transfers the spherical Earth onto a flat surface, and every projection distorts something: sizes, shapes, distances, or directions.\n\nThe **Mercator projection** preserves angles and directions, which makes it excellent for navigation and for world maps, but it stretches the land near the poles. The **Lambert conformal projection** uses a cone and preserves angles and shapes, which makes it useful for maps of regions in the middle latitudes.\n\nThere is no single \"best\" projection. The right projection is the one that best serves the purpose of each map.",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }
