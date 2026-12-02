@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
+	"strings"
 
 	"github.com/google/uuid"
 	. "github.com/historytracers/common"
@@ -87,6 +89,10 @@ func htAddNewFileToIdx(fileName string, newFile string, lang string) error {
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if fileWasModified {
 		index.LastUpdate[0] = HTUpdateTimestamp()
+		idxName := strings.TrimSuffix(filepath.Base(fileName), ".json")
+		if err := htUpdateSitemapLastmod(idxName, index.LastUpdate[0]); err != nil {
+			return err
+		}
 	}
 
 	tmpName, err1 := htWriteClassIndexFile(lang, &index)
