@@ -401,6 +401,35 @@ func TestViewerWindowOpenOverride(t *testing.T) {
 	if !strings.Contains(js, "_closed") {
 		t.Errorf("expected _closed guard in print preview")
 	}
+	// Print preview must offer saving the content as a PDF file.
+	if !strings.Contains(js, "Save as PDF") {
+		t.Errorf("expected Save as PDF button in print preview")
+	}
+	if !strings.Contains(js, "htSavePdf") {
+		t.Errorf("expected htSavePdf binding usage in print preview")
+	}
+}
+
+func TestPDFDefaultName(t *testing.T) {
+	tests := []struct {
+		title string
+		want  string
+	}{
+		{"History Tracers", "History Tracers.pdf"},
+		{"  Title  ", "Title.pdf"},
+		{"", "document.pdf"},
+		{"a/b:c*d?e\"f<g>h|i", "a-b-c-d-e-f-g-h-i.pdf"},
+		{"Already.PDF", "Already.PDF"},
+		{"line\nbreak", "linebreak.pdf"},
+	}
+	for _, tt := range tests {
+		if got := pdfDefaultName(tt.title); got != tt.want {
+			t.Errorf("pdfDefaultName(%q) = %q, want %q", tt.title, got, tt.want)
+		}
+	}
+	if got := pdfDefaultName(strings.Repeat("x", 200)); len(got) != 124 {
+		t.Errorf("long title length = %d, want 124", len(got))
+	}
 }
 
 func TestViewerPrintWindowNavigable(t *testing.T) {
