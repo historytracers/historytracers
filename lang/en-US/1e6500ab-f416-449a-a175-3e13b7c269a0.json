@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796252563"
+      "1796253167"
    ],
    "authors": [
       ""
@@ -147,7 +147,7 @@
          "id": "SECTION_mercator",
          "text": [
             {
-               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like the cylinder of paper wrapped around the globe in Figure 2: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>).",
+               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like the cylinder of paper wrapped around the globe in Figure 2: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>). Figure 3 shows this projection in practice, applied to a physical map of the world.",
                "source": [
                   {
                      "type": 1,
@@ -181,6 +181,28 @@
                         "year": "2026",
                         "month": "11",
                         "day": "18"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figure 3</b>: The Mercator projection in practice, applied to a physical world map with latitude and longitude lines. © Mapswire (<i><htcite0></i>). Shared under the <a href=\"https://whc.unesco.org/en/licenses/6\" target=\"_blank\">Creative Commons Attribution-ShareAlike 3.0 IGO</a> license.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "10cd855b-c2dc-4045-8a6c-f8486ef67cfa",
+                     "text": "Mapswire",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
                      }
                   }
                ],
