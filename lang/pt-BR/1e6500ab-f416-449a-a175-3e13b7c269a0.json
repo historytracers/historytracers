@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796256303"
+      "1796257114"
    ],
    "authors": [
       ""
@@ -72,7 +72,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introdução\n\nA Terra não é plana: ela é quase uma esfera. Então, como podemos desenhar um mapa plano dela? Uma **projeção no plano** é uma técnica que transfere a representação da Terra esférica para uma superfície plana, como uma folha de papel ou uma tela.\n\nPara fazer uma projeção, os cartógrafos primeiro construem um modelo do globo terrestre em escala e depois escolhem uma técnica para transferir os pontos desse modelo para a superfície plana. Nenhuma projeção pode manter tudo perfeito ao mesmo tempo: quando achatamos a esfera, algo sempre muda — o tamanho dos países, suas formas, as distâncias entre eles ou as direções.\n\nPor isso os cartógrafos escolhem a projeção que melhor se adapta ao propósito de cada mapa. Nesta lição estudaremos três projeções: a **projeção cônica**, a **projeção de Mercator** e a **projeção conforme de Lambert**.",
+               "text": "### Introdução\n\nA Terra não é plana: ela é quase uma esfera. Então, como podemos desenhar um mapa plano dela? Uma **projeção no plano** é uma técnica que transfere a representação da Terra esférica para uma superfície plana, como uma folha de papel ou uma tela.\n\nPara fazer uma projeção, os cartógrafos primeiro construem um modelo do globo terrestre em escala e depois escolhem uma técnica para transferir os pontos desse modelo para a superfície plana. Nenhuma projeção pode manter tudo perfeito ao mesmo tempo: quando achatamos a esfera, algo sempre muda — o tamanho dos países, suas formas, as distâncias entre eles ou as direções.\n\nPor isso os cartógrafos escolhem a projeção que melhor se adapta ao propósito de cada mapa. Nesta lição estudaremos três projeções: a **projeção cônica**, a **projeção de Mercator** e a **projeção conforme de Lambert**. No final, veremos outras projeções que os cartógrafos usam hoje em dia.",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -299,6 +299,33 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_other_projections",
+         "text": [
+            {
+               "text": "### Outras projeções\n\nAs projeções de Mercator e de Lambert não são as únicas formas de representar a Terra. Os cartógrafos criaram muitas outras projeções, e cada uma decide o que preservar e o que distorcer.\n\n- **Projeção de Miller**: é uma projeção de Mercator modificada. Parece muito com um mapa de Mercator, mas as terras próximas aos polos não são esticadas tanto, então seus tamanhos ficam mais próximos da realidade. Por causa desse equilíbrio, a Mapswire usa a projeção de Miller como padrão para a maioria de seus mapas.\n- **Projeção de Robinson**: é uma projeção de compromisso. Ela reduz a distorção dos tamanhos, mas as formas dos continentes ficam um pouco menos exatas. Não tenta ser perfeita em uma única propriedade: tenta parecer certa como um todo.\n- **Projeção de Mollweide**: é uma projeção de áreas iguais. Duas regiões com a mesma área na Terra têm a mesma área no mapa, mas as formas perto das bordas ficam muito distorcidas. É usada em mapas-múndi que mostram distribuições, como clima ou população.\n- **Projeção de Winkel tripel**: também é uma projeção de compromisso. Combina métodos diferentes para reduzir várias distorções ao mesmo tempo, e funciona muito bem para mapas-múndi. Em 1998, a National Geographic Society a adotou como sua projeção padrão para mapas globais.\n\nNenhuma dessas projeções é perfeita: quando achatamos uma esfera, sempre há algo que cede. A projeção correta é a que melhor serve ao propósito do mapa (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "070823ac-3ba1-497f-8bc6-736269bf7eba",
+                     "text": "Mapswire author",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": ""
             }
          ]

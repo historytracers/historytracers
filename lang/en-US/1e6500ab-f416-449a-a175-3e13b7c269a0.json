@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796256228"
+      "1796257041"
    ],
    "authors": [
       ""
@@ -72,7 +72,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introduction\n\nEarth is not flat: it is almost a sphere. So how can we draw a flat map of it? A **map projection** is a technique that transfers the representation of the spherical Earth onto a flat surface, such as a sheet of paper or a screen.\n\nTo make a projection, cartographers first build a scaled globe model of Earth and then choose a technique to transfer the points of that model onto the flat surface. No projection can keep everything perfect at the same time: when we flatten the sphere, something always changes — the size of the countries, their shapes, the distances between them, or the directions.\n\nThat is why cartographers choose the projection that best fits the purpose of each map. In this lesson we will study three projections: the **conic projection**, the **Mercator projection**, and the **Lambert conformal projection**.",
+               "text": "### Introduction\n\nEarth is not flat: it is almost a sphere. So how can we draw a flat map of it? A **map projection** is a technique that transfers the representation of the spherical Earth onto a flat surface, such as a sheet of paper or a screen.\n\nTo make a projection, cartographers first build a scaled globe model of Earth and then choose a technique to transfer the points of that model onto the flat surface. No projection can keep everything perfect at the same time: when we flatten the sphere, something always changes — the size of the countries, their shapes, the distances between them, or the directions.\n\nThat is why cartographers choose the projection that best fits the purpose of each map. In this lesson we will study three projections: the **conic projection**, the **Mercator projection**, and the **Lambert conformal projection**. At the end, we will see other projections that cartographers use today.",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -299,6 +299,33 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_other_projections",
+         "text": [
+            {
+               "text": "### Other projections\n\nThe Mercator and Lambert projections are not the only ways to represent the Earth. Cartographers have created many other projections, and each one decides what to keep and what to distort.\n\n- **Miller projection**: it is a modified Mercator projection. It looks very similar to a Mercator map, but the lands near the poles are not stretched so much, so their sizes stay closer to reality. Because of this balance, Mapswire uses the Miller projection as the standard for most of its maps.\n- **Robinson projection**: it is a compromise projection. It reduces the distortion of sizes, but the shapes of the continents become a little less accurate. It does not try to be perfect in one property; it tries to look right as a whole.\n- **Mollweide projection**: it is an equal-area projection. Two regions with the same area on Earth have the same area on the map, but the shapes near the edges are strongly distorted. It is used for world maps that show distributions, such as climate or population.\n- **Winkel tripel projection**: it is also a compromise projection. It combines different methods to reduce several distortions at the same time, and it works very well for world maps. In 1998, the National Geographic Society adopted it as its standard projection for global maps.\n\nNone of these projections is perfect: when we flatten a sphere, something always has to give. The right projection is the one that best serves the purpose of the map (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "070823ac-3ba1-497f-8bc6-736269bf7eba",
+                     "text": "Mapswire author",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": ""
             }
          ]

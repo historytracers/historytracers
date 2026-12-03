@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796256264"
+      "1796257079"
    ],
    "authors": [
       ""
@@ -72,7 +72,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introducción\n\nLa Tierra no es plana: es casi una esfera. Entonces, ¿cómo podemos dibujar un mapa plano de ella? Una **proyección en el plano** es una técnica que transfiere la representación de la Tierra esférica a una superficie plana, como una hoja de papel o una pantalla.\n\nPara hacer una proyección, los cartógrafos primero construyen un modelo del globo terrestre a escala y después eligen una técnica para transferir los puntos de ese modelo a la superficie plana. Ninguna proyección puede mantener todo perfecto al mismo tiempo: cuando aplanamos la esfera, algo siempre cambia — el tamaño de los países, sus formas, las distancias entre ellos o las direcciones.\n\nPor eso los cartógrafos eligen la proyección que mejor se adapta al propósito de cada mapa. En esta lección estudiaremos tres proyecciones: la **proyección cónica**, la **proyección de Mercator** y la **proyección conforme de Lambert**.",
+               "text": "### Introducción\n\nLa Tierra no es plana: es casi una esfera. Entonces, ¿cómo podemos dibujar un mapa plano de ella? Una **proyección en el plano** es una técnica que transfiere la representación de la Tierra esférica a una superficie plana, como una hoja de papel o una pantalla.\n\nPara hacer una proyección, los cartógrafos primero construyen un modelo del globo terrestre a escala y después eligen una técnica para transferir los puntos de ese modelo a la superficie plana. Ninguna proyección puede mantener todo perfecto al mismo tiempo: cuando aplanamos la esfera, algo siempre cambia — el tamaño de los países, sus formas, las distancias entre ellos o las direcciones.\n\nPor eso los cartógrafos eligen la proyección que mejor se adapta al propósito de cada mapa. En esta lección estudiaremos tres proyecciones: la **proyección cónica**, la **proyección de Mercator** y la **proyección conforme de Lambert**. Al final veremos otras proyecciones que los cartógrafos usan hoy en día.",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -299,6 +299,33 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_other_projections",
+         "text": [
+            {
+               "text": "### Otras proyecciones\n\nLas proyecciones de Mercator y de Lambert no son las únicas formas de representar la Tierra. Los cartógrafos han creado muchas otras proyecciones, y cada una decide qué conservar y qué distorsionar.\n\n- **Proyección de Miller**: es una proyección de Mercator modificada. Se parece mucho a un mapa de Mercator, pero las tierras cercanas a los polos no se estiran tanto, así que sus tamaños se acercan más a la realidad. Por ese equilibrio, Mapswire usa la proyección de Miller como estándar para la mayoría de sus mapas.\n- **Proyección de Robinson**: es una proyección de compromiso. Reduce la distorsión de los tamaños, pero las formas de los continentes se vuelven un poco menos exactas. No intenta ser perfecta en una sola propiedad: intenta verse bien en conjunto.\n- **Proyección de Mollweide**: es una proyección de áreas iguales. Dos regiones con la misma área en la Tierra tienen la misma área en el mapa, pero las formas cerca de los bordes se distorsionan mucho. Se usa en mapas mundiales que muestran distribuciones, como el clima o la población.\n- **Proyección de Winkel tripel**: también es una proyección de compromiso. Combina distintos métodos para reducir varias distorsiones a la vez, y funciona muy bien para mapas mundiales. En 1998, la National Geographic Society la adoptó como su proyección estándar para mapas globales.\n\nNinguna de estas proyecciones es perfecta: cuando aplanamos una esfera, siempre hay algo que ceder. La proyección correcta es la que mejor sirve al propósito del mapa (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "070823ac-3ba1-497f-8bc6-736269bf7eba",
+                     "text": "Mapswire author",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": ""
             }
          ]
