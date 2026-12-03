@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796253221"
+      "1796256303"
    ],
    "authors": [
       ""
@@ -147,7 +147,7 @@
          "id": "SECTION_mercator",
          "text": [
             {
-               "text": "### Projeção de Mercator\n\nA **projeção de Mercator** foi criada pelo geógrafo Gerardus Mercator em 1569 para ajudar os marinheiros a navegar no mar. Ela funciona como o cilindro de papel que envolve o globo na Figura 2: o globo toca o cilindro ao longo do equador e, quando o cilindro é desenrolado, ele fica plano.\n\nSua grande vantagem é que conserva os ângulos e as direções. Uma linha reta desenhada em um mapa de Mercator mantém uma direção constante, de modo que um navegador pode segui-la com uma bússola. Graças a essa propriedade, a projeção de Mercator se tornou a projeção padrão para a navegação e, mais tarde, para a maioria dos mapas-múndi.\n\nO preço dessa vantagem é a distorção do tamanho. Perto do equador as terras mantêm quase o tamanho real, mas quanto mais longe um lugar está do equador, mais ele é esticado. Por isso, em um mapa-múndi de Mercator, a Groenlândia parece tão grande quanto a África, embora a África seja muito maior (<htcite0>). A Figura 3 mostra essa projeção na prática, aplicada a um mapa físico do mundo.",
+               "text": "### Projeção de Mercator\n\nA **projeção de Mercator** foi criada pelo geógrafo Gerardus Mercator em 1569 para ajudar os marinheiros a navegar no mar. Ela funciona como o cilindro de papel que envolve o globo na Figura 2: o globo toca o cilindro ao longo do equador e, quando o cilindro é desenrolado, ele fica plano.\n\nSua grande vantagem é que conserva os ângulos e as direções. Uma linha reta desenhada em um mapa de Mercator mantém uma direção constante, de modo que um navegador pode segui-la com uma bússola. Graças a essa propriedade, a projeção de Mercator se tornou a projeção padrão para a navegação e, mais tarde, para a maioria dos mapas-múndi.\n\nO preço dessa vantagem é a distorção do tamanho. Perto do equador as terras mantêm quase o tamanho real, mas quanto mais longe um lugar está do equador, mais ele é esticado. Por isso, em um mapa-múndi de Mercator, a Groenlândia parece tão grande quanto a África, embora a África seja muito maior (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -191,6 +191,15 @@
                "PostMention": ""
             },
             {
+               "text": "A Figura 3 mostra essa projeção na prática, aplicada a um mapa físico do mundo. Sua grade de meridianos e paralelos é regular, e as terras próximas aos polos parecem muito maiores do que realmente são.",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
                "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figura 3</b>: A projeção de Mercator na prática, aplicada a um mapa físico do mundo com linhas de latitude e longitude. © Mapswire (<i><htcite0></i>). Compartilhada sob a licença <a href=\"https://whc.unesco.org/en/licenses/6\" target=\"_blank\">Creative Commons Attribution-ShareAlike 3.0 IGO</a>.</p>",
                "source": [
                   {
@@ -218,7 +227,7 @@
          "id": "SECTION_lambert",
          "text": [
             {
-               "text": "### Projeção conforme de Lambert\n\nA **projeção conforme de Lambert** foi proposta pelo matemático Johann Heinrich Lambert em 1772. É uma projeção *conforme*: conserva os ângulos e as formas, de modo que as regiões pequenas mantêm sua forma verdadeira e os países se veem como realmente são. Por essa razão, os cartógrafos a usam para mapas de regiões das latitudes médias que se estendem de leste a oeste (<htcite0>).",
+               "text": "### Projeção conforme de Lambert\n\nA **projeção conforme de Lambert** foi proposta pelo matemático Johann Heinrich Lambert em 1772. É uma projeção *conforme*: conserva os ângulos e as formas, de modo que as regiões pequenas mantêm sua forma verdadeira e os países se veem como realmente são. Por essa razão, os cartógrafos a usam para mapas de regiões das latitudes médias que se estendem de leste a oeste. A Figura 4 mostra como o cone dessa projeção corta o globo ao longo de dois paralelos padrão (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -237,6 +246,59 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Uma esfera vermelha tracejada com meridianos e equador dentro de um cone azul cujos lados cortam a esfera ao longo de dois paralelos padrão azuis, ilustrando a projeção conforme de Lambert\"><title>Projeção conforme de Lambert sobre uma esfera</title><path d=\"M 300 60 L 103.7 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 496.3 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"400\" rx=\"196.3\" ry=\"48\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"107.6\" ry=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"62.1\" ry=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"124.2\" ry=\"30.5\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\" opacity=\"0.6\"/><circle cx=\"300\" cy=\"300\" r=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><ellipse cx=\"300\" cy=\"212.2\" rx=\"87.8\" ry=\"21.5\" fill=\"none\" stroke=\"#1a4f85\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"267.9\" rx=\"120\" ry=\"29.4\" fill=\"none\" stroke=\"#1a4f85\" stroke-width=\"3\"/></svg><b>Figura 4</b>: A projeção conforme de Lambert sobre uma esfera: o cone corta o globo ao longo de dois paralelos padrão (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1f72c16a-5775-4d56-877e-7f5cb22ef433",
+                     "text": "Britannica Editors",
+                     "page": "Lambert conformal projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "04",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "A Figura 5 mostra um exemplo de uma projeção de Lambert usada para uma região das latitudes médias: um mapa da América do Sul que destaca o território dos incas (*Tawantinsuyu*).",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figura 5</b>: Um mapa da América do Sul na projeção de Lambert, com o território dos incas (<i>Tawantinsuyu</i>) destacado. © Mapswire (<i><htcite0></i>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "10cd855b-c2dc-4045-8a6c-f8486ef67cfa",
+                     "text": "Mapswire",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
                "PostMention": ""
             }
          ]

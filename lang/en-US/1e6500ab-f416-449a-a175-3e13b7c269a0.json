@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796253167"
+      "1796256228"
    ],
    "authors": [
       ""
@@ -147,7 +147,7 @@
          "id": "SECTION_mercator",
          "text": [
             {
-               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like the cylinder of paper wrapped around the globe in Figure 2: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>). Figure 3 shows this projection in practice, applied to a physical map of the world.",
+               "text": "### Mercator Projection\n\nThe **Mercator projection** was created by the geographer Gerardus Mercator in 1569 to help sailors navigate at sea. It works like the cylinder of paper wrapped around the globe in Figure 2: the globe touches the cylinder along the equator, and when the cylinder is unrolled, it lies flat.\n\nIts great advantage is that it preserves angles and directions. A straight line drawn on a Mercator map follows a constant direction, so a navigator can follow it with a compass. Thanks to this property, the Mercator projection became the standard projection for navigation and, later, for most world maps.\n\nThe price of this advantage is distortion of size. Near the equator, lands keep almost their true size, but the farther a place is from the equator, the more it is stretched. This is why, on a Mercator world map, Greenland looks as big as Africa — even though Africa is much larger (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -191,6 +191,15 @@
                "PostMention": ""
             },
             {
+               "text": "Figure 3 shows this projection in practice, applied to a physical map of the world. Its grid of meridians and parallels is regular, and the lands near the poles look much larger than they really are.",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
                "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figure 3</b>: The Mercator projection in practice, applied to a physical world map with latitude and longitude lines. © Mapswire (<i><htcite0></i>). Shared under the <a href=\"https://whc.unesco.org/en/licenses/6\" target=\"_blank\">Creative Commons Attribution-ShareAlike 3.0 IGO</a> license.</p>",
                "source": [
                   {
@@ -218,7 +227,7 @@
          "id": "SECTION_lambert",
          "text": [
             {
-               "text": "### Lambert conformal projection\n\nThe **Lambert conformal projection** was proposed by the mathematician Johann Heinrich Lambert in 1772. It is a *conformal* projection: it preserves angles and shapes, so small regions keep their true form and countries look the way they really are. For this reason, cartographers use it for maps of regions in the middle latitudes that stretch from east to west (<htcite0>).",
+               "text": "### Lambert conformal projection\n\nThe **Lambert conformal projection** was proposed by the mathematician Johann Heinrich Lambert in 1772. It is a *conformal* projection: it preserves angles and shapes, so small regions keep their true form and countries look the way they really are. For this reason, cartographers use it for maps of regions in the middle latitudes that stretch from east to west. Figure 4 shows how the cone of this projection cuts the globe along two standard parallels (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -237,6 +246,59 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"A dashed red sphere with meridians and equator inside a blue cone whose sides cut the sphere along two blue standard parallels, illustrating the Lambert conformal projection\"><title>Lambert conformal projection on a sphere</title><path d=\"M 300 60 L 103.7 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 496.3 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"400\" rx=\"196.3\" ry=\"48\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"107.6\" ry=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"62.1\" ry=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"124.2\" ry=\"30.5\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\" opacity=\"0.6\"/><circle cx=\"300\" cy=\"300\" r=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><ellipse cx=\"300\" cy=\"212.2\" rx=\"87.8\" ry=\"21.5\" fill=\"none\" stroke=\"#1a4f85\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"267.9\" rx=\"120\" ry=\"29.4\" fill=\"none\" stroke=\"#1a4f85\" stroke-width=\"3\"/></svg><b>Figure 4</b>: The Lambert conformal projection on a sphere: the cone cuts the globe along two standard parallels (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1f72c16a-5775-4d56-877e-7f5cb22ef433",
+                     "text": "Britannica Editors",
+                     "page": "Lambert conformal projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "04",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "Figure 5 shows an example of a Lambert projection used for a region of the middle latitudes: a map of South America that highlights the territory of the Incas (*Tawantinsuyu*).",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figure 5</b>: A map of South America in the Lambert projection, with the territory of the Incas (<i>Tawantinsuyu</i>) highlighted. © Mapswire (<i><htcite0></i>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "10cd855b-c2dc-4045-8a6c-f8486ef67cfa",
+                     "text": "Mapswire",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
                "PostMention": ""
             }
          ]

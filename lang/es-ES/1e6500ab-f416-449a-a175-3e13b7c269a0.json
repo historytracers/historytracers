@@ -22,7 +22,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796253194"
+      "1796256264"
    ],
    "authors": [
       ""
@@ -147,7 +147,7 @@
          "id": "SECTION_mercator",
          "text": [
             {
-               "text": "### Proyección de Mercator\n\nLa **proyección de Mercator** fue creada por el geógrafo Gerardus Mercator en 1569 para ayudar a los marineros a navegar en el mar. Funciona como el cilindro de papel envuelto alrededor del globo de la Figura 2: el globo toca el cilindro a lo largo del ecuador y, cuando se desenrolla el cilindro, queda plano.\n\nSu gran ventaja es que conserva los ángulos y las direcciones. Una línea recta dibujada en un mapa de Mercator mantiene una dirección constante, de modo que un navegante puede seguirla con una brújula. Gracias a esta propiedad, la proyección de Mercator se convirtió en la proyección estándar para la navegación y, más tarde, para la mayoría de los mapas mundiales.\n\nEl precio de esta ventaja es la distorsión del tamaño. Cerca del ecuador las tierras conservan casi su tamaño real, pero cuanto más lejos está un lugar del ecuador, más se estira. Por eso, en un mapa mundial de Mercator, Groenlandia parece tan grande como África, aunque África es mucho mayor (<htcite0>). La Figura 3 muestra esta proyección en la práctica, aplicada a un mapa físico del mundo.",
+               "text": "### Proyección de Mercator\n\nLa **proyección de Mercator** fue creada por el geógrafo Gerardus Mercator en 1569 para ayudar a los marineros a navegar en el mar. Funciona como el cilindro de papel envuelto alrededor del globo de la Figura 2: el globo toca el cilindro a lo largo del ecuador y, cuando se desenrolla el cilindro, queda plano.\n\nSu gran ventaja es que conserva los ángulos y las direcciones. Una línea recta dibujada en un mapa de Mercator mantiene una dirección constante, de modo que un navegante puede seguirla con una brújula. Gracias a esta propiedad, la proyección de Mercator se convirtió en la proyección estándar para la navegación y, más tarde, para la mayoría de los mapas mundiales.\n\nEl precio de esta ventaja es la distorsión del tamaño. Cerca del ecuador las tierras conservan casi su tamaño real, pero cuanto más lejos está un lugar del ecuador, más se estira. Por eso, en un mapa mundial de Mercator, Groenlandia parece tan grande como África, aunque África es mucho mayor (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -191,6 +191,15 @@
                "PostMention": ""
             },
             {
+               "text": "La Figura 3 muestra esta proyección en la práctica, aplicada a un mapa físico del mundo. Su cuadrícula de meridianos y paralelos es regular, y las tierras cercanas a los polos parecen mucho más grandes de lo que son en realidad.",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
                "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figura 3</b>: La proyección de Mercator en la práctica, aplicada a un mapa físico del mundo con líneas de latitud y longitud. © Mapswire (<i><htcite0></i>). Compartida bajo la licencia <a href=\"https://whc.unesco.org/en/licenses/6\" target=\"_blank\">Creative Commons Attribution-ShareAlike 3.0 IGO</a>.</p>",
                "source": [
                   {
@@ -218,7 +227,7 @@
          "id": "SECTION_lambert",
          "text": [
             {
-               "text": "### Proyección conforme de Lambert\n\nLa **proyección conforme de Lambert** fue propuesta por el matemático Johann Heinrich Lambert en 1772. Es una proyección *conforme*: conserva los ángulos y las formas, de modo que las regiones pequeñas mantienen su forma verdadera y los países se ven como realmente son. Por esta razón, los cartógrafos la usan para mapas de regiones de las latitudes medias que se extienden de este a oeste (<htcite0>).",
+               "text": "### Proyección conforme de Lambert\n\nLa **proyección conforme de Lambert** fue propuesta por el matemático Johann Heinrich Lambert en 1772. Es una proyección *conforme*: conserva los ángulos y las formas, de modo que las regiones pequeñas mantienen su forma verdadera y los países se ven como realmente son. Por esta razón, los cartógrafos la usan para mapas de regiones de las latitudes medias que se extienden de este a oeste. La Figura 4 muestra cómo el cono de esta proyección corta el globo a lo largo de dos paralelos estándar (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -237,6 +246,59 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 520\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Una esfera roja discontinua con meridianos y ecuador dentro de un cono azul cuyos lados cortan la esfera a lo largo de dos paralelos estándar azules, ilustrando la proyección conforme de Lambert\"><title>Proyección conforme de Lambert sobre una esfera</title><path d=\"M 300 60 L 103.7 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 496.3 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"400\" rx=\"196.3\" ry=\"48\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 60 L 300 400\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"107.6\" ry=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"62.1\" ry=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\" opacity=\"0.3\"/><ellipse cx=\"300\" cy=\"300\" rx=\"124.2\" ry=\"30.5\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\" opacity=\"0.6\"/><circle cx=\"300\" cy=\"300\" r=\"124.2\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><ellipse cx=\"300\" cy=\"212.2\" rx=\"87.8\" ry=\"21.5\" fill=\"none\" stroke=\"#1a4f85\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"267.9\" rx=\"120\" ry=\"29.4\" fill=\"none\" stroke=\"#1a4f85\" stroke-width=\"3\"/></svg><b>Figura 4</b>: La proyección conforme de Lambert sobre una esfera: el cono corta el globo a lo largo de dos paralelos estándar (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "1f72c16a-5775-4d56-877e-7f5cb22ef433",
+                     "text": "Britannica Editors",
+                     "page": "Lambert conformal projection",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "04",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "La Figura 5 muestra un ejemplo de una proyección de Lambert utilizada para una región de las latitudes medias: un mapa de América del Sur que destaca el territorio de los incas (*Tawantinsuyu*).",
+               "source": [],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figura 5</b>: Un mapa de América del Sur en la proyección de Lambert, con el territorio de los incas (<i>Tawantinsuyu</i>) resaltado. © Mapswire (<i><htcite0></i>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "10cd855b-c2dc-4045-8a6c-f8486ef67cfa",
+                     "text": "Mapswire",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
                "PostMention": ""
             }
          ]
