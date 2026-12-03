@@ -829,28 +829,87 @@ func htSitemapAbsolute(path string) string {
 	return "https://www.historytracers.org/" + path
 }
 
-var sitemapURLLastmod = regexp.MustCompile(`<url><loc>([^<]+)</loc><lastmod>([^<]+)</lastmod></url>`)
-
-// htUpdateSitemapLastmod keeps the sitemap in sync with a content file's
-// last_update field. Whenever the last_update of a UUID file (lang/??-??/<uuid>.json)
-// is refreshed, the <lastmod> of the matching sitemap <url> (the one whose
-// <loc> carries arg=<uuid>) is replaced with the same instant, formatted as
-// RFC3339 UTC. Files that have no sitemap entry, or sitemaps that have not
-// been generated yet, are left untouched. A failed write is returned to the
-// caller so the run is not reported as successful while the source and
-// published sitemap copies are out of sync.
-func htUpdateSitemapLastmod(name string, timestamp string) error {
-	if _, err := uuid.Parse(name); err != nil {
-		return nil
+// htSitemapPathForName resolves the public sitemap path of a non-UUID page or
+// index. UUID content files are matched through their arg query instead, so
+// they are not resolved here.
+func htSitemapPathForName(name string) (string, bool) {
+	if page, ok := htSitemapNonUUIDPages[name]; ok {
+		return page, true
 	}
+	// "families" is not an index file but does have a sitemap entry; resolve it
+	// through the explicit route in htSitemapPathForFile.
+	if name == "families" || name == "history" {
+		return htSitemapPathForFile(name, "index")
+	}
+	if htIsIndexName(name) {
+		return htSitemapPathForFile(name, "index")
+	}
+	return "", false
+}
 
+func htIsIndexName(name string) bool {
+	for _, index := range indexFiles {
+		if index == name {
+			return true
+		}
+	}
+	return false
+}
+
+// htIndexFileWasModified reports whether any language copy of an index was
+// modified in the working tree for this run.
+func htIndexFileWasModified(name string) bool {
+	if htGitModifiedMap == nil {
+		return false
+	}
+	for _, lang := range htLangPaths {
+		path := fmt.Sprintf("%slang/%s/%s.json", CFG.SrcPath, lang, name)
+		if htGitModifiedMap[path] {
+			return true
+		}
+	}
+	return false
+}
+
+// htSitemapTimestamp converts a last_update value (Unix seconds as text) into
+// the RFC3339 UTC format used by the sitemap.
+func htSitemapTimestamp(timestamp string) (string, bool) {
 	seconds, err := strconv.ParseInt(timestamp, 10, 64)
 	if err != nil {
+		return "", false
+	}
+	return time.Unix(seconds, 0).UTC().Format(time.RFC3339), true
+}
+
+var sitemapURLLastmod = regexp.MustCompile(`<url><loc>([^<]+)</loc><lastmod>([^<]+)</lastmod></url>`)
+
+// htUpdateSitemapLastmod keeps the sitemap in sync with a file's last_update
+// field. Whenever the last_update of a UUID file (lang/??-??/<uuid>.json) or a
+// non-UUID index (lang/??-??/<index>.json) is refreshed, the <lastmod> of the
+// matching sitemap <url> is replaced with the same instant, formatted as
+// RFC3339 UTC. UUID files match through arg=<uuid>; indexes and non-UUID pages
+// match their own <loc> exactly. Files that have no sitemap entry, or sitemaps
+// that have not been generated yet, are left untouched. A failed write is
+// returned to the caller so the run is not reported as successful while the
+// source and published sitemap copies are out of sync.
+func htUpdateSitemapLastmod(name string, timestamp string) error {
+	lastmod, ok := htSitemapTimestamp(timestamp)
+	if !ok {
 		return nil
 	}
-	lastmod := time.Unix(seconds, 0).UTC().Format(time.RFC3339)
 
-	pattern := regexp.MustCompile(`(<url><loc>[^<]*arg=` + regexp.QuoteMeta(name) + `[^<]*</loc><lastmod>)([^<]*)(</lastmod></url>)`)
+	var pattern *regexp.Regexp
+	if _, err := uuid.Parse(name); err == nil {
+		pattern = regexp.MustCompile(`(<url><loc>[^<]*arg=` + regexp.QuoteMeta(name) + `[^<]*</loc><lastmod>)([^<]*)(</lastmod></url>)`)
+	} else {
+		page, ok := htSitemapPathForName(name)
+		if !ok {
+			return nil
+		}
+		loc := strings.ReplaceAll(htSitemapAbsolute(page), "&", "&amp;")
+		pattern = regexp.MustCompile(`(<url><loc>` + regexp.QuoteMeta(loc) + `</loc><lastmod>)([^<]*)(</lastmod></url>)`)
+	}
+
 	replacement := []byte("${1}" + lastmod + "${3}")
 
 	var writeErr error
@@ -878,13 +937,15 @@ func htUpdateSitemapLastmod(name string, timestamp string) error {
 // htGenerateSitemap lists every page that should be available to search
 // engines and agents. It is regenerated during every minify run so new
 // content is picked up automatically; <lastmod> is only refreshed when a new
-// entry is added, existing entries keep their last known date unless the
-// -timestamp flag is also set.
+// entry is added or an index file was modified in this run, existing entries
+// keep their last known date unless the -timestamp flag is also set.
 func htGenerateSitemap() {
 	urlSet := map[string]bool{
 		"/":                       true,
 		"index.html?page=license": true,
 	}
+
+	modifiedIndexes := map[string]bool{}
 
 	langPath := fmt.Sprintf("%slang/en-US/", CFG.SrcPath)
 	entries, err := os.ReadDir(langPath)
@@ -912,6 +973,12 @@ func htGenerateSitemap() {
 
 		if page, ok := htSitemapPathForFile(id, strings.TrimSpace(doc.Type)); ok {
 			urlSet[page] = true
+
+			// Only touch an index <lastmod> when one of its language files
+			// was modified in this run. Otherwise the published date stays.
+			if htIsIndexName(id) && htIndexFileWasModified(id) {
+				modifiedIndexes[htSitemapAbsolute(page)] = true
+			}
 		}
 	}
 
@@ -944,6 +1011,9 @@ func htGenerateSitemap() {
 		lastmod := now.Format(time.RFC3339)
 		if existingLastmod, ok := existing[loc]; ok {
 			lastmod = existingLastmod
+		}
+		if modifiedIndexes[page] {
+			lastmod = now.Format(time.RFC3339)
 		}
 		sitemap.WriteString("  <url><loc>" + loc + "</loc><lastmod>" + lastmod + "</lastmod></url>\n")
 	}

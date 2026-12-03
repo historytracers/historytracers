@@ -12,6 +12,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
+	"strings"
 
 	"github.com/google/uuid"
 	. "github.com/historytracers/common"
@@ -819,6 +821,19 @@ func htParseFamilyIndex(fileName string, lang string, rewrite bool) error {
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if !equal && err == nil || updateDateFlag == true || fileWasModified {
 		index.LastUpdate[0] = HTUpdateTimestamp()
+		idxName := strings.TrimSuffix(filepath.Base(fileName), ".json")
+		if err := htUpdateSitemapLastmod(idxName, index.LastUpdate[0]); err != nil {
+			return err
+		}
+		// Re-serialize with the refreshed timestamp so the saved index and the
+		// sitemap carry the same last_update instant.
+		if err := os.Remove(newFile); err != nil {
+			return err
+		}
+		newFile, err = htWriteFamilyIndexFile(lang, &index)
+		if err != nil {
+			return err
+		}
 	}
 
 	HTCopyFilesWithoutChanges(fileName, newFile)

@@ -641,9 +641,11 @@ func htConvertIndexTextToAudio(idxName string, localPath string, lang string) {
 		panic(err)
 	}
 
+	indexUpdated := false
 	_, fileWasModified := htGitModifiedMap[localPath]
 	if fileWasModified {
 		index.LastUpdate[0] = HTUpdateTimestamp()
+		indexUpdated = true
 	}
 
 	newFile, err := htWriteTmpFile(lang, &index)
@@ -653,12 +655,19 @@ func htConvertIndexTextToAudio(idxName string, localPath string, lang string) {
 	equal, err := HTAreFilesEqual(newFile, localPath)
 	if !equal && err == nil || updateDateFlag == true {
 		index.LastUpdate[0] = HTUpdateTimestamp()
+		indexUpdated = true
 		err = os.Remove(newFile)
 		if err != nil {
 			panic(err)
 		}
 		newFile, err = htWriteTmpFile(lang, &index)
 		if err != nil {
+			panic(err)
+		}
+	}
+
+	if indexUpdated {
+		if err := htUpdateSitemapLastmod(idxName, index.LastUpdate[0]); err != nil {
 			panic(err)
 		}
 	}

@@ -2,6 +2,7 @@
 
 function htLoadContent() {
     htWriteNavigation();
-    htSetImageSrc('imgGeo23', 'images/HistoryTracers/conesphere.jpg');
+    htSetImageSrc("imgMercatorMap", "images/Mapswire/world-physical-map-graticules-mercator-v1.jpg");
+    htSetImageSrc("imgLambertMap", "images/Mapswire/mapswire-continent_sa-printable-map-south-america-lambert-az-hemi-271_Tawantsuyu.jpg");
     return false;
 }

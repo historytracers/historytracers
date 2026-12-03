@@ -40,6 +40,48 @@ var useTLS bool
 
 var appVersion = "1.0.0"
 
+// pdfDefaultName converts a document title into a safe default PDF file name.
+func pdfDefaultName(title string) string {
+	var b strings.Builder
+	for _, r := range strings.TrimSpace(title) {
+		switch {
+		case r == '/' || r == '\\' || r == ':' || r == '*' || r == '?' ||
+			r == '"' || r == '<' || r == '>' || r == '|':
+			b.WriteRune('-')
+		case r < 32:
+			// Skip control characters.
+		default:
+			b.WriteRune(r)
+		}
+	}
+	name := strings.Trim(b.String(), " .")
+	if name == "" {
+		name = "document"
+	}
+	if runes := []rune(name); len(runes) > 120 {
+		name = strings.TrimSpace(string(runes[:120]))
+	}
+	// Keep the file name within the usual 255-byte limit, reserving four bytes
+	// for the ".pdf" extension, and never cut inside a UTF-8 sequence.
+	suffix := ""
+	if strings.HasSuffix(strings.ToLower(name), ".pdf") {
+		suffix = name[len(name)-4:]
+		name = name[:len(name)-4]
+	}
+	if len(name) > 251 {
+		name = name[:251]
+		for len(name) > 0 && !utf8.ValidString(name) {
+			name = name[:len(name)-1]
+		}
+		name = strings.TrimSpace(name)
+	}
+	name += suffix
+	if suffix == "" {
+		name += ".pdf"
+	}
+	return name
+}
+
 func versionHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("Cache-Control", "no-store")

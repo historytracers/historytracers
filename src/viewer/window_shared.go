@@ -1252,8 +1252,70 @@ L['en']=L['en-US'];
 						}).catch(function(e){ try{showBanner(l.err+': '+(e&&e.message||''));}catch(ex){} });
 					}catch(e){}
 				};
+				// Save the printable preview as a PDF file. The viewer renders the
+				// document off-screen and writes it directly to the chosen path;
+				// when the platform cannot do that, fall back to the print dialog
+				// (which offers a PDF destination).
+				function fallbackPdfPrint(){
+					try{
+						var fr3=document.getElementById('__ht_print_frame');
+						if(fr3&&fr3.contentWindow){ fr3.contentWindow.focus(); fr3.contentWindow.print(); }
+						else window.print();
+					}catch(e){ try{window.print();}catch(e2){} }
+				}
+				var _savingPdf=false;
+				var pdfBtn=document.createElement('button');
+				pdfBtn.textContent='Save as PDF';
+				pdfBtn.title='Save the printable content as a PDF file';
+				pdfBtn.style.cssText='padding:4px 10px;cursor:pointer;border:1px solid #999;background:#fff;color:#333;border-radius:3px;margin-right:6px;';
+				pdfBtn.onclick=function(){
+					if(_closed || _savingPdf) return;
+					var htmlVal='';
+					var title='';
+					try{
+						var fr4=document.getElementById('__ht_print_frame');
+						if(fr4&&fr4.contentDocument){
+							htmlVal=fr4.contentDocument.documentElement.outerHTML;
+							title=fr4.contentDocument.title;
+						}
+					}catch(e){}
+					if(!htmlVal) htmlVal=_html;
+					if(!title) title=document.title;
+					if(!htmlVal || typeof htSavePdf!=='function'){ fallbackPdfPrint(); return; }
+					_savingPdf=true;
+					var originalText=pdfBtn.textContent;
+					pdfBtn.disabled=true;
+					pdfBtn.textContent='Saving\u2026';
+					var done=function(msg){
+						_savingPdf=false;
+						pdfBtn.disabled=false;
+						pdfBtn.textContent=originalText;
+						if(msg) showBanner(msg);
+					};
+					var isActivePreview=function(){
+						return !_closed && document.getElementById('__ht_print_bg')===bg;
+					};
+					var fallback=function(){
+						if(isActivePreview()) fallbackPdfPrint();
+					};
+					var base=window.location.origin;
+					if(!base||base==='null') base=document.baseURI;
+					try{
+						htSavePdf(htmlVal, title, base).then(function(res){
+							res=String(res||'');
+							if(res.indexOf('ok:')===0) done('PDF saved to '+res.substring(3));
+							else if(res.indexOf('error:')===0) done(res.substring(6));
+							else if(res==='unsupported'){ done(''); fallback(); }
+							else done('');
+						}).catch(function(err){
+							done('');
+							fallback();
+						});
+					}catch(e){ done(''); fallbackPdfPrint(); }
+				};
 				bg.appendChild(msg);
 				bg.appendChild(extBtn);
+				bg.appendChild(pdfBtn);
 				bg.appendChild(printBtn);
 				bg.appendChild(closeBtn);
 				document.documentElement.appendChild(bg);

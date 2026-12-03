@@ -96,6 +96,9 @@ func runWindow() {
 	w.Bind("closeWindow", func() {
 		w.Destroy()
 	})
+	w.Bind("htSavePdf", func(html, title, base string) string {
+		return savePDFFile(w.Window(), html, title, base)
+	})
 
 	bringToFront(w.Window())
 

@@ -1,0 +1,131 @@
+{
+   "title": "Representar números elegidos con Schyoty (счёты)",
+   "header": "Representar números elegidos con Schyoty (счёты)",
+   "sources": [
+      "46cc9cd7-a2d6-459e-a522-e9f713abded5"
+   ],
+   "scripts": [
+      "46cc9cd7-a2d6-459e-a522-e9f713abded5"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/46cc9cd7-a2d6-459e-a522-e9f713abded5_es-ES.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/359xjmiUhP4y9B2PcnQfID?si=i5JEO2aFRM2nXry1WrfO2Q",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "first_steps_volume2",
+      "math_games"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796266812"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Prerrequisitos\n\nAntes de usar esta práctica, lee primero **Schyoty (счёты), el ábaco en vertical: cuartos y decimales** (<htcite0>). Explica los alambres del ábaco en vertical y cómo se representan los cuartos, décimos, centésimos y milésimos.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "14272d3d-378a-42a5-b9fa-7d4a31c848df",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), el ábaco en vertical: cuartos y decimales",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### Representar el número que eliges\n\nEste juego usa el mismo tablero de práctica que el texto anterior del Schyoty. La diferencia es sencilla: la aplicación ya no elige el número al azar. Tú escribes el número que quieres practicar y solo entonces aparece el tablero (<htcite0>).\n\nEscribe cualquier valor entre **0.001** y **999999999**, usando un punto (.) como separador decimal. Puedes usar hasta tres decimales, porque el alambre más bajo cuenta milésimos. Son válidos números como `0.001`, `3.206`, `12345.678` y `999999999`.\n\nHaz clic en **Representar** para empezar. Mueve los marcadores al lado de conteo hasta que el lector muestre tu número. El alambre de los cuartos puede sustituir 0.25, 0.5 o 0.75 por uno, dos o tres nudos; los alambres de décimos, centésimos y milésimos permiten escribir cualquier otra parte decimal. Cuando el tablero coincide con tu número, recibes la felicitación.\n\n**Reiniciar tablero** limpia los marcadores pero conserva tu número. **Nuevo número** vuelve al cuadro de entrada para que elijas otro valor.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "14272d3d-378a-42a5-b9fa-7d4a31c848df",
+                     "text": "History Tracers Team",
+                     "page": "Schyoty (счёты), el ábaco en vertical: cuartos y decimales",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<div id=\"schyotyChooserSetup\" class=\"chooser-setup\"><div class=\"tutor-panel\"><div class=\"tutor-header\"><span id=\"schyotySetupBadge\" class=\"level-badge\">🎯 0.001 – 999999999</span></div><div class=\"choose-number-panel\"><label id=\"schyotyChooseLabel\" for=\"chosenSchyotyInput\">🎯 Elige un número (0.001 – 999999999; hasta 3 decimales):</label><div class=\"choose-number-row\"><input id=\"chosenSchyotyInput\" type=\"text\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"123.456\" aria-describedby=\"schyotyChooseLabel\" /><button id=\"schyotyRepresentBtn\" class=\"step-btn primary\">🎯 Representar</button></div><div id=\"schyotyChooseError\" class=\"choose-error\"></div></div><div id=\"schyotySetupMessage\" class=\"step-message\">Primero elige el número y después represéntalo en el Schyoty.</div></div></div><div id=\"schyotyChooserGame\" class=\"htChooserHidden\"><div class=\"schyoty-container\"><div class=\"schyoty-frame\"><canvas id=\"schyotyCanvas\" width=\"860\" height=\"560\" tabindex=\"0\" role=\"application\" aria-label=\"Ábaco Schyoty interactivo con números elegidos, con alambres de milésimos, centésimos, décimos, cuartos, unidades y órdenes superiores. Usa las flechas Arriba y Abajo para elegir un alambre, las flechas Izquierda y Derecha para elegir un marcador y Intro o Espacio para moverlo al otro lado.\" style=\"width:100%; height:auto; max-width:688px; aspect-ratio:860/560\"></canvas></div><div class=\"schyoty-panel\"><div class=\"schyoty-panel-left\"><div class=\"schyoty-readout\">Valor: <span id=\"schyotyValue\">0</span></div><div id=\"schyotySuccess\" class=\"schyoty-success\">&#10003; &#161;Correcto!</div></div><button id=\"schyotyResetBtn\" class=\"schyoty-reset\">&#8634; Reiniciar tablero</button><button id=\"schyotyNewNumberBtn\" class=\"schyoty-reset\">&#9998; Nuevo número</button></div><div class=\"schyoty-game-area\"><span class=\"schyoty-game-label\">Representa el número:</span><span id=\"schyotyCMP\" class=\"schyoty-game-target\"></span></div><div id=\"schyotyBoardStatus\" class=\"htVisuallyHidden\" role=\"status\" aria-live=\"polite\"></div><div id=\"feedbackArea\"></div><div class=\"text-store\" style=\"display:none\"><span id=\"txt_schyotyThousandths\">Milésimos</span><span id=\"txt_schyotyHundredths\">Centésimos</span><span id=\"txt_schyotyTenths\">Décimos</span><span id=\"txt_schyotyQuarters\">Cuartos</span><span id=\"txt_schyotyUnits\">Unidades</span><span id=\"txt_schyotyTens\">Decenas</span><span id=\"txt_schyotyHundreds\">Centenas</span><span id=\"txt_schyotyThousands\">Millares</span><span id=\"txt_schyotyTenThousands\">Decenas de millar</span><span id=\"txt_schyotyHundredThousands\">Centenas de millar</span><span id=\"txt_schyotyMillions\">Millones</span><span id=\"txt_schyotyTenMillions\">Decenas de millones</span><span id=\"txt_schyotyHundredMillions\">Centenas de millones</span><span id=\"txt_chosenSchyotyCongrats\">🎉🎉🎉 ¡FELICIDADES! 🎉🎉🎉\nColocaste {number} en el Schyoty.\n¡Elige otro número para practicar más!</span><span id=\"txt_chosenSchyotyInvalidFormat\">⚠ Introduce un número con dígitos y como máximo un punto decimal (de {min} a {max}).</span><span id=\"txt_chosenSchyotyInvalidDecimals\">⚠ Usa como máximo tres decimales: el tablero tiene milésimos.</span><span id=\"txt_chosenSchyotyStatus\">Fila seleccionada: {row}. Marcador {bead} de {total}. Marcadores activos: {active}.</span><span id=\"txt_chosenSchyotyInvalidRange\">⚠ Elige un número entre {min} y {max}.</span></div></div></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusión\n\nElegir el número convierte la práctica en un ejercicio deliberado: tú decides las partes entera y decimal y después las construyes alambre por alambre en el Schyoty. Las mismas reglas de llevada siguen vigentes: diez milésimos forman un centésimo, diez centésimos forman un décimo, diez décimos forman una unidad y cuatro cuartos forman una unidad. Cualquier valor entre 0.001 y 999999999 con hasta tres decimales puede representarse en este tablero.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}
