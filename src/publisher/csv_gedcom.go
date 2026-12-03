@@ -825,6 +825,15 @@ func htParseFamilyIndex(fileName string, lang string, rewrite bool) error {
 		if err := htUpdateSitemapLastmod(idxName, index.LastUpdate[0]); err != nil {
 			return err
 		}
+		// Re-serialize with the refreshed timestamp so the saved index and the
+		// sitemap carry the same last_update instant.
+		if err := os.Remove(newFile); err != nil {
+			return err
+		}
+		newFile, err = htWriteFamilyIndexFile(lang, &index)
+		if err != nil {
+			return err
+		}
 	}
 
 	HTCopyFilesWithoutChanges(fileName, newFile)

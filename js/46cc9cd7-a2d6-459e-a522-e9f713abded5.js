@@ -39,7 +39,7 @@ htChosenSchyotyController.MAX_TEXT = "999999999";
 function htChosenSchyotyText(id) {
     var element = document.getElementById(id);
     if (!element) return "";
-    return element.textContent || element.innerText || element.innerHTML;
+    return element.textContent || element.innerText || "";
 }
 
 function htChosenSchyotyFormat(template, data) {
@@ -74,13 +74,30 @@ function htChosenSchyotyComputeLayout() {
 
     var topMargin = 24;
     var bottomMargin = 30;
+    var labelGap = 4;
+    var labelHeight = 12;
     var wireL = 14;
     var wireR = htChosenSchyotyController.W - wireL;
     htChosenSchyotyController.wireL = wireL;
     htChosenSchyotyController.wireR = wireR;
 
+    var beadSpace = (wireR - wireL) / 11;
     var rowSp = (htChosenSchyotyController.H - topMargin - bottomMargin) /
                 (htChosenSchyotyController.ROWS - 1);
+    var radius = Math.min(beadSpace * 0.4, rowSp * 0.4, 18);
+    radius = Math.max(radius, 8);
+
+    // The label of the highest row is drawn above its wire, so the top margin
+    // must also fit the bead radius, the label gap and the label height.
+    var minTopMargin = radius + labelGap + labelHeight + 2;
+    if (topMargin < minTopMargin) {
+        topMargin = minTopMargin;
+        rowSp = (htChosenSchyotyController.H - topMargin - bottomMargin) /
+                (htChosenSchyotyController.ROWS - 1);
+        radius = Math.min(beadSpace * 0.4, rowSp * 0.4, 18);
+        radius = Math.max(radius, 8);
+    }
+
     htChosenSchyotyController.rowSp = rowSp;
     htChosenSchyotyController.rowY = [];
     for (var r = 0; r < htChosenSchyotyController.ROWS; r++) {
@@ -89,9 +106,6 @@ function htChosenSchyotyComputeLayout() {
         );
     }
 
-    var beadSpace = (wireR - wireL) / 11;
-    var radius = Math.min(beadSpace * 0.4, rowSp * 0.4, 18);
-    radius = Math.max(radius, 8);
     htChosenSchyotyController.beadR = radius;
     htChosenSchyotyController.beadStep = radius * 2;
 
@@ -142,14 +156,34 @@ function htChosenSchyotyUpdateDisplay() {
             var msg = document.getElementById("txt_chosenSchyotyCongrats");
             if (msg) {
                 var number = ctl.currentTargetText;
-                fb.innerHTML = '<div class="congrats">' +
-                    htChosenSchyotyFormat(msg.innerHTML, { "number": number }) +
-                    "</div>";
+                var box = document.createElement("div");
+                box.className = "congrats";
+                box.textContent = htChosenSchyotyFormat(
+                    htChosenSchyotyText("txt_chosenSchyotyCongrats"),
+                    { "number": number }
+                );
+                fb.textContent = "";
+                fb.appendChild(box);
             }
         }
     } else {
         htChosenSchyotyHideSuccess();
     }
+}
+
+function htChosenSchyotyUpdateStatus() {
+    var status = document.getElementById("schyotyBoardStatus");
+    if (!status) return;
+    var ctl = htChosenSchyotyController;
+    var row = ctl.focusedRow;
+    if (row < 0 || row >= ctl.ROWS) return;
+    status.textContent = htChosenSchyotyFormat(
+        htChosenSchyotyText("txt_chosenSchyotyStatus"), {
+            "row": htChosenSchyotyText(ctl.LABELS[row]),
+            "bead": ctl.focusedPos + 1,
+            "total": ctl.BEADS[row],
+            "active": ctl.state[row]
+        });
 }
 
 function htChosenSchyotyRender() {
@@ -195,6 +229,7 @@ function htChosenSchyotyRender() {
         htChosenSchyotyDrawRow(r, ctx);
     }
     htChosenSchyotyDrawKeyboardFocus(ctx);
+    htChosenSchyotyUpdateStatus();
 }
 
 function htChosenSchyotyDrawRow(r, ctx) {
@@ -440,7 +475,7 @@ function htChosenSchyotyShowGame() {
 function htChosenSchyotyShowError(errorId) {
     var el = document.getElementById("schyotyChooseError");
     if (!el) return;
-    el.innerHTML = htChosenSchyotyFormat(htChosenSchyotyText(errorId), {
+    el.textContent = htChosenSchyotyFormat(htChosenSchyotyText(errorId), {
         "min": htChosenSchyotyController.MIN_TEXT,
         "max": htChosenSchyotyController.MAX_TEXT
     });

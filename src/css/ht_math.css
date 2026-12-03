@@ -1316,6 +1316,21 @@ canvas {
   font-size: 1.1rem;
   margin-top: 8px;
   animation: glow 0.4s ease;
+  /* Messages are rendered with textContent, so line breaks come from \n. */
+  white-space: pre-line;
+}
+
+/* Screen-reader-only text, such as the live status of the Schyoty board. */
+.htVisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @keyframes slideIn {

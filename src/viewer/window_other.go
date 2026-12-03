@@ -164,6 +164,26 @@ static gchar *htPDFChoosePath(void *parent, const gchar *default_name) {
         gchar *with_suffix = g_strconcat(path, ".pdf", NULL);
         g_free(path);
         path = with_suffix;
+        // The file chooser only confirmed the name before the suffix was
+        // appended, so confirm the final PDF destination as well.
+        if (g_file_test(path, G_FILE_TEST_EXISTS)) {
+            gint response;
+            GtkWidget *confirm = gtk_message_dialog_new(
+                parent ? GTK_WINDOW(parent) : NULL,
+                GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
+                GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE,
+                "Replace \"%s\"?", path);
+            gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(confirm),
+                "A file with this name already exists. Do you want to replace it?");
+            gtk_dialog_add_button(GTK_DIALOG(confirm), "Cancel", GTK_RESPONSE_CANCEL);
+            gtk_dialog_add_button(GTK_DIALOG(confirm), "Replace", GTK_RESPONSE_ACCEPT);
+            response = gtk_dialog_run(GTK_DIALOG(confirm));
+            gtk_widget_destroy(confirm);
+            if (response != GTK_RESPONSE_ACCEPT) {
+                g_free(path);
+                path = NULL;
+            }
+        }
     }
     return path;
 }

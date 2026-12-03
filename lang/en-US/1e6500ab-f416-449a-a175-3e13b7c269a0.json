@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796257041"
+      "1796260534"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -169,7 +171,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 560\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"A dashed red sphere inside a blue cylinder that touches it along the equator, with dashed rays projecting points from the center of the sphere onto the cylinder, illustrating the Mercator projection\"><title>Projection of the earth through a cylinder</title><path d=\"M 190 60 L 190 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 410 60 L 410 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"60\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"500\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 280 L 410 216.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 89.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 343.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 470.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><circle cx=\"300\" cy=\"280\" r=\"110\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 224 410 280\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 336 410 280\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><circle cx=\"410\" cy=\"216.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"89.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"343.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"470.5\" r=\"4\" fill=\"#2f6fb3\"/></svg><b>Figure 2</b>: Projection of the earth through a cylinder (<htcite0>).</p>",
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 560\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"A dashed red sphere inside a blue cylinder that touches it along the equator, illustrating the cylinder used by the Mercator projection\"><title>Projection of the earth onto a cylinder</title><path d=\"M 190 60 L 190 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 410 60 L 410 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"60\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"500\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"280\" r=\"110\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 224 410 280\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 336 410 280\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/></svg><b>Figure 2</b>: Projection of the earth onto a cylinder (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -200,7 +202,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figure 3</b>: The Mercator projection in practice, applied to a physical world map with latitude and longitude lines. © Mapswire (<i><htcite0></i>). Shared under the <a href=\"https://whc.unesco.org/en/licenses/6\" target=\"_blank\">Creative Commons Attribution-ShareAlike 3.0 IGO</a> license.</p>",
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figure 3</b>: The Mercator projection in practice, applied to a physical world map with latitude and longitude lines. © Mapswire (<i><htcite0></i>). Shared under the <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\">Creative Commons Attribution 4.0</a> license.</p>",
                "source": [
                   {
                      "type": 1,
@@ -271,7 +273,7 @@
                "PostMention": ""
             },
             {
-               "text": "Figure 5 shows an example of a Lambert projection used for a region of the middle latitudes: a map of South America that highlights the territory of the Incas (*Tawantinsuyu*).",
+               "text": "Figure 5 shows another member of the Lambert family, the **Lambert azimuthal equal-area projection**, used for a region of the middle latitudes: a map of South America that highlights the territory of the Incas (*Tawantinsuyu*). In this projection, areas keep their true size, but shapes become more distorted the farther they are from the centre of the map.",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -280,7 +282,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figure 5</b>: A map of South America in the Lambert projection, with the territory of the Incas (<i>Tawantinsuyu</i>) highlighted. © Mapswire (<i><htcite0></i>).</p>",
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figure 5</b>: A map of South America in the Lambert azimuthal equal-area projection, with the territory of the Incas (<i>Tawantinsuyu</i>) highlighted. © Mapswire (<i><htcite0></i>).</p>",
                "source": [
                   {
                      "type": 1,

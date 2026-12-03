@@ -836,6 +836,11 @@ func htSitemapPathForName(name string) (string, bool) {
 	if page, ok := htSitemapNonUUIDPages[name]; ok {
 		return page, true
 	}
+	// "families" is not an index file but does have a sitemap entry; resolve it
+	// through the explicit route in htSitemapPathForFile.
+	if name == "families" || name == "history" {
+		return htSitemapPathForFile(name, "index")
+	}
 	if htIsIndexName(name) {
 		return htSitemapPathForFile(name, "index")
 	}

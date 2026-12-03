@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796257079"
+      "1796260562"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -169,7 +171,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 560\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Una esfera roja discontinua dentro de un cilindro azul que la toca a lo largo del ecuador, con rayos discontinuos que proyectan puntos desde el centro de la esfera hasta el cilindro, ilustrando la proyección de Mercator\"><title>Proyección de la Tierra sobre un cilindro</title><path d=\"M 190 60 L 190 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 410 60 L 410 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"60\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"500\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 300 280 L 410 216.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 89.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 343.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><path d=\"M 300 280 L 410 470.5\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"2\" stroke-dasharray=\"6 5\" opacity=\"0.55\"/><circle cx=\"300\" cy=\"280\" r=\"110\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 224 410 280\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 336 410 280\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><circle cx=\"410\" cy=\"216.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"89.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"343.5\" r=\"4\" fill=\"#2f6fb3\"/><circle cx=\"410\" cy=\"470.5\" r=\"4\" fill=\"#2f6fb3\"/></svg><b>Figura 2</b>: Proyección de la Tierra sobre un cilindro (<htcite0>).</p>",
+               "text": "<p class=\"desc\"><svg viewBox=\"0 0 600 560\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" style=\"width:100%; height:auto; max-width:520px; display:block; margin:0 auto;\" aria-label=\"Una esfera roja discontinua dentro de un cilindro azul que la toca a lo largo del ecuador, ilustrando el cilindro que usa la proyección de Mercator\"><title>Proyección de la Tierra sobre un cilindro</title><path d=\"M 190 60 L 190 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><path d=\"M 410 60 L 410 500\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"60\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"500\" rx=\"110\" ry=\"28\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/><circle cx=\"300\" cy=\"280\" r=\"110\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 224 410 280\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"3\" stroke-dasharray=\"9 9\"/><path d=\"M 190 280 Q 300 336 410 280\" fill=\"none\" stroke=\"#2f6fb3\" stroke-width=\"3\"/></svg><b>Figura 2</b>: Proyección de la Tierra sobre un cilindro (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -200,7 +202,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figura 3</b>: La proyección de Mercator en la práctica, aplicada a un mapa físico del mundo con líneas de latitud y longitud. © Mapswire (<i><htcite0></i>). Compartida bajo la licencia <a href=\"https://whc.unesco.org/en/licenses/6\" target=\"_blank\">Creative Commons Attribution-ShareAlike 3.0 IGO</a>.</p>",
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgMercatorMap\" onclick=\"htImageZoom('imgMercatorMap', '0%')\"/><b>Figura 3</b>: La proyección de Mercator en la práctica, aplicada a un mapa físico del mundo con líneas de latitud y longitud. © Mapswire (<i><htcite0></i>). Compartida bajo la licencia <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\">Creative Commons Attribution 4.0</a>.</p>",
                "source": [
                   {
                      "type": 1,
@@ -271,7 +273,7 @@
                "PostMention": ""
             },
             {
-               "text": "La Figura 5 muestra un ejemplo de una proyección de Lambert utilizada para una región de las latitudes medias: un mapa de América del Sur que destaca el territorio de los incas (*Tawantinsuyu*).",
+               "text": "La Figura 5 muestra otro miembro de la familia de Lambert, la **proyección azimutal de Lambert de áreas iguales**, utilizada para una región de las latitudes medias: un mapa de América del Sur que destaca el territorio de los incas (*Tawantinsuyu*). En esta proyección, las áreas conservan su tamaño real, pero las formas se distorsionan más cuanto más lejos están del centro del mapa.",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -280,7 +282,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figura 5</b>: Un mapa de América del Sur en la proyección de Lambert, con el territorio de los incas (<i>Tawantinsuyu</i>) resaltado. © Mapswire (<i><htcite0></i>).</p>",
+               "text": "<p class=\"desc\"><img class=\"imgcenterlarge\" src=\"\" id=\"imgLambertMap\" onclick=\"htImageZoom('imgLambertMap', '0%')\"/><b>Figura 5</b>: Un mapa de América del Sur en la proyección azimutal de Lambert de áreas iguales, con el territorio de los incas (<i>Tawantinsuyu</i>) resaltado. © Mapswire (<i><htcite0></i>).</p>",
                "source": [
                   {
                      "type": 1,

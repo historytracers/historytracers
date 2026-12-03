@@ -1292,6 +1292,12 @@ L['en']=L['en-US'];
 						pdfBtn.textContent=originalText;
 						if(msg) showBanner(msg);
 					};
+					var isActivePreview=function(){
+						return !_closed && document.getElementById('__ht_print_bg')===bg;
+					};
+					var fallback=function(){
+						if(isActivePreview()) fallbackPdfPrint();
+					};
 					var base=window.location.origin;
 					if(!base||base==='null') base=document.baseURI;
 					try{
@@ -1299,11 +1305,11 @@ L['en']=L['en-US'];
 							res=String(res||'');
 							if(res.indexOf('ok:')===0) done('PDF saved to '+res.substring(3));
 							else if(res.indexOf('error:')===0) done(res.substring(6));
-							else if(res==='unsupported'){ done(''); fallbackPdfPrint(); }
+							else if(res==='unsupported'){ done(''); fallback(); }
 							else done('');
 						}).catch(function(err){
 							done('');
-							fallbackPdfPrint();
+							fallback();
 						});
 					}catch(e){ done(''); fallbackPdfPrint(); }
 				};

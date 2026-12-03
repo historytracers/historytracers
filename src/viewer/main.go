@@ -61,7 +61,22 @@ func pdfDefaultName(title string) string {
 	if runes := []rune(name); len(runes) > 120 {
 		name = strings.TrimSpace(string(runes[:120]))
 	}
-	if !strings.HasSuffix(strings.ToLower(name), ".pdf") {
+	// Keep the file name within the usual 255-byte limit, reserving four bytes
+	// for the ".pdf" extension, and never cut inside a UTF-8 sequence.
+	suffix := ""
+	if strings.HasSuffix(strings.ToLower(name), ".pdf") {
+		suffix = name[len(name)-4:]
+		name = name[:len(name)-4]
+	}
+	if len(name) > 251 {
+		name = name[:251]
+		for len(name) > 0 && !utf8.ValidString(name) {
+			name = name[:len(name)-1]
+		}
+		name = strings.TrimSpace(name)
+	}
+	name += suffix
+	if suffix == "" {
 		name += ".pdf"
 	}
 	return name
