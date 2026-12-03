@@ -79,6 +79,17 @@ func htRunStopFlags() {
 		stopRun = true
 	}
 
+	if newLanguageMsgFlag != "" && newLanguageFlag == "" {
+		panic("--new-language-msg can only be used together with --new-language")
+	}
+
+	if len(newLanguageFlag) > 0 {
+		if err := htCreateNewLanguage(newLanguageFlag, newLanguageMsgFlag); err != nil {
+			panic(err)
+		}
+		stopRun = true
+	}
+
 	if MinifyFlag {
 		HTMinifyAllFiles()
 		stopRun = true
