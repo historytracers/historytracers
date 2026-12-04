@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796332783"
+      "1796345321"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -145,7 +147,7 @@
                "PostMention": ""
             },
             {
-               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 1: Terra plana de novo?</b><br /><br />Depois de descobrir que o mundo não é plano, é possível que alguém propusesse a Terra plana?</div></div></center>",
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 1: Terra plana de novo?</b><br /><br />Depois de descobrir que o mundo não é plano, é possível que alguém propusesse a Terra plana?</div></div></center>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -193,7 +195,7 @@
                "PostMention": ""
             },
             {
-               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 2: Por que a ideia de Terra plana duraria?</b><br /><br />Se a Terra não é plana, por que a ideia de Terra plana durou tanto tempo?</div></div></center>",
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 2: Por que a ideia de Terra plana duraria?</b><br /><br />Se a Terra não é plana, por que a ideia de Terra plana durou tanto tempo?</div></div></center>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -207,7 +209,7 @@
          "id": "SECTION_local_content",
          "text": [
             {
-               "text": "<h3>O Mito da Terra Plana</h3><p class=\"imgcenterresponsive\"><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 220\" width=\"100%\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" aria-label=\"Um plano azul-claro maior, centralizado na página e inclinado em perspectiva, com regiões verdes representando os continentes da Terra\"><title>Um plano</title><g transform=\"translate(180 110) rotate(-10) skewX(40) scale(1 0.6) translate(-120 -90)\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"180\" fill=\"lightblue\" stroke=\"#5b8fc1\" stroke-width=\"2\" /><g fill=\"#4caf50\" stroke=\"#2e7d32\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M24 34 L38 26 L55 24 L70 28 L82 36 L74 42 L80 48 L72 54 L66 62 L60 70 L56 80 L50 88 L46 78 L40 68 L30 60 L22 50 Z\" /><path d=\"M62 96 L76 92 L88 98 L90 112 L84 126 L78 140 L72 156 L66 166 L62 150 L58 134 L56 118 Z\" /><path d=\"M108 30 L120 26 L132 30 L138 38 L130 44 L122 42 L116 48 L108 42 L104 36 Z\" /><path d=\"M106 60 L124 56 L140 62 L146 74 L138 88 L132 104 L124 122 L116 134 L110 120 L104 104 L100 86 L102 70 Z\" /><path d=\"M140 30 L158 24 L180 22 L200 26 L218 34 L226 44 L214 52 L220 60 L206 66 L196 74 L182 70 L172 62 L160 66 L150 58 L142 48 L138 38 Z\" /><path d=\"M186 112 L202 108 L216 116 L218 130 L210 142 L196 144 L184 136 L180 124 Z\" /><path d=\"M84 14 L96 10 L104 18 L100 30 L90 32 L82 24 Z\" /><path d=\"M142 116 L146 122 L144 132 L140 126 Z\" /></g></g></svg></p><p class=\"desc\"><b>Figure 1</b>: Um plano: uma superfície rígida com apenas duas dimensões e sem espessura. Se a Terra fosse plana, todo o planeta teria que ser uma superfície como esta.</p>",
+               "text": "<h3>O Mito da Terra Plana</h3><p class=\"imgcenterresponsive\"><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 220\" width=\"100%\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" aria-label=\"Um plano azul-claro maior, centralizado na página e inclinado em perspectiva, com regiões verdes representando os continentes da Terra\"><title>Um plano</title><g transform=\"translate(180 110) rotate(-10) skewX(40) scale(1 0.6) translate(-120 -90)\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"180\" fill=\"lightblue\" stroke=\"#5b8fc1\" stroke-width=\"2\" /><g fill=\"#4caf50\" stroke=\"#2e7d32\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M24 34 L38 26 L55 24 L70 28 L82 36 L74 42 L80 48 L72 54 L66 62 L60 70 L56 80 L50 88 L46 78 L40 68 L30 60 L22 50 Z\" /><path d=\"M62 96 L76 92 L88 98 L90 112 L84 126 L78 140 L72 156 L66 166 L62 150 L58 134 L56 118 Z\" /><path d=\"M108 30 L120 26 L132 30 L138 38 L130 44 L122 42 L116 48 L108 42 L104 36 Z\" /><path d=\"M106 60 L124 56 L140 62 L146 74 L138 88 L132 104 L124 122 L116 134 L110 120 L104 104 L100 86 L102 70 Z\" /><path d=\"M140 30 L158 24 L180 22 L200 26 L218 34 L226 44 L214 52 L220 60 L206 66 L196 74 L182 70 L172 62 L160 66 L150 58 L142 48 L138 38 Z\" /><path d=\"M186 112 L202 108 L216 116 L218 130 L210 142 L196 144 L184 136 L180 124 Z\" /><path d=\"M84 14 L96 10 L104 18 L100 30 L90 32 L82 24 Z\" /><path d=\"M142 116 L146 122 L144 132 L140 126 Z\" /></g></g></svg></p><p class=\"desc\"><b>Figura 1</b>: Um plano: uma superfície rígida com apenas duas dimensões e sem espessura. Se a Terra fosse plana, todo o planeta teria que ser uma superfície como esta. Observações como a sombra curva da Terra durante um eclipse lunar mostram que não é.</p>",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -216,7 +218,7 @@
                "PostMention": ""
             },
             {
-               "text": "<h4>O que é um plano?</h4>Olhe para a <b>Figure 1</b>. Um <b>plano</b> é uma superfície plana que se estende em duas direções e não tem espessura nenhuma — como uma folha infinitamente fina. Na geometria, usamos uma versão simples da definição de Eric W. Weisstein: um plano é uma superfície rígida e bidimensional (<htcite0>).",
+               "text": "<h4>O que é um plano?</h4>Olhe para a <b>Figura 1</b>. Um <b>plano</b> é uma superfície plana que se estende em duas direções e não tem espessura nenhuma — como uma folha infinitamente fina. Na geometria, usamos uma versão simples da definição de Eric W. Weisstein: um plano é uma superfície rígida e bidimensional (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -238,7 +240,7 @@
                "PostMention": "."
             },
             {
-               "text": "Essa definição já nos diz por que a Terra não pode ser plana. Continentes e oceanos não são folhas rígidas: eles são feitos de matéria, e a matéria tem massa. Por causa dessa massa, a Terra precisa de uma terceira dimensão — precisa de profundidade, como uma bola, e não de espessura zero como a Figure 1 (<htcite0>; <htcite1>; <htcite2>). Um desenho plano não pode sustentar montanhas, oceanos nem pessoas.",
+               "text": "Essa definição já nos diz por que a Terra não pode ser plana. Continentes e oceanos não são folhas rígidas: eles são feitos de matéria, e a matéria tem massa. Por causa dessa massa, a Terra precisa de uma terceira dimensão — precisa de profundidade, e não de espessura zero como a Figura 1 (<htcite0>; <htcite1>; <htcite2>). Um desenho plano não pode sustentar montanhas, oceanos nem pessoas. Mas a profundidade sozinha não nos diz a forma; as observações sim.",
                "source": [
                   {
                      "type": 1,
@@ -392,7 +394,7 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusão\n\nNeste texto, vimos por que a Terra não pode ser plana. Um plano não tem espessura (Figure 1), mas nosso planeta tem massa e uma terceira dimensão, então precisa ser redondo. Durante um eclipse lunar, a sombra da Terra na Lua é sempre curva — outra pista que os antigos gregos já entendiam.\n\nTambém aprendemos que o “mito da Terra plana” é recente. Ele se popularizou no século XIX, embora durante séculos os sábios já soubessem que a Terra é uma esfera e tivessem medido seu tamanho. Colombo não precisou “provar” que o planeta era redondo; sua preocupação eram os suprimentos para uma viagem longa.\n\nEntão, depois de descobrir que o mundo não é plano, uma história de Terra plana ainda pode se espalhar? Sim — se esquecermos como sabemos o que sabemos. Boas perguntas, evidências claras e uma história cuidadosa nos ajudam a manter a imagem real do nosso planeta.",
+               "text": "### Conclusão\n\nNeste texto, vimos por que a Terra não pode ser plana. Um plano não tem espessura (Figura 1), mas nosso planeta tem profundidade e sustenta montanhas, oceanos e pessoas. As observações mostram que é redondo: durante um eclipse lunar, a sombra da Terra na Lua é sempre curva — uma pista que os antigos gregos já entendiam.\n\nTambém aprendemos que o “mito da Terra plana” é recente. Ele se popularizou no século XIX, embora durante séculos os sábios já soubessem que a Terra é uma esfera e tivessem medido seu tamanho. Colombo não precisou “provar” que o planeta era redondo; sua preocupação eram os suprimentos para uma viagem longa.\n\nEntão, depois de descobrir que o mundo não é plano, uma história de Terra plana ainda pode se espalhar? Sim — se esquecermos como sabemos o que sabemos. Boas perguntas, evidências claras e uma história cuidadosa nos ajudam a manter a imagem real do nosso planeta.",
                "source": null,
                "date_time": null,
                "isTable": false,

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -35,7 +36,22 @@ func htWriteNewLanguageFile(fileName string, message string) error {
 	}
 
 	payload := fmt.Sprintf("{\n    \"nothing\" : %s\n}\n", quotedMessage)
-	return os.WriteFile(fileName, []byte(payload), 0644)
+
+	file, err := os.OpenFile(fileName, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
+	if err != nil {
+		return err
+	}
+	if _, err := file.WriteString(payload); err != nil {
+		file.Close()
+		os.Remove(fileName)
+		return err
+	}
+	if err := file.Close(); err != nil {
+		os.Remove(fileName)
+		return err
+	}
+
+	return nil
 }
 
 // htCreateNewLanguage copies the names of the published English JSON files
@@ -46,13 +62,13 @@ func htCreateNewLanguage(language string, message string) error {
 		return err
 	}
 
-	srcDir := fmt.Sprintf("%slang/en-US", CFG.SrcPath)
+	srcDir := filepath.Join(CFG.SrcPath, "lang", "en-US")
 	entries, err := os.ReadDir(srcDir)
 	if err != nil {
 		return err
 	}
 
-	dstDir := fmt.Sprintf("%slang/%s", CFG.SrcPath, language)
+	dstDir := filepath.Join(CFG.SrcPath, "lang", language)
 	if err := os.MkdirAll(dstDir, 0755); err != nil {
 		return err
 	}
@@ -62,7 +78,7 @@ func htCreateNewLanguage(language string, message string) error {
 			continue
 		}
 
-		dstFile := fmt.Sprintf("%s/%s", dstDir, entry.Name())
+		dstFile := filepath.Join(dstDir, entry.Name())
 		if _, err := os.Stat(dstFile); err == nil {
 			fmt.Printf("lang/%s/%s is already present.\n", language, entry.Name())
 			continue
