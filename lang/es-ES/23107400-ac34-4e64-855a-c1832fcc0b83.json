@@ -12,6 +12,11 @@
          "url": "https://www.historytracers.org/audios/23107400-ac34-4e64-855a-c1832fcc0b83_es-ES.ogg",
          "external": true,
          "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/0lFgzf4tYeHTi3nCJOSaPY?si=TGqOGyioSSSCiNnsPwnPdg",
+         "external": true,
+         "spotify": true
       }
    ],
    "index": [
@@ -22,12 +27,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1788614277"
+      "1796348717"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -36,8 +43,68 @@
          "id": "SECTION_prerequisites",
          "text": [
             {
-               "text": "### Prerrequisitos\n\nRecomendamos leer primero el texto anterior para mejorar la comprensión (<htcite0>).",
+               "text": "### Prerrequisitos\n\nRecomendamos leer primero los textos anteriores para mejorar la comprensión:\n\n- **¿Cómo se forma un planeta?**: cómo los planetas se forman a partir de polvo y gas (<htcite0>)\n- **Vivo en el planeta...**: dónde vivimos en el Sistema Solar (<htcite1>)\n- **¿Qué es la Gravedad?**: cómo la gravedad afecta el movimiento y por qué los objetos caen (<htcite2>)\n- **¿Es la Gravedad Realmente una Fuerza?**: por qué la gravedad se describe mejor como curvatura del espacio-tiempo (<htcite3>)\n- **Gravedad: Una Fuerza Central**: por qué la gravedad atrae los objetos hacia el centro de un planeta (<htcite4>)\n- **Nuestras Coordenadas**: las ideas de coordenadas sobre las que se construye este texto (<htcite5>)",
                "source": [
+                  {
+                     "type": 1,
+                     "uuid": "7d122568-047f-4d87-a003-ddbd62245955",
+                     "text": "History Tracers Atlas",
+                     "page": "¿Cómo se forma un planeta?",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "22080ce2-a428-493e-84f9-aebdbed90b0c",
+                     "text": "History Tracers Team",
+                     "page": "Vivo en el planeta...",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "0592c8b4-d072-4ce7-815e-fc72f869d8cb",
+                     "text": "History Tracers Atlas",
+                     "page": "¿Qué es la Gravedad?",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "a540e65b-c39c-4b9a-a35d-a6c6f0ca80cc",
+                     "text": "History Tracers Atlas",
+                     "page": "¿Es la Gravedad Realmente una Fuerza?",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "4cb8e206-602f-46f1-85a3-198e48467c2f",
+                     "text": "History Tracers Team",
+                     "page": "Gravedad: Una Fuerza Central",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
                   {
                      "type": 1,
                      "uuid": "2837169e-e74c-3151-b22b-f0019382b258",
@@ -60,10 +127,94 @@
          ]
       },
       {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introducción\n\nDurante miles de años, las personas tuvieron una comprensión limitada del planeta en el que vivimos. Como explicamos en *Vivo en el planeta...* (<htcite0>), los textos antiguos suelen describir solo el mundo local que sus autores conocían: tierras cercanas, ciudades y pueblos. Solo hace unos 600 años comenzamos a tener una visión general del mundo tal como lo conocemos hoy.\n\nEsto nos lleva a una reflexión:",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "22080ce2-a428-493e-84f9-aebdbed90b0c",
+                     "text": "History Tracers Team",
+                     "page": "Vivo en el planeta...",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 1: ¿Tierra plana otra vez?</b><br /><br />Después de descubrir que el mundo no es plano, ¿es posible que alguien propusiera la Tierra plana?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_earth_summary",
+         "text": [
+            {
+               "text": "### Un breve repaso\n\nAntes de entrar en los mitos sobre la forma de la Tierra, repasemos dos ideas que ya hemos estudiado.\n\nEn *El tamaño de la tierra* (<htcite0>), vimos cómo la gente midió nuestro planeta. Hace mucho tiempo, Eratóstenes usó sombras y geometría para estimar la circunferencia de la Tierra, y más tarde los científicos afinaron ese número con más observaciones. Hoy sabemos que la Tierra es un planeta enorme y redondo, no un disco plano.\n\nEn *La Tierra: Un Planeta \"Vivo\"* (<htcite1>), miramos hacia el interior del planeta. Aprendimos que la capa exterior dura de la Tierra está rota en grandes placas llamadas placas tectónicas. Estas placas se mueven muy despacio — solo unos centímetros cada año — y su movimiento forma montañas, océanos y continentes durante millones de años. Los geólogos estudian terremotos, volcanes y capas de roca para cartografiar cómo interactúan estas placas.\n\nCon estas dos ideas en su lugar — una Tierra redonda de tamaño conocido y placas en movimiento en su interior — ahora podemos plantear una pregunta más difícil:",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "7c7a3259-88e0-47b8-920c-9a5baacdb212",
+                     "text": "History Tracers Team",
+                     "page": "El tamaño de la tierra",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "9ba0eaa0-b7fd-46f4-aacf-862cbbfd50bd",
+                     "text": "History Tracers Team",
+                     "page": "La Tierra: Un Planeta \"Vivo\"",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 2: ¿Por qué duraría la idea de Tierra plana?</b><br /><br />Si la Tierra no es plana, ¿cómo duró tanto tiempo la idea de la Tierra plana?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_local_content",
          "text": [
             {
-               "text": "<p><h3>El Mito de la Tierra Plana</h3></p><p class=\"desc\"><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g fill=\"grey\" transform=\"rotate(-10 50 100) translate(-6 35.5) skewX(40) scale(0.7 0.3)\"> <rect width=\"14vw\" height=\"10vw\" x=\"10\" y=\"10\" fill=\"gray\" /> </g></svg></svg></p>",
+               "text": "<h3>El Mito de la Tierra Plana</h3><p class=\"imgcenterresponsive\"><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 360 220\" width=\"100%\" role=\"img\" preserveAspectRatio=\"xMidYMid meet\" aria-label=\"Un plano azul claro más grande, centrado en la página e inclinado en perspectiva, con regiones verdes que representan los continentes de la Tierra\"><title>Un plano</title><g transform=\"translate(180 110) rotate(-10) skewX(40) scale(1 0.6) translate(-120 -90)\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"180\" fill=\"lightblue\" stroke=\"#5b8fc1\" stroke-width=\"2\" /><g fill=\"#4caf50\" stroke=\"#2e7d32\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M24 34 L38 26 L55 24 L70 28 L82 36 L74 42 L80 48 L72 54 L66 62 L60 70 L56 80 L50 88 L46 78 L40 68 L30 60 L22 50 Z\" /><path d=\"M62 96 L76 92 L88 98 L90 112 L84 126 L78 140 L72 156 L66 166 L62 150 L58 134 L56 118 Z\" /><path d=\"M108 30 L120 26 L132 30 L138 38 L130 44 L122 42 L116 48 L108 42 L104 36 Z\" /><path d=\"M106 60 L124 56 L140 62 L146 74 L138 88 L132 104 L124 122 L116 134 L110 120 L104 104 L100 86 L102 70 Z\" /><path d=\"M140 30 L158 24 L180 22 L200 26 L218 34 L226 44 L214 52 L220 60 L206 66 L196 74 L182 70 L172 62 L160 66 L150 58 L142 48 L138 38 Z\" /><path d=\"M186 112 L202 108 L216 116 L218 130 L210 142 L196 144 L184 136 L180 124 Z\" /><path d=\"M84 14 L96 10 L104 18 L100 30 L90 32 L82 24 Z\" /><path d=\"M142 116 L146 122 L144 132 L140 126 Z\" /></g></g></svg></p><p class=\"desc\"><b>Figura 1</b>: Un plano: una superficie rígida con solo dos dimensiones y sin grosor. Si la Tierra fuera plana, todo el planeta tendría que ser una superficie como esta. Observaciones como la sombra curva de la Tierra durante un eclipse lunar muestran que no lo es.</p>",
                "source": [],
                "date_time": null,
                "isTable": false,
@@ -72,7 +223,7 @@
                "PostMention": "."
             },
             {
-               "text": "<h4>¿Qué es un plano?</h4>Para responder a esta pregunta, podemos simplificar la definición propuesta por Eric W. Weisstein: un plano es una superficie rígida y bidimensional",
+               "text": "<h4>¿Qué es un plano?</h4>Mira la <b>Figura 1</b>. Un <b>plano</b> es una superficie plana que se extiende en dos direcciones y que no tiene ningún grosor — como una hoja infinitamente delgada. En geometría usamos una versión sencilla de la definición de Eric W. Weisstein: un plano es una superficie rígida y bidimensional (<htcite0>).",
                "source": [
                   {
                      "type": 1,
@@ -94,7 +245,7 @@
                "PostMention": "."
             },
             {
-               "text": "La propia definición matemática de un plano ya excluye la posibilidad de que la Tierra sea plana. Como hemos discutido, los continentes y océanos no son superficies rígidas; están hechos de materia, que constituye el universo observable y que, por naturaleza, tiene masa. Esta masa obliga a la Tierra a poseer una tercera dimensión, lo que hace imposible que sea una superficie totalmente plana",
+               "text": "Esta definición ya nos dice por qué la Tierra no puede ser plana. Los continentes y los océanos no son hojas rígidas: están hechos de materia, y la materia tiene masa. Debido a esa masa, la Tierra debe tener una tercera dimensión — debe tener profundidad, y no cero grosor como la Figura 1 (<htcite0>; <htcite1>; <htcite2>). Un dibujo plano no puede sostener montañas, océanos ni personas. Pero la profundidad por sí sola no nos dice la forma; las observaciones sí.",
                "source": [
                   {
                      "type": 1,
@@ -140,7 +291,7 @@
                "PostMention": "."
             },
             {
-               "text": "Podemos confirmar esta observación al observar un eclipse lunar. En estos eventos, no vemos la Luna completamente cubierta por un plano; en cambio, observamos una sombra circular proyectada sobre su superficie, algo que ya habían notado los antiguos griegos",
+               "text": "Hay otra pista fácil que puedes comprobar tú mismo. Durante un eclipse lunar, la Tierra proyecta una sombra sobre la Luna. Esa sombra siempre tiene un borde curvo — nunca una línea recta que cruce la Luna. Los observadores griegos antiguos ya lo habían notado hace mucho tiempo (<htcite0>). Un disco plano proyectaría una sombra muy diferente.",
                "source": [
                   {
                      "type": 1,
@@ -162,7 +313,7 @@
                "PostMention": "."
             },
             {
-               "text": "<h4>El Origen del Mito de la Tierra Plana</h4>El mito de la Tierra plana es, en realidad, una idea reciente que surgió en el siglo XIX, basada en narrativas falsas. Entre ellas, se encuentra la afirmación errónea de que Cristóbal Colón \"demostró\" que la Tierra era redonda y que el conocimiento griego sobre la esfericidad de la Tierra se había perdido. Sin embargo, la principal preocupación en la época de Colón no era la forma de la Tierra, sino la falta de suministros para una travesía tan larga, pues se sabía desde hacía milenios que la circunferencia de la Tierra rondaba los 40,000 kilómetros",
+               "text": "<h4>¿De dónde vino el mito de la “Tierra plana”?</h4>Mucha gente cree que en el pasado todos creían que la Tierra era plana, y que Cristóbal Colón “demostró” que era redonda. Esa historia es en gran parte un mito. Se hizo popular en el siglo XIX, cuando algunos autores mezclaron hechos con ideas falsas (<htcite0>; <htcite1>). En la época de Colón, muchos sabios ya sabían que la Tierra era una esfera y que su circunferencia rondaba los 40.000 km. La verdadera preocupación de Colón eran los suministros para un viaje muy largo — no si el planeta era redondo.",
                "source": [
                   {
                      "type": 1,
@@ -196,7 +347,7 @@
                "PostMention": "."
             },
             {
-               "text": "Según el historiador Jeffrey Burton Russell, antes de <htdate0>, Colón como el \"descubridor\" de una Tierra redonda se mencionaba solo de forma superficial en algunos textos escolares. Sin embargo, para la década de <htdate1>, esta narrativa ya se había consolidado en la mayoría de los libros de texto. La idea de que el conocimiento griego fue completamente olvidado también está relacionada con una narrativa falsa sobre una supuesta guerra entre ciencia y religión",
+               "text": "El historiador Jeffrey Burton Russell mostró cómo cambió esta historia escolar con el tiempo. Antes de <htdate0>, los libros de texto solo la mencionaban de pasada. Para la década de <htdate1>, casi todos los libros escolares repetían que Colón había “descubierto” una Tierra redonda. Otra idea falsa es que se olvidó el conocimiento griego sobre la forma de la Tierra por una guerra entre ciencia y religión. En realidad, los sabios siguieron estudiando la forma de la Tierra durante muchos siglos (<htcite0>; <htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -241,6 +392,20 @@
                "imgdesc": "",
                "format": "html",
                "PostMention": "."
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusión\n\nEn este texto vimos por qué la Tierra no puede ser plana. Un plano no tiene grosor (Figura 1), pero nuestro planeta tiene profundidad y sostiene montañas, océanos y personas. Las observaciones muestran que es redondo: durante un eclipse lunar, la sombra de la Tierra sobre la Luna siempre es curva — una pista que los antiguos griegos ya entendían.\n\nTambién aprendimos que el “mito de la Tierra plana” es reciente. Se hizo popular en el siglo XIX, aunque durante siglos los sabios ya sabían que la Tierra es una esfera y habían medido su tamaño. Colón no necesitó “demostrar” que el planeta era redondo; su preocupación eran los suministros para un viaje largo.\n\nEntonces, después de descubrir que el mundo no es plano, ¿puede seguir extendiéndose una historia de Tierra plana? Sí — si olvidamos cómo sabemos lo que sabemos. Buenas preguntas, evidencia clara y una historia cuidadosa nos ayudan a mantener la imagen real de nuestro planeta.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }
