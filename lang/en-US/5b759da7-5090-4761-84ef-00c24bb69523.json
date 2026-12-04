@@ -17,7 +17,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796401777"
+      "1796409177"
    ],
    "authors": null,
    "reviewers": [
@@ -31,7 +31,7 @@
          "id": "SECTION_prerequisites",
          "text": [
             {
-               "text": "### Prerequisites\n\nThis page makes explicit the rule behind the matching game you already played: multiplying every result of the Times table 2 by 2 gives the 4 multiplication table (<htcite0>). The same step is written out line by line in Calculation 1 of *Multiplying with the body (Level 2)* (<htcite1>). Before reading the tables, we suggest reviewing:\n\n- **Learning the Multiplication Table (4 and 5)**: a simple introduction to multiplying by four and by five (<htcite2>)",
+               "text": "### Prerequisites\n\nThis page shows the rule behind the matching game you already played. Multiply every result of the Times table 2 by 2, and you get the 4 multiplication table (<htcite0>). You can see the same step written line by line in Calculation 1 of *Multiplying with the body (Level 2)* (<htcite1>). Before reading the tables, we suggest reviewing:\n\n- **Learning the Multiplication Table (4 and 5)**: a simple introduction to multiplying by four and by five (<htcite2>)",
                "source": [
                   {
                      "type": 1,
@@ -82,7 +82,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### The rule\n\nTake any result of the Times table 2 and multiply it by 2. You land exactly on the same row of the 4 multiplication table:\n\n**2 × (2 × n) = 4 × n**\n\nFor example, the Times table 2 gives 2 × 3 = 6; doubling that result gives 2 × 6 = 12, which is the same as 4 × 3 = 12. In other words, the Times table 2 is contained inside the 4 multiplication table: every multiple of 4 is a multiple of 2, but not every multiple of 2 is a multiple of 4. The tables below show this row by row.",
+               "text": "### The rule\n\nTake any result from the Times table 2 and multiply it by 2. You land on the same row of the 4 multiplication table:\n\n**2 × (2 × n) = 4 × n**\n\nFor example, the Times table 2 gives 2 × 3 = 6. Double that result: 2 × 6 = 12, the same as 4 × 3 = 12. In other words, the Times table 2 is part of the 4 multiplication table. Every multiple of 4 is also a multiple of 2, but not every multiple of 2 is a multiple of 4. The tables below show this, row by row.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -96,7 +96,7 @@
          "id": "SECTION_tables",
          "text": [
             {
-               "text": "### Side-by-side tables\n\nIn **Table 1**, the middle column is the Times table 2 and the last column is that same result multiplied by 2. **Table 2** is the 4 multiplication table. Compare the last column of Table 1 with the last column of Table 2: the numbers are identical.",
+               "text": "### Side-by-side tables\n\nIn **Table 1**, the middle column is the Times table 2. The last column shows that same result multiplied by 2. **Table 2** is the 4 multiplication table. Compare the last column of Table 1 with the last column of Table 2: the numbers are the same.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -105,7 +105,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Number (n)</th><th>Times table 2<br>n × 2</th></tr><tr><td>0</td><td class=\"htMultRelTwo\">0 × 2 = 0</td></tr><tr><td>1</td><td class=\"htMultRelTwo\">1 × 2 = 2</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">2 × 2 = 4</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">3 × 2 = 6</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">4 × 2 = 8</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">5 × 2 = 10</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">6 × 2 = 12</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">7 × 2 = 14</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">8 × 2 = 16</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">9 × 2 = 18</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">10 × 2 = 20</td></tr></table></p><p class=\"desc\"><b>Table 1</b>: Each row writes the multiplication of the Times table 2 together with its result.</p>",
+               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Number (n)</th><th>Times table 2<br>n × 2</th></tr><tr><td>0</td><td class=\"htMultRelTwo\">0 × 2 = 0</td></tr><tr><td>1</td><td class=\"htMultRelTwo\">1 × 2 = 2</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">2 × 2 = 4</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">3 × 2 = 6</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">4 × 2 = 8</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">5 × 2 = 10</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">6 × 2 = 12</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">7 × 2 = 14</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">8 × 2 = 16</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">9 × 2 = 18</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">10 × 2 = 20</td></tr></table></p><p class=\"desc\"><b>Table 1</b>: Each row shows one multiplication from the Times table 2 and its result.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -114,7 +114,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Number (n)</th><th>Times table 2 × 2<br>(n × 2) × 2</th><th>Same step simplified<br>(2 × n) × 2</th></tr><tr><td>0</td><td class=\"htMultRelTwo\">(0 × 2) × 2 = 0</td><td class=\"htMultRelDouble\">0 × 2 = 0</td></tr><tr><td>1</td><td class=\"htMultRelTwo\">(1 × 2) × 2 = 4</td><td class=\"htMultRelDouble\">2 × 2 = 4</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">(2 × 2) × 2 = 8</td><td class=\"htMultRelDouble\">4 × 2 = 8</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">(3 × 2) × 2 = 12</td><td class=\"htMultRelDouble\">6 × 2 = 12</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">(4 × 2) × 2 = 16</td><td class=\"htMultRelDouble\">8 × 2 = 16</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">(5 × 2) × 2 = 20</td><td class=\"htMultRelDouble\">10 × 2 = 20</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">(6 × 2) × 2 = 24</td><td class=\"htMultRelDouble\">12 × 2 = 24</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">(7 × 2) × 2 = 28</td><td class=\"htMultRelDouble\">14 × 2 = 28</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">(8 × 2) × 2 = 32</td><td class=\"htMultRelDouble\">16 × 2 = 32</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">(9 × 2) × 2 = 36</td><td class=\"htMultRelDouble\">18 × 2 = 36</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">(10 × 2) × 2 = 40</td><td class=\"htMultRelDouble\">20 × 2 = 40</td></tr></table></p><p class=\"desc\"><b>Table 2</b>: The step of doubling the Times table 2, written as (n × 2) × 2 and simplified as (2 × n) × 2.</p>",
+               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Number (n)</th><th>Times table 2 × 2<br>(n × 2) × 2</th><th>Same step simplified<br>(2 × n) × 2</th></tr><tr><td>0</td><td class=\"htMultRelTwo\">(0 × 2) × 2 = 0</td><td class=\"htMultRelDouble\">0 × 2 = 0</td></tr><tr><td>1</td><td class=\"htMultRelTwo\">(1 × 2) × 2 = 4</td><td class=\"htMultRelDouble\">2 × 2 = 4</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">(2 × 2) × 2 = 8</td><td class=\"htMultRelDouble\">4 × 2 = 8</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">(3 × 2) × 2 = 12</td><td class=\"htMultRelDouble\">6 × 2 = 12</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">(4 × 2) × 2 = 16</td><td class=\"htMultRelDouble\">8 × 2 = 16</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">(5 × 2) × 2 = 20</td><td class=\"htMultRelDouble\">10 × 2 = 20</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">(6 × 2) × 2 = 24</td><td class=\"htMultRelDouble\">12 × 2 = 24</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">(7 × 2) × 2 = 28</td><td class=\"htMultRelDouble\">14 × 2 = 28</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">(8 × 2) × 2 = 32</td><td class=\"htMultRelDouble\">16 × 2 = 32</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">(9 × 2) × 2 = 36</td><td class=\"htMultRelDouble\">18 × 2 = 36</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">(10 × 2) × 2 = 40</td><td class=\"htMultRelDouble\">20 × 2 = 40</td></tr></table></p><p class=\"desc\"><b>Table 2</b>: The step of doubling the Times table 2: first written as (n × 2) × 2, then simplified as (2 × n) × 2.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -123,7 +123,7 @@
                "PostMention": ""
             },
             {
-               "text": "**Table 3** puts the three steps in one row: the Times table 2, its result multiplied by 2, and the 4 multiplication table. The last two columns are always equal.",
+               "text": "**Table 3** puts the three steps in every row: the Times table 2, that result multiplied by 2, and the 4 multiplication table. The last two columns are always equal.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -132,7 +132,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Number (n)</th><th>Times table 2<br>n × 2</th><th>Times table 2 × 2<br>(n × 2) × 2</th><th>Multiplication table 4<br>n × 4</th></tr><tr><td>0</td><td class=\"htMultRelTwo\">0 × 2 = 0</td><td class=\"htMultRelDouble\">(0 × 2) × 2 = 0</td><td class=\"htMultRelDouble\">4 × 0 = 0</td></tr><tr><td>1</td><td class=\"htMultRelTwo\">1 × 2 = 2</td><td class=\"htMultRelDouble\">(1 × 2) × 2 = 4</td><td class=\"htMultRelDouble\">4 × 1 = 4</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">2 × 2 = 4</td><td class=\"htMultRelDouble\">(2 × 2) × 2 = 8</td><td class=\"htMultRelDouble\">4 × 2 = 8</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">3 × 2 = 6</td><td class=\"htMultRelDouble\">(3 × 2) × 2 = 12</td><td class=\"htMultRelDouble\">4 × 3 = 12</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">4 × 2 = 8</td><td class=\"htMultRelDouble\">(4 × 2) × 2 = 16</td><td class=\"htMultRelDouble\">4 × 4 = 16</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">5 × 2 = 10</td><td class=\"htMultRelDouble\">(5 × 2) × 2 = 20</td><td class=\"htMultRelDouble\">4 × 5 = 20</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">6 × 2 = 12</td><td class=\"htMultRelDouble\">(6 × 2) × 2 = 24</td><td class=\"htMultRelDouble\">4 × 6 = 24</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">7 × 2 = 14</td><td class=\"htMultRelDouble\">(7 × 2) × 2 = 28</td><td class=\"htMultRelDouble\">4 × 7 = 28</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">8 × 2 = 16</td><td class=\"htMultRelDouble\">(8 × 2) × 2 = 32</td><td class=\"htMultRelDouble\">4 × 8 = 32</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">9 × 2 = 18</td><td class=\"htMultRelDouble\">(9 × 2) × 2 = 36</td><td class=\"htMultRelDouble\">4 × 9 = 36</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">10 × 2 = 20</td><td class=\"htMultRelDouble\">(10 × 2) × 2 = 40</td><td class=\"htMultRelDouble\">4 × 10 = 40</td></tr></table></p><p class=\"desc\"><b>Table 3</b>: The last three columns are equal: 2 × (2 × n) = 4 × n, so multiplying the Times table 2 by 2 gives the 4 multiplication table.</p>",
+               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Number (n)</th><th>Times table 2<br>n × 2</th><th>Times table 2 × 2<br>(n × 2) × 2</th><th>Multiplication table 4<br>n × 4</th></tr><tr><td>0</td><td class=\"htMultRelTwo\">0 × 2 = 0</td><td class=\"htMultRelDouble\">(0 × 2) × 2 = 0</td><td class=\"htMultRelDouble\">4 × 0 = 0</td></tr><tr><td>1</td><td class=\"htMultRelTwo\">1 × 2 = 2</td><td class=\"htMultRelDouble\">(1 × 2) × 2 = 4</td><td class=\"htMultRelDouble\">4 × 1 = 4</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">2 × 2 = 4</td><td class=\"htMultRelDouble\">(2 × 2) × 2 = 8</td><td class=\"htMultRelDouble\">4 × 2 = 8</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">3 × 2 = 6</td><td class=\"htMultRelDouble\">(3 × 2) × 2 = 12</td><td class=\"htMultRelDouble\">4 × 3 = 12</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">4 × 2 = 8</td><td class=\"htMultRelDouble\">(4 × 2) × 2 = 16</td><td class=\"htMultRelDouble\">4 × 4 = 16</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">5 × 2 = 10</td><td class=\"htMultRelDouble\">(5 × 2) × 2 = 20</td><td class=\"htMultRelDouble\">4 × 5 = 20</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">6 × 2 = 12</td><td class=\"htMultRelDouble\">(6 × 2) × 2 = 24</td><td class=\"htMultRelDouble\">4 × 6 = 24</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">7 × 2 = 14</td><td class=\"htMultRelDouble\">(7 × 2) × 2 = 28</td><td class=\"htMultRelDouble\">4 × 7 = 28</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">8 × 2 = 16</td><td class=\"htMultRelDouble\">(8 × 2) × 2 = 32</td><td class=\"htMultRelDouble\">4 × 8 = 32</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">9 × 2 = 18</td><td class=\"htMultRelDouble\">(9 × 2) × 2 = 36</td><td class=\"htMultRelDouble\">4 × 9 = 36</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">10 × 2 = 20</td><td class=\"htMultRelDouble\">(10 × 2) × 2 = 40</td><td class=\"htMultRelDouble\">4 × 10 = 40</td></tr></table></p><p class=\"desc\"><b>Table 3</b>: The last two columns are equal: 2 × (2 × n) = 4 × n. Multiplying the Times table 2 by 2 gives the 4 multiplication table.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -141,7 +141,7 @@
                "PostMention": ""
             },
             {
-               "text": "So, row by row, **multiplying the Times table 2 by 2 produces the 4 multiplication table**. For example: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4 — the three multiplications have the same result. This is the equality the matching game asks you to recognize: 2 × 6 = 4 × 3, 2 × 8 = 4 × 4, and so on.",
+               "text": "So, row by row, **multiplying the Times table 2 by 2 produces the 4 multiplication table**. Look at the first row: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4. All three multiplications give the same result. This is what the matching game asks you to find: 2 × 6 = 4 × 3, 2 × 8 = 4 × 4, and so on.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -155,7 +155,7 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusion\n\nThe 4 multiplication table does not need to be learned as a completely separate list: it is the Times table 2 doubled. Written as a formula, 4 × n = 2 × (2 × n) for every n. That is why every result of the 4 multiplication table is also a result of the Times table 2.",
+               "text": "### Conclusion\n\nYou do not need to learn the 4 multiplication table as a separate list. It is just the Times table 2, doubled. As a formula: 4 × n = 2 × (2 × n) for every n. That is why every result of the 4 multiplication table is also a result of the Times table 2.",
                "source": null,
                "date_time": null,
                "isTable": false,
