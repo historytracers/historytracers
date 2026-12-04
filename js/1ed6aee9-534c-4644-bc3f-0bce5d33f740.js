@@ -4,8 +4,9 @@
 // (content 1ed6aee9-534c-4644-bc3f-0bce5d33f740).
 //
 // The printed pack is deliberately small: one page with the 1 to 10 times
-// table, and one cut-out sheet for each UTF-8 object used by the online
-// multiplication tables. An object sheet has ten rectangles for each group
+// table, one page comparing the 2 and 4 times tables, and one cut-out sheet
+// for each UTF-8 object used by the online multiplication tables. An object
+// sheet has ten rectangles for each group
 // size from 1 to 10 (ten pairs of dogs, ten groups of three dogs, and so on)
 // and ten empty rectangles for the table of zero. The on-screen widget keeps
 // the familiar multiplication-table presentation of ht_math.js: hover a
@@ -234,16 +235,17 @@ function htBoardMultGroupsInitOnline() {
     htBoardMultGroupsWriteTable(HT_BOARD_MULT_GROUPS_DEFAULT_TABLE);
 }
 
-// Prints only the table page and the twenty object sheets: twenty-one pages
-// instead of the old one-sheet-per-table pack.
+// Prints only the table page, the 2-to-4 relationship page and the twenty
+// object sheets: twenty-two pages instead of the old one-sheet-per-table pack.
 function htBoardMultGroupsPrintParts() {
     var tableSheet = document.getElementById("htBoardMultTableSheet");
+    var relSheet = document.getElementById("htBoardRelSheet");
     var groupSheets = document.querySelectorAll(".htBoardMultGroupsSheet");
-    if (!tableSheet || groupSheets.length === 0) {
+    if (!tableSheet || !relSheet || groupSheets.length === 0) {
         return false;
     }
 
-    var clones = [tableSheet.cloneNode(true)];
+    var clones = [tableSheet.cloneNode(true), relSheet.cloneNode(true)];
     for (var i = 0; i < groupSheets.length; i++) {
         clones.push(groupSheets[i].cloneNode(true));
     }
@@ -275,6 +277,10 @@ function htBoardMultGroupsPrintParts() {
         'padding: 1.5mm 0; text-align: center; white-space: nowrap; }' +
         '.htBoardMultTable thead th { background: #f4ead7; color: #3b2a1d; }' +
         '.htBoardMultTable tbody th { background: #fbf5e8; color: #3b2a1d; }' +
+        '.htBoardRelTable { font-size: 10pt; margin: 6mm auto; }' +
+        '.htBoardRelTable th, .htBoardRelTable td { white-space: normal; ' +
+        'overflow-wrap: anywhere; font-size: 10pt; }' +
+        '.htBoardRelDoubled { background: #e6f4f8; color: #3b2a1d; }' +
         '.htBoardMultGroupsSheet { display: block; padding: 0 4mm; }' +
         '.htBoardMultGroupsTable { display: flex; flex-direction: column; }' +
         '.htBoardMultGroupsRow { display: flex; align-items: center; gap: 2mm; ' +
