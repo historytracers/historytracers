@@ -4,8 +4,9 @@
 // (content 1ed6aee9-534c-4644-bc3f-0bce5d33f740).
 //
 // The printed pack is deliberately small: one page with the 1 to 10 times
-// table, one page comparing the 2 and 4 times tables, and one cut-out sheet
-// for each UTF-8 object used by the online multiplication tables. An object
+// table, one page comparing the 2 and 4 times tables, two pages comparing the
+// 2, 3 and 6 times tables, and one cut-out sheet for each UTF-8 object used by
+// the online multiplication tables. An object
 // sheet has ten rectangles for each group
 // size from 1 to 10 (ten pairs of dogs, ten groups of three dogs, and so on)
 // and ten empty rectangles for the table of zero. The on-screen widget keeps
@@ -235,17 +236,19 @@ function htBoardMultGroupsInitOnline() {
     htBoardMultGroupsWriteTable(HT_BOARD_MULT_GROUPS_DEFAULT_TABLE);
 }
 
-// Prints only the table page, the 2-to-4 relationship page and the twenty
-// object sheets: twenty-two pages instead of the old one-sheet-per-table pack.
+// Prints only the table page, the three relationship pages and the twenty
+// object sheets: twenty-four pages instead of the old one-sheet-per-table pack.
 function htBoardMultGroupsPrintParts() {
     var tableSheet = document.getElementById("htBoardMultTableSheet");
     var relSheet = document.getElementById("htBoardRelSheet");
+    var rel236Sheet = document.getElementById("htBoardRel236Sheet");
+    var rel236Sheet2 = document.getElementById("htBoardRel236From2Sheet");
     var groupSheets = document.querySelectorAll(".htBoardMultGroupsSheet");
-    if (!tableSheet || !relSheet || groupSheets.length === 0) {
+    if (!tableSheet || !relSheet || !rel236Sheet || !rel236Sheet2 || groupSheets.length === 0) {
         return false;
     }
 
-    var clones = [tableSheet.cloneNode(true), relSheet.cloneNode(true)];
+    var clones = [tableSheet.cloneNode(true), relSheet.cloneNode(true), rel236Sheet.cloneNode(true), rel236Sheet2.cloneNode(true)];
     for (var i = 0; i < groupSheets.length; i++) {
         clones.push(groupSheets[i].cloneNode(true));
     }
