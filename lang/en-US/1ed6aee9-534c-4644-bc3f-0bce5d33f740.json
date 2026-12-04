@@ -1,0 +1,289 @@
+{
+   "title": "Printable multiplication groups — Times table board game",
+   "header": "Printable multiplication groups — Times table board game",
+   "sources": [
+      "1ed6aee9-534c-4644-bc3f-0bce5d33f740"
+   ],
+   "scripts": [
+      "1ed6aee9-534c-4644-bc3f-0bce5d33f740"
+   ],
+   "audio": null,
+   "index": [
+      "board_game"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796392618"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "<h3>Why this printable game?</h3><p>The Learning Multiplication Table texts show a times table and, when you hover over a product, the matching groups of objects appear beside it (<htcite0>). This print-and-play game brings that idea to paper: a multiplication table from 0 to 10 and one sheet for every object used in those texts, so the groups can be counted away from the screen. It follows the print-and-play format of the abacus (<htcite1>) and of the group game (<htcite2>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3d7db1f2-6f0f-4546-80f0-3e12743b2627",
+                     "text": "History Tracers Team",
+                     "page": "Learning the Multiplication Tables (Summary)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "586828a9-bbfa-45d4-b8e5-832332cac91e",
+                     "text": "History Tracers Team",
+                     "page": "Printable abacus — Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_materials",
+         "text": [
+            {
+               "text": "<h3>What you need</h3><ul><li>A4 paper and a printer.</li><li>A token or a coin for each player.</li><li>A die (optional).</li><li>Scissors (optional, to cut the group rows into cards).</li></ul><p>Print the multiplication table sheet for every player and the group sheets you want to use. The table sheet stays whole. The group sheets can stay whole as boards, or you can cut them along the rows to make cards.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_online",
+         "text": [
+            {
+               "text": "<h3>Try it on screen</h3><p>Choose a table and hover over each multiplication. The groups of the selected object are drawn on the other side, exactly as in the multiplication lessons (<htcite0>). Use the object selector to change the emoji: the sheets below use the same twenty objects (<htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3d7db1f2-6f0f-4546-80f0-3e12743b2627",
+                     "text": "History Tracers Team",
+                     "page": "Learning the Multiplication Tables (Summary)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div id=\"htBoardMultOnline\"></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_table",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\" id=\"htBoardMultTableSheet\"><div class=\"htBoardSheetTitle\">Multiplication table (0 to 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope=\"row\">1</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>0</td><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>0</td><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>0</td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>0</td><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>0</td><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>0</td><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><th scope=\"row\">10</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></tbody></table><p class=\"htBoardSheetNote\">The row and the column are the two factors; the cell where they meet is the product.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_group_sheets",
+         "text": [
+            {
+               "text": "<h3>The group sheets</h3><p>There are 220 group sheets: 20 objects and 11 tables (0 to 10). Each sheet shows the ten products of one table as groups. The first row has one group, the second row has two groups, and so on up to ten groups. The label on the left gives the multiplication and the product, so players can check their count (<htcite0>).</p><p>For example, the cat sheet of table 3 shows 3 × 1 = 3 as one group of three cats and 3 × 10 = 30 as ten groups of three cats. The table-of-zero sheet shows empty groups: ten groups of zero are still zero.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><div id=\"htBoardMultGroups\"></div></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_rules",
+         "text": [
+            {
+               "text": "<h3>How to play</h3><p><b>Cover the table.</b> Give each player a copy of the multiplication table sheet and a token.</p><ol><li>Place the group sheets in a pile. On your turn, draw the top sheet and choose one row.</li><li>Read only the groups, not the label. Count the groups and the objects in each group, then say the multiplication and the product.</li><li>Check the label. If you are right, cover that product on your table sheet with your token.</li><li>The first player to cover five products in a row, a column or a diagonal wins.</li></ol><p><b>Variations.</b> For a shorter game, use only the tables from 0 to 5. For a memory game, cut the rows of the group sheets and match each row with its multiplication. For a solo game, time how long it takes to cover the whole table.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_credits",
+         "text": [
+            {
+               "text": "<h3>Credits</h3><p>This printable game follows the multiplication-table pages (<htcite0>) and the print-and-play abacus (<htcite1>). The group objects are the same UTF-8 characters used in Multiplying the Findings with Groups (<htcite2>). The sheets were prepared by the History Tracers Team.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3d7db1f2-6f0f-4546-80f0-3e12743b2627",
+                     "text": "History Tracers Team",
+                     "page": "Learning the Multiplication Tables (Summary)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "586828a9-bbfa-45d4-b8e5-832332cac91e",
+                     "text": "History Tracers Team",
+                     "page": "Printable abacus — Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_print_parts",
+         "text": [
+            {
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htBoardMultGroupsPrintParts(); return false;\">Print the multiplication table and all 220 group sheets (221 pages)</button></p><p class=\"htBoardPartsNote\">The first page is the multiplication table; the following 220 pages are the group sheets, one for each of the 20 objects and each table from 0 to 10. To print only one object, use your browser's print dialog and enter its page range.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}

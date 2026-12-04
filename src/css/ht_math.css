@@ -6497,6 +6497,133 @@ p.desc svg {
   }
 }
 
+/*
+ * Print-and-play multiplication groups board game
+ * (content 1ed6aee9-534c-4644-bc3f-0bce5d33f740).
+ */
+
+.htBoardMultOnlineHead {
+  margin: 0 0 1em;
+  text-align: center;
+}
+
+.htBoardMultOnlineHead label {
+  font-weight: bold;
+  margin-right: 0.5em;
+}
+
+.htBoardMultSelect {
+  box-sizing: border-box;
+  font: inherit;
+  max-width: 100%;
+  padding: 0.2em 0.4em;
+}
+
+.htBoardMultGroupsSheet {
+  max-width: 210mm;
+}
+
+.htBoardMultGroupsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.htBoardMultGroupsRow {
+  align-items: center;
+  display: flex;
+  gap: 0.6em;
+}
+
+.htBoardMultGroupsLabel {
+  color: #3b2a1d;
+  flex: 0 0 8em;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.htBoardMultGroupsGroups {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  min-width: 0;
+}
+
+.htBoardMultGroupsGroup {
+  background: #fffdf8;
+  border: 1px dashed #8a6a4a;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 0.8em;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.12em 0.25em;
+}
+
+.htBoardMultGroupsEmpty {
+  color: #8a6a4a;
+  font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+  .htBoardMultGroupsRow {
+    display: block;
+  }
+
+  .htBoardMultGroupsLabel {
+    margin-bottom: 0.2em;
+    white-space: normal;
+  }
+
+  .htBoardMultGroupsGroup {
+    font-size: 0.75em;
+  }
+}
+
+@media print {
+  .htBoardMultGroupsSheet {
+    display: block;
+    padding: 0 4mm;
+  }
+
+  .htBoardMultGroupsTable {
+    gap: 0;
+  }
+
+  .htBoardMultGroupsRow {
+    align-items: center;
+    display: flex;
+    gap: 2mm;
+    height: 15.5mm;
+  }
+
+  .htBoardMultGroupsLabel {
+    flex: 0 0 32mm;
+    font-size: 9pt;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .htBoardMultGroupsGroups {
+    flex-wrap: nowrap;
+    gap: 1mm;
+  }
+
+  .htBoardMultGroupsGroup {
+    font-size: var(--htmtg-size, 10pt);
+    line-height: 1;
+    padding: 0.3mm 0.5mm;
+    white-space: nowrap;
+  }
+
+  .htBoardMultGroupsEmpty {
+    font-size: 10pt;
+  }
+}
+
 /* Schyoty (счёты) board, shared with the chosen-number practice game. */
 .schyoty-container {
   background: #c4b896;
