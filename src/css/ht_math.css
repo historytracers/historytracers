@@ -6537,7 +6537,7 @@ p.desc svg {
 
 .htBoardMultGroupsLabel {
   color: #3b2a1d;
-  flex: 0 0 8em;
+  flex: 0 0 7.5em;
   font-size: 0.9em;
   font-weight: bold;
   white-space: nowrap;
@@ -6545,27 +6545,31 @@ p.desc svg {
 
 .htBoardMultGroupsGroups {
   align-items: center;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.25em;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   min-width: 0;
 }
 
 .htBoardMultGroupsGroup {
+  align-items: center;
   background: #fffdf8;
   border: 1px dashed #8a6a4a;
   border-radius: 4px;
   box-sizing: border-box;
+  display: flex;
   font-size: 0.8em;
+  justify-content: center;
   line-height: 1.15;
   max-width: 100%;
+  min-height: 2.2em;
   overflow-wrap: anywhere;
-  padding: 0.12em 0.25em;
+  padding: 0.12em 0.2em;
+  text-align: center;
 }
 
-.htBoardMultGroupsEmpty {
-  color: #8a6a4a;
-  font-size: 0.9em;
+.htBoardMultGroupsEmptyGroup {
+  background: #fffdf8;
 }
 
 @media (max-width: 600px) {
@@ -6597,30 +6601,23 @@ p.desc svg {
     align-items: center;
     display: flex;
     gap: 2mm;
-    height: 15.5mm;
+    height: 14mm;
   }
 
   .htBoardMultGroupsLabel {
-    flex: 0 0 32mm;
+    flex: 0 0 24mm;
     font-size: 9pt;
     margin-bottom: 0;
     white-space: nowrap;
   }
 
   .htBoardMultGroupsGroups {
-    flex-wrap: nowrap;
     gap: 1mm;
   }
 
   .htBoardMultGroupsGroup {
-    font-size: var(--htmtg-size, 10pt);
-    line-height: 1;
-    padding: 0.3mm 0.5mm;
-    white-space: nowrap;
-  }
-
-  .htBoardMultGroupsEmpty {
-    font-size: 10pt;
+    line-height: 1.1;
+    padding: 0.3mm;
   }
 }
 
