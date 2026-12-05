@@ -3,7 +3,7 @@
 // Printable multiplication groups — Times table board game
 // (content 1ed6aee9-534c-4644-bc3f-0bce5d33f740).
 //
-// The printed pack is deliberately small: one page with the 1 to 10 times
+// The printed pack is deliberately small: one page with the 0 to 10 times
 // table, one page comparing the 2 and 4 times tables, two pages comparing the
 // 2, 3 and 6 times tables, one page comparing the 6 and 7 times tables, one
 // page comparing the 2, 4 and 8 times tables, one page comparing the 3 and 9
