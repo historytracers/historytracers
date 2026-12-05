@@ -285,6 +285,9 @@ function htBoardMultGroupsPrintParts() {
         'padding: 1.5mm 0; text-align: center; white-space: nowrap; }' +
         '.htBoardMultTable thead th { background: #f4ead7; color: #3b2a1d; }' +
         '.htBoardMultTable tbody th { background: #fbf5e8; color: #3b2a1d; }' +
+        '.htBoardMultTable tr.htBoardMultBasis th, ' +
+        '.htBoardMultTable tr.htBoardMultBasis td, ' +
+        '.htBoardMultTable .htBoardMultBasisCol { background: #e6f4f8; }' +
         '.htBoardRelTable { font-size: 10pt; margin: 6mm auto; }' +
         '.htBoardRelTable th, .htBoardRelTable td { white-space: normal; ' +
         'overflow-wrap: anywhere; font-size: 10pt; }' +

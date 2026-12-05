@@ -6372,6 +6372,24 @@ p.desc svg {
   color: #3b2a1d;
 }
 
+/*
+ * Page 1 marks the 0, 1, 2, 3 and 5 times tables with a light blue
+ * background: they are the basis for the tables built on the next pages.
+ * Both the rows and the columns of those tables are marked.
+ */
+.htBoardMultTable tr.htBoardMultBasis th,
+.htBoardMultTable tr.htBoardMultBasis td,
+.htBoardMultTable .htBoardMultBasisCol {
+  background: #e6f4f8;
+}
+
+.design-dark .htBoardMultTable tr.htBoardMultBasis th,
+.design-dark .htBoardMultTable tr.htBoardMultBasis td,
+.design-dark .htBoardMultTable .htBoardMultBasisCol {
+  background: #2b3b45;
+  color: #eceff1;
+}
+
 /* The 2-to-4 relationship page holds whole multiplications, not just
    products, so its cells wrap instead of using the nowrap table style. */
 .htBoardRelTable th,
