@@ -1,0 +1,138 @@
+{
+   "title": "De la tabla del 3 a la tabla del 9",
+   "header": "De la tabla del 3 a la tabla del 9",
+   "sources": [
+      "6dd11675-4331-43b3-85de-093818d77e93"
+   ],
+   "scripts": [
+      "6dd11675-4331-43b3-85de-093818d77e93"
+   ],
+   "audio": null,
+   "index": [
+      "first_steps"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796486654"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "### Antes de empezar\n\n¿Conoces la tabla del 3? Hoy la usaremos para formar la tabla del 9. Es como tomar un número tres veces.\n\n- **Aprendiendo la tabla de multiplicar (8 y 9)**: una introducción sencilla a multiplicar por ocho y por nueve con un octógono y un eneágono (<htcite0>)",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "f15f6887-65b2-4622-a7d7-8d789fc8e2a1",
+                     "text": "History Tracers Team",
+                     "page": "Aprendiendo la tabla de multiplicar (8 y 9)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Tres veces más\n\nNueve es 3 × 3. Toma una línea de la tabla del 3: 3 × 2 = 6. Ahora tómala tres veces: 6 × 3 = 18. Y 9 × 2 = 18. Así que la tabla del 9 es la tabla del 3 tomada tres veces.\n\nPuedes escribirlo así: (3 × n) × 3 = 9 × n. Tres grupos de tres forman nueve.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_tables",
+         "text": [
+            {
+               "text": "### Miremos las tablas\n\nLa **Tabla 1** muestra una línea de la tabla del 3 y la misma línea tomada tres veces. La **Tabla 2** es la tabla del 9. En la **Tabla 3** las ponemos una al lado de la otra. Mira las dos últimas columnas: son iguales.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Número (n)</th><th>Tabla del 3</th><th>Tomarla 3 veces (× 3)</th></tr><tr><td>1</td><td class=\"htMultRelTwo\">3 × 1 = 3</td><td class=\"htMultRelDouble\">(3 × 1) × 3 = 9</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">3 × 2 = 6</td><td class=\"htMultRelDouble\">(3 × 2) × 3 = 18</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">3 × 3 = 9</td><td class=\"htMultRelDouble\">(3 × 3) × 3 = 27</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">3 × 4 = 12</td><td class=\"htMultRelDouble\">(3 × 4) × 3 = 36</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">3 × 5 = 15</td><td class=\"htMultRelDouble\">(3 × 5) × 3 = 45</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">3 × 6 = 18</td><td class=\"htMultRelDouble\">(3 × 6) × 3 = 54</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">3 × 7 = 21</td><td class=\"htMultRelDouble\">(3 × 7) × 3 = 63</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">3 × 8 = 24</td><td class=\"htMultRelDouble\">(3 × 8) × 3 = 72</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">3 × 9 = 27</td><td class=\"htMultRelDouble\">(3 × 9) × 3 = 81</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">3 × 10 = 30</td><td class=\"htMultRelDouble\">(3 × 10) × 3 = 90</td></tr></table></p><p class=\"desc\"><b>Tabla 1</b>: La tabla del 3, tomada tres veces.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Número (n)</th><th>Tabla del 9</th></tr><tr><td>1</td><td class=\"htMultRelDouble\">9 × 1 = 9</td></tr><tr><td>2</td><td class=\"htMultRelDouble\">9 × 2 = 18</td></tr><tr><td>3</td><td class=\"htMultRelDouble\">9 × 3 = 27</td></tr><tr><td>4</td><td class=\"htMultRelDouble\">9 × 4 = 36</td></tr><tr><td>5</td><td class=\"htMultRelDouble\">9 × 5 = 45</td></tr><tr><td>6</td><td class=\"htMultRelDouble\">9 × 6 = 54</td></tr><tr><td>7</td><td class=\"htMultRelDouble\">9 × 7 = 63</td></tr><tr><td>8</td><td class=\"htMultRelDouble\">9 × 8 = 72</td></tr><tr><td>9</td><td class=\"htMultRelDouble\">9 × 9 = 81</td></tr><tr><td>10</td><td class=\"htMultRelDouble\">9 × 10 = 90</td></tr></table></p><p class=\"desc\"><b>Tabla 2</b>: La tabla del 9.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><table class=\"tableTen htMultRelTable\"><tr><th>Número (n)</th><th>Tabla del 3</th><th>Tomada 3 veces</th><th>Tabla del 9</th></tr><tr><td>1</td><td class=\"htMultRelTwo\">3 × 1 = 3</td><td class=\"htMultRelDouble\">(3 × 1) × 3 = 9</td><td class=\"htMultRelDouble\">9 × 1 = 9</td></tr><tr><td>2</td><td class=\"htMultRelTwo\">3 × 2 = 6</td><td class=\"htMultRelDouble\">(3 × 2) × 3 = 18</td><td class=\"htMultRelDouble\">9 × 2 = 18</td></tr><tr><td>3</td><td class=\"htMultRelTwo\">3 × 3 = 9</td><td class=\"htMultRelDouble\">(3 × 3) × 3 = 27</td><td class=\"htMultRelDouble\">9 × 3 = 27</td></tr><tr><td>4</td><td class=\"htMultRelTwo\">3 × 4 = 12</td><td class=\"htMultRelDouble\">(3 × 4) × 3 = 36</td><td class=\"htMultRelDouble\">9 × 4 = 36</td></tr><tr><td>5</td><td class=\"htMultRelTwo\">3 × 5 = 15</td><td class=\"htMultRelDouble\">(3 × 5) × 3 = 45</td><td class=\"htMultRelDouble\">9 × 5 = 45</td></tr><tr><td>6</td><td class=\"htMultRelTwo\">3 × 6 = 18</td><td class=\"htMultRelDouble\">(3 × 6) × 3 = 54</td><td class=\"htMultRelDouble\">9 × 6 = 54</td></tr><tr><td>7</td><td class=\"htMultRelTwo\">3 × 7 = 21</td><td class=\"htMultRelDouble\">(3 × 7) × 3 = 63</td><td class=\"htMultRelDouble\">9 × 7 = 63</td></tr><tr><td>8</td><td class=\"htMultRelTwo\">3 × 8 = 24</td><td class=\"htMultRelDouble\">(3 × 8) × 3 = 72</td><td class=\"htMultRelDouble\">9 × 8 = 72</td></tr><tr><td>9</td><td class=\"htMultRelTwo\">3 × 9 = 27</td><td class=\"htMultRelDouble\">(3 × 9) × 3 = 81</td><td class=\"htMultRelDouble\">9 × 9 = 81</td></tr><tr><td>10</td><td class=\"htMultRelTwo\">3 × 10 = 30</td><td class=\"htMultRelDouble\">(3 × 10) × 3 = 90</td><td class=\"htMultRelDouble\">9 × 10 = 90</td></tr></table></p><p class=\"desc\"><b>Tabla 3</b>: Las dos últimas columnas son iguales: toma la tabla del 3 tres veces.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "**(3 × n) × 3 = 9 × n. La tabla del 9 es la tabla del 3 tomada tres veces.**",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Muy bien\n\nNueve es 3 × 3. Ahora juega al juego de unión y encuentra las líneas iguales.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}
