@@ -9,8 +9,7 @@
    ],
    "audio": null,
    "index": [
-      "first_steps",
-      "math_games"
+      "first_steps"
    ],
    "license": [
       "SPDX-License-Identifier: GPL-3.0-or-later",
@@ -82,7 +81,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### The rule\n\nTake any result from the Times table 2 and multiply it by 2. You land on the same row of the 4 multiplication table:\n\n**2 × (2 × n) = 4 × n**\n\nFor example, the Times table 2 gives 2 × 3 = 6. Double that result: 2 × 6 = 12, the same as 4 × 3 = 12. In other words, the Times table 2 is part of the 4 multiplication table. Every multiple of 4 is also a multiple of 2, but not every multiple of 2 is a multiple of 4. The tables below show this, row by row.",
+               "text": "### The rule\n\nTake any result from the Times table 2 and multiply it by 2. You land on the same row of the 4 multiplication table:\n\n**2 × (2 × n) = 4 × n**\n\nFor example, the Times table 2 gives 2 × 3 = 6. Double that result: 2 × 6 = 12, the same as 4 × 3 = 12. In other words, the 4 multiplication table is part of the Times table 2. Every multiple of 4 is also a multiple of 2, but not every multiple of 2 is a multiple of 4. The tables below show this, row by row.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -96,7 +95,7 @@
          "id": "SECTION_tables",
          "text": [
             {
-               "text": "### Side-by-side tables\n\nIn **Table 1**, the middle column is the Times table 2. The last column shows that same result multiplied by 2. **Table 2** is the 4 multiplication table. Compare the last column of Table 1 with the last column of Table 2: the numbers are the same.",
+               "text": "### Side-by-side tables\n\n**Table 1** has two columns and shows the Times table 2. **Table 2** shows the doubling operation: that same result multiplied by 2. **Table 3** puts the three steps side by side. Compare the last two columns of Table 3: they contain equal results.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -141,7 +140,7 @@
                "PostMention": ""
             },
             {
-               "text": "So, row by row, **multiplying the Times table 2 by 2 produces the 4 multiplication table**. Look at the first row: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4. All three multiplications give the same result. This is what the matching game asks you to find: 2 × 6 = 4 × 3, 2 × 8 = 4 × 4, and so on.",
+               "text": "So, row by row, **multiplying the Times table 2 by 2 produces the 4 multiplication table**. Look at the n = 1 row: 1 × 2 = 2 | (1 × 2) × 2 = 4 | 4 × 1 = 4. The first operation gives 2. Only the last two operations give 4, and they are equal. This is what the matching game asks you to find: 2 × 6 = 4 × 3, 2 × 8 = 4 × 4, and so on.",
                "source": null,
                "date_time": null,
                "isTable": false,

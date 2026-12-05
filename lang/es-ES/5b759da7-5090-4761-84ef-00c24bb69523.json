@@ -9,8 +9,7 @@
    ],
    "audio": null,
    "index": [
-      "first_steps",
-      "math_games"
+      "first_steps"
    ],
    "license": [
       "SPDX-License-Identifier: GPL-3.0-or-later",
@@ -82,7 +81,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### La regla\n\nToma cualquier resultado de la tabla del 2 y multiplícalo por 2. Llegarás a la misma fila de la tabla de multiplicar del 4:\n\n**2 × (2 × n) = 4 × n**\n\nPor ejemplo, la tabla del 2 da 2 × 3 = 6. Duplica ese resultado: 2 × 6 = 12, igual que 4 × 3 = 12. En otras palabras, la tabla del 2 forma parte de la tabla de multiplicar del 4. Todo múltiplo de 4 también es múltiplo de 2, pero no todo múltiplo de 2 es múltiplo de 4. Las tablas siguientes muestran esto fila por fila.",
+               "text": "### La regla\n\nToma cualquier resultado de la tabla del 2 y multiplícalo por 2. Llegarás a la misma fila de la tabla de multiplicar del 4:\n\n**2 × (2 × n) = 4 × n**\n\nPor ejemplo, la tabla del 2 da 2 × 3 = 6. Duplica ese resultado: 2 × 6 = 12, igual que 4 × 3 = 12. En otras palabras, la tabla de multiplicar del 4 forma parte de la tabla del 2. Todo múltiplo de 4 también es múltiplo de 2, pero no todo múltiplo de 2 es múltiplo de 4. Las tablas siguientes muestran esto fila por fila.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -96,7 +95,7 @@
          "id": "SECTION_tables",
          "text": [
             {
-               "text": "### Tablas lado a lado\n\nEn la **Tabla 1**, la columna central es la tabla del 2. La última columna muestra ese mismo resultado multiplicado por 2. La **Tabla 2** es la tabla de multiplicar del 4. Compara la última columna de la Tabla 1 con la última columna de la Tabla 2: los números son los mismos.",
+               "text": "### Tablas lado a lado\n\nLa **Tabla 1** tiene dos columnas y muestra la tabla del 2. La **Tabla 2** muestra la operación de duplicar: ese mismo resultado multiplicado por 2. La **Tabla 3** junta los tres pasos lado a lado. Compara las dos últimas columnas de la Tabla 3: contienen resultados iguales.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -141,7 +140,7 @@
                "PostMention": ""
             },
             {
-               "text": "Así, fila por fila, **multiplicar la tabla del 2 por 2 produce la tabla de multiplicar del 4**. Mira la primera fila: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4. Las tres multiplicaciones dan el mismo resultado. Esto es lo que el juego de unión te pide encontrar: 2 × 6 = 4 × 3, 2 × 8 = 4 × 4, y así sucesivamente.",
+               "text": "Así, fila por fila, **multiplicar la tabla del 2 por 2 produce la tabla de multiplicar del 4**. Mira la fila n = 1: 1 × 2 = 2 | (1 × 2) × 2 = 4 | 4 × 1 = 4. La primera operación da 2. Solo las dos últimas operaciones dan 4, y son iguales. Esto es lo que el juego de unión te pide encontrar: 2 × 6 = 4 × 3, 2 × 8 = 4 × 4, y así sucesivamente.",
                "source": null,
                "date_time": null,
                "isTable": false,
