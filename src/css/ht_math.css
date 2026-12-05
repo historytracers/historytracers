@@ -576,6 +576,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Long results such as ((2 × n) × 2) × 2 = 8 × n need a wider column so
+   they stay on a single line. Applied only to the relevant columns of the
+   2-4-8 relationship tables. */
+.htMultRelTable .htMultRelWide {
+  width: 11em;
+}
+
 .htMultRelTwo {
   background: #fff2cc;
 }
