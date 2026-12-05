@@ -1,0 +1,405 @@
+{
+   "title": "Printable multiplication groups — Times table board game",
+   "header": "Printable multiplication groups — Times table board game",
+   "sources": [
+      "1ed6aee9-534c-4644-bc3f-0bce5d33f740"
+   ],
+   "scripts": [
+      "1ed6aee9-534c-4644-bc3f-0bce5d33f740"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/1ed6aee9-534c-4644-bc3f-0bce5d33f740_en-US.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/5hZiyvcxgFvJHDXTAXXbKU?si=Mj4j78PJSzCW0Pr3YGc0nA",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "board_game"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1796420770"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "<h3>Why print this game?</h3><p>In the Learning Multiplication Table lessons, you see a times table. When you point at a product, the matching groups of objects show up next to it (<htcite0>). This game lets you play the same idea on paper. You get a multiplication table from 1 to 10. You also get one cut-out sheet for each object from those lessons. You can count the groups away from the screen. It uses the same print-and-play style as the abacus (<htcite1>) and the group game (<htcite2>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3d7db1f2-6f0f-4546-80f0-3e12743b2627",
+                     "text": "History Tracers Team",
+                     "page": "Learning the Multiplication Tables (Summary)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "586828a9-bbfa-45d4-b8e5-832332cac91e",
+                     "text": "History Tracers Team",
+                     "page": "Printable abacus — Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_materials",
+         "text": [
+            {
+               "text": "<h3>What you need</h3><ul><li>A4 paper and a printer.</li><li>Scissors to cut out the small rectangles.</li><li>At least five markers or coins for each player.</li><li>One die (you can skip it).</li></ul><p>Print one table page for every player. Print one cut-out sheet for each object you want to use. Cut on the dashed lines. Each small rectangle holds one group of objects.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_online",
+         "text": [
+            {
+               "text": "<h3>Try it on screen</h3><p>Pick a times table. Point at each product. On the other side you will see the groups for that product, just like in the multiplication lessons (<htcite0>). Use the object button to change the picture. The paper sheets below use the same twenty objects (<htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3d7db1f2-6f0f-4546-80f0-3e12743b2627",
+                     "text": "History Tracers Team",
+                     "page": "Learning the Multiplication Tables (Summary)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div id=\"htBoardMultOnline\"></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_multiplication_table",
+         "text": [
+            {
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\" id=\"htBoardMultTableSheet\"><div class=\"htBoardSheetTitle\">Multiplication table (1 to 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><th scope=\"row\">10</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></tbody></table><p class=\"htBoardSheetNote\">Pick the first number in a row on the left. Pick the second number in a column on top. Go across the row and down the column until they meet. That box is the product. You can also start at the top and follow the column, then the row.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_times_tables_relationship",
+         "text": [
+            {
+               "text": "<h3>From the 2 times table to the 4 times table</h3><p>Take every answer in the 2 times table and multiply it by 2. You get the 4 times table: (n × 2) × 2 = 4 × n. For example, (1 × 2) × 2 = 2 × 2 = 4 = 4 × 1. The page below shows the three multiplications side by side on each row, so you can compare them (<htcite0>; <htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "f2f9f038-8cb2-442e-a764-6923d90e7f95",
+                     "text": "History Tracers Team",
+                     "page": "Matching the Tables of 2 and 4",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5b759da7-5090-4761-84ef-00c24bb69523",
+                     "text": "History Tracers Team",
+                     "page": "From the Times Table 2 to the Multiplication Table 4",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRelSheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 4 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">2 times table × 2</th><th scope=\"col\">4 times table</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1 × 2 = 2</td><td class=\"htBoardRelDoubled\">(1 × 2) × 2 = 4</td><td class=\"htBoardRelDoubled\">4 × 1 = 4</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 2 = 8</td><td class=\"htBoardRelDoubled\">4 × 2 = 8</td></tr><tr><th scope=\"row\">3</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 2 = 12</td><td class=\"htBoardRelDoubled\">4 × 3 = 12</td></tr><tr><th scope=\"row\">4</th><td>4 × 2 = 8</td><td class=\"htBoardRelDoubled\">(4 × 2) × 2 = 16</td><td class=\"htBoardRelDoubled\">4 × 4 = 16</td></tr><tr><th scope=\"row\">5</th><td>5 × 2 = 10</td><td class=\"htBoardRelDoubled\">(5 × 2) × 2 = 20</td><td class=\"htBoardRelDoubled\">4 × 5 = 20</td></tr><tr><th scope=\"row\">6</th><td>6 × 2 = 12</td><td class=\"htBoardRelDoubled\">(6 × 2) × 2 = 24</td><td class=\"htBoardRelDoubled\">4 × 6 = 24</td></tr><tr><th scope=\"row\">7</th><td>7 × 2 = 14</td><td class=\"htBoardRelDoubled\">(7 × 2) × 2 = 28</td><td class=\"htBoardRelDoubled\">4 × 7 = 28</td></tr><tr><th scope=\"row\">8</th><td>8 × 2 = 16</td><td class=\"htBoardRelDoubled\">(8 × 2) × 2 = 32</td><td class=\"htBoardRelDoubled\">4 × 8 = 32</td></tr><tr><th scope=\"row\">9</th><td>9 × 2 = 18</td><td class=\"htBoardRelDoubled\">(9 × 2) × 2 = 36</td><td class=\"htBoardRelDoubled\">4 × 9 = 36</td></tr><tr><th scope=\"row\">10</th><td>10 × 2 = 20</td><td class=\"htBoardRelDoubled\">(10 × 2) × 2 = 40</td><td class=\"htBoardRelDoubled\">4 × 10 = 40</td></tr></tbody></table><p class=\"htBoardSheetNote\">For every n: (n × 2) × 2 = 4 × n. Example: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_times_tables_236_relationship",
+         "text": [
+            {
+               "text": "<h3>From the 2 and 3 times tables to the 6 times table</h3><p>Six is 3 × 2. Six is also 2 × 3. So you can make the 6 times table in two ways. One way: double the 3 times table. Other way: take the 2 times table three times. The next two pages show each way, one row at a time (<htcite0>; <htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3eb7337a-bbb3-4115-8467-e8b8023a9811",
+                     "text": "History Tracers Team",
+                     "page": "Matching the Tables of 2, 3 and 6",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "940af291-3aca-481e-a9d1-6c6af9fd02c6",
+                     "text": "History Tracers Team",
+                     "page": "From the 2 and 3 Times Tables to the 6 Times Table",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel236Sheet\"><div class=\"htBoardSheetTitle\">From the 3 times table to the 6 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">3 times table</th><th scope=\"col\">Double it (× 2)</th><th scope=\"col\">6 times table</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>3 × 1 = 3</td><td class=\"htBoardRelDoubled\">(3 × 1) × 2 = 6</td><td class=\"htBoardRelDoubled\">6 × 1 = 6</td></tr><tr><th scope=\"row\">2</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 2 = 12</td><td class=\"htBoardRelDoubled\">6 × 2 = 12</td></tr><tr><th scope=\"row\">3</th><td>3 × 3 = 9</td><td class=\"htBoardRelDoubled\">(3 × 3) × 2 = 18</td><td class=\"htBoardRelDoubled\">6 × 3 = 18</td></tr><tr><th scope=\"row\">4</th><td>3 × 4 = 12</td><td class=\"htBoardRelDoubled\">(3 × 4) × 2 = 24</td><td class=\"htBoardRelDoubled\">6 × 4 = 24</td></tr><tr><th scope=\"row\">5</th><td>3 × 5 = 15</td><td class=\"htBoardRelDoubled\">(3 × 5) × 2 = 30</td><td class=\"htBoardRelDoubled\">6 × 5 = 30</td></tr><tr><th scope=\"row\">6</th><td>3 × 6 = 18</td><td class=\"htBoardRelDoubled\">(3 × 6) × 2 = 36</td><td class=\"htBoardRelDoubled\">6 × 6 = 36</td></tr><tr><th scope=\"row\">7</th><td>3 × 7 = 21</td><td class=\"htBoardRelDoubled\">(3 × 7) × 2 = 42</td><td class=\"htBoardRelDoubled\">6 × 7 = 42</td></tr><tr><th scope=\"row\">8</th><td>3 × 8 = 24</td><td class=\"htBoardRelDoubled\">(3 × 8) × 2 = 48</td><td class=\"htBoardRelDoubled\">6 × 8 = 48</td></tr><tr><th scope=\"row\">9</th><td>3 × 9 = 27</td><td class=\"htBoardRelDoubled\">(3 × 9) × 2 = 54</td><td class=\"htBoardRelDoubled\">6 × 9 = 54</td></tr><tr><th scope=\"row\">10</th><td>3 × 10 = 30</td><td class=\"htBoardRelDoubled\">(3 × 10) × 2 = 60</td><td class=\"htBoardRelDoubled\">6 × 10 = 60</td></tr></tbody></table><p class=\"htBoardSheetNote\">Double the 3 times table: (3 × n) × 2 = 6 × n. Example: 3 × 2 = 6 and 6 × 2 = 12.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel236From2Sheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 6 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">Take it 3 times (× 3)</th><th scope=\"col\">6 times table</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>2 × 1 = 2</td><td class=\"htBoardRelDoubled\">(2 × 1) × 3 = 6</td><td class=\"htBoardRelDoubled\">6 × 1 = 6</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 3 = 12</td><td class=\"htBoardRelDoubled\">6 × 2 = 12</td></tr><tr><th scope=\"row\">3</th><td>2 × 3 = 6</td><td class=\"htBoardRelDoubled\">(2 × 3) × 3 = 18</td><td class=\"htBoardRelDoubled\">6 × 3 = 18</td></tr><tr><th scope=\"row\">4</th><td>2 × 4 = 8</td><td class=\"htBoardRelDoubled\">(2 × 4) × 3 = 24</td><td class=\"htBoardRelDoubled\">6 × 4 = 24</td></tr><tr><th scope=\"row\">5</th><td>2 × 5 = 10</td><td class=\"htBoardRelDoubled\">(2 × 5) × 3 = 30</td><td class=\"htBoardRelDoubled\">6 × 5 = 30</td></tr><tr><th scope=\"row\">6</th><td>2 × 6 = 12</td><td class=\"htBoardRelDoubled\">(2 × 6) × 3 = 36</td><td class=\"htBoardRelDoubled\">6 × 6 = 36</td></tr><tr><th scope=\"row\">7</th><td>2 × 7 = 14</td><td class=\"htBoardRelDoubled\">(2 × 7) × 3 = 42</td><td class=\"htBoardRelDoubled\">6 × 7 = 42</td></tr><tr><th scope=\"row\">8</th><td>2 × 8 = 16</td><td class=\"htBoardRelDoubled\">(2 × 8) × 3 = 48</td><td class=\"htBoardRelDoubled\">6 × 8 = 48</td></tr><tr><th scope=\"row\">9</th><td>2 × 9 = 18</td><td class=\"htBoardRelDoubled\">(2 × 9) × 3 = 54</td><td class=\"htBoardRelDoubled\">6 × 9 = 54</td></tr><tr><th scope=\"row\">10</th><td>2 × 10 = 20</td><td class=\"htBoardRelDoubled\">(2 × 10) × 3 = 60</td><td class=\"htBoardRelDoubled\">6 × 10 = 60</td></tr></tbody></table><p class=\"htBoardSheetNote\">Take the 2 times table three times: (2 × n) × 3 = 6 × n. Example: 2 × 3 = 6 and 6 × 3 = 18.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_group_sheets",
+         "text": [
+            {
+               "text": "<h3>The cut-out sheets</h3><p>There are twenty sheets. Each sheet is for one object from the times-table lessons. Each sheet has eleven rows. The first row has ten empty rectangles for zero. The next ten rows start with ten rectangles that show one object. Then come ten pairs, ten groups of three, and so on up to ten groups of ten objects (<htcite0>).</p><p>For example, look at the dog sheet. It has ten rectangles with two dogs each (2 × 10 = 20). It has ten rectangles with three dogs each (3 × 10 = 30). It also has an empty row for 0 × 10 = 0. Cut the rectangles apart. Put them together to build any multiplication you like.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><div id=\"htBoardMultGroups\"></div></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_rules",
+         "text": [
+            {
+               "text": "<h3>How to play</h3><p><b>Cover the table.</b> Give each player one table page and at least five markers. Cut out the object rectangles. Keep them in one pile.</p><ol><li>On your turn, choose cards that all show the same number of objects. Take as many of those cards as you like. Each card is one group, so the number of objects on a card times the number of cards you take is the multiplication. For example, two cards with four dogs each make 4 × 2 = 8, and seven cards with seven dogs each make 7 × 7 = 49.</li><li>Find the answer on the multiplication table. If you are right, cover that product with one of your markers and leave it there.</li><li>The first player to cover five products in a row, a column, or a diagonal wins.</li></ol><p><b>Other ways to play.</b> Use only cards from 1 to 5 for a shorter game. For zero, use the empty rectangles; the answer is always zero, and there is no zero cell on the table, so say \"zero\" and pass the turn to the next player. For a solo game, see how fast you can cover the whole table.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_credits",
+         "text": [
+            {
+               "text": "<h3>Credits</h3><p>This printable game follows the multiplication-table pages (<htcite0>) and the print-and-play abacus (<htcite1>). The group pictures are the same UTF-8 characters used in Multiplying the Findings with Groups (<htcite2>). The History Tracers Team prepared the sheets.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "3d7db1f2-6f0f-4546-80f0-3e12743b2627",
+                     "text": "History Tracers Team",
+                     "page": "Learning the Multiplication Tables (Summary)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "586828a9-bbfa-45d4-b8e5-832332cac91e",
+                     "text": "History Tracers Team",
+                     "page": "Printable abacus — Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "21f8d529-1c27-4f02-b880-81954daaf6ac",
+                     "text": "History Tracers Team",
+                     "page": "Multiplying the Findings with Groups",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_print_parts",
+         "text": [
+            {
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htBoardMultGroupsPrintParts(); return false;\">Print the multiplication table, the three relationship pages and the 20 cut-out sheets (24 pages)</button></p><p class=\"htBoardPartsNote\">Page 1 is the multiplication table from 1 to 10. The next three pages compare the 2, 3 and 6 times tables. The next twenty pages are the cut-out sheets, one for each of the 20 objects. To print only one object, open your browser print box and type the page numbers for that sheet.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}

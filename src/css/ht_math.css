@@ -562,6 +562,35 @@
   background: #b1dae7;
 }
 
+/* Side-by-side tables of the Times table 2 and the multiplication table 4
+   (5b759da7). tableTen supplies the centered, collapsible layout and its
+   small-screen font size; these rules keep long headers inside their cells. */
+.htMultRelTable {
+  table-layout: fixed;
+  max-width: 34em;
+}
+
+.htMultRelTable th,
+.htMultRelTable td {
+  padding: 0.15em 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.htMultRelTwo {
+  background: #fff2cc;
+}
+
+.htMultRelDouble {
+  background: #b1dae7;
+}
+
+@media screen and (max-width: 600px) {
+  .htMultRelTable th,
+  .htMultRelTable td {
+    padding: 0.1em;
+  }
+}
+
 .num_to_paint {
   font-size: 2em;
   color: white;
@@ -952,6 +981,8 @@
 .design-dark .tableTen th{background:#37474f;color:#eceff1;border-color:#546e7a}
 .design-dark .tableTen td{border-color:#546e7a;color:#eceff1}
 .design-dark .tableTenBgBlue{background:#2b3b45;color:#eceff1}
+.design-dark .htMultRelTwo{background:#5d5133;color:#eceff1}
+.design-dark .htMultRelDouble{background:#2b3b45;color:#eceff1}
 .design-dark .yupana-btn{background:#37474f;color:#eceff1;border-color:#546e7a}
 .design-dark .yupana-btn:hover{background:#455a64;box-shadow:0 2px 6px rgba(0,0,0,0.4)}
 .design-dark .yupana-btn.active{background:#546e7a;border-color:#80cbc4}
@@ -6334,6 +6365,25 @@ p.desc svg {
   color: #3b2a1d;
 }
 
+/* The 2-to-4 relationship page holds whole multiplications, not just
+   products, so its cells wrap instead of using the nowrap table style. */
+.htBoardRelTable th,
+.htBoardRelTable td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.5rem, 1.8vw, 0.85rem);
+}
+
+.htBoardRelDoubled {
+  background: #e6f4f8;
+  color: #3b2a1d;
+}
+
+.design-dark .htBoardRelDoubled {
+  background: #2b3b45;
+  color: #eceff1;
+}
+
 .htBoardMultSteps {
   color: #3b2a1d;
   font-size: 0.9em;
@@ -6494,6 +6544,130 @@ p.desc svg {
     font-size: 9pt;
     line-height: 1.3;
     margin-top: 4mm;
+  }
+}
+
+/*
+ * Print-and-play multiplication groups board game
+ * (content 1ed6aee9-534c-4644-bc3f-0bce5d33f740).
+ */
+
+.htBoardMultOnlineHead {
+  margin: 0 0 1em;
+  text-align: center;
+}
+
+.htBoardMultOnlineHead label {
+  font-weight: bold;
+  margin-right: 0.5em;
+}
+
+.htBoardMultSelect {
+  box-sizing: border-box;
+  font: inherit;
+  max-width: 100%;
+  padding: 0.2em 0.4em;
+}
+
+.htBoardMultGroupsSheet {
+  max-width: 210mm;
+}
+
+.htBoardMultGroupsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.htBoardMultGroupsRow {
+  align-items: center;
+  display: flex;
+  gap: 0.6em;
+}
+
+.htBoardMultGroupsLabel {
+  color: #3b2a1d;
+  flex: 0 0 7.5em;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.htBoardMultGroupsGroups {
+  align-items: center;
+  display: grid;
+  gap: 0.25em;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.htBoardMultGroupsGroup {
+  align-items: center;
+  background: #fffdf8;
+  border: 1px dashed #8a6a4a;
+  border-radius: 4px;
+  box-sizing: border-box;
+  display: flex;
+  font-size: 0.8em;
+  justify-content: center;
+  line-height: 1.15;
+  max-width: 100%;
+  min-height: 2.2em;
+  overflow-wrap: anywhere;
+  padding: 0.12em 0.2em;
+  text-align: center;
+}
+
+.htBoardMultGroupsEmptyGroup {
+  background: #fffdf8;
+}
+
+@media (max-width: 600px) {
+  .htBoardMultGroupsRow {
+    display: block;
+  }
+
+  .htBoardMultGroupsLabel {
+    margin-bottom: 0.2em;
+    white-space: normal;
+  }
+
+  .htBoardMultGroupsGroup {
+    font-size: 0.75em;
+  }
+}
+
+@media print {
+  .htBoardMultGroupsSheet {
+    display: block;
+    padding: 0 4mm;
+  }
+
+  .htBoardMultGroupsTable {
+    gap: 0;
+  }
+
+  .htBoardMultGroupsRow {
+    align-items: center;
+    display: flex;
+    gap: 2mm;
+    height: 14mm;
+  }
+
+  .htBoardMultGroupsLabel {
+    flex: 0 0 24mm;
+    font-size: 9pt;
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+
+  .htBoardMultGroupsGroups {
+    gap: 1mm;
+  }
+
+  .htBoardMultGroupsGroup {
+    line-height: 1.1;
+    padding: 0.3mm;
   }
 }
 
