@@ -6569,6 +6569,15 @@ p.desc svg {
   margin-right: 0.5em;
 }
 
+/*
+ * The two hover boxes are inline-blocks, so the table container has to center
+ * its text like the multiplication lessons do; otherwise they hug the left
+ * edge of the content column on wide screens.
+ */
+#htBoardMultOnlineTable {
+  text-align: center;
+}
+
 .htBoardMultSelect {
   box-sizing: border-box;
   font: inherit;
