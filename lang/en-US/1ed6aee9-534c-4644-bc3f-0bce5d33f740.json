@@ -27,7 +27,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796420770"
+      "1796496463"
    ],
    "authors": null,
    "reviewers": [
@@ -55,7 +55,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "<h3>Why print this game?</h3><p>In the Learning Multiplication Table lessons, you see a times table. When you point at a product, the matching groups of objects show up next to it (<htcite0>). This game lets you play the same idea on paper. You get a multiplication table from 1 to 10. You also get one cut-out sheet for each object from those lessons. You can count the groups away from the screen. It uses the same print-and-play style as the abacus (<htcite1>) and the group game (<htcite2>).</p>",
+               "text": "<h3>Why print this game?</h3><p>In the Learning Multiplication Table lessons, you see a times table. When you point at a product, the matching groups of objects show up next to it (<htcite0>). This game lets you play the same idea on paper. You get a multiplication table from 0 to 10. You also get one cut-out sheet for each object from those lessons. You can count the groups away from the screen. It uses the same print-and-play style as the abacus (<htcite1>) and the group game (<htcite2>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -168,7 +168,7 @@
          "id": "SECTION_multiplication_table",
          "text": [
             {
-               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\" id=\"htBoardMultTableSheet\"><div class=\"htBoardSheetTitle\">Multiplication table (1 to 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope=\"row\">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr><th scope=\"row\">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr><th scope=\"row\">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><th scope=\"row\">10</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></tbody></table><p class=\"htBoardSheetNote\">Pick the first number in a row on the left. Pick the second number in a column on top. Go across the row and down the column until they meet. That box is the product. You can also start at the top and follow the column, then the row.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardMultiplicationTableSheet\" id=\"htBoardMultTableSheet\"><div class=\"htBoardSheetTitle\">Multiplication table (0 to 10)</div><table class=\"htBoardMultTable\"><thead><tr><th scope=\"col\">×</th><th scope=\"col\" class=\"htBoardMultBasisCol\">0</th><th scope=\"col\" class=\"htBoardMultBasisCol\">1</th><th scope=\"col\" class=\"htBoardMultBasisCol\">2</th><th scope=\"col\" class=\"htBoardMultBasisCol\">3</th><th scope=\"col\">4</th><th scope=\"col\" class=\"htBoardMultBasisCol\">5</th><th scope=\"col\">6</th><th scope=\"col\">7</th><th scope=\"col\">8</th><th scope=\"col\">9</th><th scope=\"col\">10</th></tr></thead><tbody><tr class=\"htBoardMultBasis\"><th scope=\"row\">0</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">0</td><td>0</td><td class=\"htBoardMultBasisCol\">0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr class=\"htBoardMultBasis\"><th scope=\"row\">1</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">1</td><td class=\"htBoardMultBasisCol\">2</td><td class=\"htBoardMultBasisCol\">3</td><td>4</td><td class=\"htBoardMultBasisCol\">5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr class=\"htBoardMultBasis\"><th scope=\"row\">2</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">2</td><td class=\"htBoardMultBasisCol\">4</td><td class=\"htBoardMultBasisCol\">6</td><td>8</td><td class=\"htBoardMultBasisCol\">10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr><tr class=\"htBoardMultBasis\"><th scope=\"row\">3</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">3</td><td class=\"htBoardMultBasisCol\">6</td><td class=\"htBoardMultBasisCol\">9</td><td>12</td><td class=\"htBoardMultBasisCol\">15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr><tr><th scope=\"row\">4</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">4</td><td class=\"htBoardMultBasisCol\">8</td><td class=\"htBoardMultBasisCol\">12</td><td>16</td><td class=\"htBoardMultBasisCol\">20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr><tr class=\"htBoardMultBasis\"><th scope=\"row\">5</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">5</td><td class=\"htBoardMultBasisCol\">10</td><td class=\"htBoardMultBasisCol\">15</td><td>20</td><td class=\"htBoardMultBasisCol\">25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th scope=\"row\">6</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">6</td><td class=\"htBoardMultBasisCol\">12</td><td class=\"htBoardMultBasisCol\">18</td><td>24</td><td class=\"htBoardMultBasisCol\">30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr><tr><th scope=\"row\">7</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">7</td><td class=\"htBoardMultBasisCol\">14</td><td class=\"htBoardMultBasisCol\">21</td><td>28</td><td class=\"htBoardMultBasisCol\">35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr><tr><th scope=\"row\">8</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">8</td><td class=\"htBoardMultBasisCol\">16</td><td class=\"htBoardMultBasisCol\">24</td><td>32</td><td class=\"htBoardMultBasisCol\">40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr><tr><th scope=\"row\">9</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">9</td><td class=\"htBoardMultBasisCol\">18</td><td class=\"htBoardMultBasisCol\">27</td><td>36</td><td class=\"htBoardMultBasisCol\">45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr><tr><th scope=\"row\">10</th><td class=\"htBoardMultBasisCol\">0</td><td class=\"htBoardMultBasisCol\">10</td><td class=\"htBoardMultBasisCol\">20</td><td class=\"htBoardMultBasisCol\">30</td><td>40</td><td class=\"htBoardMultBasisCol\">50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr></tbody></table><p class=\"htBoardSheetNote\">Pick the first number in a row on the left. Pick the second number in a column on top. Go across the row and down the column until they meet. That box is the product. You can also start at the top and follow the column, then the row.</p><p class=\"htBoardSheetNote\">The light blue rows and columns are the 0, 1, 2, 3 and 5 times tables. They are the basis for other tables. 0 × any number = 0, and 1 × any number = that number.</p><p class=\"htBoardSheetNote\">The next pages show how to build more tables: double the 2 times table to get 4; double the 3 times table to get 6; take the 2 times table three times to get 6; double the 2 times table twice to get 8; take the 3 times table three times to get 9; and add one more group to the 6 times table to get 7.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -216,7 +216,7 @@
                "PostMention": ""
             },
             {
-               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRelSheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 4 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">2 times table × 2</th><th scope=\"col\">4 times table</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>1 × 2 = 2</td><td class=\"htBoardRelDoubled\">(1 × 2) × 2 = 4</td><td class=\"htBoardRelDoubled\">4 × 1 = 4</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 2 = 8</td><td class=\"htBoardRelDoubled\">4 × 2 = 8</td></tr><tr><th scope=\"row\">3</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 2 = 12</td><td class=\"htBoardRelDoubled\">4 × 3 = 12</td></tr><tr><th scope=\"row\">4</th><td>4 × 2 = 8</td><td class=\"htBoardRelDoubled\">(4 × 2) × 2 = 16</td><td class=\"htBoardRelDoubled\">4 × 4 = 16</td></tr><tr><th scope=\"row\">5</th><td>5 × 2 = 10</td><td class=\"htBoardRelDoubled\">(5 × 2) × 2 = 20</td><td class=\"htBoardRelDoubled\">4 × 5 = 20</td></tr><tr><th scope=\"row\">6</th><td>6 × 2 = 12</td><td class=\"htBoardRelDoubled\">(6 × 2) × 2 = 24</td><td class=\"htBoardRelDoubled\">4 × 6 = 24</td></tr><tr><th scope=\"row\">7</th><td>7 × 2 = 14</td><td class=\"htBoardRelDoubled\">(7 × 2) × 2 = 28</td><td class=\"htBoardRelDoubled\">4 × 7 = 28</td></tr><tr><th scope=\"row\">8</th><td>8 × 2 = 16</td><td class=\"htBoardRelDoubled\">(8 × 2) × 2 = 32</td><td class=\"htBoardRelDoubled\">4 × 8 = 32</td></tr><tr><th scope=\"row\">9</th><td>9 × 2 = 18</td><td class=\"htBoardRelDoubled\">(9 × 2) × 2 = 36</td><td class=\"htBoardRelDoubled\">4 × 9 = 36</td></tr><tr><th scope=\"row\">10</th><td>10 × 2 = 20</td><td class=\"htBoardRelDoubled\">(10 × 2) × 2 = 40</td><td class=\"htBoardRelDoubled\">4 × 10 = 40</td></tr></tbody></table><p class=\"htBoardSheetNote\">For every n: (n × 2) × 2 = 4 × n. Example: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRelSheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 4 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">2 times table × 2</th><th scope=\"col\">4 times table</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0 × 2 = 0</td><td class=\"htBoardRelDoubled\">(0 × 2) × 2 = 0</td><td class=\"htBoardRelDoubled\">4 × 0 = 0</td></tr><tr><th scope=\"row\">1</th><td>1 × 2 = 2</td><td class=\"htBoardRelDoubled\">(1 × 2) × 2 = 4</td><td class=\"htBoardRelDoubled\">4 × 1 = 4</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 2 = 8</td><td class=\"htBoardRelDoubled\">4 × 2 = 8</td></tr><tr><th scope=\"row\">3</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 2 = 12</td><td class=\"htBoardRelDoubled\">4 × 3 = 12</td></tr><tr><th scope=\"row\">4</th><td>4 × 2 = 8</td><td class=\"htBoardRelDoubled\">(4 × 2) × 2 = 16</td><td class=\"htBoardRelDoubled\">4 × 4 = 16</td></tr><tr><th scope=\"row\">5</th><td>5 × 2 = 10</td><td class=\"htBoardRelDoubled\">(5 × 2) × 2 = 20</td><td class=\"htBoardRelDoubled\">4 × 5 = 20</td></tr><tr><th scope=\"row\">6</th><td>6 × 2 = 12</td><td class=\"htBoardRelDoubled\">(6 × 2) × 2 = 24</td><td class=\"htBoardRelDoubled\">4 × 6 = 24</td></tr><tr><th scope=\"row\">7</th><td>7 × 2 = 14</td><td class=\"htBoardRelDoubled\">(7 × 2) × 2 = 28</td><td class=\"htBoardRelDoubled\">4 × 7 = 28</td></tr><tr><th scope=\"row\">8</th><td>8 × 2 = 16</td><td class=\"htBoardRelDoubled\">(8 × 2) × 2 = 32</td><td class=\"htBoardRelDoubled\">4 × 8 = 32</td></tr><tr><th scope=\"row\">9</th><td>9 × 2 = 18</td><td class=\"htBoardRelDoubled\">(9 × 2) × 2 = 36</td><td class=\"htBoardRelDoubled\">4 × 9 = 36</td></tr><tr><th scope=\"row\">10</th><td>10 × 2 = 20</td><td class=\"htBoardRelDoubled\">(10 × 2) × 2 = 40</td><td class=\"htBoardRelDoubled\">4 × 10 = 40</td></tr></tbody></table><p class=\"htBoardSheetNote\">For every n: (n × 2) × 2 = 4 × n. Example: 2 × 2 = 4 | (1 × 2) × 2 = 4 | 4 × 1 = 4.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -264,7 +264,7 @@
                "PostMention": ""
             },
             {
-               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel236Sheet\"><div class=\"htBoardSheetTitle\">From the 3 times table to the 6 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">3 times table</th><th scope=\"col\">Double it (× 2)</th><th scope=\"col\">6 times table</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>3 × 1 = 3</td><td class=\"htBoardRelDoubled\">(3 × 1) × 2 = 6</td><td class=\"htBoardRelDoubled\">6 × 1 = 6</td></tr><tr><th scope=\"row\">2</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 2 = 12</td><td class=\"htBoardRelDoubled\">6 × 2 = 12</td></tr><tr><th scope=\"row\">3</th><td>3 × 3 = 9</td><td class=\"htBoardRelDoubled\">(3 × 3) × 2 = 18</td><td class=\"htBoardRelDoubled\">6 × 3 = 18</td></tr><tr><th scope=\"row\">4</th><td>3 × 4 = 12</td><td class=\"htBoardRelDoubled\">(3 × 4) × 2 = 24</td><td class=\"htBoardRelDoubled\">6 × 4 = 24</td></tr><tr><th scope=\"row\">5</th><td>3 × 5 = 15</td><td class=\"htBoardRelDoubled\">(3 × 5) × 2 = 30</td><td class=\"htBoardRelDoubled\">6 × 5 = 30</td></tr><tr><th scope=\"row\">6</th><td>3 × 6 = 18</td><td class=\"htBoardRelDoubled\">(3 × 6) × 2 = 36</td><td class=\"htBoardRelDoubled\">6 × 6 = 36</td></tr><tr><th scope=\"row\">7</th><td>3 × 7 = 21</td><td class=\"htBoardRelDoubled\">(3 × 7) × 2 = 42</td><td class=\"htBoardRelDoubled\">6 × 7 = 42</td></tr><tr><th scope=\"row\">8</th><td>3 × 8 = 24</td><td class=\"htBoardRelDoubled\">(3 × 8) × 2 = 48</td><td class=\"htBoardRelDoubled\">6 × 8 = 48</td></tr><tr><th scope=\"row\">9</th><td>3 × 9 = 27</td><td class=\"htBoardRelDoubled\">(3 × 9) × 2 = 54</td><td class=\"htBoardRelDoubled\">6 × 9 = 54</td></tr><tr><th scope=\"row\">10</th><td>3 × 10 = 30</td><td class=\"htBoardRelDoubled\">(3 × 10) × 2 = 60</td><td class=\"htBoardRelDoubled\">6 × 10 = 60</td></tr></tbody></table><p class=\"htBoardSheetNote\">Double the 3 times table: (3 × n) × 2 = 6 × n. Example: 3 × 2 = 6 and 6 × 2 = 12.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel236Sheet\"><div class=\"htBoardSheetTitle\">From the 3 times table to the 6 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">3 times table</th><th scope=\"col\">Double it (× 2)</th><th scope=\"col\">6 times table</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>3 × 0 = 0</td><td class=\"htBoardRelDoubled\">(3 × 0) × 2 = 0</td><td class=\"htBoardRelDoubled\">6 × 0 = 0</td></tr><tr><th scope=\"row\">1</th><td>3 × 1 = 3</td><td class=\"htBoardRelDoubled\">(3 × 1) × 2 = 6</td><td class=\"htBoardRelDoubled\">6 × 1 = 6</td></tr><tr><th scope=\"row\">2</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 2 = 12</td><td class=\"htBoardRelDoubled\">6 × 2 = 12</td></tr><tr><th scope=\"row\">3</th><td>3 × 3 = 9</td><td class=\"htBoardRelDoubled\">(3 × 3) × 2 = 18</td><td class=\"htBoardRelDoubled\">6 × 3 = 18</td></tr><tr><th scope=\"row\">4</th><td>3 × 4 = 12</td><td class=\"htBoardRelDoubled\">(3 × 4) × 2 = 24</td><td class=\"htBoardRelDoubled\">6 × 4 = 24</td></tr><tr><th scope=\"row\">5</th><td>3 × 5 = 15</td><td class=\"htBoardRelDoubled\">(3 × 5) × 2 = 30</td><td class=\"htBoardRelDoubled\">6 × 5 = 30</td></tr><tr><th scope=\"row\">6</th><td>3 × 6 = 18</td><td class=\"htBoardRelDoubled\">(3 × 6) × 2 = 36</td><td class=\"htBoardRelDoubled\">6 × 6 = 36</td></tr><tr><th scope=\"row\">7</th><td>3 × 7 = 21</td><td class=\"htBoardRelDoubled\">(3 × 7) × 2 = 42</td><td class=\"htBoardRelDoubled\">6 × 7 = 42</td></tr><tr><th scope=\"row\">8</th><td>3 × 8 = 24</td><td class=\"htBoardRelDoubled\">(3 × 8) × 2 = 48</td><td class=\"htBoardRelDoubled\">6 × 8 = 48</td></tr><tr><th scope=\"row\">9</th><td>3 × 9 = 27</td><td class=\"htBoardRelDoubled\">(3 × 9) × 2 = 54</td><td class=\"htBoardRelDoubled\">6 × 9 = 54</td></tr><tr><th scope=\"row\">10</th><td>3 × 10 = 30</td><td class=\"htBoardRelDoubled\">(3 × 10) × 2 = 60</td><td class=\"htBoardRelDoubled\">6 × 10 = 60</td></tr></tbody></table><p class=\"htBoardSheetNote\">Double the 3 times table: (3 × n) × 2 = 6 × n. Example: 3 × 2 = 6 and 6 × 2 = 12.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -273,7 +273,151 @@
                "PostMention": ""
             },
             {
-               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel236From2Sheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 6 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">Take it 3 times (× 3)</th><th scope=\"col\">6 times table</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>2 × 1 = 2</td><td class=\"htBoardRelDoubled\">(2 × 1) × 3 = 6</td><td class=\"htBoardRelDoubled\">6 × 1 = 6</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 3 = 12</td><td class=\"htBoardRelDoubled\">6 × 2 = 12</td></tr><tr><th scope=\"row\">3</th><td>2 × 3 = 6</td><td class=\"htBoardRelDoubled\">(2 × 3) × 3 = 18</td><td class=\"htBoardRelDoubled\">6 × 3 = 18</td></tr><tr><th scope=\"row\">4</th><td>2 × 4 = 8</td><td class=\"htBoardRelDoubled\">(2 × 4) × 3 = 24</td><td class=\"htBoardRelDoubled\">6 × 4 = 24</td></tr><tr><th scope=\"row\">5</th><td>2 × 5 = 10</td><td class=\"htBoardRelDoubled\">(2 × 5) × 3 = 30</td><td class=\"htBoardRelDoubled\">6 × 5 = 30</td></tr><tr><th scope=\"row\">6</th><td>2 × 6 = 12</td><td class=\"htBoardRelDoubled\">(2 × 6) × 3 = 36</td><td class=\"htBoardRelDoubled\">6 × 6 = 36</td></tr><tr><th scope=\"row\">7</th><td>2 × 7 = 14</td><td class=\"htBoardRelDoubled\">(2 × 7) × 3 = 42</td><td class=\"htBoardRelDoubled\">6 × 7 = 42</td></tr><tr><th scope=\"row\">8</th><td>2 × 8 = 16</td><td class=\"htBoardRelDoubled\">(2 × 8) × 3 = 48</td><td class=\"htBoardRelDoubled\">6 × 8 = 48</td></tr><tr><th scope=\"row\">9</th><td>2 × 9 = 18</td><td class=\"htBoardRelDoubled\">(2 × 9) × 3 = 54</td><td class=\"htBoardRelDoubled\">6 × 9 = 54</td></tr><tr><th scope=\"row\">10</th><td>2 × 10 = 20</td><td class=\"htBoardRelDoubled\">(2 × 10) × 3 = 60</td><td class=\"htBoardRelDoubled\">6 × 10 = 60</td></tr></tbody></table><p class=\"htBoardSheetNote\">Take the 2 times table three times: (2 × n) × 3 = 6 × n. Example: 2 × 3 = 6 and 6 × 3 = 18.</p></div>",
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel236From2Sheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 6 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">Take it 3 times (× 3)</th><th scope=\"col\">6 times table</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>2 × 0 = 0</td><td class=\"htBoardRelDoubled\">(2 × 0) × 3 = 0</td><td class=\"htBoardRelDoubled\">6 × 0 = 0</td></tr><tr><th scope=\"row\">1</th><td>2 × 1 = 2</td><td class=\"htBoardRelDoubled\">(2 × 1) × 3 = 6</td><td class=\"htBoardRelDoubled\">6 × 1 = 6</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 3 = 12</td><td class=\"htBoardRelDoubled\">6 × 2 = 12</td></tr><tr><th scope=\"row\">3</th><td>2 × 3 = 6</td><td class=\"htBoardRelDoubled\">(2 × 3) × 3 = 18</td><td class=\"htBoardRelDoubled\">6 × 3 = 18</td></tr><tr><th scope=\"row\">4</th><td>2 × 4 = 8</td><td class=\"htBoardRelDoubled\">(2 × 4) × 3 = 24</td><td class=\"htBoardRelDoubled\">6 × 4 = 24</td></tr><tr><th scope=\"row\">5</th><td>2 × 5 = 10</td><td class=\"htBoardRelDoubled\">(2 × 5) × 3 = 30</td><td class=\"htBoardRelDoubled\">6 × 5 = 30</td></tr><tr><th scope=\"row\">6</th><td>2 × 6 = 12</td><td class=\"htBoardRelDoubled\">(2 × 6) × 3 = 36</td><td class=\"htBoardRelDoubled\">6 × 6 = 36</td></tr><tr><th scope=\"row\">7</th><td>2 × 7 = 14</td><td class=\"htBoardRelDoubled\">(2 × 7) × 3 = 42</td><td class=\"htBoardRelDoubled\">6 × 7 = 42</td></tr><tr><th scope=\"row\">8</th><td>2 × 8 = 16</td><td class=\"htBoardRelDoubled\">(2 × 8) × 3 = 48</td><td class=\"htBoardRelDoubled\">6 × 8 = 48</td></tr><tr><th scope=\"row\">9</th><td>2 × 9 = 18</td><td class=\"htBoardRelDoubled\">(2 × 9) × 3 = 54</td><td class=\"htBoardRelDoubled\">6 × 9 = 54</td></tr><tr><th scope=\"row\">10</th><td>2 × 10 = 20</td><td class=\"htBoardRelDoubled\">(2 × 10) × 3 = 60</td><td class=\"htBoardRelDoubled\">6 × 10 = 60</td></tr></tbody></table><p class=\"htBoardSheetNote\">Take the 2 times table three times: (2 × n) × 3 = 6 × n. Example: 2 × 3 = 6 and 6 × 3 = 18.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_times_tables_67_relationship",
+         "text": [
+            {
+               "text": "<h3>From the 6 times table to the 7 times table</h3><p>Take every answer in the 6 times table and add the same number once more. You get the 7 times table: 6 × n + n = 7 × n. For example, 6 × 2 = 12, and 12 + 2 = 14, which is 7 × 2. The page below shows the four steps side by side on each row, so you can compare them (<htcite0>; <htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "eaa3c957-8eb2-4d09-83be-5c1291d140f2",
+                     "text": "History Tracers Team",
+                     "page": "Matching the Tables of 6 and 7",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "8b687479-1fbc-406e-aedc-73741e47e48f",
+                     "text": "History Tracers Team",
+                     "page": "From the 6 Times Table to the 7 Times Table",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel67Sheet\"><div class=\"htBoardSheetTitle\">From the 6 times table to the 7 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">6 times table</th><th scope=\"col\">6 × n + n</th><th scope=\"col\">7 times table</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>6 × 0 = 0</td><td class=\"htBoardRelDoubled\">(6 × 0) + 0 = 0</td><td class=\"htBoardRelDoubled\">7 × 0 = 0</td></tr><tr><th scope=\"row\">1</th><td>6 × 1 = 6</td><td class=\"htBoardRelDoubled\">(6 × 1) + 1 = 7</td><td class=\"htBoardRelDoubled\">7 × 1 = 7</td></tr><tr><th scope=\"row\">2</th><td>6 × 2 = 12</td><td class=\"htBoardRelDoubled\">(6 × 2) + 2 = 14</td><td class=\"htBoardRelDoubled\">7 × 2 = 14</td></tr><tr><th scope=\"row\">3</th><td>6 × 3 = 18</td><td class=\"htBoardRelDoubled\">(6 × 3) + 3 = 21</td><td class=\"htBoardRelDoubled\">7 × 3 = 21</td></tr><tr><th scope=\"row\">4</th><td>6 × 4 = 24</td><td class=\"htBoardRelDoubled\">(6 × 4) + 4 = 28</td><td class=\"htBoardRelDoubled\">7 × 4 = 28</td></tr><tr><th scope=\"row\">5</th><td>6 × 5 = 30</td><td class=\"htBoardRelDoubled\">(6 × 5) + 5 = 35</td><td class=\"htBoardRelDoubled\">7 × 5 = 35</td></tr><tr><th scope=\"row\">6</th><td>6 × 6 = 36</td><td class=\"htBoardRelDoubled\">(6 × 6) + 6 = 42</td><td class=\"htBoardRelDoubled\">7 × 6 = 42</td></tr><tr><th scope=\"row\">7</th><td>6 × 7 = 42</td><td class=\"htBoardRelDoubled\">(6 × 7) + 7 = 49</td><td class=\"htBoardRelDoubled\">7 × 7 = 49</td></tr><tr><th scope=\"row\">8</th><td>6 × 8 = 48</td><td class=\"htBoardRelDoubled\">(6 × 8) + 8 = 56</td><td class=\"htBoardRelDoubled\">7 × 8 = 56</td></tr><tr><th scope=\"row\">9</th><td>6 × 9 = 54</td><td class=\"htBoardRelDoubled\">(6 × 9) + 9 = 63</td><td class=\"htBoardRelDoubled\">7 × 9 = 63</td></tr><tr><th scope=\"row\">10</th><td>6 × 10 = 60</td><td class=\"htBoardRelDoubled\">(6 × 10) + 10 = 70</td><td class=\"htBoardRelDoubled\">7 × 10 = 70</td></tr></tbody></table><p class=\"htBoardSheetNote\">Add one more group: (6 × n) + n = 7 × n. Example: 6 × 2 = 12, 12 + 2 = 14 and 7 × 2 = 14.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_times_tables_248_relationship",
+         "text": [
+            {
+               "text": "<h3>From the 2 and 4 times tables to the 8 times table</h3><p>Take a line of the 2 times table and double it: you get the 4 times table. Double it again: you get the 8 times table. Eight is 2 × 2 × 2. You can also take the 2 times table four times, because 2 × 4 = 8. The page below shows both ways, one row at a time (<htcite0>; <htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "78ea50ac-d172-4884-9438-6033db1b933c",
+                     "text": "History Tracers Team",
+                     "page": "From the 2 and 4 Times Tables to the 8 Times Table",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5a2eb2fa-1f73-4681-bedc-e9f4be54a071",
+                     "text": "History Tracers Team",
+                     "page": "Matching the Tables of 2, 4 and 8",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel248Sheet\"><div class=\"htBoardSheetTitle\">From the 2 times table to the 8 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">2 times table</th><th scope=\"col\">Double it (× 2)</th><th scope=\"col\">Double again (× 2) or × 4</th><th scope=\"col\">8 times table</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>2 × 0 = 0</td><td class=\"htBoardRelDoubled\">(2 × 0) × 2 = 0</td><td class=\"htBoardRelDoubled\">((2 × 0) × 2) × 2 = 0</td><td class=\"htBoardRelDoubled\">8 × 0 = 0</td></tr><tr><th scope=\"row\">1</th><td>2 × 1 = 2</td><td class=\"htBoardRelDoubled\">(2 × 1) × 2 = 4</td><td class=\"htBoardRelDoubled\">((2 × 1) × 2) × 2 = 8</td><td class=\"htBoardRelDoubled\">8 × 1 = 8</td></tr><tr><th scope=\"row\">2</th><td>2 × 2 = 4</td><td class=\"htBoardRelDoubled\">(2 × 2) × 2 = 8</td><td class=\"htBoardRelDoubled\">((2 × 2) × 2) × 2 = 16</td><td class=\"htBoardRelDoubled\">8 × 2 = 16</td></tr><tr><th scope=\"row\">3</th><td>2 × 3 = 6</td><td class=\"htBoardRelDoubled\">(2 × 3) × 2 = 12</td><td class=\"htBoardRelDoubled\">((2 × 3) × 2) × 2 = 24</td><td class=\"htBoardRelDoubled\">8 × 3 = 24</td></tr><tr><th scope=\"row\">4</th><td>2 × 4 = 8</td><td class=\"htBoardRelDoubled\">(2 × 4) × 2 = 16</td><td class=\"htBoardRelDoubled\">((2 × 4) × 2) × 2 = 32</td><td class=\"htBoardRelDoubled\">8 × 4 = 32</td></tr><tr><th scope=\"row\">5</th><td>2 × 5 = 10</td><td class=\"htBoardRelDoubled\">(2 × 5) × 2 = 20</td><td class=\"htBoardRelDoubled\">((2 × 5) × 2) × 2 = 40</td><td class=\"htBoardRelDoubled\">8 × 5 = 40</td></tr><tr><th scope=\"row\">6</th><td>2 × 6 = 12</td><td class=\"htBoardRelDoubled\">(2 × 6) × 2 = 24</td><td class=\"htBoardRelDoubled\">((2 × 6) × 2) × 2 = 48</td><td class=\"htBoardRelDoubled\">8 × 6 = 48</td></tr><tr><th scope=\"row\">7</th><td>2 × 7 = 14</td><td class=\"htBoardRelDoubled\">(2 × 7) × 2 = 28</td><td class=\"htBoardRelDoubled\">((2 × 7) × 2) × 2 = 56</td><td class=\"htBoardRelDoubled\">8 × 7 = 56</td></tr><tr><th scope=\"row\">8</th><td>2 × 8 = 16</td><td class=\"htBoardRelDoubled\">(2 × 8) × 2 = 32</td><td class=\"htBoardRelDoubled\">((2 × 8) × 2) × 2 = 64</td><td class=\"htBoardRelDoubled\">8 × 8 = 64</td></tr><tr><th scope=\"row\">9</th><td>2 × 9 = 18</td><td class=\"htBoardRelDoubled\">(2 × 9) × 2 = 36</td><td class=\"htBoardRelDoubled\">((2 × 9) × 2) × 2 = 72</td><td class=\"htBoardRelDoubled\">8 × 9 = 72</td></tr><tr><th scope=\"row\">10</th><td>2 × 10 = 20</td><td class=\"htBoardRelDoubled\">(2 × 10) × 2 = 40</td><td class=\"htBoardRelDoubled\">((2 × 10) × 2) × 2 = 80</td><td class=\"htBoardRelDoubled\">8 × 10 = 80</td></tr></tbody></table><p class=\"htBoardSheetNote\">Double the 2 times table twice: ((2 × n) × 2) × 2 = 8 × n. Taking it four times is the same: (2 × n) × 4 = 8 × n. Example: 2 × 2 = 4, 4 × 2 = 8 and 8 × 2 = 16.</p></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_times_tables_39_relationship",
+         "text": [
+            {
+               "text": "<h3>From the 3 times table to the 9 times table</h3><p>Take a line of the 3 times table and take it three times: you get the 9 times table. Nine is 3 × 3. The page below shows every line, so you can compare them (<htcite0>; <htcite1>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "6dd11675-4331-43b3-85de-093818d77e93",
+                     "text": "History Tracers Team",
+                     "page": "From the 3 Times Table to the 9 Times Table",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "76994fc2-71a9-42c4-8951-7ba01d30bf94",
+                     "text": "History Tracers Team",
+                     "page": "Matching the Tables of 3 and 9",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"htBoardSheet htBoardRelSheet\" id=\"htBoardRel39Sheet\"><div class=\"htBoardSheetTitle\">From the 3 times table to the 9 times table</div><table class=\"htBoardMultTable htBoardRelTable\"><thead><tr><th scope=\"col\">n</th><th scope=\"col\">3 times table</th><th scope=\"col\">Take it 3 times (× 3)</th><th scope=\"col\">9 times table</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>3 × 0 = 0</td><td class=\"htBoardRelDoubled\">(3 × 0) × 3 = 0</td><td class=\"htBoardRelDoubled\">9 × 0 = 0</td></tr><tr><th scope=\"row\">1</th><td>3 × 1 = 3</td><td class=\"htBoardRelDoubled\">(3 × 1) × 3 = 9</td><td class=\"htBoardRelDoubled\">9 × 1 = 9</td></tr><tr><th scope=\"row\">2</th><td>3 × 2 = 6</td><td class=\"htBoardRelDoubled\">(3 × 2) × 3 = 18</td><td class=\"htBoardRelDoubled\">9 × 2 = 18</td></tr><tr><th scope=\"row\">3</th><td>3 × 3 = 9</td><td class=\"htBoardRelDoubled\">(3 × 3) × 3 = 27</td><td class=\"htBoardRelDoubled\">9 × 3 = 27</td></tr><tr><th scope=\"row\">4</th><td>3 × 4 = 12</td><td class=\"htBoardRelDoubled\">(3 × 4) × 3 = 36</td><td class=\"htBoardRelDoubled\">9 × 4 = 36</td></tr><tr><th scope=\"row\">5</th><td>3 × 5 = 15</td><td class=\"htBoardRelDoubled\">(3 × 5) × 3 = 45</td><td class=\"htBoardRelDoubled\">9 × 5 = 45</td></tr><tr><th scope=\"row\">6</th><td>3 × 6 = 18</td><td class=\"htBoardRelDoubled\">(3 × 6) × 3 = 54</td><td class=\"htBoardRelDoubled\">9 × 6 = 54</td></tr><tr><th scope=\"row\">7</th><td>3 × 7 = 21</td><td class=\"htBoardRelDoubled\">(3 × 7) × 3 = 63</td><td class=\"htBoardRelDoubled\">9 × 7 = 63</td></tr><tr><th scope=\"row\">8</th><td>3 × 8 = 24</td><td class=\"htBoardRelDoubled\">(3 × 8) × 3 = 72</td><td class=\"htBoardRelDoubled\">9 × 8 = 72</td></tr><tr><th scope=\"row\">9</th><td>3 × 9 = 27</td><td class=\"htBoardRelDoubled\">(3 × 9) × 3 = 81</td><td class=\"htBoardRelDoubled\">9 × 9 = 81</td></tr><tr><th scope=\"row\">10</th><td>3 × 10 = 30</td><td class=\"htBoardRelDoubled\">(3 × 10) × 3 = 90</td><td class=\"htBoardRelDoubled\">9 × 10 = 90</td></tr></tbody></table><p class=\"htBoardSheetNote\">Take the 3 times table three times: (3 × n) × 3 = 9 × n. Example: 3 × 2 = 6 and 6 × 3 = 18 = 9 × 2.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -388,7 +532,7 @@
          "id": "SECTION_print_parts",
          "text": [
             {
-               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htBoardMultGroupsPrintParts(); return false;\">Print the multiplication table, the three relationship pages and the 20 cut-out sheets (24 pages)</button></p><p class=\"htBoardPartsNote\">Page 1 is the multiplication table from 1 to 10. The next three pages compare the 2, 3 and 6 times tables. The next twenty pages are the cut-out sheets, one for each of the 20 objects. To print only one object, open your browser print box and type the page numbers for that sheet.</p></div>",
+               "text": "<div class=\"htBoardPartsActions\"><p class=\"htBoardPrintBar\"><button type=\"button\" class=\"htBoardPrintButton\" onclick=\"htBoardMultGroupsPrintParts(); return false;\">Print the multiplication table, the six relationship pages and the 20 cut-out sheets (27 pages)</button></p><p class=\"htBoardPartsNote\">Page 1 is the multiplication table from 0 to 10. The next six pages compare the 2, 3, 6, 7, 8 and 9 times tables. The next twenty pages are the cut-out sheets, one for each of the 20 objects. To print only one object, open your browser print box and type the page numbers for that sheet.</p></div>",
                "source": null,
                "date_time": null,
                "isTable": false,
