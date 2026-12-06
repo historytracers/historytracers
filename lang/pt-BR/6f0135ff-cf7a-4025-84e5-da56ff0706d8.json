@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796580151"
+      "1796600020"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -202,7 +204,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><img id=\"imgFossil\" onclick=\"htImageZoom('imgFossil', '0%')\" class=\"imgcenter\"/></p><p class=\"desc\"><b>Figura 1</b>: Reconstrução do crânio de <i>Homo rudolfensis</i>. © Don Hitchcock. Original no <i>Museu de História Natural de Viena</i> (<htcite0>).</p>",
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgFossil', '0%')\"><img id=\"imgFossil\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figura 1</b>: Reconstrução do crânio de <i>Homo rudolfensis</i>. © Don Hitchcock. Original no <i>Museu de História Natural de Viena</i> (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -238,7 +240,7 @@
          "id": "SECTION_dating",
          "text": [
             {
-               "text": "### Datação dos fósseis\n\nOs fósseis nos contam sobre o passado, mas, para entendê-los, também precisamos saber a idade deles. Os cientistas têm várias maneiras de descobrir a idade de um fóssil ou das rochas ao seu redor (<htcite0>).\n\n**Datação relativa.** Esse é o método mais simples. Ele não dá um número exato. Quando os cientistas escavam nas camadas de rocha, as camadas mais profundas geralmente são mais antigas e as de cima são mais recentes. Isso acontece porque a areia e a lama novas se acumulam sobre as antigas com o tempo. Assim, um fóssil encontrado numa camada inferior é mais antigo do que um encontrado acima dele (<htcite1>).",
+               "text": "### Datação dos fósseis\n\nOs fósseis nos contam sobre o passado, mas, para entendê-los, também precisamos saber a idade deles. Os cientistas têm várias maneiras de descobrir a idade de um fóssil ou das rochas ao seu redor (<htcite0>).\n\n**Datação relativa.** Esse é o método mais simples. Ele não dá um número exato. Quando os cientistas escavam nas camadas de rocha, as camadas mais profundas geralmente são mais antigas e as de cima são mais recentes. Isso acontece porque a areia e a lama novas se acumulam sobre as antigas com o tempo. A ordem das camadas indica a idade de um fóssil apenas se o fóssil foi enterrado com essa camada. Se um fóssil se soltou de uma camada mais antiga e foi redeposto em uma mais nova, essa ordem não o data. A Figura 2 mostra o caso ideal: um osso enterrado quando sua camada se formou. Nesse caso, um fóssil de uma camada inferior é mais antigo do que um encontrado acima dele (<htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -303,7 +305,7 @@
                "PostMention": ""
             },
             {
-               "text": "**Datação por potássio-argônio.** Os vulcões deixam camadas de cinza. Essa cinza contém um elemento radioativo chamado potássio-40, que aos poucos se transforma num gás chamado argônio. Quanto mais antiga é a cinza, mais argônio ela tem e menos potássio. Se um fóssil está entre duas camadas de cinza, os cientistas podem datar a cinza e descobrir a idade do fóssil. Esse método serve para rochas de milhões de anos (<htcite0>).\n\n**Luminescência opticamente estimulada (OSL).** A areia e o solo têm grãos minúsculos, como o quartzo. Esses grãos armazenam energia da luz do sol e da radioatividade natural. Quando ficam enterrados, eles não conseguem mais liberar essa energia, então ela se acumula. No laboratório, os cientistas brilham uma luz sobre os grãos, e eles liberam a energia armazenada na forma de luz. Quanto mais brilhante é a luz, mais tempo os grãos ficaram enterrados. Isso mostra quando o solo esteve exposto ao sol pela última vez. Funciona mesmo quando o fóssil é antigo demais para a datação por radiocarbono (<htcite1>; <htcite2>).",
+               "text": "**Datação por potássio-argônio.** Os vulcões deixam camadas de cinza. Essa cinza contém um elemento radioativo chamado potássio-40, que aos poucos se transforma num gás chamado argônio. Quanto mais antiga é a cinza, mais argônio ela tem e menos potássio. Se há camadas de cinza acima e abaixo de uma camada com um fóssil, os cientistas datam essas camadas de cinza. Isso limita a idade da camada com o fóssil; não dá a idade exata do fóssil. Esse método serve para rocas de milhões de anos (<htcite0>).\n\n**Luminescência opticamente estimulada (OSL).** A areia e o solo têm grãos minúsculos, como o quartzo. A luz solar reinicia o sinal desses grãos. A radioatividade natural acumula uma dose depois que eles ficam enterrados. No laboratório, os cientistas estimulam os grãos e medem a luz que eles liberam. Eles estimam a dose acumulada e a dividem pela taxa de dose para determinar por quanto tempo os grãos ficaram enterrados. Funciona mesmo quando o fóssil é antigo demais para a datação por radiocarbono (<htcite1>; <htcite2>).",
                "source": [
                   {
                      "type": 1,
@@ -478,7 +480,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><img id=\"imgErectus\" onclick=\"htImageZoom('imgErectus', '0%')\" class=\"imgcenter\"/></p><p class=\"desc\"><b>Figura 3</b>: Crânio de <i>Homo erectus</i> encontrado em Dmanisi. © Don Hitchcock. Original em <i>Don's Maps</i> (<htcite0>).</p>",
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgErectus', '0%')\"><img id=\"imgErectus\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figura 3</b>: Crânio de <i>Homo erectus</i> encontrado em Dmanisi. © Don Hitchcock. Original em <i>Don's Maps</i> (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -831,7 +833,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgDNA\" onclick=\"htImageZoom('imgDNA', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figura 5</b>: Um desenho simples do DNA, mostrando suas quatro partes em cores diferentes.</p>",
+               "text": "<p class=\"desc\"><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgDNA', '0%')\"><img id=\"imgDNA\" src=\"\" class=\"imgcenter\"/></button><b>Figura 5</b>: Um desenho simples do DNA, mostrando suas quatro partes em cores diferentes.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -840,7 +842,7 @@
                "PostMention": ""
             },
             {
-               "text": "Os primeiros humanos chegaram à América (<i>Abya Yala</i>) entre 30.000 e 22.000 anos atrás, provavelmente em várias ondas. Estudos sobre o povo mapuche sugerem pelo menos duas grandes migrações para o sul do continente.",
+               "text": "Estimativas atuais sugerem que os primeiros humanos chegaram à América (<i>Abya Yala</i>) entre 30.000 e 22.000 anos atrás, provavelmente em várias ondas. Estudos sobre o povo mapuche sugerem pelo menos duas grandes migrações para o sul do continente.",
                "source": [
                   {
                      "type": 1,

@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796580097"
+      "1796599991"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -202,7 +204,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><img id=\"imgFossil\" onclick=\"htImageZoom('imgFossil', '0%')\" class=\"imgcenter\"/></p><p class=\"desc\"><b>Figura 1</b>: Reconstrucción del cráneo de <i>Homo rudolfensis</i>. © Don Hitchcock. Original en el <i>Museo de Historia Natural de Viena</i> (<htcite0>).</p>",
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgFossil', '0%')\"><img id=\"imgFossil\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figura 1</b>: Reconstrucción del cráneo de <i>Homo rudolfensis</i>. © Don Hitchcock. Original en el <i>Museo de Historia Natural de Viena</i> (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -238,7 +240,7 @@
          "id": "SECTION_dating",
          "text": [
             {
-               "text": "### Datación de los fósiles\n\nLos fósiles nos hablan del pasado, pero para entenderlos también necesitamos saber qué edad tienen. Los científicos tienen varias formas de averiguar la edad de un fósil o de las rocas que lo rodean (<htcite0>).\n\n**Datación relativa.** Es el método más sencillo. No da un número exacto. Cuando los científicos excavan en las capas de roca, las capas más profundas suelen ser más antiguas y las de arriba, más recientes. Esto pasa porque la arena y el barro nuevos se acumulan sobre los antiguos con el tiempo. Así, un fósil de una capa inferior es más antiguo que uno que está por encima (<htcite1>).",
+               "text": "### Datación de los fósiles\n\nLos fósiles nos hablan del pasado, pero para entenderlos también necesitamos saber qué edad tienen. Los científicos tienen varias formas de averiguar la edad de un fósil o de las rocas que lo rodean (<htcite0>).\n\n**Datación relativa.** Es el método más sencillo. No da un número exacto. Cuando los científicos excavan en las capas de roca, las capas más profundas suelen ser más antiguas y las de arriba, más recientes. Esto pasa porque la arena y el barro nuevos se acumulan sobre los antiguos con el tiempo. El orden de las capas indica la edad de un fósil solo si el fósil quedó enterrado con esa capa. Si un fósil se desprendió de una capa más antigua y se redepositó en una más reciente, ese orden no lo fecha. La Figura 2 muestra el caso ideal: un hueso enterrado cuando se formó su capa. En ese caso, un fósil de una capa inferior es más antiguo que uno que está por encima (<htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -303,7 +305,7 @@
                "PostMention": ""
             },
             {
-               "text": "**Datación por potasio-argón.** Los volcanes dejan capas de ceniza. Esa ceniza contiene un elemento radiactivo llamado potasio-40, que poco a poco se transforma en un gas llamado argón. Cuanto más antigua es la ceniza, más argón tiene y menos potasio. Si un fósil está entre dos capas de ceniza, los científicos pueden datar la ceniza y averiguar la edad del fósil. Este método sirve para rocas de millones de años (<htcite0>).\n\n**Luminiscencia ópticamente estimulada (OSL).** La arena y la tierra tienen granos diminutos, como el cuarzo. Estos granos guardan energía de la luz del sol y de la radiactividad natural. Cuando quedan enterrados, ya no pueden liberar esa energía, así que se acumula. En el laboratorio, los científicos iluminan los granos con una luz, y estos liberan la energía guardada en forma de luz. Cuanto más brillante es la luz, más tiempo estuvieron enterrados los granos. Esto indica cuándo estuvo la tierra por última vez expuesta al sol. Incluso sirve cuando el fósil es demasiado antiguo para la datación por radiocarbono (<htcite1>; <htcite2>).",
+               "text": "**Datación por potasio-argón.** Los volcanes dejan capas de ceniza. Esa ceniza contiene un elemento radiactivo llamado potasio-40, que poco a poco se transforma en un gas llamado argón. Cuanto más antigua es la ceniza, más argón tiene y menos potasio. Si hay capas de ceniza encima y debajo de una capa que contiene un fósil, los científicos fechan esas capas de ceniza. Eso acota la edad de la capa con el fósil; no da la edad exacta del fósil. Este método sirve para rocas de millones de años (<htcite0>).\n\n**Luminiscencia ópticamente estimulada (OSL).** La arena y la tierra tienen granos diminutos, como el cuarzo. La luz solar reinicia la señal de estos granos. La radiactividad natural acumula una dosis después de que quedan enterrados. En el laboratorio, los científicos estimulan los granos y miden la luz que liberan. Estiman la dosis acumulada y la dividen por la dosis por unidad de tiempo para determinar cuánto tiempo estuvieron enterrados. Incluso sirve cuando el fósil es demasiado antiguo para la datación por radiocarbono (<htcite1>; <htcite2>).",
                "source": [
                   {
                      "type": 1,
@@ -478,7 +480,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><img id=\"imgErectus\" onclick=\"htImageZoom('imgErectus', '0%')\" class=\"imgcenter\"/></p><p class=\"desc\"><b>Figura 3</b>: Cráneo de <i>Homo erectus</i> encontrado en Dmanisi. © Don Hitchcock. Original en <i>Don's Maps</i> (<htcite0>).</p>",
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgErectus', '0%')\"><img id=\"imgErectus\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figura 3</b>: Cráneo de <i>Homo erectus</i> encontrado en Dmanisi. © Don Hitchcock. Original en <i>Don's Maps</i> (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -831,7 +833,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgDNA\" onclick=\"htImageZoom('imgDNA', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figura 5</b>: Un dibujo sencillo del ADN, que muestra sus cuatro partes en distintos colores.</p>",
+               "text": "<p class=\"desc\"><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgDNA', '0%')\"><img id=\"imgDNA\" src=\"\" class=\"imgcenter\"/></button><b>Figura 5</b>: Un dibujo sencillo del ADN, que muestra sus cuatro partes en distintos colores.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -840,7 +842,7 @@
                "PostMention": ""
             },
             {
-               "text": "Los primeros humanos llegaron a América (<i>Abya Yala</i>) entre 30.000 y 22.000 años atrás, probablemente en varias oleadas. Estudios sobre el pueblo mapuche sugieren al menos dos grandes migraciones hacia el sur del continente.",
+               "text": "Las estimaciones actuales sitúan la llegada de los primeros humanos a América (<i>Abya Yala</i>) entre 30.000 y 22.000 años atrás, probablemente en varias oleadas. Estudios sobre el pueblo mapuche sugieren al menos dos grandes migraciones hacia el sur del continente.",
                "source": [
                   {
                      "type": 1,

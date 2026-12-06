@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796580038"
+      "1796599962"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -202,7 +204,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><img id=\"imgFossil\" onclick=\"htImageZoom('imgFossil', '0%')\" class=\"imgcenter\"/></p><p class=\"desc\"><b>Figure 1</b>: Rebuilt model of the <i>Homo rudolfensis</i> skull. © Don Hitchcock. Original at the <i>Vienna Natural History Museum</i> (<htcite0>).</p>",
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgFossil', '0%')\"><img id=\"imgFossil\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figure 1</b>: Rebuilt model of the <i>Homo rudolfensis</i> skull. © Don Hitchcock. Original at the <i>Vienna Natural History Museum</i> (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -238,7 +240,7 @@
          "id": "SECTION_dating",
          "text": [
             {
-               "text": "### Dating Fossils\n\nFossils tell us about the past, but to understand them we also need to know how old they are. Scientists have several ways to find the age of a fossil or of the rocks around it (<htcite0>).\n\n**Relative dating.** This is the simplest method. It does not give an exact number. When scientists dig through layers of rock, the deeper layers are usually older and the top layers are younger. That is because new sand and mud pile up on the old layers over time. So a fossil in a lower layer is older than one found above it (<htcite1>).",
+               "text": "### Dating Fossils\n\nFossils tell us about the past, but to understand them we also need to know how old they are. Scientists have several ways to find the age of a fossil or of the rocks around it (<htcite0>).\n\n**Relative dating.** This is the simplest method. It does not give an exact number. When scientists dig through layers of rock, the deeper layers are usually older and the top layers are younger. That is because new sand and mud pile up on the old layers over time. Layer order tells us a fossil's age only when the fossil was buried with that layer. If a fossil eroded from an older layer and was redeposited in a younger one, the layer order does not date it. Figure 2 shows the ideal case: a bone buried when its layer formed. In that case, a fossil in a lower layer is older than one found above it (<htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -303,7 +305,7 @@
                "PostMention": ""
             },
             {
-               "text": "**Potassium-argon dating.** Volcanoes leave layers of ash behind. This ash contains a radioactive element called potassium-40. Over time, it slowly turns into a gas called argon. The older the ash is, the more argon it has and the less potassium. If a fossil is found between two layers of ash, scientists can date the ash and learn the fossil's age. This method works for rocks that are millions of years old (<htcite0>).\n\n**Optically stimulated luminescence (OSL).** Sand and soil hold tiny grains, such as quartz. These grains store energy from sunlight and from natural radioactivity. Once the grains are buried, they can no longer release that energy, so it builds up. In the laboratory, scientists shine a light on the grains, and they release the stored energy as light. The brighter the light, the longer the grains were buried. This tells scientists when the soil was last exposed to sunlight. It works even when the fossil is too old for radiocarbon dating (<htcite1>; <htcite2>).",
+               "text": "**Potassium-argon dating.** Volcanoes leave layers of ash behind. This ash contains a radioactive element called potassium-40. Over time, it slowly turns into a gas called argon. The older the ash is, the more argon it has and the less potassium. If ash layers lie above and below a fossil-bearing layer, scientists date those ash beds. That constrains how old the fossil-bearing layer can be; it does not give the fossil an exact age. This method works for rocks that are millions of years old (<htcite0>).\n\n**Optically stimulated luminescence (OSL).** Sand and soil hold tiny grains, such as quartz. Sunlight resets the signal in these grains. Natural radiation then builds an accumulated dose after the grains are buried. In the laboratory, scientists stimulate the grains and measure the light they release. They estimate the accumulated dose and divide it by the dose rate to determine how long the grains were buried. It works even when the fossil is too old for radiocarbon dating (<htcite1>; <htcite2>).",
                "source": [
                   {
                      "type": 1,
@@ -478,7 +480,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><img id=\"imgErectus\" onclick=\"htImageZoom('imgErectus', '0%')\" class=\"imgcenter\"/></p><p class=\"desc\"><b>Figure 3</b>: Skull of <i>Homo erectus</i> found at Dmanisi. © Don Hitchcock. Original at <i>Don's Maps</i> (<htcite0>).</p>",
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgErectus', '0%')\"><img id=\"imgErectus\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figure 3</b>: Skull of <i>Homo erectus</i> found at Dmanisi. © Don Hitchcock. Original at <i>Don's Maps</i> (<htcite0>).</p>",
                "source": [
                   {
                      "type": 1,
@@ -831,7 +833,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgDNA\" onclick=\"htImageZoom('imgDNA', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figure 5</b>: A simple drawing of DNA, showing its four parts in different colors.</p>",
+               "text": "<p class=\"desc\"><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgDNA', '0%')\"><img id=\"imgDNA\" src=\"\" class=\"imgcenter\" alt=\"DNA illustration with four bases in order: adenine, thymine, cytosine, and guanine, paired across two strands.\"/></button><b>Figure 5</b>: A simple drawing of DNA. The four bases are shown in a row: adenine, thymine, cytosine, and guanine, paired across the two strands.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -840,7 +842,7 @@
                "PostMention": ""
             },
             {
-               "text": "The first humans reached America (<i>Abya Yala</i>) between 30,000 and 22,000 years ago, probably in several waves. Studies of the Mapuche people suggest at least two large migrations to the south of the continent.",
+               "text": "Current estimates suggest that the first humans reached America (<i>Abya Yala</i>) between 30,000 and 22,000 years ago, probably in several waves. Studies of the Mapuche people suggest at least two large migrations to the south of the continent.",
                "source": [
                   {
                      "type": 1,
