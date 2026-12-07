@@ -26,11 +26,11 @@ func writeTestSitemap(t *testing.T, path string) {
 	content := `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.historytracers.org/</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
-  <url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=11111111-1111-4111-8111-111111111111</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
-  <url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=22222222-2222-4222-8222-222222222222</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
-  <url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=main</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
-  <url><loc>https://www.historytracers.org/index.html?page=first_steps_volume2</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
-  <url><loc>https://www.historytracers.org/index.html?page=math_games</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
+  <url><loc>https://www.historytracers.org/?page=class_content&amp;arg=11111111-1111-4111-8111-111111111111</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
+  <url><loc>https://www.historytracers.org/?page=class_content&amp;arg=22222222-2222-4222-8222-222222222222</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
+  <url><loc>https://www.historytracers.org/?page=class_content&amp;arg=main</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
+  <url><loc>https://www.historytracers.org/?page=first_steps_volume2</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
+  <url><loc>https://www.historytracers.org/?page=math_games</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>
 </urlset>
 `
 	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
@@ -56,12 +56,12 @@ func TestHTUpdateSitemapLastmod(t *testing.T) {
 		}
 		text := string(data)
 
-		want := `<url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=11111111-1111-4111-8111-111111111111</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
+		want := `<url><loc>https://www.historytracers.org/?page=class_content&amp;arg=11111111-1111-4111-8111-111111111111</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
 		if !strings.Contains(text, want) {
 			t.Errorf("%s: expected updated entry %q in:\n%s", path, want, text)
 		}
 
-		untouched := `<url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=22222222-2222-4222-8222-222222222222</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
+		untouched := `<url><loc>https://www.historytracers.org/?page=class_content&amp;arg=22222222-2222-4222-8222-222222222222</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
 		if !strings.Contains(text, untouched) {
 			t.Errorf("%s: entry for the other UUID was modified in:\n%s", path, text)
 		}
@@ -86,12 +86,12 @@ func TestHTUpdateSitemapLastmodUpdatesIndex(t *testing.T) {
 		}
 		text := string(data)
 
-		want := `<url><loc>https://www.historytracers.org/index.html?page=first_steps_volume2</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
+		want := `<url><loc>https://www.historytracers.org/?page=first_steps_volume2</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
 		if !strings.Contains(text, want) {
 			t.Errorf("%s: expected updated index entry %q in:\n%s", path, want, text)
 		}
 
-		untouched := `<url><loc>https://www.historytracers.org/index.html?page=math_games</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
+		untouched := `<url><loc>https://www.historytracers.org/?page=math_games</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
 		if !strings.Contains(text, untouched) {
 			t.Errorf("%s: entry for the other index was modified in:\n%s", path, text)
 		}
@@ -113,7 +113,7 @@ func TestHTUpdateSitemapLastmodUpdatesNonUUIDPage(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		want := `<url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=main</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
+		want := `<url><loc>https://www.historytracers.org/?page=class_content&amp;arg=main</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
 		if !strings.Contains(string(data), want) {
 			t.Errorf("%s: expected updated non-UUID page %q in:\n%s", path, want, string(data))
 		}
@@ -161,7 +161,7 @@ func TestHTGenerateSitemapUpdatesOnlyModifiedIndexes(t *testing.T) {
 	htGenerateSitemap()
 	after := time.Now().UTC().Add(time.Second)
 
-	lastmodPattern := regexp.MustCompile(`<loc>https://www\.historytracers\.org/index\.html\?page=math_games</loc><lastmod>([^<]+)</lastmod>`)
+	lastmodPattern := regexp.MustCompile(`<loc>https://www\.historytracers\.org/\?page=math_games</loc><lastmod>([^<]+)</lastmod>`)
 	for _, path := range []string{srcSitemap, wwwSitemap} {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -169,7 +169,7 @@ func TestHTGenerateSitemapUpdatesOnlyModifiedIndexes(t *testing.T) {
 		}
 		text := string(data)
 
-		untouched := `<url><loc>https://www.historytracers.org/index.html?page=first_steps_volume2</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
+		untouched := `<url><loc>https://www.historytracers.org/?page=first_steps_volume2</loc><lastmod>2020-01-01T00:00:00Z</lastmod></url>`
 		if !strings.Contains(text, untouched) {
 			t.Errorf("%s: unmodified index date must not change in:\n%s", path, text)
 		}
@@ -244,7 +244,7 @@ func TestHTConvertIndexTextToAudioUpdatesIndexSitemapLastmod(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		want := `<url><loc>https://www.historytracers.org/index.html?page=` + indexName + `</loc><lastmod>` + lastmod + `</lastmod></url>`
+		want := `<url><loc>https://www.historytracers.org/?page=` + indexName + `</loc><lastmod>` + lastmod + `</lastmod></url>`
 		if !strings.Contains(string(data), want) {
 			t.Errorf("%s: expected lastmod %q for %s in:\n%s", path, lastmod, indexName, string(data))
 		}
@@ -310,7 +310,7 @@ func TestHTLoadClassFileFormatUpdatesSitemapLastmod(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		entry := `<url><loc>https://www.historytracers.org/index.html?page=class_content&amp;arg=` + name + `</loc><lastmod>` + lastmod + `</lastmod></url>`
+		entry := `<url><loc>https://www.historytracers.org/?page=class_content&amp;arg=` + name + `</loc><lastmod>` + lastmod + `</lastmod></url>`
 		if !strings.Contains(string(data), entry) {
 			t.Errorf("%s: expected lastmod %q for %s in:\n%s", sitemapPath, lastmod, name, string(data))
 		}

@@ -643,7 +643,7 @@ type indexFile struct {
 }
 
 func htUpdateFeedInAllLangs(pageType string, arg string, displayName string) {
-	link := fmt.Sprintf(`<a href="index.html?page=%s&arg=%s" onclick="htLoadPage('%s','html', '%s', false); return false;">%s</a>`, pageType, arg, pageType, arg, displayName)
+	link := fmt.Sprintf(`<a href="?page=%s&arg=%s" onclick="htLoadPage('%s','html', '%s', false); return false;">%s</a>`, pageType, arg, pageType, arg, displayName)
 	for _, dir := range htLangPaths {
 		idxPath := fmt.Sprintf("%slang/%s/index.json", CFG.SrcPath, dir)
 		byteValue, err := htOpenFileReadClose(idxPath)
@@ -1203,7 +1203,12 @@ func htIsInternalContentLink(href string) bool {
 	}
 	path = strings.TrimPrefix(path, "/")
 
-	return path == "index.html" || strings.HasSuffix(path, "/index.html")
+	if path == "index.html" || strings.HasSuffix(path, "/index.html") {
+		return true
+	}
+	// The canonical application URL is "/?page=..." (see .htaccess and
+	// sitemap.xml), so relative query-only links are internal too.
+	return path == "" && parsed.Query().Has("page")
 }
 
 func htIsFullyParenthesized(text string) bool {

@@ -783,14 +783,14 @@ var htSitemapInternalPages = map[string]bool{
 
 // Non-UUID pages whose public URL is not simply "page=<name>".
 var htSitemapNonUUIDPages = map[string]string{
-	"acknowledgement":          "index.html?page=class_content&arg=acknowledgement",
-	"contact":                  "index.html?page=contact",
-	"genealogical_faq":         "index.html?page=class_content&arg=genealogical_faq",
-	"genealogical_first_steps": "index.html?page=class_content&arg=genealogical_first_steps",
-	"main":                     "index.html?page=class_content&arg=main",
-	"partnership":              "index.html?page=class_content&arg=partnership",
-	"release":                  "index.html?page=release",
-	"sources":                  "index.html?page=class_content&arg=sources",
+	"acknowledgement":          "?page=class_content&arg=acknowledgement",
+	"contact":                  "?page=contact",
+	"genealogical_faq":         "?page=class_content&arg=genealogical_faq",
+	"genealogical_first_steps": "?page=class_content&arg=genealogical_first_steps",
+	"main":                     "?page=class_content&arg=main",
+	"partnership":              "?page=class_content&arg=partnership",
+	"release":                  "?page=release",
+	"sources":                  "?page=class_content&arg=sources",
 }
 
 func htSitemapPathForFile(id string, docType string) (string, bool) {
@@ -801,7 +801,7 @@ func htSitemapPathForFile(id string, docType string) (string, bool) {
 		return page, true
 	}
 	if id == "families" || id == "history" {
-		return "index.html?page=" + id, true
+		return "?page=" + id, true
 	}
 
 	switch docType {
@@ -809,14 +809,14 @@ func htSitemapPathForFile(id string, docType string) (string, bool) {
 		if htSitemapInternalPages[id] {
 			return "", false
 		}
-		return "index.html?page=" + id, true
+		return "?page=" + id, true
 	case "class":
 		if _, err := uuid.Parse(id); err == nil {
-			return "index.html?page=class_content&arg=" + id, true
+			return "?page=class_content&arg=" + id, true
 		}
 	case "family_tree", "genealogy":
 		if _, err := uuid.Parse(id); err == nil {
-			return "index.html?page=tree&arg=" + id, true
+			return "?page=tree&arg=" + id, true
 		}
 	}
 	return "", false
@@ -941,8 +941,8 @@ func htUpdateSitemapLastmod(name string, timestamp string) error {
 // keep their last known date unless the -timestamp flag is also set.
 func htGenerateSitemap() {
 	urlSet := map[string]bool{
-		"/":                       true,
-		"index.html?page=license": true,
+		"/":             true,
+		"?page=license": true,
 	}
 
 	modifiedIndexes := map[string]bool{}

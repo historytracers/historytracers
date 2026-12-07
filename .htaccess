@@ -8,6 +8,19 @@ AddType text/markdown .md
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Keep a single canonical host. Both www.historytracers.org and
+    # historytracers.org serve the same pages, so without this redirect every
+    # content page exists at two URLs and Google may choose the non-www one.
+    RewriteCond %{HTTP_HOST} ^historytracers\.org(?::\d+)?$ [NC]
+    RewriteRule ^(.*)$ https://www.historytracers.org/$1 [R=301,L]
+
+    # Serve the application from the canonical "/" path. "/index.html" is the
+    # same resource, so it would otherwise create a duplicate URL for every
+    # content page (index.html?page=... vs /?page=...); that makes Google pick
+    # its own canonical instead of the declared one.
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ https://www.historytracers.org/ [R=301,L]
+
     RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
     RewriteCond %{QUERY_STRING} ^$
     RewriteRule ^(index\.html)?$ index.md [L]
