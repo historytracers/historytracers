@@ -12,6 +12,11 @@
          "url": "https://www.historytracers.org/audios/6f0135ff-cf7a-4025-84e5-da56ff0706d8_en-US.ogg",
          "external": true,
          "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/6oWohZWiEQgVEf79WdMlZB?si=2VucnkdhTS-6oqXZ57JIhw",
+         "external": true,
+         "spotify": true
       }
    ],
    "index": [
@@ -22,12 +27,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765768"
+      "1796599962"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -45,13 +52,61 @@
                "PostMention": ""
             },
             {
-               "text": "### Prerequisites\n\nWe recommend reading the previous text first to enhance comprehension (<htcite0>).",
+               "text": "### Prerequisites\n\nBefore you start, we recommend reading these previous texts. They will help you understand this one better:\n\n- **Humans**: why humans are the only human species alive today, even though we once lived with others (<htcite0>)\n- **The arrival in Abya Yala (America)**: studies about when the first peoples may have arrived in <i>Abya Yala</i> (America) (<htcite1>)\n- **Jōmon Period (縄文)**: a prehistoric period of Japan, known for pots with cord markings (jōmon) (<htcite2>)\n- **Our Coordinates**: the planet's geographic coordinates (<htcite3>)\n- **The Writing System**: how writing marks the shift from prehistory to recorded history (<htcite4>)",
                "source": [
                   {
                      "type": 1,
-                     "uuid": "39741f3e-b149-eb5c-aeca-15c268130c9d",
-                     "text": "History Tracers Atlas",
-                     "page": "Map Projections",
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5b2cc288-1a05-4a25-8f18-e70ad1ba213d",
+                     "text": "History Tracers Team",
+                     "page": "The arrival in Abya Yala (America)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "2a5f1ee5-c15a-4ee5-a5d9-b5ef970d151b",
+                     "text": "History Tracers Team",
+                     "page": "Jōmon Period (縄文)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "53089395-6d49-4ea6-a138-e12b8e95a672",
+                     "text": "History Tracers Team",
+                     "page": "Our Coordinates",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5390fa3b-735f-4e22-ac98-178303a13fdb",
+                     "text": "History Tracers Team",
+                     "page": "The Writing System",
                      "date_time": {
                         "type": "gregory",
                         "year": "2024",
@@ -69,10 +124,549 @@
          ]
       },
       {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introduction\n\nWhen we talk about humans, we should not think only about ourselves. Humans have been evolving for more than 2 million years, and our species is just one part of that long story (<htcite0>; <htcite1>).\n\nWriting is much newer. Different peoples invented writing on their own, in different places, only during the last 6,000 years (<htcite2>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "828a11b4-4a9b-458a-ad1f-da69a9d158c2",
+                     "text": "Wong, Jenny. Hendry, Lisa",
+                     "page": "",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5390fa3b-735f-4e22-ac98-178303a13fdb",
+                     "text": "History Tracers Team",
+                     "page": "The Writing System",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 1: A Very Short Time</b><br /><br />Writing has existed for only about 6,000 years — a very short time compared with more than 2 million years of human evolution.<br /><br />If writing is so recent, how can we learn how humans spread across the planet?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_fossils",
+         "text": [
+            {
+               "text": "### The Fossils\n\nA fossil is what is left of a living thing from the distant past, or a mark it left behind. Most fossils are found in rock. They can be bones, teeth, shells, leaves, footprints, or even nests.\n\nMost living things disappear completely after they die. But if a living thing is buried quickly in mud or sand, it can be protected. Over a very long time, water carries minerals into its bones or shell. Little by little, they turn to stone and keep their shape (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "dedef22d-bc8e-4aad-9b1f-70fe4d54f46f",
+                     "text": "Ayala, F. J.",
+                     "page": "Evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgFossil', '0%')\"><img id=\"imgFossil\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figure 1</b>: Rebuilt model of the <i>Homo rudolfensis</i> skull. © Don Hitchcock. Original at the <i>Vienna Natural History Museum</i> (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "b6eb1468-3bd6-4bab-9ff2-30ea2385f7bf",
+                     "text": "Hitchcock, Don",
+                     "page": "Homo rudolfensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "Fossils are like a window into the past. They show us what living things were like and how they changed over time. Thanks to fossils, we know that many kinds of humans lived long ago — such as <i>Homo rudolfensis</i>, whose skull you can see in Figure 1.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_dating",
+         "text": [
+            {
+               "text": "### Dating Fossils\n\nFossils tell us about the past, but to understand them we also need to know how old they are. Scientists have several ways to find the age of a fossil or of the rocks around it (<htcite0>).\n\n**Relative dating.** This is the simplest method. It does not give an exact number. When scientists dig through layers of rock, the deeper layers are usually older and the top layers are younger. That is because new sand and mud pile up on the old layers over time. Layer order tells us a fossil's age only when the fossil was buried with that layer. If a fossil eroded from an older layer and was redeposited in a younger one, the layer order does not date it. Figure 2 shows the ideal case: a bone buried when its layer formed. In that case, a fossil in a lower layer is older than one found above it (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "The Dating Game",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "The Dating Game",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"100%\" role=\"img\" aria-labelledby=\"htRelTitle\" aria-describedby=\"htRelDesc\" style=\"max-width:400px;height:auto;display:block;margin:0 auto;\"><title id=\"htRelTitle\">Rock layers with a buried bone</title><desc id=\"htRelDesc\">Four layers of sediment. The top layers are younger and the bottom layers are older. A bone is buried in one of the middle layers.</desc><rect x=\"20\" y=\"28\" width=\"280\" height=\"8\" fill=\"#7cae53\"/><rect x=\"20\" y=\"36\" width=\"280\" height=\"58\" fill=\"#e8d7ad\"/><rect x=\"20\" y=\"94\" width=\"280\" height=\"57\" fill=\"#d2bc8b\"/><rect x=\"20\" y=\"151\" width=\"280\" height=\"58\" fill=\"#b9a06a\"/><rect x=\"20\" y=\"209\" width=\"280\" height=\"57\" fill=\"#9a7f50\"/><rect x=\"20\" y=\"36\" width=\"280\" height=\"230\" fill=\"none\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"94\" x2=\"300\" y2=\"94\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"151\" x2=\"300\" y2=\"151\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"209\" x2=\"300\" y2=\"209\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><g fill=\"#7a6845\" opacity=\"0.28\"><circle cx=\"55\" cy=\"60\" r=\"2.5\"/><circle cx=\"110\" cy=\"78\" r=\"2\"/><circle cx=\"250\" cy=\"66\" r=\"2.5\"/><circle cx=\"80\" cy=\"120\" r=\"2\"/><circle cx=\"210\" cy=\"132\" r=\"2.5\"/><circle cx=\"265\" cy=\"118\" r=\"2\"/><circle cx=\"70\" cy=\"188\" r=\"2.5\"/><circle cx=\"235\" cy=\"170\" r=\"2\"/><circle cx=\"255\" cy=\"198\" r=\"2.5\"/><circle cx=\"95\" cy=\"238\" r=\"2.5\"/><circle cx=\"200\" cy=\"250\" r=\"2\"/><circle cx=\"265\" cy=\"232\" r=\"2.5\"/></g><g transform=\"translate(150 180) rotate(-12)\"><rect x=\"-34\" y=\"-7\" width=\"68\" height=\"14\" rx=\"7\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"-34\" cy=\"-7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"-34\" cy=\"7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"-7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/></g><line x1=\"325\" y1=\"52\" x2=\"325\" y2=\"240\" stroke=\"#555\" stroke-width=\"2.5\"/><polygon points=\"325,256 316,240 334,240\" fill=\"#555\"/><text x=\"20\" y=\"20\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#333\">Younger layers</text><text x=\"20\" y=\"292\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#333\">Older layers</text></svg></p><p class=\"desc\"><b>Figure 2</b>: Layers of sediment. The top layers are younger and the bottom layers are older, so the bone is older than the layers above it and younger than the layers below it.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "**Radiocarbon dating.** Living things take in carbon from the air and from their food. This includes a radioactive kind called carbon-14. When an animal or plant dies, it stops taking in carbon. The carbon-14 inside it then slowly disappears at a steady rate. By measuring how much is left, scientists can tell when that living thing died. This method works only for things that are not too old — up to about 50,000 years (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "The Dating Game",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "**Potassium-argon dating.** Volcanoes leave layers of ash behind. This ash contains a radioactive element called potassium-40. Over time, it slowly turns into a gas called argon. The older the ash is, the more argon it has and the less potassium. If ash layers lie above and below a fossil-bearing layer, scientists date those ash beds. That constrains how old the fossil-bearing layer can be; it does not give the fossil an exact age. This method works for rocks that are millions of years old (<htcite0>).\n\n**Optically stimulated luminescence (OSL).** Sand and soil hold tiny grains, such as quartz. Sunlight resets the signal in these grains. Natural radiation then builds an accumulated dose after the grains are buried. In the laboratory, scientists stimulate the grains and measure the light they release. They estimate the accumulated dose and divide it by the dose rate to determine how long the grains were buried. It works even when the fossil is too old for radiocarbon dating (<htcite1>; <htcite2>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "The Dating Game",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "e460b95e-bef2-4d0e-9414-7c543141012f",
+                     "text": "Murray, A., Arnold et al",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "0054d3e9-c496-4de7-8aaf-f238670e16b1",
+                     "text": "Waters, M. R. et al",
+                     "page": "Results",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2018",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "With these methods, scientists can put fossils in order and learn how long ago they lived. Each method has limits, so scientists often use more than one to be sure of an answer (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "The Dating Game",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_human_migration",
+         "text": [
+            {
+               "text": "### Human migration\n\nOur species first appeared in Africa. Long before that — and for a long time after — many other kinds of humans lived on Earth (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Early humans, such as *Homo rudolfensis* and *Homo habilis*, walked on two legs. They had smaller brains than later humans. *Homo habilis* was one of the first species of the genus *Homo*. It was also among the first to shape stones into tools (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "*Homo erectus* was an early human with a bigger brain than earlier species — about 900 ml. Like us, it walked on two legs. Fossils of this species have been found in Africa and Asia from more than a million years ago, so it spread far from Africa (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgErectus', '0%')\"><img id=\"imgErectus\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figure 3</b>: Skull of <i>Homo erectus</i> found at Dmanisi. © Don Hitchcock. Original at <i>Don's Maps</i> (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "e9309ef1-64dc-4e30-8991-2d4e1c7dd055",
+                     "text": "Hitchcock, Don",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "*Homo heidelbergensis* lived between about 600,000 and 300,000 years ago. Its fossils have been found in Africa and Eurasia. Its brain was quite large — between 1,120 and 1,285 ml. Some scientists think that groups of this species living in Europe later became the Neanderthals (*Homo neanderthalensis*). Other groups remained in Africa. Neanderthals lived in places such as Europe and Asia, often in cold regions. Their brains were about as large as those of humans from later times (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Other humans lived in Asia too. Scientists know the Denisovans from bones and DNA found in a cave. *Homo floresiensis* was a very small human who lived on an island in Indonesia. These species show that the human family tree has many branches (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "*Homo naledi* was found deep inside a cave in South Africa. Its body looked a bit like earlier humans and a bit like later ones, and its brain was small. Scientists found many bones together. This suggests that these humans used the cave as a burial place (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Other humans walked across many parts of the world, but they did not reach every place. Fossils show that species such as *Homo heidelbergensis* lived in Africa and Eurasia. They did not live in America (*Abya Yala*) (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 2: Living Together in Time</b><br /><br />Today we live in places where other human species once lived. Some of those species lived at the same time as our species. Others lived long before us.<br /><br />Did our species live with other humans at the same time? Or did we appear only after all the other human species had become extinct?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_local_content",
          "text": [
             {
-               "text": "<p class=\"desc\"><img id=\"imgGeo24\" onclick=\"htImageZoom('imgGeo24', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figure 1</b>: In this map, the continent is highlighted © Mapswire (<htcite0>)</p>",
+               "text": "<h3>Our migration</h3>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img id=\"imgGeo24\" onclick=\"htImageZoom('imgGeo24', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figure 4</b>: Map showing how <i>Homo sapiens</i> spread across the world during the last 300,000 years. © Mapswire (<htcite0>)</p>",
                "source": [
                   {
                      "type": 1,
@@ -94,7 +688,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><h3>Human Migration</h3>Our species emerged somewhere in Africa between 350,000 and 200,000 years ago, according to fossil evidence. However, the migration out of Africa did not happen immediately. Around 70,000 to 50,000 years ago, Homo sapiens began migrating to different regions of Asia. Fossils also indicate another major migration between 45,000 and 35,000 years ago, moving towards the European continent and northeastern Asia",
+               "text": "Our species, <i>Homo sapiens</i>, first appeared in Africa between 350,000 and 200,000 years ago. For a long time, humans stayed on that continent. <b>Figure 4</b> shows the long journey of our species over the last 300,000 years.<br /><br />Later, between 70,000 and 50,000 years ago, groups of <i>Homo sapiens</i> moved into Asia. Another big movement happened between 45,000 and 35,000 years ago, toward Europe and northeastern Asia.",
                "source": [
                   {
                      "type": 1,
@@ -173,10 +767,87 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
             },
             {
-               "text": "Regarding the arrival to the Americas (<i>Abya Yala</i>), current evidence suggests that the first humans arrived sometime between 30,000 and 22,000 years ago, likely through multiple migratory waves. Recent studies on the Mapuche people, for example, indicate at least two major migrations toward the southern regions of the continent",
+               "text": "As our species moved into new lands, we met other human groups. In Europe and Asia, we met the Neanderthals (<i>Homo neanderthalensis</i>). In Asia, we also met the Denisovans. These were other human groups who lived in those places.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "When two groups live near each other for a long time, they can have children together. DNA in people today shows that this happened. Many people carry a little Neanderthal DNA, and some people in Asia and Oceania carry Denisovan DNA. Figure 5 shows a simple drawing of DNA.<br /><br />Think of DNA as an instruction book passed from parents to children. That is how scientists can still find traces of those ancient meetings inside us.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgDNA', '0%')\"><img id=\"imgDNA\" src=\"\" class=\"imgcenter\" alt=\"DNA illustration with four bases in order: adenine, thymine, cytosine, and guanine, paired across two strands.\"/></button><b>Figure 5</b>: A simple drawing of DNA. The four bases are shown in a row: adenine, thymine, cytosine, and guanine, paired across the two strands.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "Current estimates suggest that the first humans reached America (<i>Abya Yala</i>) between 30,000 and 22,000 years ago, probably in several waves. Studies of the Mapuche people suggest at least two large migrations to the south of the continent.",
                "source": [
                   {
                      "type": 1,
@@ -219,10 +890,10 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
             },
             {
-               "text": "The description of human origins and their dispersion over millennia was traditionally based on written narratives, which, in the most optimistic estimates, projected only 177 generations since the ‘origin’ of our species. With advances in knowledge and DNA analysis techniques, we have gained a clearer understanding of our migrations, and today we can more accurately estimate that the number of human generations is around 8,000",
+               "text": "Our knowledge has grown little by little, and that has helped us understand our own evolution much better. Imagine counting people from parents to children. Each step is one generation. If we counted only the time since the first writing systems appeared, we would reach about 177 generations. That is a very short time! But fossils and DNA tell a much longer story. Thanks to advances in the study of fossils and DNA, scientists can now estimate at least 8,000 generations for our species. New knowledge turned a small number into a much bigger one.",
                "source": [
                   {
                      "type": 1,
@@ -253,7 +924,114 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusion\n\nIn this text, we learned that the story of humans is much longer than writing. Our species, <i>Homo sapiens</i>, first appeared in Africa. Many other human species lived before us and for a long time alongside us. We also learned that fossils, dating methods, and DNA are like clues that help us read that long story (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Writing is very young: it appeared only about 6,000 years ago. If we counted only the time since the first writing systems, we would reach about 177 generations. But thanks to better knowledge of fossils and DNA, scientists can now estimate at least 8,000 generations for our species. That is why we can still follow the human expansion even without old written records (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "eda6e242-751a-46b3-b5f7-0c4489d9b374",
+                     "text": "History Tracers Team",
+                     "page": "Origin - Our prehistoric ancestors",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "c7b8241f-ae72-43e3-9403-95db77b6258c",
+                     "text": "Abdul Karim Khan",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2013",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "We also learned that our species did not appear after every other human species had disappeared. As we moved into new lands, we met other human groups, such as the Neanderthals and the Denisovans. DNA shows that our species and those groups had children together. Many other species lived long before us. Fossils, dating methods, and DNA turn a very short written history into a much longer human story (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Human evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humans",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }

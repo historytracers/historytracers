@@ -14,7 +14,7 @@
          "spotify": false
       },
       {
-         "url": "https://spotifycreators-web.app.link/e/efmSCTISsVb",
+         "url": "https://open.spotify.com/episode/2nwqitGHBEmgg2UTNZYysF?si=2-UNkKw2TfO7M9M3_nJUmw",
          "external": true,
          "spotify": true
       }
@@ -27,10 +27,12 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1795436067"
+      "1796599937"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -48,7 +50,7 @@
                "PostMention": ""
             },
             {
-               "text": "### Prerequisites\n\nThe first two chapters of the \"First Steps\" section explain how to perform counting and comparisons. Therefore, we recommend studying these chapters before proceeding with this text.",
+               "text": "### Prerequisites\n\nThe first two chapters of the \"First Steps\" section explain how to count and compare. We recommend reading them before you continue with this text.",
                "source": [
                   {
                      "type": 1,
@@ -75,7 +77,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introduction\n\nAround thirty thousand years ago, our species began to move beyond counting with just our bodies, initially adopting bar markings to register quantities. Based on the way counting is organized on bones, as shown in Figure 1, it is understood that the creation of these patterns was inspired by the human body",
+               "text": "### Introduction\n\nAbout thirty thousand years ago, humans started to count in a new way. At first, they made bar marks to keep track of quantities. Look at how the marks are arranged on the bone in Figure 1. It seems that people copied the pattern of the human body",
                "source": [
                   {
                      "type": 1,
@@ -116,7 +118,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgHueso\" onclick=\"htImageZoom('imgHueso', '0%')\" class=\"imgcenter\"/><b>Figure 1</b>: Representation of baboon bone adorned with markings. This image, credited to Enrique Silván Pobes, is featured in the scholarly work of Francisco A. González Redondo et al.<br />The original is available in ResearchNet (<htcite0>), and its inclusion here is made possible by the authorization of Doctor Francisco A. González Redondo.</p>",
+               "text": "<p class=\"desc\"><img id=\"imgHueso\" onclick=\"htImageZoom('imgHueso', '0%')\" class=\"imgcenter\"/><b>Figure 1</b>: Drawing of a baboon bone with marks on it. The image is by Enrique Silván Pobes and appears in the work of Francisco A. González Redondo et al.<br />The original is on ResearchNet (<htcite0>). It is shown here with permission from Doctor Francisco A. González Redondo.</p>",
                "source": [
                   {
                      "type": 1,
@@ -150,7 +152,7 @@
          "id": "SECTION_pattern",
          "text": [
             {
-               "text": "### Writing system\n\nDuring the time, differentes writing systems arised independently around the world, motivated by necessity of business, believes and preservation of knowledge. These systems had na essential role in our ideas and talking through texts",
+               "text": "### Writing system\n\nOver time, different writing systems grew up on their own in many parts of the world. People needed them for trade, to record beliefs, and to keep knowledge safe. Writing helped us share ideas and speech through texts",
                "source": [
                   {
                      "type": 1,
@@ -196,7 +198,7 @@
                "PostMention": "."
             },
             {
-               "text": "In this section, we opt to present the writing systems using the same order used in Cradle of Civilization in section *General History* to simplify content comparison. This will simplify content comparison",
+               "text": "In this section, we present the writing systems in the same order as *Cradle of Civilization* in the *General History* section. That makes it easier to compare the topics",
                "source": [
                   {
                      "type": 1,
@@ -240,32 +242,8 @@
                "PostMention": ""
             },
             {
-               "text": "#### Mesopotamia\n\nMesopotamian languages belong to the Semitic language family, known for their shared morphology. However, modern linguistic research suggests that these languages are not the original source but instead evolved from an earlier group known as Proto-Afro-Asiatic languages. A notable example of ancient text written in this language family is the **Sumerian King List**, housed in the Ashmolean Museum in Oxford",
+               "text": "#### Mesopotamia\n\n**Cuneiform is one of the first writing systems in the world.**\n\nIt grew up in ancient Mesopotamia long before most other scripts. A famous ancient text written in the **Sumerian** language is the **Sumerian King List**, kept at the Ashmolean Museum in Oxford (<htcite0>). Mesopotamia lies in the Fertile Crescent, one of the cradles of civilization (<htcite1>).",
                "source": [
-                  {
-                     "type": 1,
-                     "uuid": "ce66881d-74fd-4dac-837c-07c77d1bc2a6",
-                     "text": "Wolff, H. Ekkehard",
-                     "page": "Afro-Asiatic languages",
-                     "date_time": {
-                        "type": "gregory",
-                        "year": "2024",
-                        "month": "06",
-                        "day": "26"
-                     }
-                  },
-                  {
-                     "type": 1,
-                     "uuid": "b4095535-0080-4782-8cbd-1914b34ec8a6",
-                     "text": "Testen, D.",
-                     "page": "Semitic languages",
-                     "date_time": {
-                        "type": "gregory",
-                        "year": "2024",
-                        "month": "09",
-                        "day": "23"
-                     }
-                  },
                   {
                      "type": 0,
                      "uuid": "72b8a10d-1a15-4a10-aff6-1210b7bd94fc",
@@ -320,7 +298,41 @@
                "PostMention": ""
             },
             {
-               "text": "#### Andes\n\nFor a period of time, there was resistance to recognizing the Incas as a civilization comparable to others previously known, due to the apparent absence of writing systems in the Andes region. However, recent studies suggest that the knots (<i>quipus</i>) may represent more than just a numerical system, potentially containing information analogous to writing. If confirmed as a writing system, the quipus would signify a millennia-old tradition of record-keeping and communication",
+               "text": "After the Sumerian King List, note that ancient Mesopotamia used more than one language. **Babylonian** is a Semitic language, like Arabic and Hebrew. Languages in the Semitic group share similar structures. Linguists place them in a larger family called Afro-Asiatic, which grew from an earlier group known as Proto-Afro-Asiatic (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ce66881d-74fd-4dac-837c-07c77d1bc2a6",
+                     "text": "Wolff, H. Ekkehard",
+                     "page": "Afro-Asiatic languages",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "06",
+                        "day": "26"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b4095535-0080-4782-8cbd-1914b34ec8a6",
+                     "text": "Testen, D.",
+                     "page": "Semitic languages",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "09",
+                        "day": "23"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            },
+            {
+               "text": "#### Andes\n\nFor a long time, some people did not accept the Incas as a civilization like the others. They thought the Andes had no writing. New studies suggest that knotted cords (<i>quipus</i>) may be more than a way to count. They may hold information much like writing. If that is true, the quipus would show an old tradition of keeping records and sharing messages",
                "source": [
                   {
                      "type": 1,
@@ -467,7 +479,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### Mesoamerica\n\nAmong Mesoamerican civilizations, the hieroglyphic writing system played a fundamental role in recording the histories of cultures such as the Maya, Zapotec, and Aztec",
+               "text": "#### Mesoamerica\n\nIn Mesoamerica, people used hieroglyphs to write. Cultures such as the Maya, Zapotec, and Aztec used this system to keep records of their histories",
                "source": [
                   {
                      "type": 1,
@@ -548,7 +560,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Egypt\n\nMesoamerica was not the only cradle of civilization to use hieroglyphs. The Egyptians were the first to adopt this system, which could also be the first writing system developed in history; however, this remains a topic of debate. Although both civilizations used hieroglyphs, there is no connection between their systems. Figure 6 illustrates a fragment of text listing some of the kings who preceded Ramses II",
+               "text": "#### Egypt\n\nMesoamerica was not the only place that used hieroglyphs. The Egyptians used them too. Some scholars think Egyptian writing may be the first writing system in history, but this is still debated. The two systems look alike, yet they are not connected. Figure 6 shows a piece of text that lists some kings who lived before Ramses II",
                "source": [
                   {
                      "type": 0,
@@ -628,7 +640,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Indus Valley Civilization\n\nThe commonalities among the cradles of civilization are not limited to hieroglyphs. Similar to the Andean civilizations, where the existence of a writing system is presumed to have helped administer a vast empire, the Indus Valley Civilization also developed a writing system that remains undeciphered",
+               "text": "#### Indus Valley Civilization\n\nThe cradles of civilization share more than hieroglyphs. Like the Andes, where writing may have helped run a large empire, the Indus Valley also had a writing system. No one has decoded it yet",
                "source": [
                   {
                      "type": 1,
@@ -684,7 +696,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Chinese Civilization\n\nThe Chinese pictogram system has its earliest records, which have reached us through inscriptions on bones. It is possible that other organic materials were also used, but these have not survived over time. This writing system developed independently, without any interaction with the Sumerian writing system, as was once suggested by some researchers",
+               "text": "#### Chinese Civilization\n\nOur earliest Chinese records are marks on bones. People may have written on other materials too, but those did not last. This writing system grew on its own. It did not come from Sumerian writing, as some once thought",
                "source": [
                   {
                      "type": 1,
@@ -745,7 +757,7 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusion\n\nIn this introductory text, we explored the first writing systems that emerged across various civilizations around the world.\n\nWe observed that while some writing systems may be classified similarly, they do not share the same origin. There is no archaeological evidence directly connecting the groups responsible for their creation, reinforcing the idea that \"to look alike\" does not necessarily mean \"to be the same.\"\n\nBefore continuing with our study of text interpretation, we propose a reflection on a topic touched upon here, which will be explored further in the next steps:",
+               "text": "### Conclusion\n\nIn this text, we looked at some of the first writing systems from civilizations around the world.\n\nSome systems may look alike, but they do not come from the same place. No archaeological evidence links the people who made them. Looking the same does not mean being the same.\n\nBefore we go on, here is a question to think about. We will come back to it in the next steps:",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -754,7 +766,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection: Encountering the Unknown</b><br /><br />When examining the writing systems developed in Africa, Europe, and Asia—geographically interconnected continents—we observe that their characteristics are strikingly different from the Andean quipus. On the other hand, in Mesoamerica, we encounter a hieroglyphic writing system that developed independently from the three previously mentioned continents.<br /><br />Could the uniqueness of the Andean system, compared to others, explain why we have succeeded in understanding Mesoamerican hieroglyphs but still face challenges in confirming or fully deciphering the Andean writing system?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection: Encountering the Unknown</b><br /><br />Writing systems in Africa, Europe, and Asia grew in lands that are linked by geography. Still, they look very different from Andean <i>quipus</i>. In Mesoamerica, we find hieroglyphs that grew on their own, apart from those three continents.<br /><br />Could the Andean system be so different that we can read Mesoamerican hieroglyphs, yet still cannot fully read Andean writing?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,

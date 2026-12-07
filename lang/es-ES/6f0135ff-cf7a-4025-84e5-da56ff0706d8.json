@@ -12,6 +12,11 @@
          "url": "https://www.historytracers.org/audios/6f0135ff-cf7a-4025-84e5-da56ff0706d8_es-ES.ogg",
          "external": true,
          "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/4ExICbmjvimJ7ytAssQxdX?si=EqAPcyoxT6qhakIiUmCeQw",
+         "external": true,
+         "spotify": true
       }
    ],
    "index": [
@@ -22,12 +27,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765773"
+      "1796599991"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -45,13 +52,61 @@
                "PostMention": ""
             },
             {
-               "text": "### Prerrequisitos\n\nRecomendamos leer primero el texto anterior para mejorar la comprensión (<htcite0>).",
+               "text": "### Prerrequisitos\n\nAntes de leer este texto, te recomendamos estos anteriores. Te ayudarán a entenderlo mejor:\n\n- **Humanos**: por qué los humanos somos la única especie humana viva hoy, aunque en el pasado convivimos con otras (<htcite0>)\n- **La llegada a Abya Yala (América)**: estudios sobre cuándo pudieron llegar los primeros pueblos a <i>Abya Yala</i> (América) (<htcite1>)\n- **Período Jōmon (縄文)**: un período prehistórico de Japón, conocido por vasijas con marcas de cuerda (jōmon) (<htcite2>)\n- **Nuestras Coordenadas**: las coordenadas geográficas del planeta (<htcite3>)\n- **El sistema de escritura**: cómo la escritura marca el paso de la prehistoria a la historia registrada (<htcite4>)",
                "source": [
                   {
                      "type": 1,
-                     "uuid": "39741f3e-b149-eb5c-aeca-15c268130c9d",
-                     "text": "History Tracers Atlas",
-                     "page": "Proyección en el Plano",
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5b2cc288-1a05-4a25-8f18-e70ad1ba213d",
+                     "text": "History Tracers Team",
+                     "page": "La llegada a Abya Yala (América)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "2a5f1ee5-c15a-4ee5-a5d9-b5ef970d151b",
+                     "text": "History Tracers Team",
+                     "page": "Período Jōmon (縄文)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "53089395-6d49-4ea6-a138-e12b8e95a672",
+                     "text": "History Tracers Team",
+                     "page": "Nuestras Coordenadas",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5390fa3b-735f-4e22-ac98-178303a13fdb",
+                     "text": "History Tracers Team",
+                     "page": "El sistema de escritura",
                      "date_time": {
                         "type": "gregory",
                         "year": "2024",
@@ -69,10 +124,549 @@
          ]
       },
       {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introducción\n\nCuando hablamos de los humanos, no debemos pensar solo en nosotros. Los humanos llevan evolucionando más de 2 millones de años, y nuestra especie es solo una parte de esa larga historia (<htcite0>; <htcite1>).\n\nLa escritura, en cambio, es mucho más reciente. Diferentes pueblos la inventaron por separado, en lugares distintos, solo durante los últimos 6000 años (<htcite2>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "828a11b4-4a9b-458a-ad1f-da69a9d158c2",
+                     "text": "Wong, Jenny. Hendry, Lisa",
+                     "page": "",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5390fa3b-735f-4e22-ac98-178303a13fdb",
+                     "text": "History Tracers Team",
+                     "page": "El sistema de escritura",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 1: Muy poco tiempo</b><br /><br />La escritura existe desde hace solo unos 6000 años, un tiempo muy corto comparado con los más de 2 millones de años de evolución humana.<br /><br />Si la escritura es tan reciente, ¿cómo podemos saber cómo se expandieron los humanos por el planeta?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_fossils",
+         "text": [
+            {
+               "text": "### Los fósiles\n\nUn fósil es lo que queda de un ser vivo del pasado lejano, o una marca que este dejó. La mayoría de los fósiles se encuentran en las rocas. Pueden ser huesos, dientes, conchas, hojas, huellas o incluso nidos.\n\nCasi todos los seres vivos desaparecen por completo cuando mueren. Pero si un ser vivo queda enterrado con rapidez en el barro o la arena, puede quedar protegido. Con el paso de muchísimo tiempo, el agua lleva minerales a sus huesos o a su concha. Poco a poco, se convierten en piedra y conservan su forma (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "dedef22d-bc8e-4aad-9b1f-70fe4d54f46f",
+                     "text": "Ayala, F. J.",
+                     "page": "Evolution",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgFossil', '0%')\"><img id=\"imgFossil\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figura 1</b>: Reconstrucción del cráneo de <i>Homo rudolfensis</i>. © Don Hitchcock. Original en el <i>Museo de Historia Natural de Viena</i> (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "b6eb1468-3bd6-4bab-9ff2-30ea2385f7bf",
+                     "text": "Hitchcock, Don",
+                     "page": "Homo rudolfensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "Los fósiles son como una ventana al pasado. Nos muestran cómo eran los seres vivos y cómo cambiaron con el tiempo. Gracias a los fósiles, sabemos que hace mucho tiempo vivieron muchas clases de humanos: por ejemplo, el <i>Homo rudolfensis</i>, cuyo cráneo puedes ver en la Figura 1.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_dating",
+         "text": [
+            {
+               "text": "### Datación de los fósiles\n\nLos fósiles nos hablan del pasado, pero para entenderlos también necesitamos saber qué edad tienen. Los científicos tienen varias formas de averiguar la edad de un fósil o de las rocas que lo rodean (<htcite0>).\n\n**Datación relativa.** Es el método más sencillo. No da un número exacto. Cuando los científicos excavan en las capas de roca, las capas más profundas suelen ser más antiguas y las de arriba, más recientes. Esto pasa porque la arena y el barro nuevos se acumulan sobre los antiguos con el tiempo. El orden de las capas indica la edad de un fósil solo si el fósil quedó enterrado con esa capa. Si un fósil se desprendió de una capa más antigua y se redepositó en una más reciente, ese orden no lo fecha. La Figura 2 muestra el caso ideal: un hueso enterrado cuando se formó su capa. En ese caso, un fósil de una capa inferior es más antiguo que uno que está por encima (<htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "El juego de la datación",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "El juego de la datación",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"100%\" role=\"img\" aria-labelledby=\"htRelTitle\" aria-describedby=\"htRelDesc\" style=\"max-width:400px;height:auto;display:block;margin:0 auto;\"><title id=\"htRelTitle\">Capas de roca con un hueso enterrado</title><desc id=\"htRelDesc\">Cuatro capas de sedimento. Las capas de arriba son más recientes y las de abajo, más antiguas. Un hueso está enterrado en una de las capas del medio.</desc><rect x=\"20\" y=\"28\" width=\"280\" height=\"8\" fill=\"#7cae53\"/><rect x=\"20\" y=\"36\" width=\"280\" height=\"58\" fill=\"#e8d7ad\"/><rect x=\"20\" y=\"94\" width=\"280\" height=\"57\" fill=\"#d2bc8b\"/><rect x=\"20\" y=\"151\" width=\"280\" height=\"58\" fill=\"#b9a06a\"/><rect x=\"20\" y=\"209\" width=\"280\" height=\"57\" fill=\"#9a7f50\"/><rect x=\"20\" y=\"36\" width=\"280\" height=\"230\" fill=\"none\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"94\" x2=\"300\" y2=\"94\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"151\" x2=\"300\" y2=\"151\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"209\" x2=\"300\" y2=\"209\" stroke=\"#5d4a2c\" stroke-width=\"2\"/><g fill=\"#7a6845\" opacity=\"0.28\"><circle cx=\"55\" cy=\"60\" r=\"2.5\"/><circle cx=\"110\" cy=\"78\" r=\"2\"/><circle cx=\"250\" cy=\"66\" r=\"2.5\"/><circle cx=\"80\" cy=\"120\" r=\"2\"/><circle cx=\"210\" cy=\"132\" r=\"2.5\"/><circle cx=\"265\" cy=\"118\" r=\"2\"/><circle cx=\"70\" cy=\"188\" r=\"2.5\"/><circle cx=\"235\" cy=\"170\" r=\"2\"/><circle cx=\"255\" cy=\"198\" r=\"2.5\"/><circle cx=\"95\" cy=\"238\" r=\"2.5\"/><circle cx=\"200\" cy=\"250\" r=\"2\"/><circle cx=\"265\" cy=\"232\" r=\"2.5\"/></g><g transform=\"translate(150 180) rotate(-12)\"><rect x=\"-34\" y=\"-7\" width=\"68\" height=\"14\" rx=\"7\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"-34\" cy=\"-7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"-34\" cy=\"7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"-7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"7\" r=\"9\" fill=\"#f8f3e5\" stroke=\"#6b5a3f\" stroke-width=\"2.5\"/></g><line x1=\"325\" y1=\"52\" x2=\"325\" y2=\"240\" stroke=\"#555\" stroke-width=\"2.5\"/><polygon points=\"325,256 316,240 334,240\" fill=\"#555\"/><text x=\"20\" y=\"20\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#333\">Capas más recientes</text><text x=\"20\" y=\"292\" font-family=\"Verdana, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#333\">Capas más antiguas</text></svg></p><p class=\"desc\"><b>Figura 2</b>: Capas de sedimento. Las capas de arriba son más recientes y las de abajo, más antiguas, así que el hueso es más antiguo que las capas que están sobre él y más reciente que las capas que están debajo.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "**Datación por radiocarbono.** Los seres vivos toman carbono del aire y de su alimento. Entre ellos hay un tipo radiactivo llamado carbono-14. Cuando un animal o una planta muere, deja de tomar carbono. El carbono-14 que tiene dentro va desapareciendo poco a poco a un ritmo conocido. Midiendo cuánto queda, los científicos pueden saber cuándo murió ese ser vivo. Este método solo sirve para cosas que no son demasiado antiguas: hasta unos 50 000 años (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "El juego de la datación",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "**Datación por potasio-argón.** Los volcanes dejan capas de ceniza. Esa ceniza contiene un elemento radiactivo llamado potasio-40, que poco a poco se transforma en un gas llamado argón. Cuanto más antigua es la ceniza, más argón tiene y menos potasio. Si hay capas de ceniza encima y debajo de una capa que contiene un fósil, los científicos fechan esas capas de ceniza. Eso acota la edad de la capa con el fósil; no da la edad exacta del fósil. Este método sirve para rocas de millones de años (<htcite0>).\n\n**Luminiscencia ópticamente estimulada (OSL).** La arena y la tierra tienen granos diminutos, como el cuarzo. La luz solar reinicia la señal de estos granos. La radiactividad natural acumula una dosis después de que quedan enterrados. En el laboratorio, los científicos estimulan los granos y miden la luz que liberan. Estiman la dosis acumulada y la dividen por la dosis por unidad de tiempo para determinar cuánto tiempo estuvieron enterrados. Incluso sirve cuando el fósil es demasiado antiguo para la datación por radiocarbono (<htcite1>; <htcite2>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "El juego de la datación",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "e460b95e-bef2-4d0e-9414-7c543141012f",
+                     "text": "Murray, A., Arnold et al",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "0054d3e9-c496-4de7-8aaf-f238670e16b1",
+                     "text": "Waters, M. R. et al",
+                     "page": "Resultados",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2018",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Con estos métodos, los científicos pueden ordenar los fósiles y saber cuánto tiempo hace que vivieron. Cada método tiene límites, así que a menudo usan más de uno para estar seguros de la respuesta (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "c5dc0646-b49e-4167-aeb7-48c828af613b",
+                     "text": "American Museum of Natural History",
+                     "page": "El juego de la datación",
+                     "date_time": {
+                        "type": "",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_human_migration",
+         "text": [
+            {
+               "text": "### Migración humana\n\nNuestra especie apareció por primera vez en África. Mucho antes —y durante mucho tiempo después— vivieron en la Tierra muchos otros tipos de humanos (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Los primeros humanos, como el *Homo rudolfensis* y el *Homo habilis*, caminaban sobre dos piernas. Tenían cerebros más pequeños que los de los humanos posteriores. El *Homo habilis* fue una de las primeras especies del género *Homo*. También fue de los primeros en tallar piedras para hacer herramientas (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "El *Homo erectus* fue un humano temprano con un cerebro más grande que el de las especies anteriores: unos 900 ml. Como nosotros, caminaba sobre dos piernas. Se han encontrado fósiles de esta especie en África y en Asia de hace más de un millón de años, así que se extendió lejos de África (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgErectus', '0%')\"><img id=\"imgErectus\" class=\"imgcenter\"/></button></p><p class=\"desc\"><b>Figura 3</b>: Cráneo de <i>Homo erectus</i> encontrado en Dmanisi. © Don Hitchcock. Original en <i>Don's Maps</i> (<htcite0>).</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "e9309ef1-64dc-4e30-8991-2d4e1c7dd055",
+                     "text": "Hitchcock, Don",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "El *Homo heidelbergensis* vivió entre unos 600 000 y 300 000 años atrás. Sus fósiles se han encontrado en África y Eurasia. Su cerebro era bastante grande: entre 1120 y 1285 ml. Algunos científicos piensan que los grupos de esta especie que vivían en Europa se convirtieron más tarde en los neandertales (*Homo neanderthalensis*). Otros grupos permanecieron en África. Los neandertales vivieron en regiones como Europa y Asia, a menudo en lugares fríos. Su cerebro era tan grande como el de humanos de tiempos posteriores (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Otros humanos vivieron también en Asia. Los denisovanos se conocen por huesos y ADN encontrados en una cueva. El *Homo floresiensis* era un humano muy pequeño que vivía en una isla de Indonesia. Estas especies muestran que el árbol de la familia humana tiene muchas ramas (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "El *Homo naledi* se encontró en lo profundo de una cueva de Sudáfrica. Su cuerpo se parecía un poco a los humanos anteriores y un poco a los posteriores, y su cerebro era pequeño. Los científicos hallaron muchos huesos juntos. Esto sugiere que estos humanos usaban la cueva como lugar de enterramiento (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "Otros humanos caminaron por muchas partes del mundo, pero no llegaron a todos los lugares. Los fósiles muestran que especies como el *Homo heidelbergensis* vivieron en África y Eurasia. No vivieron en América (*Abya Yala*) (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 2: ¿Vivir al mismo tiempo?</b><br /><br />Hoy vivimos en lugares donde antes vivieron otras especies humanas. Algunas de esas especies vivieron al mismo tiempo que la nuestra. Otras vivieron mucho antes.<br /><br />¿Nuestra especie vivió con otros humanos al mismo tiempo? ¿O apareció solo después de que todas las demás especies humanas se hubieran extinguido?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
          "id": "SECTION_local_content",
          "text": [
             {
-               "text": "<p class=\"desc\"><img id=\"imgGeo24\" onclick=\"htImageZoom('imgGeo24', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figura 1</b>: En este mapa, el continente está destacado © Mapswire (<htcite0>)</p>",
+               "text": "<h3>Nuestra migración</h3>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><img id=\"imgGeo24\" onclick=\"htImageZoom('imgGeo24', '0%')\" src=\"\" class=\"imgcenter\"/><b>Figura 4</b>: Mapa que muestra cómo el <i>Homo sapiens</i> se extendió por el mundo durante los últimos 300.000 años. © Mapswire (<htcite0>)</p>",
                "source": [
                   {
                      "type": 1,
@@ -94,7 +688,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><h3>Migración Humana</h3>Nuestra especie surgió en algún lugar del este de África entre 350,000 y 200,000 años atrás, según indican los fósiles encontrados. Sin embargo, la salida del continente africano no ocurrió de inmediato. Aproximadamente entre 70,000 y 50,000 años atrás, Homo sapiens comenzó a migrar hacia diversas regiones de Asia. Los fósiles también indican otro gran período migratorio entre 45,000 y 35,000 años atrás, en dirección al continente europeo y al noreste de Asia",
+               "text": "Nuestra especie, <i>Homo sapiens</i>, apareció primero en África entre 350.000 y 200.000 años atrás. Durante mucho tiempo, los humanos permanecieron en ese continente. La <b>Figura 4</b> muestra el largo viaje de nuestra especie durante los últimos 300.000 años.<br /><br />Después, entre 70.000 y 50.000 años atrás, grupos de <i>Homo sapiens</i> se trasladaron a Asia. Otro gran movimiento ocurrió entre 45.000 y 35.000 años atrás, hacia Europa y el noreste de Asia.",
                "source": [
                   {
                      "type": 1,
@@ -173,10 +767,87 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
             },
             {
-               "text": "En cuanto a la llegada al continente americano (<i>Abya Yala</i>), las evidencias actuales sugieren que los primeros humanos llegaron en algún momento entre 30,000 y 22,000 años atrás, posiblemente a través de múltiples olas migratorias. Estudios recientes sobre los pueblos mapuches, por ejemplo, apuntan a al menos dos grandes migraciones hacia el sur del continente",
+               "text": "A medida que nuestra especie llegaba a nuevas tierras, encontraba a otros grupos humanos. En Europa y en Asia encontró a los neandertales (<i>Homo neanderthalensis</i>). En Asia también encontró a los denisovanos. Eran otros grupos humanos que vivían en esos lugares.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "Cuando dos grupos viven cerca durante mucho tiempo, pueden tener hijos juntos. El ADN que llevamos hoy muestra que eso ocurrió. Muchas personas tienen un poco de ADN neandertal, y algunas personas de Asia y Oceanía tienen ADN denisovano. La Figura 5 muestra un dibujo sencillo del ADN.<br /><br />Piensa en el ADN como un libro de instrucciones que pasa de padres a hijos. Así los científicos todavía pueden encontrar huellas de esos encuentros antiguos.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<p class=\"desc\"><button type=\"button\" class=\"htImageZoomButton\" onclick=\"htImageZoom('imgDNA', '0%')\"><img id=\"imgDNA\" src=\"\" class=\"imgcenter\"/></button><b>Figura 5</b>: Un dibujo sencillo del ADN, que muestra sus cuatro partes en distintos colores.</p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "Las estimaciones actuales sitúan la llegada de los primeros humanos a América (<i>Abya Yala</i>) entre 30.000 y 22.000 años atrás, probablemente en varias oleadas. Estudios sobre el pueblo mapuche sugieren al menos dos grandes migraciones hacia el sur del continente.",
                "source": [
                   {
                      "type": 1,
@@ -219,10 +890,10 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
             },
             {
-               "text": "La descripción del origen humano y de su dispersión por el mundo durante milenios estuvo tradicionalmente vinculada a narrativas escritas, las cuales, en una estimación optimista, proyectaban solo 177 generaciones desde el ‘surgimiento’ de nuestra especie. Con los avances en el conocimiento y en las técnicas de análisis de ADN, ha sido posible lograr una comprensión más precisa de nuestras migraciones, y hoy podemos estimar, con mayor exactitud, que el número de generaciones de nuestra especie ronda las 8.000",
+               "text": "Nuestro conocimiento ha ido creciendo poco a poco, y eso nos ha ayudado a entender mucho mejor nuestra propia evolución. Imagina contar a las personas de padres a hijos: cada paso es una generación. Si contáramos solo el tiempo desde que aparecieron los primeros sistemas de escritura, llegaríamos a unas 177 generaciones. ¡Eso es muy poco tiempo! Pero los fósiles y el ADN cuentan una historia mucho más larga. Gracias a los avances en el estudio de los fósiles y del ADN, los científicos pueden estimar ahora al menos 8.000 generaciones para nuestra especie. El nuevo conocimiento convirtió un número pequeño en uno mucho mayor.",
                "source": [
                   {
                      "type": 1,
@@ -253,7 +924,114 @@
                "isTable": false,
                "imgdesc": "",
                "format": "html",
-               "PostMention": "."
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusión\n\nEn este texto aprendimos que la historia de los humanos es mucho más larga que la escritura. Nuestra especie, <i>Homo sapiens</i>, apareció primero en África. Muchas otras especies humanas vivieron antes que nosotros y, durante mucho tiempo, junto a nosotros. También aprendimos que los fósiles, los métodos de datación y el ADN son como pistas que nos ayudan a leer esa larga historia (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "La escritura es muy joven: apareció hace solo unos 6000 años. Si contáramos solo el tiempo desde los primeros sistemas de escritura, llegaríamos a unas 177 generaciones. Pero gracias a un mayor conocimiento de los fósiles y del ADN, los científicos pueden estimar ahora al menos 8.000 generaciones para nuestra especie. Por eso podemos seguir la expansión humana incluso sin relatos escritos antiguos (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "eda6e242-751a-46b3-b5f7-0c4489d9b374",
+                     "text": "History Tracers Team",
+                     "page": "Origen - Nuestros ancestros prehistóricos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "c7b8241f-ae72-43e3-9403-95db77b6258c",
+                     "text": "Abdul Karim Khan",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2013",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "También aprendimos que nuestra especie no apareció después de que todas las demás especies humanas hubieran desaparecido. Al mudarnos a nuevas tierras, encontramos a otros grupos humanos, como los neandertales y los denisovanos. El ADN muestra que nuestra especie y esos grupos tuvieron hijos juntos. Muchas otras especies vivieron mucho antes. Los fósiles, los métodos de datación y el ADN convierten una historia escrita muy corta en una historia humana mucho más larga (<htcite0>; <htcite1>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d203375c-4166-4944-8cc7-7cc957f4c030",
+                     "text": "Tuttle, R.H.",
+                     "page": "Evolución humana",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "12",
+                        "day": "6"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "ab1dda1e-95c2-4087-8299-e851e58bdc6f",
+                     "text": "History Tracers Team",
+                     "page": "Humanos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
             }
          ]
       }
