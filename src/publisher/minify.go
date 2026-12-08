@@ -765,6 +765,7 @@ var htAgentFiles = []string{
 	"robots.txt",
 	"llms.txt",
 	"index.md",
+	"privacy.html",
 	".htaccess",
 	".well-known/mcp/server-card.json",
 }
