@@ -83,6 +83,9 @@ static void htPDFOnLoad(WebKitWebView *view, WebKitLoadEvent event, gpointer dat
     gchar *uri;
     if (event != WEBKIT_LOAD_FINISHED) return;
     g_signal_handlers_disconnect_by_func(view, G_CALLBACK(htPDFOnLoad), job);
+    // WebKit emits LOAD_FINISHED after load-failed too; the job has already
+    // been reported as failed then, so do not start printing it.
+    if (job->done) return;
     operation = webkit_print_operation_new(view);
     if (!operation) {
         htPDFFinish(job, FALSE);

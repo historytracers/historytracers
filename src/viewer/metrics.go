@@ -133,10 +133,17 @@ type metricRecorder struct {
 	start      time.Time
 	reqSize    int64
 	resSize    int64
+	// wroteHeader is set by the first WriteHeader call.
+	wroteHeader bool
 }
 
 func (r *metricRecorder) WriteHeader(code int) {
-	r.statusCode = code
+	// net/http honours only the first WriteHeader; record that one (see
+	// statusWriter) so the metrics show the status the client received.
+	if !r.wroteHeader {
+		r.statusCode = code
+		r.wroteHeader = true
+	}
 	r.ResponseWriter.WriteHeader(code)
 }
 
@@ -261,8 +268,9 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(b)
 	fmt.Fprintln(b, "# HELP", metricsReqDuration, "Request duration histogram buckets")
 	fmt.Fprintln(b, "# TYPE", metricsReqDuration, "histogram")
-	fmt.Fprintf(b, "%s_bucket{le=%q,my_name=\"%s\"} %d\n", metricsReqDuration, "+Inf", myName, totalReq)
-	for i := len(metricsDurationBuckets) - 1; i >= 0; i-- {
+	// Buckets go in increasing order of le, ending with +Inf, as the
+	// exposition format expects.
+	for i := range metricsDurationBuckets {
 		var bucketTotal int64
 		for dk, dv := range durCounts {
 			parts := strings.SplitN(dk, ":", 3)
@@ -273,6 +281,7 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		fmt.Fprintf(b, "%s_bucket{le=%q,my_name=\"%s\"} %d\n", metricsReqDuration, fmt.Sprintf("%.3f", metricsDurationBuckets[i]), myName, bucketTotal)
 	}
+	fmt.Fprintf(b, "%s_bucket{le=%q,my_name=\"%s\"} %d\n", metricsReqDuration, "+Inf", myName, totalReq)
 	fmt.Fprintf(b, "%s_count{my_name=\"%s\"} %d\n", metricsReqDuration, myName, totalReq)
 	fmt.Fprintf(b, "%s_sum{my_name=\"%s\"} %.6f\n", metricsReqDuration, myName, float64(snapshotDurationSumNs)/1e9)
 
@@ -290,9 +299,16 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(b)
 	fmt.Fprintln(b, "# HELP historytracers_http_requests_by_path Total requests by normalised path")
 	fmt.Fprintln(b, "# TYPE historytracers_http_requests_by_path counter")
-	pkeys := sortedKeys(pathCounts)
-	for _, k := range pkeys {
-		fmt.Fprintf(b, "historytracers_http_requests_by_path{path=%q,my_name=\"%s\"} %d\n", k, myName, pathCounts[k])
+	// Paths come from clients: escape them with the Prometheus rules (Go's
+	// %q emits \u and \x escapes that the format does not have). Escaping
+	// also caps the length, so merge paths that end up with the same label
+	// instead of printing a duplicate series.
+	labelCounts := make(map[string]int64, len(pathCounts))
+	for k, v := range pathCounts {
+		labelCounts[sanitizeMetricsLabel(k)] += v
+	}
+	for _, k := range sortedKeys(labelCounts) {
+		fmt.Fprintf(b, "historytracers_http_requests_by_path{path=\"%s\",my_name=\"%s\"} %d\n", k, myName, labelCounts[k])
 	}
 
 	w.Write([]byte(b.String()))
