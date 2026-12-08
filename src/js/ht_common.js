@@ -2281,8 +2281,22 @@ function htAppendNameAsDom($parent, name) {
     }
 }
 
+// Encodes a single URL parameter and validates a local link before it is set as
+// an href, so DOM-derived values cannot inject markup or a javascript: URL.
+function htSafeParam(value) {
+    return encodeURIComponent(String(value == undefined ? "" : value));
+}
+
+function htSafeHref(url) {
+    const str = String(url == undefined ? "" : url).trim();
+    if (/^(?:https?:|[/?#]|\.{1,2}\/)/i.test(str)) {
+        return str;
+    }
+    return "#";
+}
+
 function htAppendLinkedListItem(target, id, href, linkName, suffix, page, arg, style) {
-    const $link = $("<a>").attr("href", href);
+    const $link = $("<a>").attr("href", htSafeHref(href));
     htAppendNameAsDom($link, linkName);
     $link.on("click", function(event) {
         event.preventDefault();
@@ -2307,9 +2321,14 @@ function htFillMixedMapList(table, target, time_vector) {
         var text = (item.date_time != undefined) ? htOverwriteHTDateWithText(item.desc, item.date_time, localLang, localCalendar) : item.desc;
         if (item.family_id != undefined && item.family_id.length > 0) {
             var person =  (item.person_id != undefined && item.person_id.length > 0 )? item.family_id+"&person_id="+item.person_id : item.family_id ;
-            htAppendLinkedListItem("#"+target, i, "?page=tree&arg="+person+"&lang="+localLang+"&cal="+localCalendar, item.name, ": "+text, "tree", person);
+            var href = "?page=tree&arg="+htSafeParam(item.family_id);
+            if (item.person_id != undefined && item.person_id.length > 0) {
+                href += "&person_id="+htSafeParam(item.person_id);
+            }
+            href += "&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar);
+            htAppendLinkedListItem("#"+target, i, href, item.name, ": "+text, "tree", person);
         } else if (item.id != undefined && item.name != undefined && item.desc != undefined) {
-            htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+item.id+"&lang="+localLang+"&cal="+localCalendar, item.name, ": "+text, "class_content", item.id);
+            htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+htSafeParam(item.id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), item.name, ": "+text, "class_content", item.id);
         }
     }
 }
@@ -2334,7 +2353,7 @@ function htFillGroupList(table, target, page, date_time) {
 
             const modifiedText = (date_time == undefined) ? item.name : htOverwriteHTDateWithText(item.name, date_time, localLang, localCalendar);
 
-            htAppendLinkedListItem($target, item.id, "?page="+page+"&arg="+item.id+"&lang="+localLang+"&cal="+localCalendar, modifiedText, ": "+item.desc+" "+additional, page, item.id);
+            htAppendLinkedListItem($target, item.id, "?page="+htSafeParam(page)+"&arg="+htSafeParam(item.id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), modifiedText, ": "+item.desc+" "+additional, page, item.id);
         } else {
             if (item.text.constructor === vectorConstructor) {
                 htFillHTDate(item.text);
@@ -2351,13 +2370,13 @@ function htFillSubMapList(table, target) {
         switch(item.page) {
             case "class_content":
                 if (item.id != undefined && item.name != undefined && item.desc != undefined) {
-                    htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+item.id+"&lang="+localLang+"&cal="+localCalendar, item.name, ": "+item.desc, "class_content", item.id);
+                    htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+htSafeParam(item.id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), item.name, ": "+item.desc, "class_content", item.id);
                 }
                 break;
             case "tree":
             default:
                 if (item.person_id != undefined && item.family_id != undefined && item.family_id.length > 0 && item.fullname != undefined && item.desc != undefined) {
-                    htAppendLinkedListItem("#"+target, i, "?page=tree&arg="+item.family_id+"&person_id="+item.person_id+"&lang="+localLang+"&cal="+localCalendar, item.fullname, ": "+item.desc, "tree", item.family_id+"&person_id="+item.person_id);
+                    htAppendLinkedListItem("#"+target, i, "?page=tree&arg="+htSafeParam(item.family_id)+"&person_id="+htSafeParam(item.person_id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), item.fullname, ": "+item.desc, "tree", item.family_id+"&person_id="+item.person_id);
                 }
         }
     }
@@ -4240,7 +4259,7 @@ function htFillFamilyList(table, target) {
             var rows = item.value;
             $("#bottom"+item.id).append("<ul id=\"bottomList"+item.id+"\" style=\"margin:8px 0 0 0;padding-left:20px;list-style-type:disc;background-color:transparent;\"></ul>");
             for (const k in rows) {
-                htAppendLinkedListItem("#bottomList"+item.id, rows[k].id, "?page=tree&arg="+rows[k].id+"&lang="+siteLanguage+"&cal="+siteCalendar, rows[k].value, undefined, "tree", rows[k].id, "margin:4px 0;");
+                htAppendLinkedListItem("#bottomList"+item.id, rows[k].id, "?page=tree&arg="+htSafeParam(rows[k].id)+"&lang="+htSafeParam(siteLanguage)+"&cal="+htSafeParam(siteCalendar), rows[k].value, undefined, "tree", rows[k].id, "margin:4px 0;");
             }
         }
         // Ensure inline style persists even if CSS is overridden; also apply via jQuery css for dynamic content
