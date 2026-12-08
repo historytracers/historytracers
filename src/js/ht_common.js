@@ -2262,6 +2262,27 @@ function htAddAudio(data) {
     $("#htaudio").html(audioText);
 }
 
+// Appends an index list item whose anchor is built through DOM APIs instead of
+// HTML string concatenation, so values read from the page (language/calendar
+// selectors) are never reinterpreted as HTML. The link text is still inserted
+// as HTML because content names may contain markup (e.g. <i>, <htdateN>).
+function htAppendLinkedListItem(target, id, href, linkHtml, suffix, page, arg, style) {
+    const $link = $("<a>").attr("href", href).html(linkHtml);
+    $link.on("click", function(event) {
+        event.preventDefault();
+        htLoadPage(page, "html", arg, false);
+    });
+    const $item = $("<li>").attr("id", id);
+    if (style != undefined) {
+        $item.attr("style", style);
+    }
+    $item.append($link);
+    if (suffix != undefined) {
+        $item.append(suffix);
+    }
+    $item.appendTo(target);
+}
+
 function htFillMixedMapList(table, target, time_vector) {
     const localLang = $("#site_language").val();
     const localCalendar = $("#site_calendar").val();
@@ -2270,9 +2291,9 @@ function htFillMixedMapList(table, target, time_vector) {
         var text = (item.date_time != undefined) ? htOverwriteHTDateWithText(item.desc, item.date_time, localLang, localCalendar) : item.desc;
         if (item.family_id != undefined && item.family_id.length > 0) {
             var person =  (item.person_id != undefined && item.person_id.length > 0 )? item.family_id+"&person_id="+item.person_id : item.family_id ;
-            $("#"+target).append("<li id=\""+i+"\"><a href=\"?page=tree&arg="+person+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+person+"', false); return false;\" >"+item.name+"</a>: "+text+"</li>");
+            htAppendLinkedListItem("#"+target, i, "?page=tree&arg="+person+"&lang="+localLang+"&cal="+localCalendar, item.name, ": "+text, "tree", person);
         } else if (item.id != undefined && item.name != undefined && item.desc != undefined) {
-            $("#"+target).append("<li id=\""+i+"\"><a href=\"?page=class_content&arg="+item.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('class_content', 'html', '"+item.id+"', false); return false;\" >"+item.name+"</a>: "+text+"</li>");
+            htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+item.id+"&lang="+localLang+"&cal="+localCalendar, item.name, ": "+text, "class_content", item.id);
         }
     }
 }
@@ -2297,7 +2318,7 @@ function htFillGroupList(table, target, page, date_time) {
 
             const modifiedText = (date_time == undefined) ? item.name : htOverwriteHTDateWithText(item.name, date_time, localLang, localCalendar);
 
-            $target.append("<li id=\""+item.id+"\"><a href=\"?page="+page+"&arg="+item.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('"+page+"', 'html', '"+item.id+"', false); return false;\" >"+modifiedText+"</a>: "+item.desc+" "+additional+"</li>");
+            htAppendLinkedListItem($target, item.id, "?page="+page+"&arg="+item.id+"&lang="+localLang+"&cal="+localCalendar, modifiedText, ": "+item.desc+" "+additional, page, item.id);
         } else {
             if (item.text.constructor === vectorConstructor) {
                 htFillHTDate(item.text);
@@ -2307,18 +2328,20 @@ function htFillGroupList(table, target, page, date_time) {
 }
 
 function htFillSubMapList(table, target) {
+    const localLang = $("#site_language").val();
+    const localCalendar = $("#site_calendar").val();
     for (const i in table) {
         const item = table[i];
         switch(item.page) {
             case "class_content":
                 if (item.id != undefined && item.name != undefined && item.desc != undefined) {
-                    $("#"+target).append("<li id=\""+i+"\"><a href=\"?page=class_content&arg="+item.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('class_content', 'html', '"+item.id+"', false); return false;\" >"+item.name+"</a>: "+item.desc+"</li>");
+                    htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+item.id+"&lang="+localLang+"&cal="+localCalendar, item.name, ": "+item.desc, "class_content", item.id);
                 }
                 break;
             case "tree":
             default:
                 if (item.person_id != undefined && item.family_id != undefined && item.family_id.length > 0 && item.fullname != undefined && item.desc != undefined) {
-                    $("#"+target).append("<li id=\""+i+"\"><a href=\"?page=tree&arg="+item.family_id+"&person_id="+item.person_id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+item.family_id+"&person_id="+item.person_id+"', false); return false;\" >"+item.fullname+"</a>: "+item.desc+"</li>");
+                    htAppendLinkedListItem("#"+target, i, "?page=tree&arg="+item.family_id+"&person_id="+item.person_id+"&lang="+localLang+"&cal="+localCalendar, item.fullname, ": "+item.desc, "tree", item.family_id+"&person_id="+item.person_id);
                 }
         }
     }
@@ -4201,7 +4224,7 @@ function htFillFamilyList(table, target) {
             var rows = item.value;
             $("#bottom"+item.id).append("<ul id=\"bottomList"+item.id+"\" style=\"margin:8px 0 0 0;padding-left:20px;list-style-type:disc;background-color:transparent;\"></ul>");
             for (const k in rows) {
-                $("#bottomList"+item.id).append("<li id=\""+rows[k].id+"\" style=\"margin:4px 0;\"><a href=\"?page=tree&arg="+rows[k].id+"&lang="+siteLanguage+"&cal="+siteCalendar+"\" onclick=\"htLoadPage('tree', 'html', '"+rows[k].id+"', false); return false;\" >"+rows[k].value+"</a></li>");
+                htAppendLinkedListItem("#bottomList"+item.id, rows[k].id, "?page=tree&arg="+rows[k].id+"&lang="+siteLanguage+"&cal="+siteCalendar, rows[k].value, undefined, "tree", rows[k].id, "margin:4px 0;");
             }
         }
         // Ensure inline style persists even if CSS is overridden; also apply via jQuery css for dynamic content
