@@ -1292,6 +1292,8 @@ function htFillSource(divID, sourceMap, id)
 //
 
 function htAppendFamilyParentsData(prefix, id, familyID, table, page) {
+    const urlLang = htSafeParam($('#site_language').val());
+    const urlCal = htSafeParam($('#site_calendar').val());
     var parents = table.parents;
     for (const i in parents) {
         var couple = parents[i];
@@ -1313,13 +1315,13 @@ function htAppendFamilyParentsData(prefix, id, familyID, table, page) {
                         if (couple.father_family == familyID || (couple.father_external_family_file != undefined && couple.father_external_family_file == false)) {
                             parentsLink += "<a href=\"javascript:void(0);\" onclick=\"htScrollTree('#name-"+father+"'); htFillTree('"+father+"'); htSetCurrentLinkBasis('"+page+"', '"+father+"',"+undefined+");\">" +name+"</a>";
                         } else {
-                            parentsLink += "<a target=\"_blank\" href=\"index.html?page=tree&arg="+couple.father_family+"&person_id="+father+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.father_family+"&person_id="+father+"', false); return false;\">"+name+"</a>";
+                            parentsLink += "<a target=\"_blank\" href=\"?page=tree&arg="+couple.father_family+"&person_id="+father+"&lang="+urlLang+"&cal="+urlCal+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.father_family+"&person_id="+father+"', false); return false;\">"+name+"</a>";
                         }
                     } else {
                         parentsLink += couple.father_name || "";
                     }
                 } else if (couple.father_name && couple.father_family && couple.father_family != familyID && couple.father_family > 0) {
-                    parentsLink += "<a target=\"_blank\" href=\"index.html?page=tree&arg="+couple.father_family+"&person_id="+father+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.father_family+"&person_id="+father+"', false); return false;\">"+couple.father_name+"</a>";
+                    parentsLink += "<a target=\"_blank\" href=\"?page=tree&arg="+couple.father_family+"&person_id="+father+"&lang="+urlLang+"&cal="+urlCal+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.father_family+"&person_id="+father+"', false); return false;\">"+couple.father_name+"</a>";
                 } else {
                     parentsLink += couple.father_name || "";
                 }
@@ -1336,13 +1338,13 @@ function htAppendFamilyParentsData(prefix, id, familyID, table, page) {
                         if (couple.mother_family == familyID || (couple.mother_external_family_file != undefined && couple.mother_external_family_file == false)) {
                             parentsLink += " & <a href=\"javascript:void(0);\" onclick=\"htScrollTree('#name-"+mother+"'); htFillTree('"+mother+"'); htSetCurrentLinkBasis('"+page+"', '"+mother+"',"+undefined+");\">" +name+"</a>";
                         } else {
-                            parentsLink += " & <a target=\"_blank\" href=\"index.html?page=tree&arg="+couple.mother_family+"&person_id="+mother+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.mother_family+"&person_id="+mother+"', false); return false;\">"+name+"</a>";
+                            parentsLink += " & <a target=\"_blank\" href=\"?page=tree&arg="+couple.mother_family+"&person_id="+mother+"&lang="+urlLang+"&cal="+urlCal+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.mother_family+"&person_id="+mother+"', false); return false;\">"+name+"</a>";
                         }
                     } else {
                         parentsLink += " & " +name;
                     }
                 } else if (couple.mother_name && couple.mother_family && couple.mother_family != familyID && couple.mother_family > 0) {
-                    parentsLink += " & <a target=\"_blank\" href=\"index.html?page=tree&arg="+couple.mother_family+"&person_id="+mother+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.mother_family+"&person_id="+mother+"', false); return false;\">"+couple.mother_name+"</a>";
+                    parentsLink += " & <a target=\"_blank\" href=\"?page=tree&arg="+couple.mother_family+"&person_id="+mother+"&lang="+urlLang+"&cal="+urlCal+"\" onclick=\"htLoadPage('tree', 'html', '"+couple.mother_family+"&person_id="+mother+"', false); return false;\">"+couple.mother_name+"</a>";
                 } else {
                     parentsLink += " & " +(couple.mother_name || "");
                 }
@@ -1367,6 +1369,8 @@ function htAppendFamilyParentsData(prefix, id, familyID, table, page) {
 }
 
 function htAppendFamilyMarriagesData(prefix, id, familyID, table, page) {
+    const urlLang = htSafeParam($('#site_language').val());
+    const urlCal = htSafeParam($('#site_calendar').val());
     var marriages = table.marriages;
     const localLang = $("#site_language").val();
     const localCalendar = $("#site_calendar").val();
@@ -1408,7 +1412,7 @@ function htAppendFamilyMarriagesData(prefix, id, familyID, table, page) {
             } else if ((familyID == marriage.family_id) || (marriage.external_family_file != undefined && marriage.external_family_file == false)) {
                 marriageLink = "<a href=\"javascript:void(0);\" onclick=\"htScrollTree('#name-"+marriage.id+"'); htFillTree('"+marriage.id+"'); htSetCurrentLinkBasis('"+page+"', '"+marriage.id+"',"+undefined+");\">"+marriage.name+"</a>"+datetime;
             } else {
-                marriageLink = "<a href=\"index.html?page=tree&arg="+marriage.family_id+"&person_id="+marriage.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+marriage.family_id+"&person_id="+marriage.id+"', false); return false;\">"+marriage.name+"</a>"+datetime;
+                marriageLink = "<a href=\"?page=tree&arg="+marriage.family_id+"&person_id="+marriage.id+"&lang="+urlLang+"&cal="+urlCal+"\" onclick=\"htLoadPage('tree', 'html', '"+marriage.family_id+"&person_id="+marriage.id+"', false); return false;\">"+marriage.name+"</a>"+datetime;
             }
 
             $("#"+prefix+"-"+id).append("<div id=\""+rel_id+"\" class=\""+marriage_class+"\"><p><b>"+marriage_keyword+"</b> "+marriageLink+".</p>"+msg+"</div>");
@@ -1423,6 +1427,8 @@ function htAppendFamilyMarriagesData(prefix, id, familyID, table, page) {
 }
 
 function htAppendFamilyChildrenData(prefix, id, familyID, table, page) {
+    const urlLang = htSafeParam($('#site_language').val());
+    const urlCal = htSafeParam($('#site_calendar').val());
     var children = table.children;
     genealogicalStats.children += children.length;
     for (const i in children) {
@@ -1452,7 +1458,7 @@ function htAppendFamilyChildrenData(prefix, id, familyID, table, page) {
         } else if (familyID == child.family_id || (child.external_family_file != undefined && child.external_family_file == false)) {
             childLink = "<a href=\"javascript:void(0);\" onclick=\"htScrollTree('#name-"+child.id+"'); htFillTree('"+child.id+"'); htSetCurrentLinkBasis('"+page+"', '"+child.id+"',"+undefined+");\">"+child_keyword+" "+child.name+"</a>";
         } else { 
-            childLink = "<a href=\"index.html?page=tree&arg="+child.family_id+"&person_id="+child.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+child.family_id+"&person_id="+child.id+"', false);\">"+child_keyword+" "+child.name+"</a>";
+            childLink = "<a href=\"?page=tree&arg="+child.family_id+"&person_id="+child.id+"&lang="+urlLang+"&cal="+urlCal+"\" onclick=\"htLoadPage('tree', 'html', '"+child.family_id+"&person_id="+child.id+"', false);\">"+child_keyword+" "+child.name+"</a>";
         }
 
         $("#"+relationship_id).append("<div id=\""+child_id+"\" class=\""+child_class+"\"><p><b>"+childLink+"</b>: </p>"+msg+"</div>");
@@ -2262,6 +2268,57 @@ function htAddAudio(data) {
     $("#htaudio").html(audioText);
 }
 
+// Appends an index list item built through DOM APIs. Link names may contain
+// <i>...</i> markup (date placeholders are already replaced by plain text), so
+// that markup is recreated with elements rather than parsed from an HTML
+// string. This keeps values read from the page (language/calendar selectors)
+// out of the HTML parser.
+function htAppendNameAsDom($parent, name) {
+    const text = (name == undefined) ? "" : String(name);
+    let italic = false;
+    for (const part of text.split(/(<\/?i>)/i)) {
+        if (/^<i>$/i.test(part)) {
+            italic = true;
+        } else if (/^<\/i>$/i.test(part)) {
+            italic = false;
+        } else if (part.length > 0) {
+            $parent.append(italic ? $("<i>").text(part) : document.createTextNode(part));
+        }
+    }
+}
+
+// Encodes a single URL parameter and validates a local link before it is set as
+// an href, so DOM-derived values cannot inject markup or a javascript: URL.
+function htSafeParam(value) {
+    return encodeURIComponent(String(value == undefined ? "" : value));
+}
+
+function htSafeHref(url) {
+    const str = String(url == undefined ? "" : url).trim();
+    if (/^(?:https?:|[/?#]|\.{1,2}\/)/i.test(str)) {
+        return str;
+    }
+    return "#";
+}
+
+function htAppendLinkedListItem(target, id, href, linkName, suffix, page, arg, style) {
+    const $link = $("<a>").attr("href", htSafeHref(href));
+    htAppendNameAsDom($link, linkName);
+    $link.on("click", function(event) {
+        event.preventDefault();
+        htLoadPage(page, "html", arg, false);
+    });
+    const $item = $("<li>").attr("id", id);
+    if (style != undefined) {
+        $item.attr("style", style);
+    }
+    $item.append($link);
+    if (suffix != undefined) {
+        $item.append(suffix);
+    }
+    $item.appendTo(target);
+}
+
 function htFillMixedMapList(table, target, time_vector) {
     const localLang = $("#site_language").val();
     const localCalendar = $("#site_calendar").val();
@@ -2270,9 +2327,14 @@ function htFillMixedMapList(table, target, time_vector) {
         var text = (item.date_time != undefined) ? htOverwriteHTDateWithText(item.desc, item.date_time, localLang, localCalendar) : item.desc;
         if (item.family_id != undefined && item.family_id.length > 0) {
             var person =  (item.person_id != undefined && item.person_id.length > 0 )? item.family_id+"&person_id="+item.person_id : item.family_id ;
-            $("#"+target).append("<li id=\""+i+"\"><a href=\"index.html?page=tree&arg="+person+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+person+"', false); return false;\" >"+item.name+"</a>: "+text+"</li>");
+            var href = "?page=tree&arg="+htSafeParam(item.family_id);
+            if (item.person_id != undefined && item.person_id.length > 0) {
+                href += "&person_id="+htSafeParam(item.person_id);
+            }
+            href += "&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar);
+            htAppendLinkedListItem("#"+target, i, href, item.name, ": "+text, "tree", person);
         } else if (item.id != undefined && item.name != undefined && item.desc != undefined) {
-            $("#"+target).append("<li id=\""+i+"\"><a href=\"index.html?page=class_content&arg="+item.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('class_content', 'html', '"+item.id+"', false); return false;\" >"+item.name+"</a>: "+text+"</li>"); 
+            htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+htSafeParam(item.id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), item.name, ": "+text, "class_content", item.id);
         }
     }
 }
@@ -2297,7 +2359,7 @@ function htFillGroupList(table, target, page, date_time) {
 
             const modifiedText = (date_time == undefined) ? item.name : htOverwriteHTDateWithText(item.name, date_time, localLang, localCalendar);
 
-            $target.append("<li id=\""+item.id+"\"><a href=\"index.html?page="+page+"&arg="+item.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('"+page+"', 'html', '"+item.id+"', false); return false;\" >"+modifiedText+"</a>: "+item.desc+" "+additional+"</li>");
+            htAppendLinkedListItem($target, item.id, "?page="+htSafeParam(page)+"&arg="+htSafeParam(item.id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), modifiedText, ": "+item.desc+" "+additional, page, item.id);
         } else {
             if (item.text.constructor === vectorConstructor) {
                 htFillHTDate(item.text);
@@ -2307,18 +2369,20 @@ function htFillGroupList(table, target, page, date_time) {
 }
 
 function htFillSubMapList(table, target) {
+    const localLang = $("#site_language").val();
+    const localCalendar = $("#site_calendar").val();
     for (const i in table) {
         const item = table[i];
         switch(item.page) {
             case "class_content":
                 if (item.id != undefined && item.name != undefined && item.desc != undefined) {
-                    $("#"+target).append("<li id=\""+i+"\"><a href=\"index.html?page=class_content&arg="+item.id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('class_content', 'html', '"+item.id+"', false); return false;\" >"+item.name+"</a>: "+item.desc+"</li>"); 
+                    htAppendLinkedListItem("#"+target, i, "?page=class_content&arg="+htSafeParam(item.id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), item.name, ": "+item.desc, "class_content", item.id);
                 }
                 break;
             case "tree":
             default:
                 if (item.person_id != undefined && item.family_id != undefined && item.family_id.length > 0 && item.fullname != undefined && item.desc != undefined) {
-                    $("#"+target).append("<li id=\""+i+"\"><a href=\"index.html?page=tree&arg="+item.family_id+"&person_id="+item.person_id+"&lang="+$('#site_language').val()+"&cal="+$('#site_calendar').val()+"\" onclick=\"htLoadPage('tree', 'html', '"+item.family_id+"&person_id="+item.person_id+"', false); return false;\" >"+item.fullname+"</a>: "+item.desc+"</li>");
+                    htAppendLinkedListItem("#"+target, i, "?page=tree&arg="+htSafeParam(item.family_id)+"&person_id="+htSafeParam(item.person_id)+"&lang="+htSafeParam(localLang)+"&cal="+htSafeParam(localCalendar), item.fullname, ": "+item.desc, "tree", item.family_id+"&person_id="+item.person_id);
                 }
         }
     }
@@ -2516,7 +2580,7 @@ function htBuildNavigationSteps(ptr, idx, index, idxName, bgColor)
     var pageName = "";
     var selector = "";
     if (ptr.prev == index) {
-        prev = "<a href=\"index.html?page="+index+"\" onclick=\"htLoadPage('"+index+"','html', '', false); return false;\"><span>"+keywords[60]+" ("+idxName+")</span></a>";
+        prev = "<a href=\"?page="+index+"\" onclick=\"htLoadPage('"+index+"','html', '', false); return false;\"><span>"+keywords[60]+" ("+idxName+")</span></a>";
     } else {
         var prevPtr = idx.get(ptr.prev);
         selector = ptr.prev.split(":");
@@ -2528,7 +2592,7 @@ function htBuildNavigationSteps(ptr, idx, index, idxName, bgColor)
             lprev = selector[0];
         }
 
-        prev = "<a href=\"index.html?page="+pageName+"&arg="+lprev+"\" onclick=\"htLoadPage('"+pageName+"', 'html', '"+lprev+"', false); return false;\">"+prevPtr.name+"</a>";
+        prev = "<a href=\"?page="+pageName+"&arg="+lprev+"\" onclick=\"htLoadPage('"+pageName+"', 'html', '"+lprev+"', false); return false;\">"+prevPtr.name+"</a>";
     }
 
     var next = "";
@@ -2546,11 +2610,11 @@ function htBuildNavigationSteps(ptr, idx, index, idxName, bgColor)
             lnext = selector[0];
         }
 
-        next = "<a href=\"index.html?page="+pageName+"&arg="+lnext+"\" onclick=\"htLoadPage('"+pageName+"', 'html', '"+lnext+"', false); return false;\">"+nextPtr.name+"</a>";
+        next = "<a href=\"?page="+pageName+"&arg="+lnext+"\" onclick=\"htLoadPage('"+pageName+"', 'html', '"+lnext+"', false); return false;\">"+nextPtr.name+"</a>";
     }
 
     var rowClass = (bgColor == "#FFFFFF") ? " class=\"ht_nav_white\"" : "";
-    var navigation = "<tr"+rowClass+" style=\"background-color: "+bgColor+";\"><td>"+prev+"</td> <td><a href=\"index.html?page="+index+"\" onclick=\"htLoadPage('"+index+"','html', '', false); return false;\"><span>"+idxName+"</span></td><td>"+next+"</td></tr>";
+    var navigation = "<tr"+rowClass+" style=\"background-color: "+bgColor+";\"><td>"+prev+"</td> <td><a href=\"?page="+index+"\" onclick=\"htLoadPage('"+index+"','html', '', false); return false;\"><span>"+idxName+"</span></td><td>"+next+"</td></tr>";
 
     return navigation;
 }
@@ -3074,7 +3138,7 @@ function htModifyAtlasIndexMap(id, updateURL) {
     // while the page renders makes search engines treat the requested URL as
     // a redirect. User navigation (previous/next map) still updates it.
     if (updateURL !== false) {
-        var myURL = 'index.html?page=atlas&atlas_page='+id;
+        var myURL = '?page=atlas&atlas_page='+id;
         window.history.replaceState(null, null, myURL);
     }
     $("#atlas").val(id);
@@ -3326,11 +3390,11 @@ function htUpdateCanonical() {
         var page = params.get("page");
         var arg = params.get("arg");
         // The homepage renders the "main" content and is also reachable as
-        // index.html?page=class_content&arg=main. Keep its canonical on "/".
+        // ?page=class_content&arg=main. Keep its canonical on "/".
         if (page === "class_content" && arg === "main") {
             url = base;
         } else if (page) {
-            url = base + "index.html?page=" + encodeURIComponent(page);
+            url = base + "?page=" + encodeURIComponent(page);
             if (arg && (page === "class_content" || page === "tree")) {
                 url += "&arg=" + encodeURIComponent(arg);
             }
@@ -3390,7 +3454,7 @@ function htLoadPage(page, ext, arg, reload) {
                     lastTreeLoaded.arg = arg;
                 }
 
-                var myURL = (arg != undefined && arg != null) ? 'index.html?page='+page+'&arg='+arg : 'index.html?page='+page;
+                var myURL = (arg != undefined && arg != null) ? '?page='+page+'&arg='+arg : '?page='+page;
                 var smGameLevel = $("#ScientificGameLevel").val();
                 if (smGameLevel != undefined && smGameLevel != null && smGameLevel.length > 0) {
                     myURL += '&level=' + smGameLevel;
@@ -3408,7 +3472,7 @@ function htLoadPage(page, ext, arg, reload) {
                 $("#selector").val("");
             default:
                 if (!preserveURL) {
-                    window.history.replaceState(null, null, 'index.html?page='+page);
+                    window.history.replaceState(null, null, '?page='+page);
                 }
                 break;
         }
@@ -4201,7 +4265,7 @@ function htFillFamilyList(table, target) {
             var rows = item.value;
             $("#bottom"+item.id).append("<ul id=\"bottomList"+item.id+"\" style=\"margin:8px 0 0 0;padding-left:20px;list-style-type:disc;background-color:transparent;\"></ul>");
             for (const k in rows) {
-                $("#bottomList"+item.id).append("<li id=\""+rows[k].id+"\" style=\"margin:4px 0;\"><a href=\"index.html?page=tree&arg="+rows[k].id+"&lang="+siteLanguage+"&cal="+siteCalendar+"\" onclick=\"htLoadPage('tree', 'html', '"+rows[k].id+"', false); return false;\" >"+rows[k].value+"</a></li>");
+                htAppendLinkedListItem("#bottomList"+item.id, rows[k].id, "?page=tree&arg="+htSafeParam(rows[k].id)+"&lang="+htSafeParam(siteLanguage)+"&cal="+htSafeParam(siteCalendar), rows[k].value, undefined, "tree", rows[k].id, "margin:4px 0;");
             }
         }
         // Ensure inline style persists even if CSS is overridden; also apply via jQuery css for dynamic content

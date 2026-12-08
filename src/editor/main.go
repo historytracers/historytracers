@@ -771,7 +771,7 @@ type historyEntry struct {
 
 func updateFeedInAllLangs(pageType string, arg string, displayName string) {
 	safeName := escapeHTMLText(clampLen(displayName, 512))
-	link := fmt.Sprintf(`<a href="index.html?page=%s&arg=%s" onclick="htLoadPage('%s','html', '%s', false); return false;">%s</a>`, pageType, arg, pageType, arg, safeName)
+	link := fmt.Sprintf(`<a href="?page=%s&arg=%s" onclick="htLoadPage('%s','html', '%s', false); return false;">%s</a>`, pageType, arg, pageType, arg, safeName)
 	for _, lang := range editorLangs {
 		idxPath := filepath.Join(rootDir, "lang", lang, "index.json")
 		data, err := os.ReadFile(idxPath)
