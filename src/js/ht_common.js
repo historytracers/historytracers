@@ -2262,12 +2262,28 @@ function htAddAudio(data) {
     $("#htaudio").html(audioText);
 }
 
-// Appends an index list item whose anchor is built through DOM APIs instead of
-// HTML string concatenation, so values read from the page (language/calendar
-// selectors) are never reinterpreted as HTML. The link text is still inserted
-// as HTML because content names may contain markup (e.g. <i>, <htdateN>).
-function htAppendLinkedListItem(target, id, href, linkHtml, suffix, page, arg, style) {
-    const $link = $("<a>").attr("href", href).html(linkHtml);
+// Appends an index list item built through DOM APIs. Link names may contain
+// <i>...</i> markup (date placeholders are already replaced by plain text), so
+// that markup is recreated with elements rather than parsed from an HTML
+// string. This keeps values read from the page (language/calendar selectors)
+// out of the HTML parser.
+function htAppendNameAsDom($parent, name) {
+    const text = (name == undefined) ? "" : String(name);
+    let italic = false;
+    for (const part of text.split(/(<\/?i>)/i)) {
+        if (/^<i>$/i.test(part)) {
+            italic = true;
+        } else if (/^<\/i>$/i.test(part)) {
+            italic = false;
+        } else if (part.length > 0) {
+            $parent.append(italic ? $("<i>").text(part) : document.createTextNode(part));
+        }
+    }
+}
+
+function htAppendLinkedListItem(target, id, href, linkName, suffix, page, arg, style) {
+    const $link = $("<a>").attr("href", href);
+    htAppendNameAsDom($link, linkName);
     $link.on("click", function(event) {
         event.preventDefault();
         htLoadPage(page, "html", arg, false);
