@@ -5,10 +5,12 @@ import (
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
+	"crypto/tls"
 	"encoding/csv"
 	"encoding/gob"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -33,7 +35,10 @@ import (
 var srv *http.Server
 var pageURL string
 var contentDir string
-var accessLog *log.Logger
+
+// accessLog discards by default so handlers are safe before main configures
+// it (for example when newMux is exercised from tests).
+var accessLog = log.New(io.Discard, "", log.LstdFlags)
 var tlsCertFile string
 var tlsKeyFile string
 var useTLS bool
@@ -939,6 +944,7 @@ func optionsPageHandler(w http.ResponseWriter, r *http.Request) {
 	tlsKeyJS := jsString(tlsKeyVal)
 	certDirJS := jsString(defaultTLSDir)
 	tokenJSVal := jsString(currentToken())
+	myNameJS := jsString(clampLen(data.MyName, 128))
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	fmt.Fprintf(w, `<!DOCTYPE html>
@@ -964,11 +970,11 @@ select{height:30px}
 var lang=%s;
 var cal=%s;
 var L={};
-L['pt-BR']={title:'Op\u00e7\u00f5es',langLabel:'Idioma',calLabel:'Calend\u00e1rio',recreioLabel:'Recreio',recreioM:'min',fontLabel:'Tamanho da letra',fontSmall:'Pequena',fontDefault:'Padr\u00e3o',fontLarge:'Grande',listenLabel:'Porta',homeLabel:'P\u00e1gina inicial',openLastLabel:'Abrir \u00faltima p\u00e1gina visitada ao iniciar',metricsDisableLabel:'Desativar o endpoint /metrics',tlsLabel:'Certificado TLS',tlsKeyLabel:'Chave TLS',tlsNote:'Rein\u00edcio necess\u00e1rio para aplicar',apply:'Aplicar',saved:'Op\u00e7\u00f5es salvas!',err:'Erro ao salvar: ',back:'\u00ab Voltar'};
+L['pt-BR']={title:'Op\u00e7\u00f5es',langLabel:'Idioma',calLabel:'Calend\u00e1rio',recreioLabel:'Recreio',recreioM:'min',fontLabel:'Tamanho da letra',fontSmall:'Pequena',fontDefault:'Padr\u00e3o',fontLarge:'Grande',listenLabel:'Porta',homeLabel:'P\u00e1gina inicial',openLastLabel:'Abrir \u00faltima p\u00e1gina visitada ao iniciar',metricsDisableLabel:'Desativar o endpoint /metrics',myNameLabel:'Meu nome',tlsLabel:'Certificado TLS',tlsKeyLabel:'Chave TLS',tlsNote:'Rein\u00edcio necess\u00e1rio para aplicar',apply:'Aplicar',saved:'Op\u00e7\u00f5es salvas!',err:'Erro ao salvar: ',back:'\u00ab Voltar'};
 L['pt']=L['pt-BR'];
-L['es-ES']={title:'Opciones',langLabel:'Idioma',calLabel:'Calendario',recreioLabel:'Recreo',recreioM:'min',fontLabel:'Tama\u00f1o de letra',fontSmall:'Peque\u00f1a',fontDefault:'Predeterminada',fontLarge:'Grande',listenLabel:'Puerto',homeLabel:'P\u00e1gina de inicio',openLastLabel:'Abrir la \u00faltima p\u00e1gina visitada al iniciar',metricsDisableLabel:'Desactivar el endpoint /metrics',tlsLabel:'Certificado TLS',tlsKeyLabel:'Clave TLS',tlsNote:'Reinicio necesario para aplicar',apply:'Aplicar',saved:'\u00a1Opciones guardadas!',err:'Error al guardar: ',back:'\u00ab Volver'};
+L['es-ES']={title:'Opciones',langLabel:'Idioma',calLabel:'Calendario',recreioLabel:'Recreo',recreioM:'min',fontLabel:'Tama\u00f1o de letra',fontSmall:'Peque\u00f1a',fontDefault:'Predeterminada',fontLarge:'Grande',listenLabel:'Puerto',homeLabel:'P\u00e1gina de inicio',openLastLabel:'Abrir la \u00faltima p\u00e1gina visitada al iniciar',metricsDisableLabel:'Desactivar el endpoint /metrics',myNameLabel:'Mi nombre',tlsLabel:'Certificado TLS',tlsKeyLabel:'Clave TLS',tlsNote:'Reinicio necesario para aplicar',apply:'Aplicar',saved:'\u00a1Opciones guardadas!',err:'Error al guardar: ',back:'\u00ab Volver'};
 L['es']=L['es-ES'];
-L['en-US']={title:'Options',langLabel:'Language',calLabel:'Calendar',recreioLabel:'Break',recreioM:'min',fontLabel:'Letter size',fontSmall:'Small',fontDefault:'Default',fontLarge:'Large',listenLabel:'Listen port',homeLabel:'Home page',openLastLabel:'Open last visited page on startup',metricsDisableLabel:'Disable the /metrics endpoint',tlsLabel:'TLS Certificate',tlsKeyLabel:'TLS Key',tlsNote:'Restart required to apply',apply:'Apply',saved:'Options saved!',err:'Error saving: ',back:'\u00ab Go back'};
+L['en-US']={title:'Options',langLabel:'Language',calLabel:'Calendar',recreioLabel:'Break',recreioM:'min',fontLabel:'Letter size',fontSmall:'Small',fontDefault:'Default',fontLarge:'Large',listenLabel:'Listen port',homeLabel:'Home page',openLastLabel:'Open last visited page on startup',metricsDisableLabel:'Disable the /metrics endpoint',myNameLabel:'My Name',tlsLabel:'TLS Certificate',tlsKeyLabel:'TLS Key',tlsNote:'Restart required to apply',apply:'Apply',saved:'Options saved!',err:'Error saving: ',back:'\u00ab Go back'};
 L['en']=L['en-US'];
 var l=L[lang]||L[lang.substring(0,2)]||L['en-US'];
 document.title=l.title;
@@ -982,6 +988,7 @@ var tlsKeyVal=%s;
 var certDir=%s;
 var openLastVal=%v;
 var metricsDisabledVal=%v;
+var myNameVal=%s;
 function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
@@ -1016,11 +1023,24 @@ html+='<div class="form-group"><label><input type="checkbox" id="opt_metrics_dis
 html+='<div class="form-group"><label>'+l.tlsLabel+'</label><input type="text" id="opt_tls_cert" placeholder="'+escAttr(certDir)+'cert.pem" value="'+escAttr(tlsCertVal)+'"></div>';
 html+='<div class="form-group"><label>'+l.tlsKeyLabel+'</label><input type="text" id="opt_tls_key" placeholder="'+escAttr(certDir)+'key.pem" value="'+escAttr(tlsKeyVal)+'"></div>';
 html+='<div style="font-size:12px;color:#999;margin:-8px 0 14px 0">'+l.tlsNote+'</div>';
-html+='<div class="form-group"><label>My Name</label><input type="text" id="opt_my_name" placeholder="My Name" value="'+escAttr(localStorage.getItem('ht_my_name')||'')+'"></div>';
+// The server-side value is authoritative: browser storage does not
+// necessarily survive a viewer restart.
+if(!myNameVal){try{myNameVal=localStorage.getItem('ht_my_name')||''}catch(e){}}
+html+='<div class="form-group"><label>'+l.myNameLabel+'</label><input type="text" id="opt_my_name" placeholder="'+escAttr(l.myNameLabel)+'" value="'+escAttr(myNameVal)+'"></div>';
 html+='<button class="btn" id="opt_apply">'+l.apply+'</button>';
 html+='<div id="opt_status"></div>';
-html+='<div class="back"><a href="#" onclick="event.preventDefault();(parent.open||window.open)(window.location.origin+\'/index.html?page=\'+encodeURIComponent(parent.location.search.match(/[?&]page=([^&]*)/)?decodeURIComponent(RegExp.$1):\'main\')+\'&lang=\'+encodeURIComponent(lang)+\'&cal=\'+encodeURIComponent(cal))">'+l.back+'</a></div>';
+html+='<div class="back"><a href="#" id="opt_back">'+l.back+'</a></div>';
 document.body.innerHTML=html;
+// Go back to the page the options were opened from, keeping every
+// parameter (class_content and tree pages need arg/people as well).
+document.getElementById('opt_back').onclick=function(e){
+	e.preventDefault();
+	var bu;
+	try{bu=new URL(parent.location.href);if(bu.origin!==window.location.origin||bu.pathname.indexOf('/api/')===0)throw 0;bu.pathname='/index.html'}catch(ex){bu=new URL(window.location.origin+'/index.html?page=main')}
+	bu.searchParams.set('lang',lang);
+	bu.searchParams.set('cal',cal);
+	(parent.open||window.open)(bu.toString());
+};
 
 document.getElementById('opt_apply').onclick=function(){
 	var nl=document.getElementById('opt_lang').value;
@@ -1037,7 +1057,7 @@ document.getElementById('opt_apply').onclick=function(){
 	var hdr={'Content-Type':'application/x-www-form-urlencoded'};
 	if(window.__ht_token)hdr['X-HT-Token']=window.__ht_token;
 	var nm=document.getElementById('opt_my_name').value;
-	localStorage.setItem('ht_my_name',nm);
+	try{localStorage.setItem('ht_my_name',nm)}catch(e){}
 	var ol=document.getElementById('opt_open_last').checked?'1':'0';
 	var md=document.getElementById('opt_metrics_disabled').checked?'1':'0';
 	fetch('/api/options',{method:'POST',headers:hdr,body:'lang='+encodeURIComponent(nl)+'&cal='+encodeURIComponent(nc)+'&recreio='+encodeURIComponent(nr)+'&font='+encodeURIComponent(nf)+'&port='+encodeURIComponent(np)+'&home='+encodeURIComponent(nh)+'&tls_cert='+encodeURIComponent(tc)+'&tls_key='+encodeURIComponent(tk)+'&my_name='+encodeURIComponent(nm)+'&open_last_page='+ol+'&metrics_disabled='+md}).then(function(r){
@@ -1049,7 +1069,7 @@ document.getElementById('opt_apply').onclick=function(){
 	});
 };
 </script>
-</body></html>`, tokenJSVal, langJS, calJS, recJS, fontJSVal, portJS, homeJSVal, tlsCertJS, tlsKeyJS, certDirJS, curOpenLast, curMetricsDisabled)
+</body></html>`, tokenJSVal, langJS, calJS, recJS, fontJSVal, portJS, homeJSVal, tlsCertJS, tlsKeyJS, certDirJS, curOpenLast, curMetricsDisabled, myNameJS)
 }
 
 func isOpenLastPage(d optionsData) bool {
@@ -1458,6 +1478,11 @@ func historyListHandler(w http.ResponseWriter, r *http.Request) {
 		entries[i].Title = contentTitle(entries[i].Page, entries[i].ArgUUID, entries[i].Lang, entries[i].Title)
 	}
 
+	// Encode an empty list as [] rather than null: the viewer chrome reads
+	// entries.length and would otherwise fail on an empty list.
+	if entries == nil {
+		entries = []historyEntry{}
+	}
 	w.Header().Set("Content-Type", "application/json")
 	if err := json.NewEncoder(w).Encode(entries); err != nil {
 		log.Printf("Warning: cannot write history list response: %v", err)
@@ -1530,7 +1555,7 @@ function recordHistory(url,title){
 }
 function escapeHtml(s){if(!s)return'';return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 </script>
-</body></html>`, jsString(viewerToken), jsString(lang), jsString(cal))
+</body></html>`, jsString(currentToken()), jsString(lang), jsString(cal))
 }
 
 func favoritesAddHandler(w http.ResponseWriter, r *http.Request) {
@@ -1611,6 +1636,11 @@ func favoritesListHandler(w http.ResponseWriter, r *http.Request) {
 		entries[i].Title = contentTitle(entries[i].Page, entries[i].ArgUUID, entries[i].Lang, entries[i].Title)
 	}
 
+	// Encode an empty list as [] rather than null: the viewer chrome reads
+	// entries.length and would otherwise fail on an empty list.
+	if entries == nil {
+		entries = []historyEntry{}
+	}
 	w.Header().Set("Content-Type", "application/json")
 	if err := json.NewEncoder(w).Encode(entries); err != nil {
 		log.Printf("Warning: cannot write favorites list response: %v", err)
@@ -1683,139 +1713,109 @@ function escapeHtml(s){if(!s)return'';return s.replace(/&/g,'&amp;').replace(/</
 }
 
 func readFavoritesLocked() []historyEntry {
-	f, err := os.Open(favoritesFile)
-	if err != nil {
-		return nil
-	}
-	defer f.Close()
-
-	rd := csv.NewReader(f)
-	records, err := rd.ReadAll()
-	if err != nil {
-		log.Printf("Warning: corrupt favorites.csv: %v", err)
-		return nil
-	}
-
-	var entries []historyEntry
-	for _, rec := range records {
-		if len(rec) < 4 {
-			continue
-		}
-		if !allowedPage(rec[0]) {
-			continue
-		}
-		t := parseInt64(rec[3])
-		title := ""
-		if len(rec) >= 5 {
-			title = rec[4]
-		}
-		lang := ""
-		if len(rec) >= 6 {
-			lang = rec[5]
-		}
-		cal := ""
-		if len(rec) >= 7 {
-			cal = rec[6]
-		}
-		entries = append(entries, historyEntry{
-			Page: rec[0], ArgUUID: rec[1], People: rec[2],
-			Time: t, Title: title, Lang: lang, Cal: cal,
-		})
-	}
-	return entries
+	return readEntriesCSV(favoritesFile, "favorites.csv", 0)
 }
 
 func writeFavoritesLocked(entries []historyEntry) error {
-	f, err := os.OpenFile(favoritesFile, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
-	if err != nil {
-		return err
-	}
-
-	w := csv.NewWriter(f)
-	for _, e := range entries {
-		if err := w.Write([]string{e.Page, e.ArgUUID, e.People, fmt.Sprintf("%d", e.Time), e.Title, e.Lang, e.Cal}); err != nil {
-			_ = f.Close()
-			return err
-		}
-	}
-	w.Flush()
-	if err := w.Error(); err != nil {
-		_ = f.Close()
-		return err
-	}
-	return f.Close()
+	return writeEntriesCSV(favoritesFile, entries)
 }
 
 func readHistoryLocked() []historyEntry {
-	f, err := os.Open(historyFile)
+	return readEntriesCSV(historyFile, "history.csv", 256)
+}
+
+func writeHistoryLocked(entries []historyEntry) error {
+	return writeEntriesCSV(historyFile, entries)
+}
+
+// readEntriesCSV loads history/favorites rows. Rows written by older
+// versions have fewer columns (4-6) than current ones (7), so the column
+// count is not fixed: with the csv package default, the first row would set
+// it and a later row of a different width would fail the whole read,
+// returning nothing; the next write would then replace the file with a
+// single entry. A malformed row is skipped instead of discarding the rest.
+// keep > 0 retains only the newest keep rows.
+func readEntriesCSV(file, label string, keep int) []historyEntry {
+	if file == "" {
+		return nil
+	}
+	f, err := os.Open(file)
 	if err != nil {
 		return nil
 	}
 	defer f.Close()
 
 	rd := csv.NewReader(f)
-	records, err := rd.ReadAll()
-	if err != nil {
-		log.Printf("Warning: corrupt history.csv: %v", err)
-		return nil
-	}
-
+	rd.FieldsPerRecord = -1
 	var entries []historyEntry
-	for _, rec := range records {
-		if len(rec) < 4 {
+	for {
+		rec, err := rd.Read()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			var perr *csv.ParseError
+			if errors.As(err, &perr) {
+				log.Printf("Warning: skipping malformed row in %s: %v", label, err)
+				continue
+			}
+			log.Printf("Warning: cannot read %s: %v", label, err)
+			break
+		}
+		if len(rec) < 4 || !allowedPage(rec[0]) {
 			continue
 		}
-		if !allowedPage(rec[0]) {
-			continue
-		}
-		t := parseInt64(rec[3])
-		title := ""
+		e := historyEntry{Page: rec[0], ArgUUID: rec[1], People: rec[2], Time: parseInt64(rec[3])}
 		if len(rec) >= 5 {
-			title = rec[4]
+			e.Title = rec[4]
 		}
-		lang := ""
 		if len(rec) >= 6 {
-			lang = rec[5]
+			e.Lang = rec[5]
 		}
-		cal := ""
 		if len(rec) >= 7 {
-			cal = rec[6]
+			e.Cal = rec[6]
 		}
-		entries = append(entries, historyEntry{
-			Page:    rec[0],
-			ArgUUID: rec[1],
-			People:  rec[2],
-			Time:    t,
-			Title:   title,
-			Lang:    lang,
-			Cal:     cal,
-		})
+		entries = append(entries, e)
 	}
-	if len(entries) > 256 {
-		entries = entries[len(entries)-256:]
+	if keep > 0 && len(entries) > keep {
+		entries = entries[len(entries)-keep:]
 	}
 	return entries
 }
 
-func writeHistoryLocked(entries []historyEntry) error {
-	f, err := os.OpenFile(historyFile, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0600)
+// writeEntriesCSV replaces file atomically (temporary file + rename, as
+// writeOptionsLocked does) so a crash or a full disk mid-write cannot leave
+// a truncated history or favorites list behind.
+func writeEntriesCSV(file string, entries []historyEntry) error {
+	tmp, err := os.CreateTemp(filepath.Dir(file), filepath.Base(file)+"-*.tmp")
 	if err != nil {
 		return err
 	}
-
-	w := csv.NewWriter(f)
+	tmpName := tmp.Name()
+	fail := func(err error) error {
+		_ = tmp.Close()
+		_ = os.Remove(tmpName)
+		return err
+	}
+	w := csv.NewWriter(tmp)
 	for _, e := range entries {
-		if err := w.Write([]string{e.Page, e.ArgUUID, e.People, fmt.Sprintf("%d", e.Time), e.Title, e.Lang, e.Cal}); err != nil {
-			_ = f.Close()
-			return err
+		if err := w.Write([]string{e.Page, e.ArgUUID, e.People, strconv.FormatInt(e.Time, 10), e.Title, e.Lang, e.Cal}); err != nil {
+			return fail(err)
 		}
 	}
 	w.Flush()
 	if err := w.Error(); err != nil {
-		_ = f.Close()
+		return fail(err)
+	}
+	if err := tmp.Close(); err != nil {
+		_ = os.Remove(tmpName)
 		return err
 	}
-	return f.Close()
+	if err := os.Rename(tmpName, file); err != nil {
+		_ = os.Remove(tmpName)
+		return err
+	}
+	return nil
 }
 
 // projectFiles maps every URL path served from the content directory to the
@@ -1823,7 +1823,6 @@ func writeHistoryLocked(entries []historyEntry) error {
 // request, so serving a file looks up a path computed here instead of
 // building one from the request path.
 var projectFiles map[string]string
-var projectFilesOnce sync.Once
 
 func initProjectFiles() {
 	projectFiles = make(map[string]string)
@@ -1949,6 +1948,7 @@ func main() {
 		savedOptions = data
 	}
 
+	tlsFromCLI := useTLS
 	// Apply saved TLS options if not overridden by CLI
 	if tlsCertFile == "" && savedOptions.TLSCert != "" {
 		tlsCertFile = savedOptions.TLSCert
@@ -1957,6 +1957,20 @@ func main() {
 		tlsKeyFile = savedOptions.TLSKey
 	}
 	useTLS = tlsCertFile != "" && tlsKeyFile != ""
+	// Check the certificate before building the page URL. A failure used to
+	// surface only inside the server goroutine (log.Fatalf after the window
+	// had opened), so a bad path saved in the options page made the viewer
+	// exit on every start, with no way to reach that page and fix it.
+	if useTLS {
+		if _, err := tls.LoadX509KeyPair(tlsCertFile, tlsKeyFile); err != nil {
+			if tlsFromCLI {
+				log.Fatalf("Cannot load TLS certificate/key: %v", err)
+			}
+			log.Printf("Warning: cannot load the saved TLS certificate/key (%v); serving over HTTP", err)
+			tlsCertFile, tlsKeyFile = "", ""
+			useTLS = false
+		}
+	}
 
 	if *lang == "" && savedOptions.Lang != "" {
 		*lang = savedOptions.Lang
@@ -1972,7 +1986,10 @@ func main() {
 			*port = p
 		}
 	}
-	addr := resolveAddr(*port)
+	// Keep the listener open from here on: probing a port and binding it
+	// again later lets another process take it in between.
+	ln := listenLoopback(*port)
+	addr := ln.Addr().String()
 	if *class != "" {
 		pageURL = buildPageURL(addr, *class, *lang, *cal, *font)
 	} else if isOpenLastPage(savedOptions) && savedOptions.LastPage != "" {
@@ -2074,14 +2091,14 @@ func main() {
 
 	mux := newMux()
 
-	srv = &http.Server{Addr: addr, Handler: requireAPIToken(mux)}
+	srv = &http.Server{Handler: requireAPIToken(mux)}
 
 	go func() {
 		var err error
-		if tlsCertFile != "" && tlsKeyFile != "" {
-			err = srv.ListenAndServeTLS(tlsCertFile, tlsKeyFile)
+		if useTLS {
+			err = srv.ServeTLS(ln, tlsCertFile, tlsKeyFile)
 		} else {
-			err = srv.ListenAndServe()
+			err = srv.Serve(ln)
 		}
 		if err != nil && err != http.ErrServerClosed {
 			log.Fatalf("Server error: %v", err)
@@ -2158,12 +2175,20 @@ func addContentVersion(pageURL, version string) string {
 	return u.String()
 }
 
+// resolveAddr reports the loopback address the viewer would listen on.
 func resolveAddr(port int) string {
+	l := listenLoopback(port)
+	defer l.Close()
+	return l.Addr().String()
+}
+
+// listenLoopback listens on 127.0.0.1:port, or on a random free port when
+// port is 0 or already in use.
+func listenLoopback(port int) net.Listener {
 	if port >= 1 && port <= 65535 {
 		l, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", port))
 		if err == nil {
-			l.Close()
-			return fmt.Sprintf("127.0.0.1:%d", port)
+			return l
 		}
 		log.Printf("Warning: port %d unavailable (%v), falling back to random port", port, err)
 	}
@@ -2171,9 +2196,7 @@ func resolveAddr(port int) string {
 	if err != nil {
 		log.Fatalf("Cannot find free port: %v", err)
 	}
-	addr := l.Addr().(*net.TCPAddr)
-	l.Close()
-	return fmt.Sprintf("127.0.0.1:%d", addr.Port)
+	return l
 }
 
 type statusWriter struct {

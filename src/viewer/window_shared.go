@@ -64,7 +64,8 @@ var addressBarJS = `
 			if(m==='POST'&&typeof url==='string'&&url.indexOf('/api/')===0&&tk){
 				if(!a[1])a[1]={};
 				if(!a[1].headers)a[1].headers={};
-				a[1].headers['X-HT-Token']=tk;
+				if(typeof Headers!=='undefined'&&a[1].headers instanceof Headers)a[1].headers.set('X-HT-Token',tk);
+				else a[1].headers['X-HT-Token']=tk;
 			}
 			return _of.apply(this,a).then(function(r){
 				try{var nt=r.headers.get('X-HT-Next-Token');if(nt)_htSetToken(nt)}catch(e){}
@@ -160,11 +161,11 @@ var addressBarJS = `
 		try{var _lu2=new URL(window.location.href);loc=_lu2.searchParams.get('lang')||''}catch(e){}
 		if(!loc)loc=window.__ht_lang||navigator.language||'en-US';
 		var L={};
-L['pt-BR']={main:'Principal',tab:'Aba',reloadTitle:'Recarregar p\u00e1gina (for\u00e7ado)',homeTitle:'P\u00e1gina inicial',prevTitle:'Voltar',nextTitle:'Avan\u00e7ar',firstStepsTitle:'Primeiros passos',gameTitle:'Jogos',atlasTitle:'Atlas',familyTitle:'Fam\u00edlia',menuTitle:'Menu',helpTitle:'Ajuda',exitTitle:'Sair',historyTitle:'Hist\u00f3rico',emptyTitle:'(vazio)',expandTitle:'Expandir Hist\u00f3rico',favBtnTitle:'Adicionar/Remover Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(nenhum favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Selecionar tudo',copyTextTitle:'Copiar texto',setHomeTitle:'Definir como P\u00e1gina Inicial',homeSaved:'P\u00e1gina inicial definida!',optionsTitle:'Op\u00e7\u00f5es',optionsLangLabel:'Idioma',optionsCalLabel:'Calend\u00e1rio',optionsRecreioLabel:'Recreio',optionsFontLabel:'Tamanho da letra',optionsListenLabel:'Porta',optionsHomeLabel:'P\u00e1gina inicial',err:'Erro',cal_gregory:'Gregoriano',cal_hebrew:'Hebraico',cal_hispanic:'Hisp\u00e2nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (Dias)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Est.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chin\u00eas',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00eas',cal_japanese:'Japon\u00eas',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina'};
+L['pt-BR']={main:'Principal',tab:'Aba',reloadTitle:'Recarregar p\u00e1gina (for\u00e7ado)',homeTitle:'P\u00e1gina inicial',prevTitle:'Voltar',nextTitle:'Avan\u00e7ar',firstStepsTitle:'Primeiros passos',gameTitle:'Jogos',atlasTitle:'Atlas',familyTitle:'Fam\u00edlia',menuTitle:'Menu',helpTitle:'Ajuda',exitTitle:'Sair',historyTitle:'Hist\u00f3rico',emptyTitle:'(vazio)',expandTitle:'Expandir Hist\u00f3rico',favBtnTitle:'Adicionar/Remover Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(nenhum favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Selecionar tudo',copyTextTitle:'Copiar texto',setHomeTitle:'Definir como P\u00e1gina Inicial',homeSaved:'P\u00e1gina inicial definida!',optionsTitle:'Op\u00e7\u00f5es',optionsLangLabel:'Idioma',optionsCalLabel:'Calend\u00e1rio',optionsRecreioLabel:'Recreio',optionsFontLabel:'Tamanho da letra',optionsListenLabel:'Porta',optionsHomeLabel:'P\u00e1gina inicial',err:'Erro',retryLabel:'Tentar novamente',cal_gregory:'Gregoriano',cal_hebrew:'Hebraico',cal_hispanic:'Hisp\u00e2nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (Dias)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Est.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chin\u00eas',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00eas',cal_japanese:'Japon\u00eas',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina',printPreview:'Visualizar impress\u00e3o',closeLabel:'Fechar',printLabel:'Imprimir',openBrowser:'Abrir no navegador',openBrowserTitle:'Abrir a p\u00e1gina para impress\u00e3o no navegador do sistema',savePdf:'Salvar como PDF',savePdfTitle:'Salvar o conte\u00fado para impress\u00e3o como arquivo PDF',saving:'Salvando\u2026',pdfSaved:'PDF salvo em ',findPh:'Localizar...',findPrevT:'Anterior (Shift+Enter)',findNextT:'Pr\u00f3ximo (Enter)',findMatches:' resultados',findOf:' de '};
 L['pt']=L['pt-BR'];
-L['es-ES']={main:'Principal',tab:'Pesta\u00f1a',reloadTitle:'Recargar p\u00e1gina (forzado)',homeTitle:'P\u00e1gina de inicio',prevTitle:'Atr\u00e1s',nextTitle:'Adelante',firstStepsTitle:'Primeros pasos',gameTitle:'Juegos',atlasTitle:'Atlas',familyTitle:'Familia',menuTitle:'Men\u00fa',helpTitle:'Ayuda',exitTitle:'Salir',historyTitle:'Historial',emptyTitle:'(vac\u00edo)',expandTitle:'Expandir Historial',favBtnTitle:'Agregar/Quitar Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(ning\u00fan favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Seleccionar todo',copyTextTitle:'Copiar texto',setHomeTitle:'Establecer como P\u00e1gina de Inicio',homeSaved:'\u00a1P\u00e1gina de inicio establecida!',optionsTitle:'Opciones',optionsLangLabel:'Idioma',optionsCalLabel:'Calendario',optionsRecreioLabel:'Recreo',optionsFontLabel:'Tama\u00f1o de letra',optionsListenLabel:'Puerto',optionsHomeLabel:'P\u00e1gina de inicio',err:'Error',cal_gregory:'Gregoriano',cal_hebrew:'Hebreo',cal_hispanic:'Hisp\u00e1nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (D\u00edas)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Ext.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chino',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00e9s',cal_japanese:'Japon\u00e9s',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina'};
+L['es-ES']={main:'Principal',tab:'Pesta\u00f1a',reloadTitle:'Recargar p\u00e1gina (forzado)',homeTitle:'P\u00e1gina de inicio',prevTitle:'Atr\u00e1s',nextTitle:'Adelante',firstStepsTitle:'Primeros pasos',gameTitle:'Juegos',atlasTitle:'Atlas',familyTitle:'Familia',menuTitle:'Men\u00fa',helpTitle:'Ayuda',exitTitle:'Salir',historyTitle:'Historial',emptyTitle:'(vac\u00edo)',expandTitle:'Expandir Historial',favBtnTitle:'Agregar/Quitar Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(ning\u00fan favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Seleccionar todo',copyTextTitle:'Copiar texto',setHomeTitle:'Establecer como P\u00e1gina de Inicio',homeSaved:'\u00a1P\u00e1gina de inicio establecida!',optionsTitle:'Opciones',optionsLangLabel:'Idioma',optionsCalLabel:'Calendario',optionsRecreioLabel:'Recreo',optionsFontLabel:'Tama\u00f1o de letra',optionsListenLabel:'Puerto',optionsHomeLabel:'P\u00e1gina de inicio',err:'Error',retryLabel:'Reintentar',cal_gregory:'Gregoriano',cal_hebrew:'Hebreo',cal_hispanic:'Hisp\u00e1nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (D\u00edas)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Ext.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chino',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00e9s',cal_japanese:'Japon\u00e9s',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina',printPreview:'Vista previa de impresi\u00f3n',closeLabel:'Cerrar',printLabel:'Imprimir',openBrowser:'Abrir en el navegador',openBrowserTitle:'Abrir la p\u00e1gina imprimible en el navegador del sistema',savePdf:'Guardar como PDF',savePdfTitle:'Guardar el contenido imprimible como archivo PDF',saving:'Guardando\u2026',pdfSaved:'PDF guardado en ',findPh:'Buscar...',findPrevT:'Anterior (Shift+Enter)',findNextT:'Siguiente (Enter)',findMatches:' coincidencias',findOf:' de '};
 L['es']=L['es-ES'];
-L['en-US']={main:'Main',tab:'Tab',reloadTitle:'Reload page (hard)',homeTitle:'Home page',prevTitle:'Back',nextTitle:'Forward',firstStepsTitle:'First steps',gameTitle:'Games',atlasTitle:'Atlas',familyTitle:'Family',menuTitle:'Menu',helpTitle:'Help',exitTitle:'Exit',historyTitle:'History',emptyTitle:'(empty)',expandTitle:'Expand History',favBtnTitle:'Add/Remove Favorite',favTitle:'Favorites',favExpandTitle:'Expand Favorites',favEmpty:'(no favorites)',devTitle:'Dev',debugTitle:'Debug',editTitle:'Edit',copyUrlTitle:'Copy URL',selectAllTitle:'Select all',copyTextTitle:'Copy text',setHomeTitle:'Set as Home Page',homeSaved:'Home page set!',optionsTitle:'Options',optionsLangLabel:'Language',optionsCalLabel:'Calendar',optionsRecreioLabel:'Break',optionsFontLabel:'Letter size',optionsListenLabel:'Listen port',optionsHomeLabel:'Home page',err:'Error',cal_gregory:'Gregorian',cal_hebrew:'Hebrew',cal_hispanic:'Hispanic',cal_islamic:'Islamic',cal_julian:'Julian (Days)',cal_mesoamerican:'Mesoamerican',cal_emesoamerican:'Mesoamerican (Ext.)',cal_persian:'Persian',cal_french:'French Rev.',cal_shaka:'Shaka',cal_chinese:'Chinese',cal_aymara:'Aymara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javanese',cal_japanese:'Japanese',optionsApply:'Apply',printTitle:'Print page'};
+L['en-US']={main:'Main',tab:'Tab',reloadTitle:'Reload page (hard)',homeTitle:'Home page',prevTitle:'Back',nextTitle:'Forward',firstStepsTitle:'First steps',gameTitle:'Games',atlasTitle:'Atlas',familyTitle:'Family',menuTitle:'Menu',helpTitle:'Help',exitTitle:'Exit',historyTitle:'History',emptyTitle:'(empty)',expandTitle:'Expand History',favBtnTitle:'Add/Remove Favorite',favTitle:'Favorites',favExpandTitle:'Expand Favorites',favEmpty:'(no favorites)',devTitle:'Dev',debugTitle:'Debug',editTitle:'Edit',copyUrlTitle:'Copy URL',selectAllTitle:'Select all',copyTextTitle:'Copy text',setHomeTitle:'Set as Home Page',homeSaved:'Home page set!',optionsTitle:'Options',optionsLangLabel:'Language',optionsCalLabel:'Calendar',optionsRecreioLabel:'Break',optionsFontLabel:'Letter size',optionsListenLabel:'Listen port',optionsHomeLabel:'Home page',err:'Error',retryLabel:'Retry',cal_gregory:'Gregorian',cal_hebrew:'Hebrew',cal_hispanic:'Hispanic',cal_islamic:'Islamic',cal_julian:'Julian (Days)',cal_mesoamerican:'Mesoamerican',cal_emesoamerican:'Mesoamerican (Ext.)',cal_persian:'Persian',cal_french:'French Rev.',cal_shaka:'Shaka',cal_chinese:'Chinese',cal_aymara:'Aymara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javanese',cal_japanese:'Japanese',optionsApply:'Apply',printTitle:'Print page',printPreview:'Print preview',closeLabel:'Close',printLabel:'Print',openBrowser:'Open in browser',openBrowserTitle:'Open printable page in system browser for printing',savePdf:'Save as PDF',savePdfTitle:'Save the printable content as a PDF file',saving:'Saving\u2026',pdfSaved:'PDF saved to ',findPh:'Find...',findPrevT:'Previous (Shift+Enter)',findNextT:'Next (Enter)',findMatches:' matches',findOf:' of '};
 L['en']=L['en-US'];
 		var l=L[loc]||L[loc.substring(0,2)]||L['en-US'];
 		var _lang='';
@@ -297,6 +298,15 @@ L['en']=L['en-US'];
 				},800);
 			}catch(e){}
 		}
+		// URL of a viewer page (history, favorites, options) for the current
+		// language and calendar; either parameter may be empty.
+		function apiPageURL(path){
+			var u=new URL(window.location.origin+path);
+			var gl=getLang(),gc=getCal();
+			if(gl)u.searchParams.set('lang',gl);
+			if(gc)u.searchParams.set('cal',gc);
+			return u.toString();
+		}
 		function refreshCal(){
 			var hs=document.getElementById('__ht_hist_sub');
 			if(hs)hs.removeAttribute('data-loaded');
@@ -315,7 +325,7 @@ L['en']=L['en-US'];
 		h.textContent='⌂';
 		h.title=l.homeTitle;
 		h.style.cssText='border:none;background:transparent;cursor:pointer;font:bold 48px/1 monospace;padding:0 5px;color:#555;';
-		h.onclick=function(){var g=getLang(),c=getCal(),r=getRecreio(),f=getFont(),u=location.origin+'/index.html';if(g)u+='?lang='+encodeURIComponent(g);if(c)u+=(u.indexOf('?')>=0?'&':'?')+'cal='+encodeURIComponent(c);if(r)u+='&rec='+encodeURIComponent(r);if(f)u+='&font='+encodeURIComponent(f);location.href=u};
+		h.onclick=function(){var g=getLang(),c=getCal(),r=getRecreio(),f=getFont(),u=new URL(location.origin+'/index.html');if(g)u.searchParams.set('lang',g);if(c)u.searchParams.set('cal',c);if(r)u.searchParams.set('rec',r);if(f)u.searchParams.set('font',f);location.href=u.toString()};
 		_el.push(h);
 		b.appendChild(h);
 		var r=document.createElement('button');
@@ -507,29 +517,46 @@ L['en']=L['en-US'];
 		favBtn.title=l.favBtnTitle;
 		favBtn.style.cssText='border:none;background:transparent;cursor:pointer;font:20px/1 monospace;padding:0 6px;color:#d4a017;';
 		favBtn.onclick=function(){
-			var _this=this;
 			var curUrl=tabs[active]?tabs[active].url:window.location.href;
 			var p=(new URL(curUrl)).searchParams.get('page')||'';
 			var a=(new URL(curUrl)).searchParams.get('arg')||'';
 			var pp=(new URL(curUrl)).searchParams.get('people')||'';
-			fetch('/api/favorites/add',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'page='+encodeURIComponent(p)+'&arg='+encodeURIComponent(a)+'&people='+encodeURIComponent(pp)+'&title='+encodeURIComponent(document.title||'')+'&lang='+encodeURIComponent(getLang())+'&cal='+encodeURIComponent(getCal())}).then(function(){
-				_this.textContent=(_this.textContent=='\u2606')?'\u2605':'\u2606';
+			var ft='';
+			try{ft=__ht_findGetActiveDoc().title||''}catch(ex){ft=document.title||''}
+			var toggled=false;
+			fetch('/api/favorites/add',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'page='+encodeURIComponent(p)+'&arg='+encodeURIComponent(a)+'&people='+encodeURIComponent(pp)+'&title='+encodeURIComponent(ft)+'&lang='+encodeURIComponent(getLang())+'&cal='+encodeURIComponent(getCal())}).then(function(r){
+				if(!r.ok){showBanner(l.err+' '+r.status);return}
+				toggled=true;
 				var fs=document.getElementById('__ht_fav_sub');
 				if(fs)fs.removeAttribute('data-loaded');
-			}).catch(function(){});
+				// Show the stored state instead of flipping the star blindly.
+				return checkFavStar(curUrl,true);
+			}).catch(function(err){
+				if(toggled){
+					// The toggle was saved; only the state refresh failed, so offer
+					// a retry that reads the saved state without posting again.
+					showFavRetry(l.err+': '+(err&&err.message||''),curUrl);
+				}else{
+					showBanner(l.err);
+				}
+			});
 		};
 		_el.push(favBtn);
 		b.appendChild(favBtn);
 		var _favGen=0;
-		function checkFavStar(url){
+		function checkFavStar(url,propagate){
 			var u=url||window.location.href;
 			var gen=++_favGen;
 			var p=(new URL(u)).searchParams.get('page')||'';
 			var a=(new URL(u)).searchParams.get('arg')||'';
 			var pp=(new URL(u)).searchParams.get('people')||'';
 			var key=p+'|'+a+'|'+pp;
-			fetch('/api/favorites/list').then(function(r){return r.json()}).then(function(entries){
+			var pr=fetch('/api/favorites/list').then(function(r){
+				if(!r.ok)throw new Error('HTTP '+r.status);
+				return r.json();
+			}).then(function(entries){
 				if(gen!==_favGen)return;
+				entries=entries||[];
 				var starred=false;
 				for(var i=0;i<entries.length;i++){
 					var e=entries[i];
@@ -537,7 +564,11 @@ L['en']=L['en-US'];
 				}
 				var fb=document.getElementById('__ht_fav_btn');
 				if(fb)fb.textContent=starred?'\u2605':'\u2606';
-			}).catch(function(){});
+			});
+			// Ordinary refresh callers stay silent; the toggle handler opts in to
+			// error propagation so it can show the retry banner.
+			if(!propagate)pr.catch(function(){});
+			return pr;
 		}
 		setTimeout(checkFavStar,100);
 		var menuBtn=document.createElement('button');
@@ -621,7 +652,7 @@ L['en']=L['en-US'];
 					exLink.style.cssText='display:block;padding:6px 16px;text-decoration:none;color:#333;font:13px/1.4 sans-serif;cursor:pointer;';
 					exLink.onmouseover=function(){this.style.background='#e8e8e8'};
 					exLink.onmouseout=function(){this.style.background='transparent'};
-					exLink.onclick=function(e){e.preventDefault();e.stopPropagation();histSub.style.display='none';menuDrop.style.display='none';var gl=getLang(),gc=getCal();openTab(window.location.origin+'/api/history/page'+(gl?'?lang='+encodeURIComponent(gl):'')+(gc?'&cal='+encodeURIComponent(gc):''))};
+					exLink.onclick=function(e){e.preventDefault();e.stopPropagation();histSub.style.display='none';menuDrop.style.display='none';openTab(apiPageURL('/api/history/page'))};
 					histSub.appendChild(exLink);
 				}).catch(function(){});
 			}
@@ -694,7 +725,7 @@ L['en']=L['en-US'];
 					exFav.style.cssText='display:block;padding:6px 16px;text-decoration:none;color:#333;font:13px/1.4 sans-serif;cursor:pointer;';
 					exFav.onmouseover=function(){this.style.background='#e8e8e8'};
 					exFav.onmouseout=function(){this.style.background='transparent'};
-					exFav.onclick=function(e){e.preventDefault();e.stopPropagation();favSub.style.display='none';menuDrop.style.display='none';var gl=getLang(),gc=getCal();openTab(window.location.origin+'/api/favorites/page'+(gl?'?lang='+encodeURIComponent(gl):'')+(gc?'&cal='+encodeURIComponent(gc):''))};
+					exFav.onclick=function(e){e.preventDefault();e.stopPropagation();favSub.style.display='none';menuDrop.style.display='none';openTab(apiPageURL('/api/favorites/page'))};
 					favSub.appendChild(exFav);
 				}).catch(function(){});
 			}
@@ -754,7 +785,7 @@ L['en']=L['en-US'];
 		copyUrl.onclick=function(e){
 			e.preventDefault();e.stopPropagation();
 			editSub.style.display='none';menuDrop.style.display='none';
-			try{navigator.clipboard.writeText(window.location.href)}catch(ex){}
+			try{navigator.clipboard.writeText(tabs[active]&&tabs[active].url?tabs[active].url:window.location.href)}catch(ex){}
 		};
 		editSub.appendChild(copyUrl);
 		var editSep=document.createElement('div');
@@ -771,11 +802,12 @@ L['en']=L['en-US'];
 		selectAll.onclick=function(e){
 			e.preventDefault();e.stopPropagation();
 			editSub.style.display='none';menuDrop.style.display='none';
-			var el=document.getElementById('main_page_data');
+			var adoc=__ht_findGetActiveDoc(),awin=__ht_findGetActiveWin();
+			var el=adoc.getElementById('main_page_data')||adoc.body;
 			if(!el)return;
-			var range=document.createRange();
+			var range=adoc.createRange();
 			range.selectNodeContents(el);
-			var sel=window.getSelection();
+			var sel=awin.getSelection();
 			sel.removeAllRanges();
 			sel.addRange(range);
 		};
@@ -791,7 +823,7 @@ L['en']=L['en-US'];
 		copyText.onclick=function(e){
 			e.preventDefault();e.stopPropagation();
 			editSub.style.display='none';menuDrop.style.display='none';
-			try{var s=window.getSelection().toString();if(s)navigator.clipboard.writeText(s)}catch(ex){}
+			try{var s=__ht_findGetActiveWin().getSelection().toString();if(s)navigator.clipboard.writeText(s)}catch(ex){}
 		};
 		editSub.appendChild(copyText);
 		var setHomeSep=document.createElement('div');
@@ -815,7 +847,7 @@ L['en']=L['en-US'];
 				var homePath=u.pathname+u.search;
 				if(homePath.indexOf('/index.html')!==0&&homePath.indexOf('index.html')!==0)homePath='/index.html';
 				fetch('/api/options',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'home='+encodeURIComponent(homePath)}).then(function(r){
-					if(r.ok){showBanner(l.homeSaved)}else{showBanner(l.homeSaved+' '+l.err)}
+					if(r.ok){showBanner(l.homeSaved)}else{showBanner(l.err+' '+r.status)}
 				}).catch(function(){showBanner(l.err)});
 			}catch(ex){showBanner(l.err)}
 		};
@@ -830,7 +862,7 @@ L['en']=L['en-US'];
 		optionsItem.textContent=l.optionsTitle;
 		_el.push(optionsItem);
 		menuDrop.appendChild(optionsItem);
-		optionsItem.onclick=function(e){e.preventDefault();menuDrop.style.display='none';var gl=getLang(),gc=getCal();openTab(window.location.origin+'/api/options/page'+(gl?'?lang='+encodeURIComponent(gl):'')+(gc?'&cal='+encodeURIComponent(gc):''))};
+		optionsItem.onclick=function(e){e.preventDefault();menuDrop.style.display='none';openTab(apiPageURL('/api/options/page'))};
 		optionsItem.onmouseover=function(){this.style.background='#e8e8e8'};
 		optionsItem.onmouseout=function(){this.style.background='transparent'};
 		var sepHelp=document.createElement('div');
@@ -1178,7 +1210,9 @@ L['en']=L['en-US'];
 					openTab(url);
 					return;
 				}
-				if(p.indexOf('/index.html')!==0&&p.indexOf('index.html')!==0&&p.indexOf('/csv/')!==0&&p.indexOf('/gedcom/')!==0&&p.indexOf('/print/')!==0){
+				// "/" is the application too: the file server redirects
+				// /index.html?... there, so pages live at /?page=...
+				if(p!=='/'&&p.indexOf('/index.html')!==0&&p.indexOf('index.html')!==0&&p.indexOf('/csv/')!==0&&p.indexOf('/gedcom/')!==0&&p.indexOf('/print/')!==0){
 					_htOpenExternal(url);
 					return;
 				}
@@ -1199,6 +1233,30 @@ L['en']=L['en-US'];
 			document.documentElement.appendChild(b);
 			setTimeout(function(){b.style.opacity='0';setTimeout(function(){b.remove()},300)},2500);
 		}
+		// Error banner with a read-only retry: it only re-reads the favorite
+		// state, so a failure after the toggle POST cannot duplicate the toggle.
+		function showFavRetry(msg,url){
+			var old=document.getElementById('__ht_fav_retry');
+			if(old)old.remove();
+			var b=document.createElement('div');
+			b.id='__ht_fav_retry';
+			b.style.cssText='position:fixed;top:'+(BAR_H+5)+'px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 12px;border-radius:4px;font:13px/1.4 sans-serif;z-index:2147483647;box-shadow:0 2px 8px rgba(0,0,0,0.3);display:flex;align-items:center;gap:8px;';
+			var span=document.createElement('span');
+			span.textContent=msg;
+			b.appendChild(span);
+			var retry=document.createElement('button');
+			retry.textContent=l.retryLabel||'Retry';
+			retry.style.cssText='padding:2px 10px;cursor:pointer;border:1px solid #999;background:#e8e8e8;color:#333;border-radius:3px;font:12px/1.4 sans-serif;';
+			retry.onclick=function(){
+				retry.disabled=true;
+				checkFavStar(url,true).then(function(){b.remove()}).catch(function(err){
+					retry.disabled=false;
+					span.textContent=l.err+': '+(err&&err.message||'');
+				});
+			};
+			b.appendChild(retry);
+			document.documentElement.appendChild(b);
+		}
 		window.open=function(url,name,features){
 			var isPrintWindow = (!url||url==='about:blank'||url===''||name==='PRINT');
 			if(isPrintWindow){
@@ -1212,15 +1270,15 @@ L['en']=L['en-US'];
 				bg.id='__ht_print_bg';
 				bg.style.cssText='position:fixed;top:0;left:0;right:0;height:'+BAR_H+'px;background:#f5f5f5;border-bottom:1px solid #999;z-index:2147483647;display:flex;align-items:center;padding:0 8px;font:13px sans-serif;';
 				var msg=document.createElement('span');
-				msg.textContent='Print preview';
+				msg.textContent=l.printPreview;
 				msg.style.cssText='flex:1;color:#333;font-weight:bold;';
 				var _closed=false; var _printed=false;
 				var closeBtn=document.createElement('button');
-				closeBtn.textContent='\u00D7 Close';
+				closeBtn.textContent='\u00D7 '+l.closeLabel;
 				closeBtn.style.cssText='padding:4px 12px;cursor:pointer;border:1px solid #999;background:#e8e8e8;border-radius:3px;';
 				closeBtn.onclick=function(){ _closed=true; try{document.getElementById('__ht_print_frame').remove()}catch(e){}; try{bg.remove()}catch(e){}; };
 				var printBtn=document.createElement('button');
-				printBtn.textContent='Print';
+				printBtn.textContent=l.printLabel;
 				printBtn.style.cssText='padding:4px 12px;cursor:pointer;border:1px solid #555;background:#555;color:#fff;border-radius:3px;margin-right:6px;';
 				printBtn.onclick=function(){
 					if(_closed || _printed) return;
@@ -1234,8 +1292,8 @@ L['en']=L['en-US'];
 					}
 				};
 				var extBtn=document.createElement('button');
-				extBtn.textContent='Open in browser';
-				extBtn.title='Open printable page in system browser for printing';
+				extBtn.textContent=l.openBrowser;
+				extBtn.title=l.openBrowserTitle;
 				extBtn.style.cssText='padding:4px 10px;cursor:pointer;border:1px solid #999;background:#fff;color:#333;border-radius:3px;margin-right:6px;';
 				extBtn.onclick=function(){
 					try{
@@ -1265,8 +1323,8 @@ L['en']=L['en-US'];
 				}
 				var _savingPdf=false;
 				var pdfBtn=document.createElement('button');
-				pdfBtn.textContent='Save as PDF';
-				pdfBtn.title='Save the printable content as a PDF file';
+				pdfBtn.textContent=l.savePdf;
+				pdfBtn.title=l.savePdfTitle;
 				pdfBtn.style.cssText='padding:4px 10px;cursor:pointer;border:1px solid #999;background:#fff;color:#333;border-radius:3px;margin-right:6px;';
 				pdfBtn.onclick=function(){
 					if(_closed || _savingPdf) return;
@@ -1285,7 +1343,7 @@ L['en']=L['en-US'];
 					_savingPdf=true;
 					var originalText=pdfBtn.textContent;
 					pdfBtn.disabled=true;
-					pdfBtn.textContent='Saving\u2026';
+					pdfBtn.textContent=l.saving;
 					var done=function(msg){
 						_savingPdf=false;
 						pdfBtn.disabled=false;
@@ -1303,7 +1361,7 @@ L['en']=L['en-US'];
 					try{
 						htSavePdf(htmlVal, title, base).then(function(res){
 							res=String(res||'');
-							if(res.indexOf('ok:')===0) done('PDF saved to '+res.substring(3));
+							if(res.indexOf('ok:')===0) done(l.pdfSaved+res.substring(3));
 							else if(res.indexOf('error:')===0) done(res.substring(6));
 							else if(res==='unsupported'){ done(''); fallback(); }
 							else done('');
@@ -1546,7 +1604,7 @@ L['en']=L['en-US'];
 				el.classList.add('__ht_find_mark_current');
 				el.scrollIntoView({block:'center',behavior:'smooth'});
 			}catch(e){try{el.scrollIntoView();}catch(ex){}}
-			__ht_findUpdateCount((idx+1)+' of '+__ht_findMatches.length);
+			__ht_findUpdateCount((idx+1)+l.findOf+__ht_findMatches.length);
 			if(!keepFocus){
 				try{document.getElementById('__ht_findInput').focus();}catch(e){}
 			}
@@ -1605,7 +1663,7 @@ L['en']=L['en-US'];
 						}catch(e){return NodeFilter.FILTER_REJECT;}
 					}
 				});
-			}catch(e){__ht_findUpdateCount('0 matches');return;}
+			}catch(e){__ht_findUpdateCount('0'+l.findMatches);return;}
 			var nodes=[];
 			var n;
 			while(n=walker.nextNode()) nodes.push(n);
@@ -1635,9 +1693,9 @@ L['en']=L['en-US'];
 				}
 			}
 			if(__ht_findMatches.length>0){
-				__ht_findUpdateCount(__ht_findMatches.length+' matches');
+				__ht_findUpdateCount(__ht_findMatches.length+l.findMatches);
 			}else{
-				__ht_findUpdateCount('0 matches');
+				__ht_findUpdateCount('0'+l.findMatches);
 			}
 		}
 		function __ht_findNext(keepFocus){
@@ -1760,7 +1818,7 @@ L['en']=L['en-US'];
 				var bar=document.createElement('div');
 				bar.id='__ht_findBar';
 				bar.style.display='none';
-				bar.innerHTML='<input type="text" id="__ht_findInput" placeholder="Find..." /><span class="scount" id="__ht_findCount"></span><button id="__ht_findPrev" title="Previous (Shift+Enter)">\u25B2</button><button id="__ht_findNext" title="Next (Enter)">\u25BC</button><span class="sclose" id="__ht_findClose">\u00D7</span>';
+				bar.innerHTML='<input type="text" id="__ht_findInput" placeholder="'+l.findPh+'" /><span class="scount" id="__ht_findCount"></span><button id="__ht_findPrev" title="'+l.findPrevT+'">\u25B2</button><button id="__ht_findNext" title="'+l.findNextT+'">\u25BC</button><span class="sclose" id="__ht_findClose" title="'+l.closeLabel+'">\u00D7</span>';
 				document.documentElement.appendChild(bar);
 				var inp=document.getElementById('__ht_findInput');
 				if(inp){
