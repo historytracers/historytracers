@@ -532,16 +532,7 @@ func htParseJS(fileName string, dstFile string, srcFile string) bool {
 		}
 		return false
 	}
-	switch fileName {
-	case "calendar.js":
-		err := HTCopyFilesWithoutChanges(dstFile, srcFile)
-		if err != nil {
-			panic(err)
-		}
-		return false
-	default:
-		return true
-	}
+	return true
 }
 
 func htMinifyJS() {

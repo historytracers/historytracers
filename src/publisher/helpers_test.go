@@ -233,18 +233,18 @@ func TestHTParseCSS(t *testing.T) {
 
 func TestHTParseJS(t *testing.T) {
 	dir := t.TempDir()
-	src := filepath.Join(dir, "src-calendar.js")
-	dst := filepath.Join(dir, "dst-calendar.js")
+	src := filepath.Join(dir, "src-jquery.js")
+	dst := filepath.Join(dir, "dst-jquery.js")
 	if err := os.WriteFile(src, []byte("var a = 1;\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	if htParseJS("calendar.js", dst, src) {
-		t.Error("htParseJS(calendar.js) = true, want false (copied, not minified)")
+	if htParseJS("jquery-3.7.1.min.js", dst, src) {
+		t.Error("htParseJS(jquery) = true, want false (copied, not minified)")
 	}
 	if _, err := os.Stat(dst); err != nil {
-		t.Errorf("calendar.js was not copied: %v", err)
+		t.Errorf("jquery was not copied: %v", err)
 	}
-	for _, name := range []string{"astro.js", "ht_common.js"} {
+	for _, name := range []string{"astro.js", "calendar.js", "ht_common.js"} {
 		if !htParseJS(name, filepath.Join(dir, "x"), filepath.Join(dir, "y")) {
 			t.Errorf("htParseJS(%q) = false, want true (minified)", name)
 		}
