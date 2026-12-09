@@ -231,6 +231,46 @@ func TestHTParseCSS(t *testing.T) {
 	}
 }
 
+func TestHTParseJSCopiesThirdPartyFiles(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"astro.js", "calendar.js"} {
+		src := filepath.Join(dir, "src-"+name)
+		dst := filepath.Join(dir, "dst-"+name)
+		if err := os.WriteFile(src, []byte("var a = 1;\n"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if htParseJS(name, dst, src) {
+			t.Errorf("htParseJS(%q) = true, want false (copied, not minified)", name)
+		}
+		if _, err := os.Stat(dst); err != nil {
+			t.Errorf("%s was not copied: %v", name, err)
+		}
+	}
+	if !htParseJS("ht_common.js", filepath.Join(dir, "x"), filepath.Join(dir, "y")) {
+		t.Error("htParseJS(ht_common.js) = false, want true")
+	}
+}
+
+func TestHTCopyImagesNestedDirectories(t *testing.T) {
+	dir := useTempSource(t)
+	nested := filepath.Join(dir, "images", "A", "B")
+	if err := os.MkdirAll(nested, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(nested, "pic.jpg"), []byte("img"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(dir, "www", "images"), 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	htCopyImages()
+
+	if _, err := os.Stat(filepath.Join(dir, "www", "images", "A", "B", "pic.jpg")); err != nil {
+		t.Errorf("nested image was not copied: %v", err)
+	}
+}
+
 func TestHTParseJSON(t *testing.T) {
 	cases := map[string]bool{
 		"README-en-US.json": false,

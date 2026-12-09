@@ -221,9 +221,18 @@ func htUpdateHTCSS() error {
 
 	tmpFile := fmt.Sprintf("%s%s", srcBodies, strID)
 	for _, fileName := range entries {
+		if fileName.IsDir() {
+			continue
+		}
 		inFile = fmt.Sprintf("%s%s", srcBodies, fileName.Name())
 
-		htMinifyCSSFile(m, inFile, tmpFile)
+		// Never publish the temporary file when minification failed: it
+		// would hold a partial (or the previous file's) output.
+		if err := htMinifyCSSFile(m, inFile, tmpFile); err != nil {
+			os.Remove(tmpFile)
+			fmt.Fprintln(os.Stderr, "ERROR minifying", inFile, ":", err)
+			return err
+		}
 
 		outFile = fmt.Sprintf("%s%s", inBodies, fileName.Name())
 		finalFile = fmt.Sprintf("%s%s", outBodies, fileName.Name())
@@ -233,12 +242,16 @@ func htUpdateHTCSS() error {
 			rewriteHTML = true
 		}
 
-		HTCopyFilesWithoutChanges(finalFile, tmpFile)
-		HTCopyFilesWithoutChanges(outFile, finalFile)
+		if err := HTCopyFilesWithoutChanges(finalFile, tmpFile); err != nil {
+			return err
+		}
+		if err := HTCopyFilesWithoutChanges(outFile, finalFile); err != nil {
+			return err
+		}
 	}
 
 	err = os.Remove(tmpFile)
-	if err != nil {
+	if err != nil && !os.IsNotExist(err) {
 		fmt.Fprintln(os.Stderr, "ERROR", err)
 		return err
 	}
@@ -457,14 +470,22 @@ func htMinifySourcesFromDB() {
 		}
 		e := json.NewEncoder(fp)
 		e.SetEscapeHTML(false)
-		e.Encode(sf)
-		fp.Close()
+		if err := e.Encode(sf); err != nil {
+			fp.Close()
+			panic(fmt.Errorf("failed to write tmp file %s: %w", tmpFile, err))
+		}
+		if err := fp.Close(); err != nil {
+			panic(fmt.Errorf("failed to close tmp file %s: %w", tmpFile, err))
+		}
 
 		jobs = append(jobs, htMinifyJob{
 			MinifyType: "application/json",
 			InFile:     tmpFile,
 			OutFile:    outFile,
 		})
+	}
+	if err := rows.Err(); err != nil {
+		panic(fmt.Errorf("failed to iterate files: %w", err))
 	}
 
 	err = htRunMinifyParallel(jobs)
@@ -512,8 +533,9 @@ func htParseJS(fileName string, dstFile string, srcFile string) bool {
 		return false
 	}
 	switch fileName {
-	case "astro.js":
-	case "calendar.js":
+	// Go cases do not fall through: both third-party files must be listed in
+	// the same case, otherwise astro.js is minified instead of copied.
+	case "astro.js", "calendar.js":
 		err := HTCopyFilesWithoutChanges(dstFile, srcFile)
 		if err != nil {
 			panic(err)
@@ -522,7 +544,6 @@ func htParseJS(fileName string, dstFile string, srcFile string) bool {
 	default:
 		return true
 	}
-	return true
 }
 
 func htMinifyJS() {
@@ -582,7 +603,10 @@ func htUpdateHTJS() {
 		}
 		inFile = fmt.Sprintf("%s%s", srcBodies, fileName.Name())
 
-		htMinifyJSFile(m, inFile, tmpFile)
+		if err := htMinifyJSFile(m, inFile, tmpFile); err != nil {
+			os.Remove(tmpFile)
+			panic(fmt.Errorf("minifying %s: %w", inFile, err))
+		}
 
 		outFile = fmt.Sprintf("%s%s", inBodies, fileName.Name())
 		finalFile = fmt.Sprintf("%s%s", outBodies, fileName.Name())
@@ -592,12 +616,16 @@ func htUpdateHTJS() {
 			rewriteHTML = true
 		}
 
-		HTCopyFilesWithoutChanges(finalFile, tmpFile)
-		HTCopyFilesWithoutChanges(outFile, finalFile)
+		if err := HTCopyFilesWithoutChanges(finalFile, tmpFile); err != nil {
+			panic(err)
+		}
+		if err := HTCopyFilesWithoutChanges(outFile, finalFile); err != nil {
+			panic(err)
+		}
 	}
 
 	err = os.Remove(tmpFile)
-	if err != nil {
+	if err != nil && !os.IsNotExist(err) {
 		panic(err)
 	}
 }
@@ -734,12 +762,14 @@ func htCopyImagesSpecificDir(outImages string, inImages string) {
 
 	for _, fileName := range entries {
 		if fileName.IsDir() {
-			inImages := fmt.Sprintf("%simages/%s/", CFG.SrcPath, fileName.Name())
-			outImages := fmt.Sprintf("%simages/%s/", CFG.ContentPath, fileName.Name())
+			// Build the child path from the current directory so nested
+			// directories (images/A/B/) keep their full path.
+			subInImages := fmt.Sprintf("%s%s/", inImages, fileName.Name())
+			subOutImages := fmt.Sprintf("%s%s/", outImages, fileName.Name())
 
-			htCreateDirectory(outImages)
+			htCreateDirectory(subOutImages)
 
-			htCopyImagesSpecificDir(outImages, inImages)
+			htCopyImagesSpecificDir(subOutImages, subInImages)
 		} else {
 			outFile = fmt.Sprintf("%s%s", outImages, fileName.Name())
 			inFile = fmt.Sprintf("%s%s", inImages, fileName.Name())

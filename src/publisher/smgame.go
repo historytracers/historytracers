@@ -76,7 +76,7 @@ func htTransformSMGame(lang string, smGameFile string) (string, error) {
 
 	_, fileWasModified := htGitModifiedMap[smGameFile]
 	if fileWasModified {
-		localSMGameFile.LastUpdate[0] = HTUpdateTimestamp()
+		htStampLastUpdate(&localSMGameFile.LastUpdate)
 	}
 
 	return htWriteTmpFile(lang, &localSMGameFile)
@@ -150,14 +150,7 @@ func htWriteSMGameFile(lang string, newFile string, template *SMGameFile) error 
 		return err
 	}
 
-	e := json.NewEncoder(fp)
-	e.SetEscapeHTML(false)
-	e.SetIndent("", "   ")
-	e.Encode(template)
-
-	fp.Close()
-
-	return nil
+	return htEncodeJSONAndClose(fp, template)
 }
 
 func htSetDefaultSMGameValues(fp *SMGameFile, newFile string) {

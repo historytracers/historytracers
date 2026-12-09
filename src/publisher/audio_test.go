@@ -609,8 +609,8 @@ func TestHTRomanToInt(t *testing.T) {
 }
 
 func TestHTReplaceRoman(t *testing.T) {
-	got := htReplaceRoman("(Part IV) and (Parte IX)")
-	want := "(Part 4) and (Parte 9)"
+	got := htReplaceRoman("(Part IV) and (Parte IX) and (Part XIII)")
+	want := "(Part 4) and (Parte 9) and (Part 13)"
 	if got != want {
 		t.Errorf("htReplaceRoman = %q, want %q", got, want)
 	}

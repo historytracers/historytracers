@@ -281,6 +281,10 @@ func htLoadHTSourceFileFromDB(db *sql.DB, fileID string) *common.HTSourceFile {
 			sf.SocialMediaSources = append(sf.SocialMediaSources, elem)
 		}
 	}
+	if err := rows.Err(); err != nil {
+		fmt.Fprintf(os.Stderr, "ERROR reading sources for %s: %v\n", fileID, err)
+		return nil
+	}
 	return sf
 }
 
@@ -315,6 +319,9 @@ func htRewriteSourcesFromDB() {
 		}
 
 		htFillSourcesMap(sf, fileID)
+	}
+	if err := rows.Err(); err != nil {
+		panic(fmt.Errorf("failed to iterate files: %w", err))
 	}
 }
 

@@ -572,8 +572,7 @@ func htConvertClassesToAudio(pages []string, lang string) {
 		}
 		equal, err := HTAreFilesEqual(newFile, localPath)
 		if !equal && err == nil || updateDateFlag == true {
-			ctf.LastUpdate[0] = HTUpdateTimestamp()
-			if err := htUpdateSitemapLastmod(page, ctf.LastUpdate[0]); err != nil {
+			if err := htUpdateSitemapLastmod(page, htStampLastUpdate(&ctf.LastUpdate)); err != nil {
 				panic(err)
 			}
 			err = os.Remove(newFile)
@@ -644,7 +643,7 @@ func htConvertIndexTextToAudio(idxName string, localPath string, lang string) {
 	indexUpdated := false
 	_, fileWasModified := htGitModifiedMap[localPath]
 	if fileWasModified {
-		index.LastUpdate[0] = HTUpdateTimestamp()
+		htStampLastUpdate(&index.LastUpdate)
 		indexUpdated = true
 	}
 
@@ -654,7 +653,7 @@ func htConvertIndexTextToAudio(idxName string, localPath string, lang string) {
 	}
 	equal, err := HTAreFilesEqual(newFile, localPath)
 	if !equal && err == nil || updateDateFlag == true {
-		index.LastUpdate[0] = HTUpdateTimestamp()
+		htStampLastUpdate(&index.LastUpdate)
 		indexUpdated = true
 		err = os.Remove(newFile)
 		if err != nil {
@@ -1725,8 +1724,11 @@ func htConvertSMGameToAudio() {
 			fmt.Sprintf("%slang/%s/smGame", CFG.SrcPath, lang),
 			fmt.Sprintf("%scommon/src/smartphone/%s", CFG.SrcPath, lang),
 		}
-		for _, smGameDir := range smGameDirs {
-			isSmartphone := strings.Contains(smGameDir, "smartphone")
+		for dirIdx, smGameDir := range smGameDirs {
+			// Decide by position, not by searching the full path: a source
+			// path that itself contains "smartphone" would otherwise make the
+			// smGame directory be treated as smartphone content.
+			isSmartphone := dirIdx == 1
 
 			files, err := os.ReadDir(smGameDir)
 			if err != nil {
@@ -1804,7 +1806,7 @@ func htConvertSMGameToAudio() {
 					fileWasModified = smGameFilePath
 				}
 				if fileWasModified {
-					smGame.LastUpdate[0] = HTUpdateTimestamp()
+					htStampLastUpdate(&smGame.LastUpdate)
 				}
 
 				newFile, err := htWriteTmpFile(lang, &smGame)
