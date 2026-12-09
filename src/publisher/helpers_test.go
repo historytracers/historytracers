@@ -231,23 +231,23 @@ func TestHTParseCSS(t *testing.T) {
 	}
 }
 
-func TestHTParseJSCopiesThirdPartyFiles(t *testing.T) {
+func TestHTParseJS(t *testing.T) {
 	dir := t.TempDir()
-	for _, name := range []string{"astro.js", "calendar.js"} {
-		src := filepath.Join(dir, "src-"+name)
-		dst := filepath.Join(dir, "dst-"+name)
-		if err := os.WriteFile(src, []byte("var a = 1;\n"), 0644); err != nil {
-			t.Fatal(err)
-		}
-		if htParseJS(name, dst, src) {
-			t.Errorf("htParseJS(%q) = true, want false (copied, not minified)", name)
-		}
-		if _, err := os.Stat(dst); err != nil {
-			t.Errorf("%s was not copied: %v", name, err)
-		}
+	src := filepath.Join(dir, "src-calendar.js")
+	dst := filepath.Join(dir, "dst-calendar.js")
+	if err := os.WriteFile(src, []byte("var a = 1;\n"), 0644); err != nil {
+		t.Fatal(err)
 	}
-	if !htParseJS("ht_common.js", filepath.Join(dir, "x"), filepath.Join(dir, "y")) {
-		t.Error("htParseJS(ht_common.js) = false, want true")
+	if htParseJS("calendar.js", dst, src) {
+		t.Error("htParseJS(calendar.js) = true, want false (copied, not minified)")
+	}
+	if _, err := os.Stat(dst); err != nil {
+		t.Errorf("calendar.js was not copied: %v", err)
+	}
+	for _, name := range []string{"astro.js", "ht_common.js"} {
+		if !htParseJS(name, filepath.Join(dir, "x"), filepath.Join(dir, "y")) {
+			t.Errorf("htParseJS(%q) = false, want true (minified)", name)
+		}
 	}
 }
 

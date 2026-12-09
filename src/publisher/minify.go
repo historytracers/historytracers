@@ -533,9 +533,7 @@ func htParseJS(fileName string, dstFile string, srcFile string) bool {
 		return false
 	}
 	switch fileName {
-	// Go cases do not fall through: both third-party files must be listed in
-	// the same case, otherwise astro.js is minified instead of copied.
-	case "astro.js", "calendar.js":
+	case "calendar.js":
 		err := HTCopyFilesWithoutChanges(dstFile, srcFile)
 		if err != nil {
 			panic(err)
