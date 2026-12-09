@@ -161,11 +161,11 @@ var addressBarJS = `
 		try{var _lu2=new URL(window.location.href);loc=_lu2.searchParams.get('lang')||''}catch(e){}
 		if(!loc)loc=window.__ht_lang||navigator.language||'en-US';
 		var L={};
-L['pt-BR']={main:'Principal',tab:'Aba',reloadTitle:'Recarregar p\u00e1gina (for\u00e7ado)',homeTitle:'P\u00e1gina inicial',prevTitle:'Voltar',nextTitle:'Avan\u00e7ar',firstStepsTitle:'Primeiros passos',gameTitle:'Jogos',atlasTitle:'Atlas',familyTitle:'Fam\u00edlia',menuTitle:'Menu',helpTitle:'Ajuda',exitTitle:'Sair',historyTitle:'Hist\u00f3rico',emptyTitle:'(vazio)',expandTitle:'Expandir Hist\u00f3rico',favBtnTitle:'Adicionar/Remover Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(nenhum favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Selecionar tudo',copyTextTitle:'Copiar texto',setHomeTitle:'Definir como P\u00e1gina Inicial',homeSaved:'P\u00e1gina inicial definida!',optionsTitle:'Op\u00e7\u00f5es',optionsLangLabel:'Idioma',optionsCalLabel:'Calend\u00e1rio',optionsRecreioLabel:'Recreio',optionsFontLabel:'Tamanho da letra',optionsListenLabel:'Porta',optionsHomeLabel:'P\u00e1gina inicial',err:'Erro',cal_gregory:'Gregoriano',cal_hebrew:'Hebraico',cal_hispanic:'Hisp\u00e2nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (Dias)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Est.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chin\u00eas',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00eas',cal_japanese:'Japon\u00eas',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina',printPreview:'Visualizar impress\u00e3o',closeLabel:'Fechar',printLabel:'Imprimir',openBrowser:'Abrir no navegador',openBrowserTitle:'Abrir a p\u00e1gina para impress\u00e3o no navegador do sistema',savePdf:'Salvar como PDF',savePdfTitle:'Salvar o conte\u00fado para impress\u00e3o como arquivo PDF',saving:'Salvando\u2026',pdfSaved:'PDF salvo em ',findPh:'Localizar...',findPrevT:'Anterior (Shift+Enter)',findNextT:'Pr\u00f3ximo (Enter)',findMatches:' resultados',findOf:' de '};
+L['pt-BR']={main:'Principal',tab:'Aba',reloadTitle:'Recarregar p\u00e1gina (for\u00e7ado)',homeTitle:'P\u00e1gina inicial',prevTitle:'Voltar',nextTitle:'Avan\u00e7ar',firstStepsTitle:'Primeiros passos',gameTitle:'Jogos',atlasTitle:'Atlas',familyTitle:'Fam\u00edlia',menuTitle:'Menu',helpTitle:'Ajuda',exitTitle:'Sair',historyTitle:'Hist\u00f3rico',emptyTitle:'(vazio)',expandTitle:'Expandir Hist\u00f3rico',favBtnTitle:'Adicionar/Remover Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(nenhum favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Selecionar tudo',copyTextTitle:'Copiar texto',setHomeTitle:'Definir como P\u00e1gina Inicial',homeSaved:'P\u00e1gina inicial definida!',optionsTitle:'Op\u00e7\u00f5es',optionsLangLabel:'Idioma',optionsCalLabel:'Calend\u00e1rio',optionsRecreioLabel:'Recreio',optionsFontLabel:'Tamanho da letra',optionsListenLabel:'Porta',optionsHomeLabel:'P\u00e1gina inicial',err:'Erro',retryLabel:'Tentar novamente',cal_gregory:'Gregoriano',cal_hebrew:'Hebraico',cal_hispanic:'Hisp\u00e2nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (Dias)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Est.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chin\u00eas',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00eas',cal_japanese:'Japon\u00eas',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina',printPreview:'Visualizar impress\u00e3o',closeLabel:'Fechar',printLabel:'Imprimir',openBrowser:'Abrir no navegador',openBrowserTitle:'Abrir a p\u00e1gina para impress\u00e3o no navegador do sistema',savePdf:'Salvar como PDF',savePdfTitle:'Salvar o conte\u00fado para impress\u00e3o como arquivo PDF',saving:'Salvando\u2026',pdfSaved:'PDF salvo em ',findPh:'Localizar...',findPrevT:'Anterior (Shift+Enter)',findNextT:'Pr\u00f3ximo (Enter)',findMatches:' resultados',findOf:' de '};
 L['pt']=L['pt-BR'];
-L['es-ES']={main:'Principal',tab:'Pesta\u00f1a',reloadTitle:'Recargar p\u00e1gina (forzado)',homeTitle:'P\u00e1gina de inicio',prevTitle:'Atr\u00e1s',nextTitle:'Adelante',firstStepsTitle:'Primeros pasos',gameTitle:'Juegos',atlasTitle:'Atlas',familyTitle:'Familia',menuTitle:'Men\u00fa',helpTitle:'Ayuda',exitTitle:'Salir',historyTitle:'Historial',emptyTitle:'(vac\u00edo)',expandTitle:'Expandir Historial',favBtnTitle:'Agregar/Quitar Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(ning\u00fan favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Seleccionar todo',copyTextTitle:'Copiar texto',setHomeTitle:'Establecer como P\u00e1gina de Inicio',homeSaved:'\u00a1P\u00e1gina de inicio establecida!',optionsTitle:'Opciones',optionsLangLabel:'Idioma',optionsCalLabel:'Calendario',optionsRecreioLabel:'Recreo',optionsFontLabel:'Tama\u00f1o de letra',optionsListenLabel:'Puerto',optionsHomeLabel:'P\u00e1gina de inicio',err:'Error',cal_gregory:'Gregoriano',cal_hebrew:'Hebreo',cal_hispanic:'Hisp\u00e1nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (D\u00edas)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Ext.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chino',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00e9s',cal_japanese:'Japon\u00e9s',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina',printPreview:'Vista previa de impresi\u00f3n',closeLabel:'Cerrar',printLabel:'Imprimir',openBrowser:'Abrir en el navegador',openBrowserTitle:'Abrir la p\u00e1gina imprimible en el navegador del sistema',savePdf:'Guardar como PDF',savePdfTitle:'Guardar el contenido imprimible como archivo PDF',saving:'Guardando\u2026',pdfSaved:'PDF guardado en ',findPh:'Buscar...',findPrevT:'Anterior (Shift+Enter)',findNextT:'Siguiente (Enter)',findMatches:' coincidencias',findOf:' de '};
+L['es-ES']={main:'Principal',tab:'Pesta\u00f1a',reloadTitle:'Recargar p\u00e1gina (forzado)',homeTitle:'P\u00e1gina de inicio',prevTitle:'Atr\u00e1s',nextTitle:'Adelante',firstStepsTitle:'Primeros pasos',gameTitle:'Juegos',atlasTitle:'Atlas',familyTitle:'Familia',menuTitle:'Men\u00fa',helpTitle:'Ayuda',exitTitle:'Salir',historyTitle:'Historial',emptyTitle:'(vac\u00edo)',expandTitle:'Expandir Historial',favBtnTitle:'Agregar/Quitar Favorito',favTitle:'Favoritos',favExpandTitle:'Expandir Favoritos',favEmpty:'(ning\u00fan favorito)',devTitle:'Dev',debugTitle:'Depurador',editTitle:'Editar',copyUrlTitle:'Copiar URL',selectAllTitle:'Seleccionar todo',copyTextTitle:'Copiar texto',setHomeTitle:'Establecer como P\u00e1gina de Inicio',homeSaved:'\u00a1P\u00e1gina de inicio establecida!',optionsTitle:'Opciones',optionsLangLabel:'Idioma',optionsCalLabel:'Calendario',optionsRecreioLabel:'Recreo',optionsFontLabel:'Tama\u00f1o de letra',optionsListenLabel:'Puerto',optionsHomeLabel:'P\u00e1gina de inicio',err:'Error',retryLabel:'Reintentar',cal_gregory:'Gregoriano',cal_hebrew:'Hebreo',cal_hispanic:'Hisp\u00e1nico',cal_islamic:'Isl\u00e2mico',cal_julian:'Juliano (D\u00edas)',cal_mesoamerican:'Mesoamericano',cal_emesoamerican:'Mesoamericano (Ext.)',cal_persian:'Persa',cal_french:'Rev. Francesa',cal_shaka:'Shaka',cal_chinese:'Chino',cal_aymara:'Aimara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javan\u00e9s',cal_japanese:'Japon\u00e9s',optionsApply:'Aplicar',printTitle:'Imprimir p\u00e1gina',printPreview:'Vista previa de impresi\u00f3n',closeLabel:'Cerrar',printLabel:'Imprimir',openBrowser:'Abrir en el navegador',openBrowserTitle:'Abrir la p\u00e1gina imprimible en el navegador del sistema',savePdf:'Guardar como PDF',savePdfTitle:'Guardar el contenido imprimible como archivo PDF',saving:'Guardando\u2026',pdfSaved:'PDF guardado en ',findPh:'Buscar...',findPrevT:'Anterior (Shift+Enter)',findNextT:'Siguiente (Enter)',findMatches:' coincidencias',findOf:' de '};
 L['es']=L['es-ES'];
-L['en-US']={main:'Main',tab:'Tab',reloadTitle:'Reload page (hard)',homeTitle:'Home page',prevTitle:'Back',nextTitle:'Forward',firstStepsTitle:'First steps',gameTitle:'Games',atlasTitle:'Atlas',familyTitle:'Family',menuTitle:'Menu',helpTitle:'Help',exitTitle:'Exit',historyTitle:'History',emptyTitle:'(empty)',expandTitle:'Expand History',favBtnTitle:'Add/Remove Favorite',favTitle:'Favorites',favExpandTitle:'Expand Favorites',favEmpty:'(no favorites)',devTitle:'Dev',debugTitle:'Debug',editTitle:'Edit',copyUrlTitle:'Copy URL',selectAllTitle:'Select all',copyTextTitle:'Copy text',setHomeTitle:'Set as Home Page',homeSaved:'Home page set!',optionsTitle:'Options',optionsLangLabel:'Language',optionsCalLabel:'Calendar',optionsRecreioLabel:'Break',optionsFontLabel:'Letter size',optionsListenLabel:'Listen port',optionsHomeLabel:'Home page',err:'Error',cal_gregory:'Gregorian',cal_hebrew:'Hebrew',cal_hispanic:'Hispanic',cal_islamic:'Islamic',cal_julian:'Julian (Days)',cal_mesoamerican:'Mesoamerican',cal_emesoamerican:'Mesoamerican (Ext.)',cal_persian:'Persian',cal_french:'French Rev.',cal_shaka:'Shaka',cal_chinese:'Chinese',cal_aymara:'Aymara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javanese',cal_japanese:'Japanese',optionsApply:'Apply',printTitle:'Print page',printPreview:'Print preview',closeLabel:'Close',printLabel:'Print',openBrowser:'Open in browser',openBrowserTitle:'Open printable page in system browser for printing',savePdf:'Save as PDF',savePdfTitle:'Save the printable content as a PDF file',saving:'Saving\u2026',pdfSaved:'PDF saved to ',findPh:'Find...',findPrevT:'Previous (Shift+Enter)',findNextT:'Next (Enter)',findMatches:' matches',findOf:' of '};
+L['en-US']={main:'Main',tab:'Tab',reloadTitle:'Reload page (hard)',homeTitle:'Home page',prevTitle:'Back',nextTitle:'Forward',firstStepsTitle:'First steps',gameTitle:'Games',atlasTitle:'Atlas',familyTitle:'Family',menuTitle:'Menu',helpTitle:'Help',exitTitle:'Exit',historyTitle:'History',emptyTitle:'(empty)',expandTitle:'Expand History',favBtnTitle:'Add/Remove Favorite',favTitle:'Favorites',favExpandTitle:'Expand Favorites',favEmpty:'(no favorites)',devTitle:'Dev',debugTitle:'Debug',editTitle:'Edit',copyUrlTitle:'Copy URL',selectAllTitle:'Select all',copyTextTitle:'Copy text',setHomeTitle:'Set as Home Page',homeSaved:'Home page set!',optionsTitle:'Options',optionsLangLabel:'Language',optionsCalLabel:'Calendar',optionsRecreioLabel:'Break',optionsFontLabel:'Letter size',optionsListenLabel:'Listen port',optionsHomeLabel:'Home page',err:'Error',retryLabel:'Retry',cal_gregory:'Gregorian',cal_hebrew:'Hebrew',cal_hispanic:'Hispanic',cal_islamic:'Islamic',cal_julian:'Julian (Days)',cal_mesoamerican:'Mesoamerican',cal_emesoamerican:'Mesoamerican (Ext.)',cal_persian:'Persian',cal_french:'French Rev.',cal_shaka:'Shaka',cal_chinese:'Chinese',cal_aymara:'Aymara',cal_mapuche:'Mapuche',cal_inca:'Inca',cal_javanese:'Javanese',cal_japanese:'Japanese',optionsApply:'Apply',printTitle:'Print page',printPreview:'Print preview',closeLabel:'Close',printLabel:'Print',openBrowser:'Open in browser',openBrowserTitle:'Open printable page in system browser for printing',savePdf:'Save as PDF',savePdfTitle:'Save the printable content as a PDF file',saving:'Saving\u2026',pdfSaved:'PDF saved to ',findPh:'Find...',findPrevT:'Previous (Shift+Enter)',findNextT:'Next (Enter)',findMatches:' matches',findOf:' of '};
 L['en']=L['en-US'];
 		var l=L[loc]||L[loc.substring(0,2)]||L['en-US'];
 		var _lang='';
@@ -523,25 +523,38 @@ L['en']=L['en-US'];
 			var pp=(new URL(curUrl)).searchParams.get('people')||'';
 			var ft='';
 			try{ft=__ht_findGetActiveDoc().title||''}catch(ex){ft=document.title||''}
+			var toggled=false;
 			fetch('/api/favorites/add',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'page='+encodeURIComponent(p)+'&arg='+encodeURIComponent(a)+'&people='+encodeURIComponent(pp)+'&title='+encodeURIComponent(ft)+'&lang='+encodeURIComponent(getLang())+'&cal='+encodeURIComponent(getCal())}).then(function(r){
 				if(!r.ok){showBanner(l.err+' '+r.status);return}
+				toggled=true;
 				var fs=document.getElementById('__ht_fav_sub');
 				if(fs)fs.removeAttribute('data-loaded');
 				// Show the stored state instead of flipping the star blindly.
-				checkFavStar(curUrl);
-			}).catch(function(){showBanner(l.err)});
+				return checkFavStar(curUrl,true);
+			}).catch(function(err){
+				if(toggled){
+					// The toggle was saved; only the state refresh failed, so offer
+					// a retry that reads the saved state without posting again.
+					showFavRetry(l.err+': '+(err&&err.message||''),curUrl);
+				}else{
+					showBanner(l.err);
+				}
+			});
 		};
 		_el.push(favBtn);
 		b.appendChild(favBtn);
 		var _favGen=0;
-		function checkFavStar(url){
+		function checkFavStar(url,propagate){
 			var u=url||window.location.href;
 			var gen=++_favGen;
 			var p=(new URL(u)).searchParams.get('page')||'';
 			var a=(new URL(u)).searchParams.get('arg')||'';
 			var pp=(new URL(u)).searchParams.get('people')||'';
 			var key=p+'|'+a+'|'+pp;
-			fetch('/api/favorites/list').then(function(r){return r.json()}).then(function(entries){
+			var pr=fetch('/api/favorites/list').then(function(r){
+				if(!r.ok)throw new Error('HTTP '+r.status);
+				return r.json();
+			}).then(function(entries){
 				if(gen!==_favGen)return;
 				entries=entries||[];
 				var starred=false;
@@ -551,7 +564,11 @@ L['en']=L['en-US'];
 				}
 				var fb=document.getElementById('__ht_fav_btn');
 				if(fb)fb.textContent=starred?'\u2605':'\u2606';
-			}).catch(function(){});
+			});
+			// Ordinary refresh callers stay silent; the toggle handler opts in to
+			// error propagation so it can show the retry banner.
+			if(!propagate)pr.catch(function(){});
+			return pr;
 		}
 		setTimeout(checkFavStar,100);
 		var menuBtn=document.createElement('button');
@@ -1215,6 +1232,30 @@ L['en']=L['en-US'];
 			b.textContent=msg;
 			document.documentElement.appendChild(b);
 			setTimeout(function(){b.style.opacity='0';setTimeout(function(){b.remove()},300)},2500);
+		}
+		// Error banner with a read-only retry: it only re-reads the favorite
+		// state, so a failure after the toggle POST cannot duplicate the toggle.
+		function showFavRetry(msg,url){
+			var old=document.getElementById('__ht_fav_retry');
+			if(old)old.remove();
+			var b=document.createElement('div');
+			b.id='__ht_fav_retry';
+			b.style.cssText='position:fixed;top:'+(BAR_H+5)+'px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 12px;border-radius:4px;font:13px/1.4 sans-serif;z-index:2147483647;box-shadow:0 2px 8px rgba(0,0,0,0.3);display:flex;align-items:center;gap:8px;';
+			var span=document.createElement('span');
+			span.textContent=msg;
+			b.appendChild(span);
+			var retry=document.createElement('button');
+			retry.textContent=l.retryLabel||'Retry';
+			retry.style.cssText='padding:2px 10px;cursor:pointer;border:1px solid #999;background:#e8e8e8;color:#333;border-radius:3px;font:12px/1.4 sans-serif;';
+			retry.onclick=function(){
+				retry.disabled=true;
+				checkFavStar(url,true).then(function(){b.remove()}).catch(function(err){
+					retry.disabled=false;
+					span.textContent=l.err+': '+(err&&err.message||'');
+				});
+			};
+			b.appendChild(retry);
+			document.documentElement.appendChild(b);
 		}
 		window.open=function(url,name,features){
 			var isPrintWindow = (!url||url==='about:blank'||url===''||name==='PRINT');
