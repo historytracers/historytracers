@@ -1863,10 +1863,29 @@ func ensureNoSymlink(base, target string) error {
 	return nil
 }
 
+// ensureFinalTargetNotSymlink re-checks the last path component immediately
+// before it is opened. ensureNoSymlink validates every component earlier, but
+// a checked file can be replaced by a symlink before the final open; refusing
+// a symlink at that point keeps the open from following it. Full race-proofing
+// is not attempted here.
+func ensureFinalTargetNotSymlink(full string) error {
+	fi, err := os.Lstat(full)
+	if err != nil {
+		return err
+	}
+	if fi.Mode()&os.ModeSymlink != 0 {
+		return fmt.Errorf("symbolic links are not allowed: %s", filepath.ToSlash(full))
+	}
+	return nil
+}
+
 // readContentFile reads a file below contentDir, refusing symlinks.
 func readContentFile(dir string, elem ...string) ([]byte, error) {
 	full := filepath.Join(append([]string{dir}, elem...)...)
 	if err := ensureNoSymlink(dir, full); err != nil {
+		return nil, err
+	}
+	if err := ensureFinalTargetNotSymlink(full); err != nil {
 		return nil, err
 	}
 	return os.ReadFile(full)
@@ -1942,6 +1961,9 @@ func projectFilePath(name string) (string, bool) {
 	if !ok || ensureNoSymlink(contentDir, full) != nil {
 		return "", false
 	}
+	if ensureFinalTargetNotSymlink(full) != nil {
+		return "", false
+	}
 	return full, true
 }
 
@@ -1956,6 +1978,13 @@ func (projectFS) Open(name string) (http.File, error) {
 	full := filepath.Join(contentDir, filepath.FromSlash(path.Clean("/"+name)))
 	if err := ensureNoSymlink(contentDir, full); err != nil {
 		return nil, os.ErrNotExist
+	}
+	// The content directory itself is trusted (ensureNoSymlink skips it for
+	// rel == "."), so only guard the final target for paths below it.
+	if full != filepath.Clean(contentDir) {
+		if err := ensureFinalTargetNotSymlink(full); err != nil {
+			return nil, os.ErrNotExist
+		}
 	}
 	return http.Dir(contentDir).Open(name)
 }

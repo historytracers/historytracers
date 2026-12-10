@@ -66,6 +66,7 @@ func runWindow() {
 			w.Eval("onCloseRequested()")
 		}
 	})
+	w.Bind("cancelCloseRequest", cancelCloseRequest)
 	w.Bind("finalizeClose", func() {
 		w.Terminate()
 	})

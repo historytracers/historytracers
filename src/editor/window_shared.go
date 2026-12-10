@@ -7,24 +7,41 @@ import (
 )
 
 var (
-	closeReqMu   sync.Mutex
-	lastCloseReq time.Time
+	closeReqMu      sync.Mutex
+	lastCloseReq    time.Time
+	closeInProgress bool
 )
 
 // allowCloseRequest reports whether a close request (Exit menu, Alt+F4,
 // Ctrl+Q, window close button) should start the close flow. Alt+F4 can arrive both
 // as a key event in the page and as a native close message; requests within
 // one second of the previous one are ignored so the unsaved-changes dialog
-// is not shown twice.
+// is not shown twice. Once a flow has started, all further requests are
+// refused until it finishes or is cancelled, so a pending prompt is never
+// stacked with a second one.
 func allowCloseRequest() bool {
 	closeReqMu.Lock()
 	defer closeReqMu.Unlock()
+	if closeInProgress {
+		return false
+	}
 	now := time.Now()
 	if !lastCloseReq.IsZero() && now.Sub(lastCloseReq) < time.Second {
 		return false
 	}
+	closeInProgress = true
 	lastCloseReq = now
 	return true
+}
+
+// cancelCloseRequest clears an in-progress close flow after the user cancels
+// a prompt or a save fails. Without this, the remaining one-second interval
+// (or the in-progress flag itself) would silently swallow a later request.
+func cancelCloseRequest() {
+	closeReqMu.Lock()
+	defer closeReqMu.Unlock()
+	closeInProgress = false
+	lastCloseReq = time.Time{}
 }
 
 var welcomePage = `<!DOCTYPE html>
@@ -121,11 +138,10 @@ var editorBarJS = `
 		function quit(){
 			var t=window;
 			try{if(window.top&&typeof window.top.closeWindow==='function')t=window.top}catch(e){}
-			try{
-				var now=Date.now();
-				if(t.__ht_quit_at&&now-t.__ht_quit_at<1000)return;
-				t.__ht_quit_at=now;
-			}catch(e){}
+			// A close flow with a pending prompt is already in progress; do
+			// not start another one. The flag is set by the page's close flow
+			// and cleared on cancellation or a failed save.
+			try{if(t.__ht_close_pending)return}catch(e){}
 			try{if(typeof t.closeWindow==='function'){t.closeWindow();return}}catch(e){}
 			try{if(typeof closeWindow==='function')closeWindow()}catch(e){}
 		}

@@ -22,12 +22,14 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796930570"
+      "1796946222"
    ],
    "authors": [
       ""
    ],
-   "reviewers": [],
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -337,9 +339,28 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusion\n\nIn this text, we learned that ancient kingdoms were not always a single group living the same way. Inside a kingdom, there could be smaller regions ruled by different families.\n\nWe also learned that the Banu Qasi were descendants of Count Cassius, a local lord who joined the Muslim rulers of the Iberian Peninsula. They became local leaders in the Ebro Valley, helped make Zaragoza an important city, and at times acted as vassals of the Arab Emirate of C&oacute;rdoba.\n\nAt their strongest, between 852 and 862, they controlled the area shown in green on the map. Much later, in 1492, Spain became one single country. The story of the Banu Qasi helps us see how people, power, and places can change over time.",
+               "text": "### Conclusion\n\nIn this text, we learned that ancient kingdoms were not always a single group living the same way. Inside a kingdom, there could be smaller regions ruled by different families.\n\nWe also learned that the Banu Qasi were descendants of Count Cassius, a local lord who joined the Muslim rulers of the Iberian Peninsula. They became local leaders in the Ebro Valley, helped make Zaragoza an important city, and at times acted as vassals of the Arab Emirate of C&oacute;rdoba.\n\nAt their strongest, between <htdate0> and <htdate1>, they controlled the area shown in green on the map. Much later, in <htdate2>, Spain became one single country. The story of the Banu Qasi helps us see how people, power, and places can change over time.",
                "source": null,
-               "date_time": null,
+               "date_time": [
+                  {
+                     "type": "gregory",
+                     "year": "852",
+                     "month": "-1",
+                     "day": "-1"
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "862",
+                     "month": "-1",
+                     "day": "-1"
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "1492",
+                     "month": "-1",
+                     "day": "-1"
+                  }
+               ],
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",

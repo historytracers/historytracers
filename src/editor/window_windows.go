@@ -108,6 +108,7 @@ func runWindow() {
 			w.Eval("onCloseRequested()")
 		}
 	})
+	w.Bind("cancelCloseRequest", cancelCloseRequest)
 	w.Bind("finalizeClose", func() {
 		atomic.StoreUintptr(&closeFinalized, 1)
 		theView = nil

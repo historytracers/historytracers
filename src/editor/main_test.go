@@ -169,7 +169,7 @@ func TestMetricsEndpointResetsCountersAtMaximum(t *testing.T) {
 	durSum := metricsDurationSumNs
 	var bucketSum int64
 	for _, v := range metricsDurationCounts {
-		bucketSum = metricsAdd(bucketSum, v)
+		bucketSum = metricsSum(bucketSum, v)
 	}
 	metricsMu.Unlock()
 	for name, v := range got {

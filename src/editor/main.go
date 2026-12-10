@@ -2,6 +2,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
@@ -570,6 +571,10 @@ func editorReadHandler(w http.ResponseWriter, r *http.Request) {
 	var absPath string
 	if strings.HasPrefix(fileParam, ".ht_src_cache/") {
 		absPath = filepath.Join(getCacheDir(), filepath.Base(fileParam))
+		if err := ensureCacheDirPath(); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 		if err := ensureNoSymlink(getCacheDir(), absPath); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
@@ -615,6 +620,10 @@ func fileStatHandler(w http.ResponseWriter, r *http.Request) {
 	var absPath string
 	if strings.HasPrefix(fileParam, ".ht_src_cache/") {
 		absPath = filepath.Join(getCacheDir(), filepath.Base(fileParam))
+		if err := ensureCacheDirPath(); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 		if err := ensureNoSymlink(getCacheDir(), absPath); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
@@ -679,16 +688,30 @@ func editorSaveHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "invalid file", http.StatusBadRequest)
 			return
 		}
+		cacheFile := filepath.Join(getCacheDir(), filepath.Base(fileParam))
+		// Validate the cache path before committing to the database: a
+		// symlinked or unreadable path must fail the save before any DB
+		// change is made, not be silently logged afterwards.
+		if err := ensureCacheDirPath(); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		if err := ensureNoSymlink(getCacheDir(), cacheFile); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 		if err := htSaveSourceFileToDB(uuidStr, []byte(content)); err != nil {
 			log.Printf("ERROR saving source to DB: %v", err)
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		cacheFile := filepath.Join(getCacheDir(), filepath.Base(fileParam))
-		if err := ensureNoSymlink(getCacheDir(), cacheFile); err != nil {
+		if err := os.WriteFile(cacheFile, []byte(content), 0600); err != nil {
 			log.Printf("ERROR writing cache file: %v", err)
-		} else if err := os.WriteFile(cacheFile, []byte(content), 0600); err != nil {
-			log.Printf("ERROR writing cache file: %v", err)
+			// The database save is already committed. Do not report the tab
+			// as saved while its cache path is unreadable; tell the caller
+			// what happened so it can retry or fall back to the database.
+			http.Error(w, fmt.Sprintf("database save succeeded but cache file is unavailable: %v", err), http.StatusInternalServerError)
+			return
 		}
 		rotateToken()
 		h := sha256.Sum256([]byte(content))
@@ -925,14 +948,27 @@ func commitWrites(writes []pendingWrite) (func(), error) {
 
 	var created []string
 	type backup struct {
-		path string
-		data []byte
-		mode os.FileMode
+		path    string
+		data    []byte // original contents, before this commit
+		mode    os.FileMode
+		written []byte // contents written by this commit
 	}
 	var replaced []backup
 	rollback := func() {
 		for i := len(replaced) - 1; i >= 0; i-- {
 			b := replaced[i]
+			// Only restore a file that still matches what this commit wrote.
+			// Another writer may have saved a successful change since then;
+			// overwriting it would erase that save.
+			cur, err := os.ReadFile(b.path)
+			if err != nil {
+				log.Printf("ERROR rollback: cannot read %s: %v", b.path, err)
+				continue
+			}
+			if !bytes.Equal(cur, b.written) {
+				log.Printf("ERROR rollback: %s changed since this write (conflict), leaving it untouched", b.path)
+				continue
+			}
 			if err := replaceFileAtomic(b.path, b.data, b.mode); err != nil {
 				log.Printf("ERROR rollback: cannot restore %s: %v", b.path, err)
 			}
@@ -988,7 +1024,7 @@ func commitWrites(writes []pendingWrite) (func(), error) {
 			rollback()
 			return nil, err
 		}
-		replaced = append(replaced, backup{path: pw.path, data: orig, mode: info.Mode().Perm()})
+		replaced = append(replaced, backup{path: pw.path, data: orig, mode: info.Mode().Perm(), written: pw.data})
 	}
 	return rollback, nil
 }
@@ -1003,7 +1039,9 @@ func feedWrites(pageType string, arg string, displayName string) ([]pendingWrite
 		idxPath := filepath.Join(projectRoot(), "lang", lang, "index.json")
 		data, err := os.ReadFile(idxPath)
 		if err != nil {
-			continue
+			// Failing to read an index is a creation error, not a reason to
+			// silently skip that locale and leave its feed link stale.
+			return nil, fmt.Errorf("cannot read index %s: %w", idxPath, err)
 		}
 		var idx indexFile
 		if err := json.Unmarshal(data, &idx); err != nil {
@@ -1032,6 +1070,50 @@ func feedWrites(pageType string, arg string, displayName string) ([]pendingWrite
 // indexContainsID reports whether the serialized index lists id.
 func indexContainsID(data []byte, id string) bool {
 	return strings.Contains(string(data), `"`+id+`"`)
+}
+
+// classIndexListContainsID reports whether id appears in a content list the
+// renderer actually draws as a class_content group list. Finding the id
+// anywhere in the serialized index is not enough: the trailing last-group
+// block of first_steps.json, for example, has no value_type/page and is not
+// rendered as a class list.
+func classIndexListContainsID(idx common.ClassIdx, id string) bool {
+	for _, c := range idx.Content {
+		if c.ValueType != "group-list" || c.Page != "class_content" {
+			continue
+		}
+		for _, v := range c.Value {
+			if v.ID == id {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// addClassToIdx inserts the new class into the last content entry when that
+// entry is already a class_content group list (the usual case). Otherwise it
+// uses the last compatible list before it - for First Steps, the
+// class-around-world group-list preceding the final last-group block.
+func addClassToIdx(idx *common.ClassIdx, id string) error {
+	last := len(idx.Content) - 1
+	if last >= 0 && idx.Content[last].ValueType == "group-list" && idx.Content[last].Page == "class_content" {
+		common.HTAddNewClassToIdx(idx, id)
+		return nil
+	}
+	target := -1
+	for i := range idx.Content {
+		c := &idx.Content[i]
+		if c.ValueType == "group-list" && c.Page == "class_content" && len(c.Value) > 0 {
+			target = i
+		}
+	}
+	if target < 0 {
+		return fmt.Errorf("index has no class_content group-list")
+	}
+	afterID := idx.Content[target].Value[len(idx.Content[target].Value)-1].ID
+	common.HTAddNewClassToIdxAfter(idx, id, afterID)
+	return nil
 }
 
 // jsWrite prepares js/<uuid>.js as a copy of src/js/ht_classes.js.
@@ -1181,15 +1263,18 @@ func createClassHandler(w http.ResponseWriter, r *http.Request) {
 		if len(idx.LastUpdate) == 0 {
 			idx.LastUpdate = []string{ts}
 		}
-		common.HTAddNewClassToIdx(&idx, strID)
+		if err := addClassToIdx(&idx, strID); err != nil {
+			http.Error(w, fmt.Sprintf("index %s: %v", idxPath, err), http.StatusInternalServerError)
+			return
+		}
 		idx.LastUpdate[0] = ts
 		out, err := encodeJSONFile(idx)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		if !indexContainsID(out, strID) {
-			http.Error(w, fmt.Sprintf("index %s has no content list to add the new entry to", idxPath), http.StatusInternalServerError)
+		if !classIndexListContainsID(idx, strID) {
+			http.Error(w, fmt.Sprintf("index %s has no renderer-compatible class list to add the new entry to", idxPath), http.StatusInternalServerError)
 			return
 		}
 		indexWrites = append(indexWrites, pendingWrite{path: idxPath, data: out})
@@ -1442,6 +1527,15 @@ func getCacheDir() string {
 		return filepath.Join(dataDir, ".ht_src_cache")
 	}
 	return filepath.Join(rootDir, ".ht_src_cache")
+}
+
+// ensureCacheDirPath checks the .ht_src_cache directory from its trusted
+// parent (dataDir or the project root) so a symlinked cache directory cannot
+// redirect reads and writes. A cache directory that does not exist yet is
+// allowed: ensureNoSymlink accepts missing components during ordinary setup.
+func ensureCacheDirPath() error {
+	cacheDir := getCacheDir()
+	return ensureNoSymlink(filepath.Dir(cacheDir), cacheDir)
 }
 
 func readEditorOptions() optionsData {
@@ -2105,7 +2199,15 @@ func main() {
 		rootDir = filepath.Dir(absContent)
 	}
 	if absRoot, err := filepath.Abs(rootDir); err == nil {
-		rootDir = absRoot
+		// An explicitly configured root may itself be a symlink. Resolve it
+		// here so the project scan walks the real directory instead of
+		// skipping the symlink root and serving an empty page. Symlinks
+		// below the root are still rejected by ensureNoSymlink.
+		if resolved, err := filepath.EvalSymlinks(absRoot); err == nil {
+			rootDir = resolved
+		} else {
+			rootDir = absRoot
+		}
 	}
 	tlsCertFile = *tlsCert
 	tlsKeyFile = *tlsKey
@@ -2289,6 +2391,9 @@ func htGenerateSourceTempFile(uuid string) (string, error) {
 		return "", err
 	}
 
+	if err := ensureCacheDirPath(); err != nil {
+		return "", err
+	}
 	cacheDir := getCacheDir()
 	if err := os.MkdirAll(cacheDir, 0700); err != nil {
 		return "", fmt.Errorf("failed to create cache directory: %w", err)

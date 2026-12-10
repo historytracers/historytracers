@@ -57,6 +57,23 @@ func metricsAdd(v, d int64) int64 {
 	return v + d
 }
 
+// metricsSum adds two already-stored counter values, saturating at metricsMax
+// instead of resetting. Aggregating stored series this way is order-independent,
+// so the exported total/bucket counts do not depend on map iteration order.
+// Recording new samples still uses metricsAdd (which resets at the maximum).
+func metricsSum(a, b int64) int64 {
+	if b < 0 {
+		return a
+	}
+	if a < 0 {
+		return b
+	}
+	if a > metricsMax-b {
+		return metricsMax
+	}
+	return a + b
+}
+
 func statusClass(code int) string {
 	switch {
 	case code < 200:
@@ -217,7 +234,7 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 	active := atomic.LoadInt64(&metricsActive)
 	var totalReq int64
 	for _, v := range counts {
-		totalReq = metricsAdd(totalReq, v)
+		totalReq = metricsSum(totalReq, v)
 	}
 
 	optionsMu.Lock()
@@ -273,7 +290,7 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 			parts := strings.SplitN(dk, ":", 3)
 			bi, _ := strconv.Atoi(parts[2])
 			if bi <= i {
-				bucketTotal = metricsAdd(bucketTotal, dv)
+				bucketTotal = metricsSum(bucketTotal, dv)
 			}
 		}
 		fmt.Fprintf(b, "%s_bucket{le=%q,my_name=\"%s\"} %d\n", metricsReqDuration, fmt.Sprintf("%.3f", metricsDurationBuckets[i]), myName, bucketTotal)
