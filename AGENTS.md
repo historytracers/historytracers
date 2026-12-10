@@ -153,6 +153,17 @@ Class content (`lang/XX-YY/<class-uuid>.json`) has a smartphone counterpart in `
 
 - `exercise_v2[].yesNoAnswer` must always be the literal string `"Yes"` or `"No"` (English). These values are used by the application algorithm, not displayed to the user. Never translate them to `"Sí"`, `"Sim"`, or any other language.
 
+## Genealogy files: one family block per continuing lineage
+
+Genealogy content (`lang/<lang>/<uuid>.json` with `type: "genealogy"`) must never put a long list of people in a single entry of `families[]` (one family `id`). Each entry of `families[]` is rendered as its own page, so a single block produces one very long text. When people have children whose lineage continues, split them into separate families (reference: `9cd69f67-2f4e-43f2-a5b9-355ea760dc8e`, Banu Qasi):
+
+1. Every person who has at least one child with its own person entry (`add_link: true`) opens a new family named `Descendants of <name>` / `Descendientes de <name>` / `Descendentes de <name>`, with a new UUID as `id`, and a short `history` introducing the section.
+2. That family contains the person, followed by those of their children who have their own entry but no further descendants. Children whose lineage continues open their own family.
+3. Keep the original family (and its `id`/`history`) for the root of the lineage and for people without known parents in the file. Order the families by generation.
+4. Links: a child or father in the **same** family block uses that block's `id` with `external_family_file: false`; a person in **another** block of the same file uses the file UUID with `external_family_file: true` (child `family_id` / `father_family` and `father_external_family_file`), so the link reloads the page and opens the right block.
+5. Never change person IDs when moving people between blocks, and keep the three language files structurally identical. Validate with `build/historytracers-publisher -globalangtest` and regenerate CSV/GEDCOM with `build/historytracers-publisher -gedcom`.
+6. Patronymic particles in names (e.g. Arabic `ibn`/`bin` "son of" and `bint` "daughter of"; similar forms such as Hebrew `ben`/`bat`) state a relationship: `Muhammad ibn Lubb ibn Musa` is Muhammad, son of Lubb, son of Musa. When such a name appears, check that every person in the chain exists as a person entry, and create the missing ones (a person entry with `parents`, and a `children` entry with `add_link: true` in the parent) so the relationship is kept in the tree. Only do this when a source supports the person; a person known only from the name chain gets `is_real` according to the sources and the relationship type `theory` or `hypothesis` as the sources allow. Do not create a person for a name that only shares the particle without a stated relationship.
+
 ## Citation style in lists
 
 When a text lists recommended content (for example in `SECTION_prerequisites`), use one bullet per citation with the cited title in **bold** (not italic), a colon, a short description of what the reader will find in it, and the `(<htciteN>)` marker at the **end of the line**:
