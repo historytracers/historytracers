@@ -154,6 +154,28 @@ func TestConvertSample(t *testing.T) {
 	}
 }
 
+func TestConvertExportTime(t *testing.T) {
+	var out bytes.Buffer
+	opts := Options{
+		FileName:   "/gedcom/sample.ged",
+		Timestamp:  time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC),
+		ExportTime: time.Date(2026, 12, 10, 18, 0, 0, 0, time.UTC),
+	}
+	if err := Convert(strings.NewReader(sampleCSV), &out, opts); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	if !strings.Contains(got, "1 DATE 10 DEC 2026\n2 TIME 18:00:00\n") {
+		t.Error("HEAD.DATE does not use ExportTime")
+	}
+	if !strings.Contains(got, "1 CHAN\n2 DATE 2 JAN 2026\n3 TIME 03:04:05\n") {
+		t.Error("CHAN does not use Timestamp")
+	}
+	if !strings.Contains(got, "1 COPR Copyright (c) 2026 .") {
+		t.Error("COPR year does not use ExportTime")
+	}
+}
+
 func TestConvertWithoutTimestampOmitsChan(t *testing.T) {
 	var out bytes.Buffer
 	if err := Convert(strings.NewReader(sampleCSV), &out, Options{FileName: "/gedcom/sample.ged"}); err != nil {

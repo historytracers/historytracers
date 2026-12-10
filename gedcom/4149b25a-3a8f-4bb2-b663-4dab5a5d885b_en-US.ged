@@ -1,9 +1,9 @@
 0 HEAD
-1 SOUR Gramps
-2 VERS 5.2.4
-2 NAME Gramps
-1 DATE 4 NOV 2026
-2 TIME 22:56:25
+1 SOUR HistoryTracers
+2 VERS 1.0
+2 NAME History Tracers
+1 DATE 10 DEC 2026
+2 TIME 21:55:01
 1 SUBM @SUBM@
 1 FILE /gedcom/4149b25a-3a8f-4bb2-b663-4dab5a5d885b_en-US.ged
 1 COPR Copyright (c) 2026 .
@@ -28,13 +28,10 @@
 2 TYPE birth
 2 GIVN Capac Yupanqui
 1 SEX M
-1 FAMC @Fcb95ebae-073b-4492@
-2 PEDI birth
 1 FAMS @Ff7a728e1-517b-456c@
 1 FAMS @Fea31e74b-d10b-4dc6@
 1 FAMS @Fede3a3d8-1894-41e2@
 1 SOUR @S0002@
-1 SOUR @S0003@
 1 NOTE @N0004@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -57,7 +54,7 @@
 2 PEDI birth
 1 FAMS @F71e2291b-bed0-4723@
 1 SOUR @S0003@
-1 NOTE @N0034@
+1 NOTE @N0036@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -66,8 +63,6 @@
 2 TYPE birth
 2 GIVN Amaro Topa
 1 SEX M
-1 FAMC @F71e2291b-bed0-4723@
-2 PEDI birth
 1 FAMS @F45b855cc-b0cc-4e63@
 1 SOUR @S0001@
 1 NOTE @N0010@
@@ -96,8 +91,6 @@
 1 NAME Jesus //
 2 TYPE birth
 2 GIVN Jesus
-1 FAMC @F5c3e6a1e-83d9-4383@
-2 PEDI birth
 1 SOUR @S0003@
 1 NOTE @N0016@
 1 CHAN
@@ -108,11 +101,8 @@
 2 TYPE birth
 2 GIVN Mayta Capac
 1 SEX M
-1 FAMC @F3140a106-0204-4fd8@
-2 PEDI birth
 1 FAMS @Fcb95ebae-073b-4492@
 1 SOUR @S0001@
-1 SOUR @S0003@
 1 NOTE @N0003@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -122,8 +112,6 @@
 2 TYPE birth
 2 GIVN Inca Roca
 1 SEX M
-1 FAMC @Fede3a3d8-1894-41e2@
-2 PEDI birth
 1 FAMS @F87f457c0-e064-49a4@
 1 FAMS @F1b25129a-ed9d-4b49@
 1 SOUR @S0001@
@@ -147,7 +135,7 @@
 1 SEX M
 1 DEAT
 2 DATE 1533
-2 PLAC Tawantinsuyu, Unknown
+2 PLAC Tawantinsuyu
 2 ADDR
 3 CTRY Tawantinsuyu
 2 SOUR @S0004@
@@ -205,11 +193,8 @@
 2 TYPE birth
 2 GIVN Yahuar Huacac
 1 SEX M
-1 FAMC @F1b25129a-ed9d-4b49@
-2 PEDI birth
 1 FAMS @F234d0757-a71c-46a9@
 1 SOUR @S0001@
-1 SOUR @S0000@
 1 NOTE @N0006@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -219,11 +204,8 @@
 2 TYPE birth
 2 GIVN Yamque Yupanqui
 1 SEX M
-1 FAMC @F71e2291b-bed0-4723@
-2 PEDI birth
 1 FAMS @Fd74d81a3-7b6e-4efa@
 1 SOUR @S0000@
-1 SOUR @S0001@
 1 NOTE @N0011@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -278,11 +260,7 @@
 2 TYPE birth
 2 GIVN Mama Cora Ocllo Coya
 1 SEX F
-1 FAMC @F5c3e6a1e-83d9-4383@
-2 PEDI birth
 1 FAMS @F3140a106-0204-4fd8@
-1 SOUR @S0003@
-1 NOTE @N0033@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -302,7 +280,7 @@
 1 SEX M
 1 DEAT
 2 DATE 1533
-2 PLAC Tawantinsuyu, Unknown
+2 PLAC Tawantinsuyu
 2 ADDR
 3 CTRY Tawantinsuyu
 2 SOUR @S0004@
@@ -351,11 +329,8 @@
 2 TYPE birth
 2 GIVN Viracocha
 1 SEX M
-1 FAMC @F234d0757-a71c-46a9@
-2 PEDI birth
 1 FAMS @F01d52649-ec47-4601@
 1 SOUR @S0003@
-1 SOUR @S0000@
 1 NOTE @N0007@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -374,11 +349,8 @@
 2 TYPE birth
 2 GIVN Sinchi Roca
 1 SEX M
-1 FAMC @F924efdaf-08cb-43fc@
-2 PEDI birth
 1 FAMS @F5c3e6a1e-83d9-4383@
 1 SOUR @S0001@
-1 SOUR @S0000@
 1 NOTE @N0001@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -396,8 +368,6 @@
 1 NAME Quispe Yupanqui //
 2 TYPE birth
 2 GIVN Quispe Yupanqui
-1 FAMC @Fede3a3d8-1894-41e2@
-2 PEDI birth
 1 SOUR @S0001@
 1 NOTE @N0017@
 1 CHAN
@@ -408,11 +378,8 @@
 2 TYPE birth
 2 GIVN Lloque Yupanqui
 1 SEX M
-1 FAMC @F5c3e6a1e-83d9-4383@
-2 PEDI birth
 1 FAMS @F3140a106-0204-4fd8@
 1 SOUR @S0001@
-1 SOUR @S0000@
 1 NOTE @N0002@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -435,7 +402,7 @@
 1 SEX M
 1 DEAT
 2 DATE 1529
-2 PLAC Tawantinsuyu, Unknown
+2 PLAC Tawantinsuyu
 2 ADDR
 3 CTRY Tawantinsuyu
 2 SOUR @S0004@
@@ -466,7 +433,7 @@
 1 HUSB @Pbfdca88e-9c37-4aee@
 1 WIFE @P02eddaa0-f629-431a@
 1 MARR
-2 NOTE @N0026@
+2 NOTE @N0018@
 2 SOUR @S0003@
 1 CHIL @P1168afe6-3f90-43c3@
 1 CHIL @P61c327e2-8b3f-47fe@
@@ -477,7 +444,7 @@
 0 @F1b25129a-ed9d-4b49@ FAM
 1 HUSB @P34b9c54f-b52d-48d4@
 1 WIFE @P8a33d673-441f-4abc@
-1 CHIL @P758716ba-e19c-4a1a@
+1 NOTE @N0032@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -490,20 +457,14 @@
 0 @F234d0757-a71c-46a9@ FAM
 1 HUSB @P758716ba-e19c-4a1a@
 1 WIFE @P58bb27be-b5d2-49f7@
-1 MARR
-2 NOTE @N0025@
-2 SOUR @S0003@
-1 CHIL @Pbfdca88e-9c37-4aee@
+1 NOTE @N0033@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @F3140a106-0204-4fd8@ FAM
 1 HUSB @Pce6adef3-f531-4b2b@
 1 WIFE @P99b809b2-f336-4c8b@
-1 MARR
-2 NOTE @N0020@
-2 SOUR @S0003@
-1 CHIL @P2e182641-6822-49c0@
+1 NOTE @N0026@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -511,7 +472,7 @@
 1 HUSB @Pf6634970-6a89-4539@
 1 WIFE @P823bf134-6eea-4ccc@
 1 MARR
-2 NOTE @N0030@
+2 NOTE @N0021@
 2 SOUR @S0003@
 1 CHIL @P9e2e2931-1110-4945@
 1 CHAN
@@ -520,21 +481,14 @@
 0 @F45b855cc-b0cc-4e63@ FAM
 1 HUSB @P1dcf2851-3024-45af@
 1 WIFE @P7d054e20-f52f-4a92@
-1 MARR
-2 NOTE @N0028@
-2 SOUR @S0001@
+1 NOTE @N0034@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @F5c3e6a1e-83d9-4383@ FAM
 1 HUSB @Pc550a177-ecab-4d47@
 1 WIFE @P55a3caae-a076-4305@
-1 MARR
-2 NOTE @N0019@
-2 SOUR @S0000@
-1 CHIL @Pce6adef3-f531-4b2b@
-1 CHIL @P99b809b2-f336-4c8b@
-1 CHIL @P2b160656-7860-456b@
+1 NOTE @N0025@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -542,11 +496,10 @@
 1 HUSB @P1168afe6-3f90-43c3@
 1 WIFE @Pf89f9b79-65ea-4890@
 1 MARR
-2 NOTE @N0027@
+2 NOTE @N0019@
 2 SOUR @S0003@
-1 CHIL @P7b5fbc03-7c31-46f6@
 1 CHIL @Pa49598b0-346b-44a3@
-1 CHIL @P1dcf2851-3024-45af@
+1 NOTE @N0037@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -554,7 +507,7 @@
 1 HUSB @Pa49598b0-346b-44a3@
 1 WIFE @Pc55b1694-65a6-4276@
 1 MARR
-2 NOTE @N0029@
+2 NOTE @N0020@
 2 SOUR @S0003@
 1 CHIL @Pf6634970-6a89-4539@
 1 CHAN
@@ -564,7 +517,7 @@
 1 HUSB @Pf6634970-6a89-4539@
 1 WIFE @Pbcb9a71c-b8c3-4c8f@
 1 MARR
-2 NOTE @N0031@
+2 NOTE @N0022@
 2 SOUR @S0003@
 1 CHIL @P50ba5cec-3c09-4789@
 1 CHAN
@@ -573,35 +526,28 @@
 0 @F87f457c0-e064-49a4@ FAM
 1 HUSB @P34b9c54f-b52d-48d4@
 1 WIFE @P8963c1b3-3cf4-4053@
-1 MARR
-2 NOTE @N0024@
-2 SOUR @S0003@
+1 NOTE @N0031@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @F924efdaf-08cb-43fc@ FAM
 1 HUSB @Pd32e4087-13a5-4785@
 1 WIFE @P60fdad3a-3c6f-4051@
-1 MARR
-2 NOTE @N0018@
-2 SOUR @S0000@
-1 CHIL @Pc550a177-ecab-4d47@
+1 NOTE @N0024@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @Fcb95ebae-073b-4492@ FAM
 1 HUSB @P2e182641-6822-49c0@
 1 WIFE @P50af8bb0-d7d1-499d@
-1 MARR
-2 NOTE @N0021@
-2 SOUR @S0003@
-1 CHIL @P096e8433-5ecd-4179@
+1 NOTE @N0027@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @Fd74d81a3-7b6e-4efa@ FAM
 1 HUSB @P7b5fbc03-7c31-46f6@
 1 WIFE @Pc3a2edb7-b421-4ffb@
+1 NOTE @N0035@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -614,26 +560,21 @@
 0 @Fea31e74b-d10b-4dc6@ FAM
 1 HUSB @P096e8433-5ecd-4179@
 1 WIFE @P0aee4c0b-8a42-450c@
-1 MARR
-2 NOTE @N0023@
-2 SOUR @S0001@
+1 NOTE @N0029@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @Fede3a3d8-1894-41e2@ FAM
 1 HUSB @P096e8433-5ecd-4179@
 1 WIFE @P9c28b2f6-8726-4356@
-1 CHIL @Pc5f91c9a-e9ff-4233@
-1 CHIL @P34b9c54f-b52d-48d4@
+1 NOTE @N0030@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
 0 @Ff7a728e1-517b-456c@ FAM
 1 HUSB @P096e8433-5ecd-4179@
 1 WIFE @P252e7516-114a-4874@
-1 MARR
-2 NOTE @N0022@
-2 SOUR @S0001@
+1 NOTE @N0028@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 22:29:31
@@ -641,7 +582,7 @@
 1 HUSB @P9e2e2931-1110-4945@
 1 WIFE @P280ae3d7-efe7-4318@
 1 MARR
-2 NOTE @N0032@
+2 NOTE @N0023@
 2 SOUR @S0003@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -713,9 +654,7 @@
 0 @N0008@ NOTE According to Primary Sources.
 0 @N0009@ NOTE According to Primary Sources.
 0 @N0010@ NOTE According to Primary Sources.
-1 CONT No primary source was found to confirm this.
 0 @N0011@ NOTE According to Primary Sources.
-1 CONT No primary source was found to confirm this.
 0 @N0012@ NOTE According to Primary Sources.
 0 @N0013@ NOTE According to Primary Sources.
 1 CONT No primary source was found to confirm this.
@@ -723,23 +662,129 @@
 0 @N0015@ NOTE According to Primary Sources.
 0 @N0016@ NOTE No primary source was found to confirm this.
 0 @N0017@ NOTE No primary source was found to confirm this.
-0 @N0018@ NOTE No primary source was found to confirm this.
-0 @N0019@ NOTE No primary source was found to confirm this.
-0 @N0020@ NOTE No primary source was found to confirm this.
-0 @N0021@ NOTE No primary source was found to confirm this.
-0 @N0022@ NOTE No primary source was found to confirm this.
-0 @N0023@ NOTE No primary source was found to confirm this.
-0 @N0024@ NOTE No primary source was found to confirm this.
-0 @N0025@ NOTE No primary source was found to confirm this.
-0 @N0026@ NOTE According to Primary Sources.
-0 @N0027@ NOTE According to Primary Sources.
-0 @N0028@ NOTE No primary source was found to confirm this.
-0 @N0029@ NOTE According to Primary Sources.
-0 @N0030@ NOTE According to Primary Sources.
-0 @N0031@ NOTE According to Primary Sources.
-0 @N0032@ NOTE According to Primary Sources.
-0 @N0033@ NOTE No primary source was found to confirm this.
-0 @N0034@ NOTE According to Primary Sources.
-0 @N0035@ NOTE Objects referenced by this note were missing in a file imported o
-1 CONC n 11/04/2026 10:56:25 PM.
+0 @N0018@ NOTE According to Primary Sources.
+0 @N0019@ NOTE According to Primary Sources.
+0 @N0020@ NOTE According to Primary Sources.
+0 @N0021@ NOTE According to Primary Sources.
+0 @N0022@ NOTE According to Primary Sources.
+0 @N0023@ NOTE According to Primary Sources.
+0 @N0024@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Betanzos, Juan (2010). Suma y narración de los Incas, que los indios l
+1 CONC lamaron Capaccuna, que fueron Señores de la Ciudad del Cuzco y de todo l
+1 CONC o a ella subjeto. Marcos Jiménez de la Espada. Alicante : Biblioteca Vir
+1 CONC tual Miguel de Cervantes ; Madrid : Biblioteca Nacional, 2010, (https://
+1 CONC www.cervantesvirtual.com/obra/suma-y-narracion-de-los-incas-que-los-indi
+1 CONC os-llamaron-capaccuna-que-fueron-senores-de-la-ciudad-del-cuzco-y-de-tod
+1 CONC o-lo-a-ella-subjeto--0/).
+1 CONT Hypothetical child, not confirmed by primary sources: Sinchi Roca. Sourc
+1 CONC e: Betanzos, Juan (2010). Suma y narración de los Incas, que los indio
+1 CONC s llamaron Capaccuna, que fueron Señores de la Ciudad del Cuzco y de tod
+1 CONC o lo a ella subjeto. Marcos Jiménez de la Espada. Alicante : Bibliotec
+1 CONC a Virtual Miguel de Cervantes ; Madrid : Biblioteca Nacional, 2010, (htt
+1 CONC ps://www.cervantesvirtual.com/obra/suma-y-narracion-de-los-incas-que-los
+1 CONC -indios-llamaron-capaccuna-que-fueron-senores-de-la-ciudad-del-cuzco-y-d
+1 CONC e-todo-lo-a-ella-subjeto--0/).
+0 @N0025@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Betanzos, Juan (2010). Suma y narración de los Incas, que los indios l
+1 CONC lamaron Capaccuna, que fueron Señores de la Ciudad del Cuzco y de todo l
+1 CONC o a ella subjeto. Marcos Jiménez de la Espada. Alicante : Biblioteca Vir
+1 CONC tual Miguel de Cervantes ; Madrid : Biblioteca Nacional, 2010, (https://
+1 CONC www.cervantesvirtual.com/obra/suma-y-narracion-de-los-incas-que-los-indi
+1 CONC os-llamaron-capaccuna-que-fueron-senores-de-la-ciudad-del-cuzco-y-de-tod
+1 CONC o-lo-a-ella-subjeto--0/).
+1 CONT Hypothetical child, not confirmed by primary sources: Lloque Yupanqui. S
+1 CONC ource: Betanzos, Juan (2010). Suma y narración de los Incas, que los ind
+1 CONC ios llamaron Capaccuna, que fueron Señores de la Ciudad del Cuzco y de t
+1 CONC odo lo a ella subjeto. Marcos Jiménez de la Espada. Alicante : Bibliotec
+1 CONC a Virtual Miguel de Cervantes ; Madrid : Biblioteca Nacional, 2010, (htt
+1 CONC ps://www.cervantesvirtual.com/obra/suma-y-narracion-de-los-incas-que-los
+1 CONC -indios-llamaron-capaccuna-que-fueron-senores-de-la-ciudad-del-cuzco-y-d
+1 CONC e-todo-lo-a-ella-subjeto--0/).
+1 CONT Hypothetical child, not confirmed by primary sources: Mama Cora Ocllo Co
+1 CONC ya. Source: Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónic
+1 CONC a y Buen Gobierno - Manuscrito, (https://archive.org/details/primer-nuev
+1 CONC a-coronica-y-buen-gobierno-manuscrito).
+1 CONT Hypothetical child, not confirmed by primary sources: Jesus. Source: Pom
+1 CONC a de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Buen Gobiern
+1 CONC o - Manuscrito, (https://archive.org/details/primer-nueva-coronica-y-bue
+1 CONC n-gobierno-manuscrito).
+0 @N0026@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Buen Gobi
+1 CONC erno - Manuscrito, (https://archive.org/details/primer-nueva-coronica-y-
+1 CONC buen-gobierno-manuscrito).
+1 CONT Hypothetical child, not confirmed by primary sources: Mayta Capac. Sourc
+1 CONC e: Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Buen Gob
+1 CONC ierno - Manuscrito, (https://archive.org/details/primer-nueva-coronica-y
+1 CONC -buen-gobierno-manuscrito).
+0 @N0027@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Buen Gobi
+1 CONC erno - Manuscrito, (https://archive.org/details/primer-nueva-coronica-y-
+1 CONC buen-gobierno-manuscrito).
+1 CONT Hypothetical child, not confirmed by primary sources: Capac Yupanqui. So
+1 CONC urce: Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Bue
+1 CONC n Gobierno - Manuscrito, (https://archive.org/details/primer-nueva-coron
+1 CONC ica-y-buen-gobierno-manuscrito).
+0 @N0028@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Barker, R; (2013) An Analysis of the Creation of Chronology and Geneal
+1 CONC ogy of the Inca Dynasty in a Selection of Early Peruvian Chronicles. Doc
+1 CONC toral thesis (PhD), UCL (University College London), (https://discovery.
+1 CONC ucl.ac.uk/id/eprint/1384309/).
+0 @N0029@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Barker, R; (2013) An Analysis of the Creation of Chronology and Geneal
+1 CONC ogy of the Inca Dynasty in a Selection of Early Peruvian Chronicles. Doc
+1 CONC toral thesis (PhD), UCL (University College London), (https://discovery.
+1 CONC ucl.ac.uk/id/eprint/1384309/).
+0 @N0030@ NOTE Hypothetical relationship, not confirmed by primary sources.
+1 CONT Hypothetical child, not confirmed by primary sources: Quispe Yupanqui. S
+1 CONC ource: Barker, R; (2013) An Analysis of the Creation of Chronology and G
+1 CONC enealogy of the Inca Dynasty in a Selection of Early Peruvian Chronicles
+1 CONC . Doctoral thesis (PhD), UCL (University College London), (https://disco
+1 CONC very.ucl.ac.uk/id/eprint/1384309/).
+1 CONT Hypothetical child, not confirmed by primary sources: Inca Roca. Source
+1 CONC : Barker, R; (2013) An Analysis of the Creation of Chronology and Geneal
+1 CONC ogy of the Inca Dynasty in a Selection of Early Peruvian Chronicles. Doc
+1 CONC toral thesis (PhD), UCL (University College London), (https://discovery.
+1 CONC ucl.ac.uk/id/eprint/1384309/).
+0 @N0031@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Buen Gobi
+1 CONC erno - Manuscrito, (https://archive.org/details/primer-nueva-coronica-y-
+1 CONC buen-gobierno-manuscrito).
+0 @N0032@ NOTE Hypothetical relationship, not confirmed by primary sources.
+1 CONT Hypothetical child, not confirmed by primary sources: Yahuar Huacac. Sou
+1 CONC rce: Betanzos, Juan (2010). Suma y narración de los Incas, que los indio
+1 CONC s llamaron Capaccuna, que fueron Señores de la Ciudad del Cuzco y de tod
+1 CONC o lo a ella subjeto. Marcos Jiménez de la Espada. Alicante : Bibliotec
+1 CONC a Virtual Miguel de Cervantes ; Madrid : Biblioteca Nacional, 2010, (htt
+1 CONC ps://www.cervantesvirtual.com/obra/suma-y-narracion-de-los-incas-que-los
+1 CONC -indios-llamaron-capaccuna-que-fueron-senores-de-la-ciudad-del-cuzco-y-d
+1 CONC e-todo-lo-a-ella-subjeto--0/).
+0 @N0033@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Poma de Ayala, Felipe Guaman (1615). Primer Nueva Corónica y Buen Gobi
+1 CONC erno - Manuscrito, (https://archive.org/details/primer-nueva-coronica-y-
+1 CONC buen-gobierno-manuscrito).
+1 CONT Hypothetical child, not confirmed by primary sources: Viracocha. Source
+1 CONC : Betanzos, Juan (2010). Suma y narración de los Incas, que los indios l
+1 CONC lamaron Capaccuna, que fueron Señores de la Ciudad del Cuzco y de todo l
+1 CONC o a ella subjeto. Marcos Jiménez de la Espada. Alicante : Biblioteca Vir
+1 CONC tual Miguel de Cervantes ; Madrid : Biblioteca Nacional, 2010, (https://
+1 CONC www.cervantesvirtual.com/obra/suma-y-narracion-de-los-incas-que-los-indi
+1 CONC os-llamaron-capaccuna-que-fueron-senores-de-la-ciudad-del-cuzco-y-de-tod
+1 CONC o-lo-a-ella-subjeto--0/).
+0 @N0034@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Barker, R; (2013) An Analysis of the Creation of Chronology and Geneal
+1 CONC ogy of the Inca Dynasty in a Selection of Early Peruvian Chronicles. Doc
+1 CONC toral thesis (PhD), UCL (University College London), (https://discovery.
+1 CONC ucl.ac.uk/id/eprint/1384309/).
+0 @N0035@ NOTE Hypothetical relationship, not confirmed by primary sources.
+0 @N0036@ NOTE According to Primary Sources.
+0 @N0037@ NOTE Hypothetical child, not confirmed by primary sources: Yamque Yupanq
+1 CONC ui. Source: Barker, R; (2013) An Analysis of the Creation of Chronolog
+1 CONC y and Genealogy of the Inca Dynasty in a Selection of Early Peruvian Chr
+1 CONC onicles. Doctoral thesis (PhD), UCL (University College London), (https:
+1 CONC //discovery.ucl.ac.uk/id/eprint/1384309/).
+1 CONT Hypothetical child, not confirmed by primary sources: Amaro Topa. Source
+1 CONC : Barker, R; (2013) An Analysis of the Creation of Chronology and Geneal
+1 CONC ogy of the Inca Dynasty in a Selection of Early Peruvian Chronicles. Doc
+1 CONC toral thesis (PhD), UCL (University College London), (https://discovery.
+1 CONC ucl.ac.uk/id/eprint/1384309/).
 0 TRLR

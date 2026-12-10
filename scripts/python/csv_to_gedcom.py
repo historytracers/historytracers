@@ -61,13 +61,19 @@ def gramps_launcher():
     return shutil.which("gramps")
 
 def run(cmd, env):
-    """Run command without stdin, return (rc, stdout, stderr)."""
+    """Run command without stdin, return (rc, stdout, stderr).
+
+    Errors starting the command are reported as a failed run, so the caller
+    restores the previous GEDCOM file and continues with the next one.
+    """
     print("RUN:", " ".join(cmd))
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, env=env,
                            stdin=subprocess.DEVNULL, timeout=GRAMPS_TIMEOUT)
     except subprocess.TimeoutExpired:
         return 1, "", f"timeout after {GRAMPS_TIMEOUT} seconds"
+    except OSError as e:
+        return 1, "", f"cannot run Gramps: {e}"
     return p.returncode, p.stdout, p.stderr
 
 def get_last_update(csv_path):

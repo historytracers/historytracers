@@ -60,7 +60,60 @@ func TestHTSnapshotCSVMissingDirectory(t *testing.T) {
 }
 
 func TestHTConvertCSVToGEDCOMNothingToDo(t *testing.T) {
-	if err := htConvertCSVToGEDCOM(nil, false); err != nil {
-		t.Errorf("unexpected error: %v", err)
+	if failed, err := htConvertCSVToGEDCOM(nil, false); err != nil || len(failed) != 0 {
+		t.Errorf("unexpected result: %v, %v", failed, err)
+	}
+}
+
+func TestHTGEDCOMWorklist(t *testing.T) {
+	gedDir := t.TempDir()
+	for _, name := range []string{"same_en-US.ged", "edited_en-US.ged"} {
+		if err := os.WriteFile(filepath.Join(gedDir, name), []byte("0 HEAD\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	before := map[string][]byte{
+		"same_en-US.csv":      []byte("a"),
+		"edited_en-US.csv":    []byte("old"),
+		"no-gedcom_en-US.csv": []byte("b"),
+	}
+	after := map[string][]byte{
+		"same_en-US.csv":      []byte("a"),
+		"edited_en-US.csv":    []byte("new"),
+		"no-gedcom_en-US.csv": []byte("b"),
+	}
+
+	got := htGEDCOMWorklist(before, after, gedDir, false)
+	want := []string{"edited_en-US.csv", "no-gedcom_en-US.csv"}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("worklist = %v, want %v", got, want)
+	}
+
+	got = htGEDCOMWorklist(before, after, gedDir, true)
+	want = []string{"edited_en-US.csv", "no-gedcom_en-US.csv", "same_en-US.csv"}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("forced worklist = %v, want %v", got, want)
+	}
+}
+
+func TestHTRestoreCSV(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "edited_en-US.csv")
+	if err := os.WriteFile(path, []byte("new"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	newPath := filepath.Join(dir, "added_en-US.csv")
+	if err := os.WriteFile(newPath, []byte("added"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	before := map[string][]byte{"edited_en-US.csv": []byte("old")}
+	if err := htRestoreCSV(dir, []string{"edited_en-US.csv", "added_en-US.csv"}, before); err != nil {
+		t.Fatal(err)
+	}
+	if data, _ := os.ReadFile(path); string(data) != "old" {
+		t.Errorf("restored CSV = %q, want %q", data, "old")
+	}
+	if data, _ := os.ReadFile(newPath); string(data) != "added" {
+		t.Errorf("new CSV changed to %q", data)
 	}
 }

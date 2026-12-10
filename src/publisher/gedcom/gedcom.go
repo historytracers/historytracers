@@ -14,9 +14,10 @@
 //
 // Differences from Gramps, by design:
 //   - HEAD.SOUR names History Tracers instead of Gramps.
-//   - Every timestamp (HEAD.DATE, CHAN and the note created for missing
-//     places) comes from Options.Timestamp, so converting the same CSV twice
-//     produces the same file.
+//   - CHAN and the note created for missing places use Options.Timestamp
+//     (the time the content changed) and HEAD.DATE uses Options.ExportTime,
+//     so converting the same CSV with the same options produces the same
+//     file.
 //   - Dates are parsed with a small English parser that accepts the formats
 //     the publisher writes ("924", "Sep 22, 904", "22 Sep 904", "Sep 904").
 //     Anything else is kept as a text date, as Gramps does for dates it
@@ -41,10 +42,13 @@ import (
 type Options struct {
 	// FileName is written to HEAD.FILE (e.g. "/gedcom/<uuid>_en-US.ged").
 	FileName string
-	// Timestamp is used for HEAD.DATE/TIME, for every CHAN record and for
-	// the note attached to missing places. When it is zero, the current time
-	// is used for the header and the note, and CHAN records are omitted.
+	// Timestamp is the time the content last changed. It is used for every
+	// CHAN record and for the note attached to missing places. When it is
+	// zero, CHAN records are omitted and the note uses the current time.
 	Timestamp time.Time
+	// ExportTime is written to HEAD.DATE/TIME (the transmission date). When
+	// it is zero, Timestamp is used, or the current time if both are zero.
+	ExportTime time.Time
 	// Language is written to HEAD.LANG. Default: "English".
 	Language string
 	// Researcher is the name written to HEAD.COPR and SUBM.NAME. Default: "".
@@ -1142,7 +1146,10 @@ func (wr *writer) write() error {
 }
 
 func (wr *writer) header() {
-	t := wr.opts.Timestamp
+	t := wr.opts.ExportTime
+	if t.IsZero() {
+		t = wr.opts.Timestamp
+	}
 	if t.IsZero() {
 		t = time.Now()
 	}

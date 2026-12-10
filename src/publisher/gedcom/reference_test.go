@@ -74,6 +74,9 @@ func TestAgainstGrampsReference(t *testing.T) {
 		}
 		compared++
 	}
+	if compared == 0 && !t.Failed() {
+		t.Fatalf("no CSV file was compared: %s has no reference for the files in csv/", refDir)
+	}
 	t.Logf("%d files identical to the Gramps reference", compared)
 }
 
