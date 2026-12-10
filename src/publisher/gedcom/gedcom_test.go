@@ -275,3 +275,138 @@ func TestGedcomCoordinates(t *testing.T) {
 		t.Error("invalid coordinates accepted")
 	}
 }
+
+const hierarchyCSV = `place,title,name,type,latitude,longitude,code,enclosed_by,date
+[Lspain],Spain,Spain,Country,,,,,
+[Lnav],Navarra,Navarra,State,,,,[Lspain],
+[Ltud],Tudela,Tudela,City,,,31500,[Lnav],
+[Lold],Old,Old,City,,,,[Lspain],900
+,,,
+person,firstname,surname,gender,deathdate,deathplaceid,birthdate,birthplaceid
+[Pa],Musa,,male,"Sep 26, 862",[Ltud],900,[Lold]
+[Pb],Lubb,,male,,,901,[Lold]
+`
+
+func TestConvertPlaceHierarchy(t *testing.T) {
+	var out bytes.Buffer
+	if err := Convert(strings.NewReader(hierarchyCSV), &out, Options{}); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	// Undated enclosures are always followed; the postal code is the place's.
+	if !strings.Contains(got, "1 DEAT\n2 DATE 26 SEP 862\n2 PLAC Tudela, Navarra, Spain\n2 ADDR\n3 CITY Tudela\n3 STAE Navarra\n3 POST 31500\n3 CTRY Spain\n") {
+		t.Errorf("undated hierarchy not exported:\n%s", got)
+	}
+	// A dated enclosure is followed only by an event with exactly that date,
+	// while ADDR (no date) ignores it.
+	if !strings.Contains(got, "1 BIRT\n2 DATE 900\n2 PLAC Old, Spain\n2 ADDR\n3 CITY Old\n") {
+		t.Errorf("dated enclosure not followed for a matching date:\n%s", got)
+	}
+	if !strings.Contains(got, "1 BIRT\n2 DATE 901\n2 PLAC Old\n") {
+		t.Errorf("dated enclosure followed for another date:\n%s", got)
+	}
+	if strings.Contains(got, "Objects referenced by this note") {
+		t.Errorf("missing-place note created although every place is defined:\n%s", got)
+	}
+}
+
+const familyNoteCSV = `person,firstname
+[Pa],Musa
+[Pb],Assona
+[Pc],Aurea
+,,
+marriage,parent1,parent2,date,place,placeid,source,note
+[Fh],[Pa],[Pb],,,,,
+,,
+family,child,source,note,gender
+[Fh],,,Hypothetical relationship.,
+[Fh],,,Hypothetical child: Aurea.,
+[Fh],,,Hypothetical relationship.,
+`
+
+func TestConvertFamilyNoteWithoutChild(t *testing.T) {
+	var out bytes.Buffer
+	if err := Convert(strings.NewReader(familyNoteCSV), &out, Options{}); err != nil {
+		t.Fatal(err)
+	}
+	got := out.String()
+	want := "0 @Fh@ FAM\n1 HUSB @Pa@\n1 WIFE @Pb@\n1 NOTE @N0000@\n"
+	if !strings.Contains(got, want) {
+		t.Errorf("family without MARR and with a note not found:\n%s", got)
+	}
+	// Notes are appended on new lines, without repeating a contained text.
+	if !strings.Contains(got, "0 @N0000@ NOTE Hypothetical relationship.\n1 CONT Hypothetical child: Aurea.\n0 TRLR\n") {
+		t.Errorf("family note text wrong:\n%s", got)
+	}
+	if strings.Contains(got, "MARR") || strings.Contains(got, "CHIL") || strings.Contains(got, "FAMC") {
+		t.Errorf("unexpected marriage event or child link:\n%s", got)
+	}
+}
+
+func TestAddNote(t *testing.T) {
+	db := newDatabase()
+	var notes []*note
+	db.addNote(&notes, "A")
+	db.addNote(&notes, "B")
+	db.addNote(&notes, "A")
+	if len(notes) != 1 || notes[0].text != "A\nB" || notes[0].id != "N0000" {
+		t.Errorf("notes = %+v", notes)
+	}
+	var other []*note
+	db.addNote(&other, "C")
+	if other[0].id != "N0001" {
+		t.Errorf("second note id = %s, want N0001", other[0].id)
+	}
+}
+
+func TestMatchExact(t *testing.T) {
+	cases := []struct {
+		a, b string
+		want bool
+	}{
+		{"900", "900", true},
+		{"Sep 26, 862", "Sep 26, 862", true},
+		{"900", "901", false},
+		{"Sep 26, 862", "862", false},
+		{"[Lplace]", "[Lplace]", false}, // text dates never match
+	}
+	for _, c := range cases {
+		if got := parseDate(c.a).matchExact(parseDate(c.b)); got != c.want {
+			t.Errorf("matchExact(%q, %q) = %v, want %v", c.a, c.b, got, c.want)
+		}
+	}
+	var none *gdate
+	if none.matchExact(parseDate("900")) {
+		t.Error("nil date matched")
+	}
+}
+
+func TestPlaceTypeKey(t *testing.T) {
+	cases := map[string]string{
+		"City": "city", "city": "city", "State": "state", "Country": "country",
+		"Street": "street", "Locality": "locality", "CITY": "", "Village": "", "": "",
+	}
+	for in, want := range cases {
+		if got := placeTypeKey(in); got != want {
+			t.Errorf("placeTypeKey(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestConvertFileKeepsOutputOnError(t *testing.T) {
+	dir := t.TempDir()
+	gedPath := filepath.Join(dir, "out.ged")
+	if err := os.WriteFile(gedPath, []byte("previous"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// A directory cannot be read as a CSV file.
+	if err := ConvertFile(dir, gedPath, Options{}); err == nil {
+		t.Fatal("expected an error")
+	}
+	if data, _ := os.ReadFile(gedPath); string(data) != "previous" {
+		t.Errorf("output changed to %q", data)
+	}
+	if _, err := os.Stat(gedPath + ".tmp"); !os.IsNotExist(err) {
+		t.Error("temporary file left behind")
+	}
+}
