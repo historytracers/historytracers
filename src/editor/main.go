@@ -4,6 +4,7 @@ package main
 import (
 	"crypto/rand"
 	"crypto/sha256"
+	"crypto/subtle"
 	"database/sql"
 	"encoding/gob"
 	"encoding/hex"
@@ -57,8 +58,19 @@ func versionHandler(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+var tokenMu sync.RWMutex
+
+// currentToken returns the current viewer token. Handlers run concurrently,
+// so every access to viewerToken goes through tokenMu.
+func currentToken() string {
+	tokenMu.RLock()
+	defer tokenMu.RUnlock()
+	return viewerToken
+}
+
 func checkToken(r *http.Request) bool {
-	return r.Header.Get("X-HT-Token") == viewerToken
+	tk := currentToken()
+	return tk != "" && subtle.ConstantTimeCompare([]byte(r.Header.Get("X-HT-Token")), []byte(tk)) == 1
 }
 
 func rotateToken() string {
@@ -66,8 +78,53 @@ func rotateToken() string {
 	if _, err := rand.Read(buf); err != nil {
 		log.Fatalf("Cannot generate secure token: %v", err)
 	}
-	viewerToken = hex.EncodeToString(buf)
-	return viewerToken
+	tk := hex.EncodeToString(buf)
+	tokenMu.Lock()
+	viewerToken = tk
+	tokenMu.Unlock()
+	return tk
+}
+
+// isLoopbackHost reports whether the host part of a Host header or URL
+// authority names the local machine.
+func isLoopbackHost(hostport string) bool {
+	host := hostport
+	if h, _, err := net.SplitHostPort(hostport); err == nil {
+		host = h
+	}
+	host = strings.Trim(host, "[]")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+// originGuard blocks requests that do not come from the editor's own pages.
+// The server only listens on 127.0.0.1, but any web page open in the user's
+// browser can still send simple (form-encoded) POSTs or GETs to it (CSRF), or
+// reach it through a DNS-rebound host name. The Host header must therefore
+// name the loopback interface, and a request carrying an Origin, or a
+// Sec-Fetch-Site of "cross-site", must come from this same origin.
+func originGuard(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !isLoopbackHost(r.Host) {
+			http.Error(w, "Forbidden", http.StatusForbidden)
+			return
+		}
+		if r.Header.Get("Sec-Fetch-Site") == "cross-site" {
+			http.Error(w, "Forbidden", http.StatusForbidden)
+			return
+		}
+		if origin := r.Header.Get("Origin"); origin != "" {
+			u, err := url.Parse(origin)
+			if err != nil || !strings.EqualFold(u.Host, r.Host) {
+				http.Error(w, "Forbidden", http.StatusForbidden)
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func openExternalHandler(w http.ResponseWriter, r *http.Request) {
@@ -361,7 +418,7 @@ func validateEditPath(filePath string) (string, error) {
 		return clean, nil
 	}
 	abs := filepath.Join(rootDir, clean)
-	absRoot, _ := filepath.Abs(rootDir)
+	absRoot := resolvedRoot()
 	absFile, err := filepath.Abs(abs)
 	if err != nil {
 		return "", fmt.Errorf("invalid path: %v", err)
@@ -380,6 +437,20 @@ func validateEditPath(filePath string) (string, error) {
 		return "", fmt.Errorf("file type not allowed for editing")
 	}
 	return absFile, nil
+}
+
+// resolvedRoot returns the absolute project root with symlinks resolved, so
+// containment checks against symlink-resolved file paths work when the
+// project itself lives under a symlinked directory.
+func resolvedRoot() string {
+	absRoot, err := filepath.Abs(rootDir)
+	if err != nil {
+		return ""
+	}
+	if resolved, err := filepath.EvalSymlinks(absRoot); err == nil {
+		return resolved
+	}
+	return absRoot
 }
 
 func dirHasAllowedFiles(dir string) bool {
@@ -425,7 +496,7 @@ func editorTreeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	// Refuse to list directories that resolve outside the project root
 	// (symlink escape), mirroring validateEditPath.
-	if absRoot, err := filepath.Abs(rootDir); err == nil {
+	if absRoot := resolvedRoot(); absRoot != "" {
 		check := abs
 		if resolved, err := filepath.EvalSymlinks(abs); err == nil {
 			check = resolved
@@ -484,10 +555,6 @@ func editorReadHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	sessionID := r.Header.Get("X-HT-Session")
-	fileLocksMu.Lock()
-	fileLocks[fileParam] = sessionID
-	fileLocksMu.Unlock()
 	data, err := os.ReadFile(absPath)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -497,6 +564,10 @@ func editorReadHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, fmt.Sprintf("file too large (%d bytes, limit %d)", len(data), maxEditableFileSize), http.StatusRequestEntityTooLarge)
 		return
 	}
+	sessionID := r.Header.Get("X-HT-Session")
+	fileLocksMu.Lock()
+	fileLocks[fileParam] = sessionID
+	fileLocksMu.Unlock()
 	h := sha256.Sum256(data)
 	hash := hex.EncodeToString(h[:])
 	w.Header().Set("Content-Type", "application/json")
@@ -590,7 +661,7 @@ func editorSaveHandler(w http.ResponseWriter, r *http.Request) {
 		h := sha256.Sum256([]byte(content))
 		hash := hex.EncodeToString(h[:])
 		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("X-HT-Next-Token", viewerToken)
+		w.Header().Set("X-HT-Next-Token", currentToken())
 		json.NewEncoder(w).Encode(map[string]string{"hash": hash})
 		return
 	}
@@ -616,7 +687,7 @@ func editorSaveHandler(w http.ResponseWriter, r *http.Request) {
 	h := sha256.Sum256([]byte(content))
 	hash := hex.EncodeToString(h[:])
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", viewerToken)
+	w.Header().Set("X-HT-Next-Token", currentToken())
 	json.NewEncoder(w).Encode(map[string]string{"hash": hash})
 }
 
@@ -963,7 +1034,7 @@ func createClassHandler(w http.ResponseWriter, r *http.Request) {
 	updateFeedInAllLangs("class_content", strID, className)
 	rotateToken()
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", viewerToken)
+	w.Header().Set("X-HT-Next-Token", currentToken())
 	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
 }
 
@@ -1070,7 +1141,7 @@ func createFamilyHandler(w http.ResponseWriter, r *http.Request) {
 	updateFeedInAllLangs("tree", strID, strID)
 	rotateToken()
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", viewerToken)
+	w.Header().Set("X-HT-Next-Token", currentToken())
 	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
 }
 
@@ -1173,7 +1244,7 @@ func createSmartphoneHandler(w http.ResponseWriter, r *http.Request) {
 
 	rotateToken()
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", viewerToken)
+	w.Header().Set("X-HT-Next-Token", currentToken())
 	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
 }
 
@@ -1665,7 +1736,7 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 		savedOptions = data
 		optionsMu.Unlock()
 		rotateToken()
-		w.Header().Set("X-HT-Next-Token", viewerToken)
+		w.Header().Set("X-HT-Next-Token", currentToken())
 		w.WriteHeader(http.StatusNoContent)
 	default:
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -1742,7 +1813,7 @@ func optionsPageHandler(w http.ResponseWriter, r *http.Request) {
 	designJS := jsString(curDesign)
 	smartphonePrefixJS := jsString(curSmartphonePrefix)
 	imagesPathJS := jsString(curImagesPath)
-	tokenJSVal := jsString(viewerToken)
+	tokenJSVal := jsString(currentToken())
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	fmt.Fprintf(w, `<!DOCTYPE html>
@@ -1979,13 +2050,7 @@ func main() {
 		accessLog = log.New(io.Discard, "", log.LstdFlags)
 	}
 
-	{
-		buf := make([]byte, 32)
-		if _, err := rand.Read(buf); err != nil {
-			log.Fatalf("Cannot generate secure token: %v", err)
-		}
-		viewerToken = hex.EncodeToString(buf)
-	}
+	rotateToken()
 
 	if *listen == -1 && savedOptions.Port != "" && *port == 0 {
 		if p, err := strconv.Atoi(strings.TrimSpace(savedOptions.Port)); err == nil && p >= 1 && p <= 65535 {
@@ -2039,7 +2104,7 @@ func main() {
 		fs.ServeHTTP(w, r)
 	})))
 
-	srv = &http.Server{Addr: addr, Handler: metricsMiddleware(mux)}
+	srv = &http.Server{Addr: addr, Handler: metricsMiddleware(originGuard(mux))}
 
 	go func() {
 		var err error
@@ -2176,7 +2241,10 @@ func htSaveSourceFileToDB(uuid string, data []byte) error {
 	}
 	defer fileStmt.Close()
 
-	srcStmt, err := tx.Prepare(`INSERT OR REPLACE INTO sources (src_id, sfo_id, src_citation, src_date, src_publish_date, src_url) VALUES (?, ?, ?, ?, ?, ?)`)
+	// Upsert on src_id only: INSERT OR REPLACE would also delete any other
+	// source row whose src_url collides on the unique index, losing data.
+	srcStmt, err := tx.Prepare(`INSERT INTO sources (src_id, sfo_id, src_citation, src_date, src_publish_date, src_url) VALUES (?, ?, ?, ?, ?, ?)
+		ON CONFLICT(src_id) DO UPDATE SET sfo_id = excluded.sfo_id, src_citation = excluded.src_citation, src_date = excluded.src_date, src_publish_date = excluded.src_publish_date, src_url = excluded.src_url`)
 	if err != nil {
 		return fmt.Errorf("failed to prepare source statement: %w", err)
 	}
@@ -2194,24 +2262,38 @@ func htSaveSourceFileToDB(uuid string, data []byte) error {
 
 	apaUUID := "a1b2c3d4-0000-4000-8000-000000000001"
 
-	insertSources := func(elems []common.HTSourceElement, citType int) {
+	insertSources := func(elems []common.HTSourceElement, citType int) error {
 		for _, elem := range elems {
+			if strings.TrimSpace(elem.ID) == "" {
+				return fmt.Errorf("source with empty uuid (citation %q)", clampLen(elem.Citation, 80))
+			}
 			sfoID := elem.SfoID
 			if sfoID == "" {
 				sfoID = apaUUID
 			}
 			trimmedURL := strings.TrimSpace(elem.URL)
-			srcStmt.Exec(elem.ID, sfoID, elem.Citation, elem.Date, elem.PublishDate, trimmedURL)
-			citStmt.Exec(uuid, elem.ID, citType)
+			if _, err := srcStmt.Exec(elem.ID, sfoID, elem.Citation, elem.Date, elem.PublishDate, trimmedURL); err != nil {
+				if isUniqueConstraintError(err) {
+					return fmt.Errorf("source %s: src_url %q already used by another source", elem.ID, trimmedURL)
+				}
+				return fmt.Errorf("source %s: %w", elem.ID, err)
+			}
+			if _, err := citStmt.Exec(uuid, elem.ID, citType); err != nil {
+				return fmt.Errorf("citation %s: %w", elem.ID, err)
+			}
+		}
+		return nil
+	}
+
+	for citType, elems := range [][]common.HTSourceElement{sf.PrimarySources, sf.ReferencesSources, sf.ReligiousSources, sf.SocialMediaSources} {
+		if err := insertSources(elems, citType); err != nil {
+			return err
 		}
 	}
 
-	insertSources(sf.PrimarySources, 0)
-	insertSources(sf.ReferencesSources, 1)
-	insertSources(sf.ReligiousSources, 2)
-	insertSources(sf.SocialMediaSources, 3)
-
-	fileStmt.Exec(uuid, "")
+	if _, err := fileStmt.Exec(uuid, ""); err != nil {
+		return fmt.Errorf("failed to insert file entry: %w", err)
+	}
 
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("failed to commit transaction: %w", err)
@@ -2470,7 +2552,7 @@ func findSourceHandler(w http.ResponseWriter, r *http.Request) {
 		if err := rows.Scan(&srcID, &srcCitation, &srcURL, &srcDate, &srcPublishDate); err != nil {
 			continue
 		}
-		ct := lookupCitType(srcID)
+		ct := lookupCitTypeDB(db, srcID)
 		result = append(result, map[string]string{
 			"src_id":           srcID,
 			"src_citation":     srcCitation,
@@ -2490,7 +2572,12 @@ func lookupCitType(srcID string) int {
 		return 0
 	}
 	defer db.Close()
+	return lookupCitTypeDB(db, srcID)
+}
 
+// lookupCitTypeDB returns the citation type used for srcID when it is
+// unambiguous (a single distinct type), otherwise 0.
+func lookupCitTypeDB(db *sql.DB, srcID string) int {
 	var types []int
 	rows, err := db.Query(`SELECT DISTINCT cit_type FROM citation WHERE src_id = ?`, srcID)
 	if err != nil {
@@ -2516,6 +2603,7 @@ func linkSourceHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
+	w.Header().Set("Content-Type", "application/json")
 	fileUUID := r.FormValue("file_uuid")
 	srcID := r.FormValue("src_id")
 	srcCitation := r.FormValue("src_citation")
@@ -2573,7 +2661,10 @@ func linkSourceHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	defer fileStmt.Close()
 
-	srcStmt, err := tx.Prepare(`INSERT OR REPLACE INTO sources (src_id, sfo_id, src_citation, src_date, src_publish_date, src_url) VALUES (?, ?, ?, ?, ?, ?)`)
+	// Linking only adds a missing source row; an existing one keeps its
+	// sfo_id and fields (the client does not send sfo_id, and INSERT OR
+	// REPLACE also deleted rows colliding on the unique src_url index).
+	srcStmt, err := tx.Prepare(`INSERT INTO sources (src_id, sfo_id, src_citation, src_date, src_publish_date, src_url) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(src_id) DO NOTHING`)
 	if err != nil {
 		json.NewEncoder(w).Encode(map[string]string{"error": "failed to prepare source statement"})
 		return
@@ -2589,16 +2680,28 @@ func linkSourceHandler(w http.ResponseWriter, r *http.Request) {
 
 	apaUUID := "a1b2c3d4-0000-4000-8000-000000000001"
 
-	fileStmt.Exec(fileUUID, "")
-	srcStmt.Exec(srcID, apaUUID, srcCitation, srcDate, srcPublishDate, srcURL)
-	citStmt.Exec(fileUUID, srcID, citType)
+	if _, err := fileStmt.Exec(fileUUID, ""); err != nil {
+		json.NewEncoder(w).Encode(map[string]string{"error": "failed to insert file"})
+		return
+	}
+	if _, err := srcStmt.Exec(srcID, apaUUID, srcCitation, srcDate, srcPublishDate, srcURL); err != nil {
+		if isUniqueConstraintError(err) {
+			json.NewEncoder(w).Encode(map[string]string{"error": "src_url already exists"})
+			return
+		}
+		json.NewEncoder(w).Encode(map[string]string{"error": "failed to insert source"})
+		return
+	}
+	if _, err := citStmt.Exec(fileUUID, srcID, citType); err != nil {
+		json.NewEncoder(w).Encode(map[string]string{"error": "failed to link source to file"})
+		return
+	}
 
 	if err := tx.Commit(); err != nil {
 		json.NewEncoder(w).Encode(map[string]string{"error": "failed to commit transaction"})
 		return
 	}
 
-	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 }
 
@@ -2903,6 +3006,7 @@ func createSourceHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
+	w.Header().Set("Content-Type", "application/json")
 	fileUUID := r.FormValue("file_uuid")
 	sfoID := r.FormValue("sfo_id")
 	srcCitation := strings.TrimSpace(r.FormValue("src_citation"))
@@ -3015,8 +3119,7 @@ func createSourceHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	rotateToken()
-	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", viewerToken)
+	w.Header().Set("X-HT-Next-Token", currentToken())
 	json.NewEncoder(w).Encode(map[string]string{"status": "ok", "src_id": srcID})
 }
 
