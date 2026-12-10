@@ -102,7 +102,7 @@ func runWindow() {
 
 	bringToFront(w.Window())
 
-	if _, err := os.Stat(filepath.Join(contentDir, "index.html")); os.IsNotExist(err) {
+	if !contentIndexAvailable() {
 		w.SetHtml(welcomePage)
 		w.Run()
 		return

@@ -1323,12 +1323,16 @@ func buildTitleIndex(dir string) map[string]string {
 		return idx
 	}
 	for _, l := range []string{"en-US", "pt-BR", "es-ES"} {
-		entries, err := os.ReadDir(filepath.Join(dir, "lang", l))
+		langDir := filepath.Join(dir, "lang", l)
+		if ensureNoSymlink(dir, langDir) != nil {
+			continue
+		}
+		entries, err := os.ReadDir(langDir)
 		if err != nil {
 			continue
 		}
 		for _, e := range entries {
-			if e.IsDir() {
+			if e.IsDir() || e.Type()&os.ModeSymlink != 0 {
 				continue
 			}
 			name := e.Name()
@@ -1343,7 +1347,7 @@ func buildTitleIndex(dir string) map[string]string {
 			if _, done := idx[ck]; done {
 				continue
 			}
-			b, err := os.ReadFile(filepath.Join(dir, "lang", l, name))
+			b, err := readContentFile(dir, "lang", l, name)
 			if err != nil {
 				continue
 			}
@@ -1818,6 +1822,67 @@ func writeEntriesCSV(file string, entries []historyEntry) error {
 	return nil
 }
 
+// ensureNoSymlink checks that target lies inside base and that none of its
+// existing path components below base is a symbolic link. Following symlinks
+// would let a link placed in the content directory expose any file on disk,
+// so they are refused instead of resolved. base itself (the -dir/-path the
+// viewer was started with) is trusted as given.
+func ensureNoSymlink(base, target string) error {
+	absBase, err := filepath.Abs(base)
+	if err != nil {
+		return err
+	}
+	absTarget, err := filepath.Abs(target)
+	if err != nil {
+		return err
+	}
+	rel, err := filepath.Rel(absBase, absTarget)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) || filepath.IsAbs(rel) {
+		return fmt.Errorf("path outside content directory")
+	}
+	if rel == "." {
+		return nil
+	}
+	cur := absBase
+	for _, part := range strings.Split(rel, string(os.PathSeparator)) {
+		if part == "" || part == "." {
+			continue
+		}
+		cur = filepath.Join(cur, part)
+		fi, err := os.Lstat(cur)
+		if err != nil {
+			if os.IsNotExist(err) {
+				return nil
+			}
+			return err
+		}
+		if fi.Mode()&os.ModeSymlink != 0 {
+			return fmt.Errorf("symbolic links are not allowed: %s", filepath.ToSlash(rel))
+		}
+	}
+	return nil
+}
+
+// readContentFile reads a file below contentDir, refusing symlinks.
+func readContentFile(dir string, elem ...string) ([]byte, error) {
+	full := filepath.Join(append([]string{dir}, elem...)...)
+	if err := ensureNoSymlink(dir, full); err != nil {
+		return nil, err
+	}
+	return os.ReadFile(full)
+}
+
+// contentIndexAvailable reports whether <contentDir>/index.html exists as a
+// regular file reached without symlinks.
+func contentIndexAvailable() bool {
+	full := filepath.Join(contentDir, "index.html")
+	if ensureNoSymlink(contentDir, full) != nil {
+		return false
+	}
+	fi, err := os.Lstat(full)
+	return err == nil && fi.Mode().IsRegular()
+}
+
 // projectFiles maps every URL path served from the content directory to the
 // on-disk path recorded while scanning it. The value never derives from a
 // request, so serving a file looks up a path computed here instead of
@@ -1829,6 +1894,11 @@ func initProjectFiles() {
 	err := filepath.Walk(contentDir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
+		}
+		// Walk uses Lstat: symlinked directories are never entered, and
+		// symlinked files are skipped so they are never served.
+		if info.Mode()&os.ModeSymlink != 0 {
+			return nil
 		}
 		if info.IsDir() {
 			return nil
@@ -1869,13 +1939,22 @@ func isAllowedProjectFile(name string) bool {
 // yields no path at all.
 func projectFilePath(name string) (string, bool) {
 	full, ok := projectFiles[path.Clean(name)]
-	return full, ok
+	if !ok || ensureNoSymlink(contentDir, full) != nil {
+		return "", false
+	}
+	return full, true
 }
 
 type projectFS struct{}
 
 func (projectFS) Open(name string) (http.File, error) {
 	if !isAllowedProjectFile(name) {
+		return nil, os.ErrNotExist
+	}
+	// Re-check at open time: a scanned file could since have been replaced
+	// by a symlink, and http.Dir would follow it.
+	full := filepath.Join(contentDir, filepath.FromSlash(path.Clean("/"+name)))
+	if err := ensureNoSymlink(contentDir, full); err != nil {
 		return nil, os.ErrNotExist
 	}
 	return http.Dir(contentDir).Open(name)
@@ -2145,7 +2224,7 @@ func contentVersion(dir string) string {
 	if dir == "" {
 		return ""
 	}
-	b, err := os.ReadFile(filepath.Join(dir, "index.html"))
+	b, err := readContentFile(dir, "index.html")
 	if err != nil {
 		return ""
 	}
