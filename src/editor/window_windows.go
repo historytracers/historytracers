@@ -104,7 +104,9 @@ func runWindow() {
 
 	w.Init(editorBarJS)
 	w.Bind("closeWindow", func() {
-		w.Eval("onCloseRequested()")
+		if allowCloseRequest() {
+			w.Eval("onCloseRequested()")
+		}
 	})
 	w.Bind("finalizeClose", func() {
 		atomic.StoreUintptr(&closeFinalized, 1)
@@ -121,7 +123,9 @@ func runWindow() {
 				ret, _, _ := procCallWindowProcW.Call(origWndProc, h, msg, wp, lp)
 				return ret
 			}
-			theView.Eval("onCloseRequested()")
+			if allowCloseRequest() {
+				theView.Eval("onCloseRequested()")
+			}
 			return 0
 		}
 		ret, _, _ := procCallWindowProcW.Call(origWndProc, h, msg, wp, lp)

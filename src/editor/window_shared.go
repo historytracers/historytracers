@@ -1,6 +1,32 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
+import (
+	"sync"
+	"time"
+)
+
+var (
+	closeReqMu   sync.Mutex
+	lastCloseReq time.Time
+)
+
+// allowCloseRequest reports whether a close request (Exit menu, Alt+F4,
+// window close button) should start the close flow. Alt+F4 can arrive both
+// as a key event in the page and as a native close message; requests within
+// one second of the previous one are ignored so the unsaved-changes dialog
+// is not shown twice.
+func allowCloseRequest() bool {
+	closeReqMu.Lock()
+	defer closeReqMu.Unlock()
+	now := time.Now()
+	if !lastCloseReq.IsZero() && now.Sub(lastCloseReq) < time.Second {
+		return false
+	}
+	lastCloseReq = now
+	return true
+}
+
 var welcomePage = `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><title>HistoryTracers Editor</title></head>
@@ -83,6 +109,46 @@ var editorBarJS = `
 			};
 			return x;
 		};
+	})();
+	// Alt+F4 is normally handled by the window manager, but in environments
+	// without that binding (kiosk sessions, bare X servers) the key reaches the
+	// web view and the editor would stay open. Request the normal close flow
+	// instead (closeWindow -> onCloseRequested), which still asks about
+	// unsaved tabs, like the Exit menu item.
+	(function(){
+		function quit(){
+			var t=window;
+			try{if(window.top&&typeof window.top.closeWindow==='function')t=window.top}catch(e){}
+			try{
+				var now=Date.now();
+				if(t.__ht_quit_at&&now-t.__ht_quit_at<1000)return;
+				t.__ht_quit_at=now;
+			}catch(e){}
+			try{if(typeof t.closeWindow==='function'){t.closeWindow();return}}catch(e){}
+			try{if(typeof closeWindow==='function')closeWindow()}catch(e){}
+		}
+		function isAltF4(e){return !!(e&&e.altKey&&(e.key==='F4'||e.keyCode===115))}
+		function onKey(e){
+			if(isAltF4(e)){e.preventDefault();e.stopPropagation();quit()}
+		}
+		function attach(doc){
+			try{
+				if(!doc||doc.__ht_altf4)return;
+				doc.__ht_altf4=true;
+				doc.addEventListener('keydown',onKey,true);
+			}catch(e){}
+		}
+		attach(document);
+		// Same-origin iframes (configuration, viewer preview, Dev panel) keep
+		// their own keydown events: attach to each one whenever it loads.
+		// load does not bubble, so listen in the capture phase.
+		try{
+			document.addEventListener('load',function(e){
+				var f=e.target;
+				if(!f||f.tagName!=='IFRAME')return;
+				try{attach(f.contentDocument||(f.contentWindow&&f.contentWindow.document))}catch(ex){}
+			},true);
+		}catch(e){}
 	})();
 	if(window!==window.top)return;
 	window.onCloseRequested=window.onCloseRequested||function(){finalizeClose()};

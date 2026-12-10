@@ -62,7 +62,9 @@ func runWindow() {
 
 	w.Init(editorBarJS)
 	w.Bind("closeWindow", func() {
-		w.Eval("onCloseRequested()")
+		if allowCloseRequest() {
+			w.Eval("onCloseRequested()")
+		}
 	})
 	w.Bind("finalizeClose", func() {
 		w.Terminate()
