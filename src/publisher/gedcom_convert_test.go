@@ -60,7 +60,7 @@ func TestHTSnapshotCSVMissingDirectory(t *testing.T) {
 }
 
 func TestHTConvertCSVToGEDCOMNothingToDo(t *testing.T) {
-	if err := htConvertCSVToGEDCOM(nil); err != nil {
+	if err := htConvertCSVToGEDCOM(nil, false); err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}
 }

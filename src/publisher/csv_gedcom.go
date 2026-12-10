@@ -918,7 +918,7 @@ func htCreateGEDCOM() error {
 		return err
 	}
 
-	return htConvertCSVToGEDCOM(htChangedCSV(before, after))
+	return htConvertCSVToGEDCOM(htChangedCSV(before, after), GrampsFlag)
 }
 
 // Validate
