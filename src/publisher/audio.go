@@ -1815,7 +1815,10 @@ func htConvertSMGameToAudio() {
 				}
 				equal, err := HTAreFilesEqual(newFile, filePath)
 				if !equal && err == nil || updateDateFlag == true {
-					_ = os.Rename(newFile, filePath)
+					if err := os.Rename(newFile, filePath); err != nil {
+						fmt.Fprintln(os.Stderr, "ERROR renaming", newFile, "to", filePath, ":", err)
+						os.Remove(newFile)
+					}
 				} else {
 					os.Remove(newFile)
 				}

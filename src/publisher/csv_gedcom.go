@@ -896,14 +896,14 @@ func htCleanCSVGEDWorkDirectory(subdir string) {
 }
 
 // Entries
-func htCreateGEDCOM() {
+func htCreateGEDCOM() error {
 	htRewriteFamilyFileTemplate()
 	htRewriteSourceFileTemplate()
 
 	htCleanCSVGEDWorkDirectory("csv")
 	htCleanCSVGEDWorkDirectory("gedcom")
 
-	htUpdateAllFamilies(true)
+	return htUpdateAllFamilies(true)
 }
 
 // Validate

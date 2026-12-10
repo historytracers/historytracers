@@ -240,7 +240,7 @@ func htCreateFilesTable(db *sql.DB) {
 	}
 }
 
-func htLoadHTSourceFileFromDB(db *sql.DB, fileID string) *common.HTSourceFile {
+func htLoadHTSourceFileFromDB(db *sql.DB, fileID string) (*common.HTSourceFile, error) {
 	rows, err := db.Query(`
 		SELECT c.cit_type, s.src_id, COALESCE(s.sfo_id, ''), s.src_citation, s.src_date, s.src_publish_date, COALESCE(s.src_url, '')
 		FROM citation c
@@ -248,8 +248,7 @@ func htLoadHTSourceFileFromDB(db *sql.DB, fileID string) *common.HTSourceFile {
 		WHERE c.fil_id = ?
 	`, fileID)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ERROR querying sources for %s: %v\n", fileID, err)
-		return nil
+		return nil, fmt.Errorf("querying sources for %s: %w", fileID, err)
 	}
 	defer rows.Close()
 
@@ -279,10 +278,9 @@ func htLoadHTSourceFileFromDB(db *sql.DB, fileID string) *common.HTSourceFile {
 		}
 	}
 	if err := rows.Err(); err != nil {
-		fmt.Fprintf(os.Stderr, "ERROR reading sources for %s: %v\n", fileID, err)
-		return nil
+		return nil, fmt.Errorf("reading sources for %s: %w", fileID, err)
 	}
-	return sf
+	return sf, nil
 }
 
 func htRewriteSourcesFromDB() {
@@ -310,7 +308,10 @@ func htRewriteSourcesFromDB() {
 			panic(fmt.Errorf("failed to scan file ID: %w", err))
 		}
 
-		sf := htLoadHTSourceFileFromDB(db, fileID)
+		sf, err := htLoadHTSourceFileFromDB(db, fileID)
+		if err != nil {
+			panic(err)
+		}
 		if sf == nil {
 			continue
 		}
@@ -349,7 +350,11 @@ func htLoadAllSourceFilesFromDB() (map[string]srcEntry, map[string]map[string]bo
 			continue
 		}
 
-		sf := htLoadHTSourceFileFromDB(db, fileID)
+		sf, err := htLoadHTSourceFileFromDB(db, fileID)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "ERROR reading sources for %s: %v\n", fileID, err)
+			continue
+		}
 		if sf == nil {
 			continue
 		}
@@ -430,7 +435,10 @@ func htLoadSourceFromDB(srcs []string) {
 	defer db.Close()
 
 	for _, ptr := range srcs {
-		sf := htLoadHTSourceFileFromDB(db, ptr)
+		sf, err := htLoadHTSourceFileFromDB(db, ptr)
+		if err != nil {
+			panic(err)
+		}
 		if sf == nil {
 			continue
 		}

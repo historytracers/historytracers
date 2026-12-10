@@ -220,6 +220,8 @@ func htUpdateHTCSS() error {
 	strID := id.String()
 
 	tmpFile := fmt.Sprintf("%s%s", srcBodies, strID)
+	defer os.Remove(tmpFile)
+	var cssErr error
 	for _, fileName := range entries {
 		if fileName.IsDir() {
 			continue
@@ -227,11 +229,15 @@ func htUpdateHTCSS() error {
 		inFile = fmt.Sprintf("%s%s", srcBodies, fileName.Name())
 
 		// Never publish the temporary file when minification failed: it
-		// would hold a partial (or the previous file's) output.
+		// would hold a partial (or the previous file's) output. Continue with
+		// the remaining stylesheets but keep the failure to return.
 		if err := htMinifyCSSFile(m, inFile, tmpFile); err != nil {
 			os.Remove(tmpFile)
 			fmt.Fprintln(os.Stderr, "ERROR minifying", inFile, ":", err)
-			return err
+			if cssErr == nil {
+				cssErr = err
+			}
+			continue
 		}
 
 		outFile = fmt.Sprintf("%s%s", inBodies, fileName.Name())
@@ -250,13 +256,7 @@ func htUpdateHTCSS() error {
 		}
 	}
 
-	err = os.Remove(tmpFile)
-	if err != nil && !os.IsNotExist(err) {
-		fmt.Fprintln(os.Stderr, "ERROR", err)
-		return err
-	}
-
-	return nil
+	return cssErr
 }
 
 // CSS
@@ -454,7 +454,10 @@ func htMinifySourcesFromDB() {
 			panic(fmt.Errorf("failed to scan file ID: %w", err))
 		}
 
-		sf := htLoadHTSourceFileFromDB(db, fileID)
+		sf, err := htLoadHTSourceFileFromDB(db, fileID)
+		if err != nil {
+			panic(fmt.Errorf("failed to load source file %s: %w", fileID, err))
+		}
 		if sf == nil {
 			continue
 		}
@@ -586,6 +589,7 @@ func htUpdateHTJS() {
 	strID := id.String()
 
 	tmpFile := fmt.Sprintf("%s%s", srcBodies, strID)
+	defer os.Remove(tmpFile)
 	for _, fileName := range entries {
 		if htPattern.MatchString(fileName.Name()) == false {
 			continue
@@ -611,11 +615,6 @@ func htUpdateHTJS() {
 		if err := HTCopyFilesWithoutChanges(outFile, finalFile); err != nil {
 			panic(err)
 		}
-	}
-
-	err = os.Remove(tmpFile)
-	if err != nil && !os.IsNotExist(err) {
-		panic(err)
 	}
 }
 
@@ -1065,7 +1064,7 @@ func htCopyAgentFiles() {
 
 // MAIN FUNCTION
 
-func HTMinifyAllFiles() {
+func HTMinifyAllFiles() error {
 	// Remove Previous Content
 	htMinifyRemoveOldContent()
 
@@ -1094,7 +1093,10 @@ func HTMinifyAllFiles() {
 
 	htMinifyCSS()
 
-	htUpdateHTCSS()
+	if err := htUpdateHTCSS(); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR updating CSS:", err)
+		return err
+	}
 
 	if rewriteHTML {
 		htUpdateIndex()
@@ -1110,4 +1112,5 @@ func HTMinifyAllFiles() {
 	if verboseFlag {
 		fmt.Println("Completed successfully!")
 	}
+	return nil
 }
