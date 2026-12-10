@@ -417,21 +417,15 @@ func validateEditPath(filePath string) (string, error) {
 		}
 		return clean, nil
 	}
-	abs := filepath.Join(rootDir, clean)
-	absRoot := resolvedRoot()
-	absFile, err := filepath.Abs(abs)
+	absRoot := projectRoot()
+	absFile, err := filepath.Abs(filepath.Join(rootDir, clean))
 	if err != nil {
 		return "", fmt.Errorf("invalid path: %v", err)
 	}
-	// Resolve symlinks for existing paths so a symlink inside the project
-	// cannot escape the root (lexical checks alone are blind to them).
-	if resolved, err := filepath.EvalSymlinks(absFile); err == nil {
-		absFile = resolved
-	}
-	// Rel-based containment: a plain HasPrefix check would accept
-	// siblings like /a/bc when the root is /a/b.
-	if rel, err := filepath.Rel(absRoot, absFile); err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
-		return "", fmt.Errorf("path outside project root")
+	// Symlinks are never followed: a path is refused when any of its
+	// components below the project root is a symlink.
+	if err := ensureNoSymlink(absRoot, absFile); err != nil {
+		return "", err
 	}
 	if !isAllowedEditFile(clean) {
 		return "", fmt.Errorf("file type not allowed for editing")
@@ -439,18 +433,54 @@ func validateEditPath(filePath string) (string, error) {
 	return absFile, nil
 }
 
-// resolvedRoot returns the absolute project root with symlinks resolved, so
-// containment checks against symlink-resolved file paths work when the
-// project itself lives under a symlinked directory.
-func resolvedRoot() string {
+// projectRoot returns the absolute project root (lexically, without
+// resolving symlinks).
+func projectRoot() string {
 	absRoot, err := filepath.Abs(rootDir)
 	if err != nil {
-		return ""
-	}
-	if resolved, err := filepath.EvalSymlinks(absRoot); err == nil {
-		return resolved
+		return filepath.Clean(rootDir)
 	}
 	return absRoot
+}
+
+// isSymlink reports whether a directory entry is a symbolic link.
+func isSymlink(e os.DirEntry) bool {
+	return e.Type()&os.ModeSymlink != 0
+}
+
+// ensureNoSymlink checks that target lies inside base and that none of its
+// existing path components below base is a symbolic link. Following
+// symlinks would let a link inside the project read or overwrite files
+// anywhere on disk, so they are refused instead of resolved. Components
+// that do not exist yet (a new file) are accepted.
+func ensureNoSymlink(base, target string) error {
+	base = filepath.Clean(base)
+	target = filepath.Clean(target)
+	rel, err := filepath.Rel(base, target)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) || filepath.IsAbs(rel) {
+		return fmt.Errorf("path outside allowed root")
+	}
+	if rel == "." {
+		return nil
+	}
+	cur := base
+	for _, part := range strings.Split(rel, string(os.PathSeparator)) {
+		if part == "" || part == "." {
+			continue
+		}
+		cur = filepath.Join(cur, part)
+		fi, err := os.Lstat(cur)
+		if err != nil {
+			if os.IsNotExist(err) {
+				return nil
+			}
+			return fmt.Errorf("cannot stat path: %v", err)
+		}
+		if fi.Mode()&os.ModeSymlink != 0 {
+			return fmt.Errorf("symbolic links are not allowed: %s", filepath.ToSlash(rel))
+		}
+	}
+	return nil
 }
 
 func dirHasAllowedFiles(dir string) bool {
@@ -460,7 +490,7 @@ func dirHasAllowedFiles(dir string) bool {
 	}
 	for _, e := range entries {
 		name := e.Name()
-		if strings.HasPrefix(name, ".") {
+		if strings.HasPrefix(name, ".") || isSymlink(e) {
 			continue
 		}
 		if e.IsDir() {
@@ -488,23 +518,16 @@ func editorTreeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, `[]`, http.StatusBadRequest)
 		return
 	}
-	abs := filepath.Join(rootDir, clean)
-	info, err := os.Stat(abs)
-	if err != nil || !info.IsDir() {
+	abs := filepath.Join(projectRoot(), clean)
+	// Refuse symlinked directories (mirrors validateEditPath).
+	if err := ensureNoSymlink(projectRoot(), abs); err != nil {
 		http.Error(w, `[]`, http.StatusBadRequest)
 		return
 	}
-	// Refuse to list directories that resolve outside the project root
-	// (symlink escape), mirroring validateEditPath.
-	if absRoot := resolvedRoot(); absRoot != "" {
-		check := abs
-		if resolved, err := filepath.EvalSymlinks(abs); err == nil {
-			check = resolved
-		}
-		if rel, err := filepath.Rel(absRoot, check); err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
-			http.Error(w, `[]`, http.StatusBadRequest)
-			return
-		}
+	info, err := os.Lstat(abs)
+	if err != nil || !info.IsDir() {
+		http.Error(w, `[]`, http.StatusBadRequest)
+		return
 	}
 	entries, err := os.ReadDir(abs)
 	if err != nil {
@@ -514,7 +537,7 @@ func editorTreeHandler(w http.ResponseWriter, r *http.Request) {
 	result := make([]map[string]interface{}, 0)
 	for _, e := range entries {
 		name := e.Name()
-		if strings.HasPrefix(name, ".") {
+		if strings.HasPrefix(name, ".") || isSymlink(e) {
 			continue
 		}
 		if e.IsDir() {
@@ -547,6 +570,10 @@ func editorReadHandler(w http.ResponseWriter, r *http.Request) {
 	var absPath string
 	if strings.HasPrefix(fileParam, ".ht_src_cache/") {
 		absPath = filepath.Join(getCacheDir(), filepath.Base(fileParam))
+		if err := ensureNoSymlink(getCacheDir(), absPath); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 	} else {
 		var err error
 		absPath, err = validateEditPath(fileParam)
@@ -588,6 +615,10 @@ func fileStatHandler(w http.ResponseWriter, r *http.Request) {
 	var absPath string
 	if strings.HasPrefix(fileParam, ".ht_src_cache/") {
 		absPath = filepath.Join(getCacheDir(), filepath.Base(fileParam))
+		if err := ensureNoSymlink(getCacheDir(), absPath); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 	} else {
 		var err error
 		absPath, err = validateEditPath(fileParam)
@@ -654,7 +685,9 @@ func editorSaveHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		cacheFile := filepath.Join(getCacheDir(), filepath.Base(fileParam))
-		if err := os.WriteFile(cacheFile, []byte(content), 0600); err != nil {
+		if err := ensureNoSymlink(getCacheDir(), cacheFile); err != nil {
+			log.Printf("ERROR writing cache file: %v", err)
+		} else if err := os.WriteFile(cacheFile, []byte(content), 0600); err != nil {
 			log.Printf("ERROR writing cache file: %v", err)
 		}
 		rotateToken()
@@ -808,19 +841,247 @@ var (
 
 var editorLangs = []string{"en-US", "es-ES", "pt-BR"}
 
-func copyFile(dst, src string) error {
-	in, err := os.Open(src)
+// pendingWrite is one file written while creating new content.
+type pendingWrite struct {
+	path   string
+	data   []byte
+	create bool // true: new file, must not exist yet; false: replace an existing file
+}
+
+// encodeJSONFile serializes v the way the project stores JSON (3-space
+// indent, no HTML escaping, trailing newline, LF only).
+func encodeJSONFile(v interface{}) ([]byte, error) {
+	var b strings.Builder
+	e := json.NewEncoder(&b)
+	e.SetEscapeHTML(false)
+	e.SetIndent("", "   ")
+	if err := e.Encode(v); err != nil {
+		return nil, err
+	}
+	return []byte(b.String()), nil
+}
+
+// sameLineCount reports whether every file has the same number of lines, so
+// all languages of a new content start structurally identical.
+func sameLineCount(datas ...[]byte) bool {
+	if len(datas) == 0 {
+		return true
+	}
+	n := strings.Count(string(datas[0]), "\n")
+	for _, d := range datas[1:] {
+		if strings.Count(string(d), "\n") != n {
+			return false
+		}
+	}
+	return true
+}
+
+// replaceFileAtomic writes data to a temporary file in the same directory
+// and renames it over dst, so readers never see a half-written file. The
+// original permissions are kept.
+func replaceFileAtomic(dst string, data []byte, mode os.FileMode) error {
+	tmp, err := os.CreateTemp(filepath.Dir(dst), "."+filepath.Base(dst)+".*.tmp")
 	if err != nil {
 		return err
 	}
-	defer in.Close()
-	out, err := os.Create(dst)
-	if err != nil {
+	tmpName := tmp.Name()
+	if _, err := tmp.Write(data); err != nil {
+		tmp.Close()
+		os.Remove(tmpName)
 		return err
 	}
-	defer out.Close()
-	_, err = io.Copy(out, in)
-	return err
+	if err := tmp.Close(); err != nil {
+		os.Remove(tmpName)
+		return err
+	}
+	if err := os.Chmod(tmpName, mode); err != nil {
+		os.Remove(tmpName)
+		return err
+	}
+	if err := os.Rename(tmpName, dst); err != nil {
+		os.Remove(tmpName)
+		return err
+	}
+	return nil
+}
+
+// commitWrites writes every pending file or none of them. New files are
+// created first (O_EXCL, never through a symlink); existing files (indexes)
+// are replaced only after all new files exist. On failure everything done so
+// far is undone. The returned rollback undoes a successful commit, for
+// failures in later steps (e.g. the sources database).
+func commitWrites(writes []pendingWrite) (func(), error) {
+	root := projectRoot()
+	seen := make(map[string]bool, len(writes))
+	for _, pw := range writes {
+		if seen[pw.path] {
+			return nil, fmt.Errorf("file written twice: %s", pw.path)
+		}
+		seen[pw.path] = true
+		if err := ensureNoSymlink(root, pw.path); err != nil {
+			return nil, err
+		}
+	}
+
+	var created []string
+	type backup struct {
+		path string
+		data []byte
+		mode os.FileMode
+	}
+	var replaced []backup
+	rollback := func() {
+		for i := len(replaced) - 1; i >= 0; i-- {
+			b := replaced[i]
+			if err := replaceFileAtomic(b.path, b.data, b.mode); err != nil {
+				log.Printf("ERROR rollback: cannot restore %s: %v", b.path, err)
+			}
+		}
+		for _, f := range created {
+			os.Remove(f)
+		}
+	}
+
+	for _, pw := range writes {
+		if !pw.create {
+			continue
+		}
+		if err := os.MkdirAll(filepath.Dir(pw.path), 0755); err != nil {
+			rollback()
+			return nil, err
+		}
+		fp, err := os.OpenFile(pw.path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
+		if err != nil {
+			rollback()
+			if os.IsExist(err) {
+				return nil, fmt.Errorf("file already exists: %s", pw.path)
+			}
+			return nil, err
+		}
+		created = append(created, pw.path)
+		if _, err := fp.Write(pw.data); err != nil {
+			fp.Close()
+			rollback()
+			return nil, err
+		}
+		if err := fp.Close(); err != nil {
+			rollback()
+			return nil, err
+		}
+	}
+
+	for _, pw := range writes {
+		if pw.create {
+			continue
+		}
+		info, err := os.Lstat(pw.path)
+		if err != nil || !info.Mode().IsRegular() {
+			rollback()
+			return nil, fmt.Errorf("cannot update %s: not a regular file", pw.path)
+		}
+		orig, err := os.ReadFile(pw.path)
+		if err != nil {
+			rollback()
+			return nil, err
+		}
+		if err := replaceFileAtomic(pw.path, pw.data, info.Mode().Perm()); err != nil {
+			rollback()
+			return nil, err
+		}
+		replaced = append(replaced, backup{path: pw.path, data: orig, mode: info.Mode().Perm()})
+	}
+	return rollback, nil
+}
+
+// feedWrites prepares the "sbFeed" link update of lang/<lang>/index.json in
+// every language. Languages whose index has no sbFeed entry are skipped.
+func feedWrites(pageType string, arg string, displayName string) ([]pendingWrite, error) {
+	safeName := escapeHTMLText(clampLen(displayName, 512))
+	link := fmt.Sprintf(`<a href="?page=%s&arg=%s" onclick="htLoadPage('%s','html', '%s', false); return false;">%s</a>`, pageType, arg, pageType, arg, safeName)
+	var writes []pendingWrite
+	for _, lang := range editorLangs {
+		idxPath := filepath.Join(projectRoot(), "lang", lang, "index.json")
+		data, err := os.ReadFile(idxPath)
+		if err != nil {
+			continue
+		}
+		var idx indexFile
+		if err := json.Unmarshal(data, &idx); err != nil {
+			return nil, fmt.Errorf("invalid index %s: %v", idxPath, err)
+		}
+		found := false
+		for i := range idx.Content {
+			if idx.Content[i].ID == "sbFeed" {
+				idx.Content[i].HTMLValue = link
+				found = true
+				break
+			}
+		}
+		if !found {
+			continue
+		}
+		out, err := encodeJSONFile(idx)
+		if err != nil {
+			return nil, err
+		}
+		writes = append(writes, pendingWrite{path: idxPath, data: out})
+	}
+	return writes, nil
+}
+
+// indexContainsID reports whether the serialized index lists id.
+func indexContainsID(data []byte, id string) bool {
+	return strings.Contains(string(data), `"`+id+`"`)
+}
+
+// jsWrite prepares js/<uuid>.js as a copy of src/js/ht_classes.js.
+func jsWrite(strID string) (pendingWrite, error) {
+	jsSrc := filepath.Join(projectRoot(), "src", "js", "ht_classes.js")
+	if err := ensureNoSymlink(projectRoot(), jsSrc); err != nil {
+		return pendingWrite{}, err
+	}
+	data, err := os.ReadFile(jsSrc)
+	if err != nil {
+		return pendingWrite{}, fmt.Errorf("cannot read %s: %v", jsSrc, err)
+	}
+	return pendingWrite{path: filepath.Join(projectRoot(), "js", strID+".js"), data: data, create: true}, nil
+}
+
+// readTemplate reads a JSON template from src/json into v.
+func readTemplate(name string, v interface{}) error {
+	tplPath := filepath.Join(projectRoot(), "src", "json", name)
+	if err := ensureNoSymlink(projectRoot(), tplPath); err != nil {
+		return err
+	}
+	data, err := os.ReadFile(tplPath)
+	if err != nil {
+		return fmt.Errorf("cannot read template: %v", err)
+	}
+	if err := json.Unmarshal(data, v); err != nil {
+		return fmt.Errorf("invalid template: %v", err)
+	}
+	return nil
+}
+
+// finishCreate commits the prepared files, then registers the new uuid in
+// the sources database. Either everything is created or nothing is.
+func finishCreate(w http.ResponseWriter, tag string, strID string, desc string, writes []pendingWrite) {
+	rollback, err := commitWrites(writes)
+	if err != nil {
+		log.Printf("ERROR %s: %v", tag, err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	if err := htInsertSourceFileEntry(strID, desc); err != nil {
+		rollback()
+		log.Printf("ERROR %s: insert source entry: %v", tag, err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	rotateToken()
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("X-HT-Next-Token", currentToken())
+	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
 }
 
 type indexContentItem struct {
@@ -838,52 +1099,6 @@ type indexFile struct {
 type historyEntry struct {
 	Path        string `json:"path"`
 	DisplayName string `json:"displayName"`
-}
-
-func updateFeedInAllLangs(pageType string, arg string, displayName string) {
-	safeName := escapeHTMLText(clampLen(displayName, 512))
-	link := fmt.Sprintf(`<a href="?page=%s&arg=%s" onclick="htLoadPage('%s','html', '%s', false); return false;">%s</a>`, pageType, arg, pageType, arg, safeName)
-	for _, lang := range editorLangs {
-		idxPath := filepath.Join(rootDir, "lang", lang, "index.json")
-		data, err := os.ReadFile(idxPath)
-		if err != nil {
-			continue
-		}
-		var idx indexFile
-		if err := json.Unmarshal(data, &idx); err != nil {
-			continue
-		}
-		found := false
-		for i := range idx.Content {
-			if idx.Content[i].ID == "sbFeed" {
-				idx.Content[i].HTMLValue = link
-				found = true
-				break
-			}
-		}
-		if !found {
-			continue
-		}
-		tmpPath := filepath.Join(rootDir, "lang", lang, arg+"_idx.tmp")
-		fp, err := os.Create(tmpPath)
-		if err != nil {
-			continue
-		}
-		e := json.NewEncoder(fp)
-		e.SetEscapeHTML(false)
-		e.SetIndent("", "   ")
-		if err := e.Encode(idx); err != nil {
-			fp.Close()
-			os.Remove(tmpPath)
-			continue
-		}
-		fp.Close()
-		if err := copyFile(idxPath, tmpPath); err != nil {
-			os.Remove(tmpPath)
-			continue
-		}
-		os.Remove(tmpPath)
-	}
 }
 
 func htInsertSourceFileEntry(fileID string, description string) error {
@@ -921,51 +1136,37 @@ func createClassHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid className", http.StatusBadRequest)
 		return
 	}
-	id := uuid.New()
-	strID := id.String()
+	strID := uuid.New().String()
+	ts := common.HTUpdateTimestamp()
 
-	tplPath := filepath.Join(rootDir, "src", "json", "class_template.json")
-	data, err := os.ReadFile(tplPath)
-	if err != nil {
-		log.Printf("ERROR createClass: cannot read template %s: %v", tplPath, err)
-		http.Error(w, fmt.Sprintf("cannot read template: %v", err), http.StatusInternalServerError)
+	var tpl common.ClassTemplateFile
+	if err := readTemplate("class_template.json", &tpl); err != nil {
+		log.Printf("ERROR createClass: %v", err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	var tpl common.ClassTemplateFile
-	if err := json.Unmarshal(data, &tpl); err != nil {
-		log.Printf("ERROR createClass: invalid template %s: %v", tplPath, err)
-		http.Error(w, fmt.Sprintf("invalid template: %v", err), http.StatusInternalServerError)
+	if len(tpl.Sources) == 0 || len(tpl.Scripts) == 0 || len(tpl.Index) == 0 || len(tpl.LastUpdate) == 0 || len(tpl.Authors) == 0 || len(tpl.Reviewers) == 0 {
+		http.Error(w, "invalid template: missing required arrays", http.StatusInternalServerError)
 		return
 	}
 	common.HTSetDefaultClassTemplateValues(&tpl, strID, className)
+	tpl.LastUpdate[0] = ts
+	// The same content is created for every language.
+	content, err := encodeJSONFile(tpl)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 
+	var contentWrites, indexWrites []pendingWrite
 	for _, lang := range editorLangs {
-		langPath := filepath.Join(rootDir, "lang", lang)
-		if err := os.MkdirAll(langPath, 0755); err != nil {
-			log.Printf("ERROR createClass: mkdir %s: %v", langPath, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		tplFile := filepath.Join(langPath, strID+".json")
-		fp, err := os.Create(tplFile)
-		if err != nil {
-			log.Printf("ERROR createClass: create %s: %v", tplFile, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		e := json.NewEncoder(fp)
-		e.SetEscapeHTML(false)
-		e.SetIndent("", "   ")
-		if err := e.Encode(tpl); err != nil {
-			fp.Close()
-			os.Remove(tplFile)
-			log.Printf("ERROR createClass: encode %s: %v", tplFile, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		fp.Close()
+		contentWrites = append(contentWrites, pendingWrite{path: filepath.Join(projectRoot(), "lang", lang, strID+".json"), data: content, create: true})
 
-		idxPath := filepath.Join(rootDir, "lang", lang, className+".json")
+		idxPath := filepath.Join(projectRoot(), "lang", lang, className+".json")
+		if err := ensureNoSymlink(projectRoot(), idxPath); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 		idxData, err := os.ReadFile(idxPath)
 		if err != nil {
 			log.Printf("ERROR createClass: cannot read index %s: %v", idxPath, err)
@@ -974,68 +1175,41 @@ func createClassHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		var idx common.ClassIdx
 		if err := json.Unmarshal(idxData, &idx); err != nil {
-			log.Printf("ERROR createClass: invalid index %s: %v", idxPath, err)
-			http.Error(w, fmt.Sprintf("invalid index: %v", err), http.StatusInternalServerError)
+			http.Error(w, fmt.Sprintf("invalid index %s: %v", idxPath, err), http.StatusInternalServerError)
 			return
+		}
+		if len(idx.LastUpdate) == 0 {
+			idx.LastUpdate = []string{ts}
 		}
 		common.HTAddNewClassToIdx(&idx, strID)
-		if len(idx.LastUpdate) == 0 {
-			idx.LastUpdate = []string{common.HTUpdateTimestamp()}
-		} else {
-			idx.LastUpdate[0] = common.HTUpdateTimestamp()
-		}
-
-		tmpPath := filepath.Join(rootDir, "lang", lang, strID+"_idx.tmp")
-		fp2, err := os.Create(tmpPath)
+		idx.LastUpdate[0] = ts
+		out, err := encodeJSONFile(idx)
 		if err != nil {
-			log.Printf("ERROR createClass: create tmp %s: %v", tmpPath, err)
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		e2 := json.NewEncoder(fp2)
-		e2.SetEscapeHTML(false)
-		e2.SetIndent("", "   ")
-		if err := e2.Encode(idx); err != nil {
-			fp2.Close()
-			os.Remove(tmpPath)
-			log.Printf("ERROR createClass: encode tmp %s: %v", tmpPath, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
+		if !indexContainsID(out, strID) {
+			http.Error(w, fmt.Sprintf("index %s has no content list to add the new entry to", idxPath), http.StatusInternalServerError)
 			return
 		}
-		fp2.Close()
-		if err := copyFile(idxPath, tmpPath); err != nil {
-			os.Remove(tmpPath)
-			log.Printf("ERROR createClass: copy %s <- %s: %v", idxPath, tmpPath, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		os.Remove(tmpPath)
+		indexWrites = append(indexWrites, pendingWrite{path: idxPath, data: out})
 	}
 
-	if err := htInsertSourceFileEntry(strID, className); err != nil {
-		log.Printf("ERROR createClass: insert source entry: %v", err)
+	js, err := jsWrite(strID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	feed, err := feedWrites("class_content", strID, className)
+	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
-	jsSrc := filepath.Join(rootDir, "src", "js", "ht_classes.js")
-	jsDst := filepath.Join(rootDir, "js", strID+".js")
-	if err := os.MkdirAll(filepath.Join(rootDir, "js"), 0755); err != nil {
-		log.Printf("ERROR createClass: mkdir js: %v", err)
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-	if err := copyFile(jsDst, jsSrc); err != nil {
-		log.Printf("ERROR createClass: copy js %s <- %s: %v", jsDst, jsSrc, err)
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-
-	updateFeedInAllLangs("class_content", strID, className)
-	rotateToken()
-	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", currentToken())
-	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
+	writes := append(contentWrites, js)
+	writes = append(writes, indexWrites...)
+	writes = append(writes, feed...)
+	finishCreate(w, "createClass", strID, className, writes)
 }
 
 func createFamilyHandler(w http.ResponseWriter, r *http.Request) {
@@ -1043,47 +1217,37 @@ func createFamilyHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	id := uuid.New()
-	strID := id.String()
+	strID := uuid.New().String()
+	ts := common.HTUpdateTimestamp()
 
-	tplPath := filepath.Join(rootDir, "src", "json", "family_template.json")
-	data, err := os.ReadFile(tplPath)
-	if err != nil {
-		http.Error(w, fmt.Sprintf("cannot read template: %v", err), http.StatusInternalServerError)
-		return
-	}
-	var family common.Family
-	if err := json.Unmarshal(data, &family); err != nil {
-		http.Error(w, fmt.Sprintf("invalid template: %v", err), http.StatusInternalServerError)
-		return
-	}
-
+	var contentWrites, indexWrites []pendingWrite
+	var contents [][]byte
 	for _, lang := range editorLangs {
-		common.HTNewFamilySetDefaultValues(&family, lang, strID)
-
-		langPath := filepath.Join(rootDir, "lang", lang)
-		if err := os.MkdirAll(langPath, 0755); err != nil {
+		// Fresh template per language so nothing leaks between languages.
+		var family common.Family
+		if err := readTemplate("family_template.json", &family); err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		famFile := filepath.Join(langPath, strID+".json")
-		fp, err := os.Create(famFile)
+		if len(family.Sources) == 0 || len(family.Scripts) == 0 || len(family.LastUpdate) == 0 {
+			http.Error(w, "invalid template: missing required arrays", http.StatusInternalServerError)
+			return
+		}
+		common.HTNewFamilySetDefaultValues(&family, lang, strID)
+		family.LastUpdate[0] = ts
+		content, err := encodeJSONFile(family)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		e := json.NewEncoder(fp)
-		e.SetEscapeHTML(false)
-		e.SetIndent("", "   ")
-		if err := e.Encode(family); err != nil {
-			fp.Close()
-			os.Remove(famFile)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
+		contents = append(contents, content)
+		contentWrites = append(contentWrites, pendingWrite{path: filepath.Join(projectRoot(), "lang", lang, strID+".json"), data: content, create: true})
+
+		idxPath := filepath.Join(projectRoot(), "lang", lang, "families.json")
+		if err := ensureNoSymlink(projectRoot(), idxPath); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
-		fp.Close()
-
-		idxPath := filepath.Join(rootDir, "lang", lang, "families.json")
 		idxData, err := os.ReadFile(idxPath)
 		if err != nil {
 			http.Error(w, fmt.Sprintf("cannot read index %s: %v", idxPath, err), http.StatusInternalServerError)
@@ -1091,58 +1255,45 @@ func createFamilyHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		var idx common.IdxFamily
 		if err := json.Unmarshal(idxData, &idx); err != nil {
-			http.Error(w, fmt.Sprintf("invalid index: %v", err), http.StatusInternalServerError)
+			http.Error(w, fmt.Sprintf("invalid index %s: %v", idxPath, err), http.StatusInternalServerError)
 			return
 		}
-		common.HTAddNewFamilyToIdx(&idx, strID, lang)
 		if len(idx.LastUpdate) == 0 {
-			idx.LastUpdate = []string{common.HTUpdateTimestamp()}
-		} else {
-			idx.LastUpdate[0] = common.HTUpdateTimestamp()
+			idx.LastUpdate = []string{ts}
 		}
-
-		tmpPath := filepath.Join(rootDir, "lang", lang, strID+"_idx.tmp")
-		fp2, err := os.Create(tmpPath)
+		common.HTAddNewFamilyToIdx(&idx, strID, lang)
+		idx.LastUpdate[0] = ts
+		out, err := encodeJSONFile(idx)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		e2 := json.NewEncoder(fp2)
-		e2.SetEscapeHTML(false)
-		e2.SetIndent("", "   ")
-		if err := e2.Encode(idx); err != nil {
-			fp2.Close()
-			os.Remove(tmpPath)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
+		if !indexContainsID(out, strID) {
+			http.Error(w, fmt.Sprintf("index %s has no content list to add the new entry to", idxPath), http.StatusInternalServerError)
 			return
 		}
-		fp2.Close()
-		if err := copyFile(idxPath, tmpPath); err != nil {
-			os.Remove(tmpPath)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		os.Remove(tmpPath)
+		indexWrites = append(indexWrites, pendingWrite{path: idxPath, data: out})
+	}
+	if !sameLineCount(contents...) {
+		http.Error(w, "generated family files differ in structure between languages", http.StatusInternalServerError)
+		return
 	}
 
-	if err := htInsertSourceFileEntry(strID, strID); err != nil {
+	js, err := jsWrite(strID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	feed, err := feedWrites("tree", strID, strID)
+	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
-	jsSrc := filepath.Join(rootDir, "src", "js", "ht_classes.js")
-	jsDst := filepath.Join(rootDir, "js", strID+".js")
-	os.MkdirAll(filepath.Join(rootDir, "js"), 0755)
-	if err := copyFile(jsDst, jsSrc); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-
-	updateFeedInAllLangs("tree", strID, strID)
-	rotateToken()
-	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", currentToken())
-	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
+	writes := append(contentWrites, js)
+	writes = append(writes, indexWrites...)
+	writes = append(writes, feed...)
+	finishCreate(w, "createFamily", strID, strID, writes)
 }
 
 func createSmartphoneHandler(w http.ResponseWriter, r *http.Request) {
@@ -1150,20 +1301,12 @@ func createSmartphoneHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	id := uuid.New()
-	strID := id.String()
+	strID := uuid.New().String()
 
-	tplPath := filepath.Join(rootDir, "src", "json", "scientific_method_game_template.json")
-	data, err := os.ReadFile(tplPath)
-	if err != nil {
-		log.Printf("ERROR createSmartphone: cannot read template %s: %v", tplPath, err)
-		http.Error(w, fmt.Sprintf("cannot read template: %v", err), http.StatusInternalServerError)
-		return
-	}
 	var tpl common.SMGameFile
-	if err := json.Unmarshal(data, &tpl); err != nil {
-		log.Printf("ERROR createSmartphone: invalid template %s: %v", tplPath, err)
-		http.Error(w, fmt.Sprintf("invalid template: %v", err), http.StatusInternalServerError)
+	if err := readTemplate("scientific_method_game_template.json", &tpl); err != nil {
+		log.Printf("ERROR createSmartphone: %v", err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
@@ -1180,72 +1323,17 @@ func createSmartphoneHandler(w http.ResponseWriter, r *http.Request) {
 	tpl.Levels = []common.SMGameLevel{}
 	tpl.DateTime = []common.HTDate{}
 
-	var createdFiles []string
-	for _, lang := range editorLangs {
-		smartphoneDir := smartphoneDirForLang(lang)
-		if err := os.MkdirAll(smartphoneDir, 0755); err != nil {
-			log.Printf("ERROR createSmartphone: mkdir %s: %v", smartphoneDir, err)
-			for _, f := range createdFiles {
-				os.Remove(f)
-			}
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		tplFile := filepath.Join(smartphoneDir, strID+".json")
-		fp, err := os.OpenFile(tplFile, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
-		if err != nil {
-			if os.IsExist(err) {
-				for _, f := range createdFiles {
-					os.Remove(f)
-				}
-				http.Error(w, "uuid already exists", http.StatusConflict)
-				return
-			}
-			log.Printf("ERROR createSmartphone: create %s: %v", tplFile, err)
-			for _, f := range createdFiles {
-				os.Remove(f)
-			}
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		e := json.NewEncoder(fp)
-		e.SetEscapeHTML(false)
-		e.SetIndent("", "   ")
-		if err := e.Encode(tpl); err != nil {
-			fp.Close()
-			os.Remove(tplFile)
-			for _, f := range createdFiles {
-				os.Remove(f)
-			}
-			log.Printf("ERROR createSmartphone: encode %s: %v", tplFile, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		if err := fp.Close(); err != nil {
-			os.Remove(tplFile)
-			for _, f := range createdFiles {
-				os.Remove(f)
-			}
-			log.Printf("ERROR createSmartphone: close %s: %v", tplFile, err)
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		createdFiles = append(createdFiles, tplFile)
-	}
-
-	if err := htInsertSourceFileEntry(strID, strID); err != nil {
-		log.Printf("ERROR createSmartphone: insert source entry: %v", err)
-		for _, f := range createdFiles {
-			os.Remove(f)
-		}
+	// The same content is created for every language.
+	content, err := encodeJSONFile(tpl)
+	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-
-	rotateToken()
-	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("X-HT-Next-Token", currentToken())
-	json.NewEncoder(w).Encode(map[string]string{"uuid": strID})
+	var writes []pendingWrite
+	for _, lang := range editorLangs {
+		writes = append(writes, pendingWrite{path: filepath.Join(smartphoneDirForLang(lang), strID+".json"), data: content, create: true})
+	}
+	finishCreate(w, "createSmartphone", strID, strID, writes)
 }
 
 func gitStatusHandler(w http.ResponseWriter, r *http.Request) {
@@ -1499,7 +1587,7 @@ func smartphoneDirForLang(lang string) string {
 	optionsMu.Lock()
 	prefix := normalizeSmartphonePrefix(savedOptions.SmartphonePrefix)
 	optionsMu.Unlock()
-	return filepath.Join(rootDir, prefix, "src", "smartphone", lang)
+	return filepath.Join(projectRoot(), prefix, "src", "smartphone", lang)
 }
 
 func smartphonePrefixAbs() string {
@@ -1931,6 +2019,9 @@ func initProjectFiles() {
 		if err != nil {
 			return err
 		}
+		if info.Mode()&os.ModeSymlink != 0 {
+			return nil
+		}
 		if info.IsDir() {
 			name := info.Name()
 			if name == ".git" || name == ".svn" || name == "node_modules" || name == "build" || name == "target" || name == ".cache" {
@@ -2012,6 +2103,9 @@ func main() {
 	if rootDir == "" {
 		absContent, _ := filepath.Abs(contentDir)
 		rootDir = filepath.Dir(absContent)
+	}
+	if absRoot, err := filepath.Abs(rootDir); err == nil {
+		rootDir = absRoot
 	}
 	tlsCertFile = *tlsCert
 	tlsKeyFile = *tlsKey
@@ -2201,6 +2295,9 @@ func htGenerateSourceTempFile(uuid string) (string, error) {
 	}
 
 	dst := filepath.Join(cacheDir, uuid+".json")
+	if err := ensureNoSymlink(cacheDir, dst); err != nil {
+		return "", err
+	}
 	if err := os.WriteFile(dst, data, 0600); err != nil {
 		return "", fmt.Errorf("failed to write source file: %w", err)
 	}
@@ -2751,7 +2848,7 @@ func imagesHandler(w http.ResponseWriter, r *http.Request) {
 		}
 		dirs := []string{}
 		for _, e := range entries {
-			if !e.IsDir() {
+			if !e.IsDir() || isSymlink(e) {
 				continue
 			}
 			name := e.Name()
@@ -2772,7 +2869,11 @@ func imagesHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	target := filepath.Join(imagesRoot, clean)
-	info, err := os.Stat(target)
+	if err := ensureNoSymlink(imagesRoot, target); err != nil {
+		http.Error(w, "invalid dir", http.StatusBadRequest)
+		return
+	}
+	info, err := os.Lstat(target)
 	if err != nil || !info.IsDir() {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
@@ -2785,7 +2886,7 @@ func imagesHandler(w http.ResponseWriter, r *http.Request) {
 	allowed := map[string]bool{".jpg": true, ".jpeg": true, ".png": true, ".gif": true, ".webp": true, ".svg": true, ".bmp": true, ".avif": true}
 	files := []string{}
 	for _, e := range entries {
-		if e.IsDir() {
+		if e.IsDir() || isSymlink(e) {
 			continue
 		}
 		name := e.Name()
@@ -2844,7 +2945,11 @@ func imageFileHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	imagesRoot := getImagesRoot()
 	target := filepath.Join(imagesRoot, cleanDir, cleanFile)
-	info, err := os.Stat(target)
+	if err := ensureNoSymlink(imagesRoot, target); err != nil {
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	}
+	info, err := os.Lstat(target)
 	if err != nil || info.IsDir() {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
@@ -3124,7 +3229,11 @@ func createSourceHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func viewHandler(w http.ResponseWriter, r *http.Request) {
-	path := filepath.Join(rootDir, "www", "index.html")
+	path := filepath.Join(projectRoot(), "www", "index.html")
+	if err := ensureNoSymlink(projectRoot(), path); err != nil {
+		http.Error(w, "Viewer not available", http.StatusNotFound)
+		return
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		http.Error(w, "Viewer not available", http.StatusNotFound)

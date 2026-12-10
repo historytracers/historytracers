@@ -3,6 +3,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"net/http"
 	"sort"
 	"strconv"
@@ -39,6 +40,22 @@ var (
 	metricsResBytesTotal int64
 	metricsDurationSumNs int64
 )
+
+// metricsMax is the largest value a metrics counter can hold.
+const metricsMax int64 = math.MaxInt64
+
+// metricsAdd returns v+d, resetting the counter to zero when it has reached
+// metricsMax or the addition would overflow, so a counter never wraps
+// around to a negative value. Negative deltas are ignored.
+func metricsAdd(v, d int64) int64 {
+	if d < 0 {
+		return v
+	}
+	if v < 0 || v >= metricsMax || d > metricsMax-v {
+		return 0
+	}
+	return v + d
+}
 
 func statusClass(code int) string {
 	switch {
@@ -117,16 +134,21 @@ func metricsRecord(method, path string, status int, dur time.Duration, reqSize, 
 		resSize = 0
 	}
 
-	metricsMu.Lock()
-	metricsCounts[key]++
-	if status >= 400 {
-		metricsErrors[key]++
+	durNs := dur.Nanoseconds()
+	if durNs < 0 {
+		durNs = 0
 	}
-	metricsDurationCounts[bucketKey]++
-	metricsPathCounts[normPath]++
-	metricsReqBytesTotal += reqSize
-	metricsResBytesTotal += resSize
-	metricsDurationSumNs += dur.Nanoseconds()
+
+	metricsMu.Lock()
+	metricsCounts[key] = metricsAdd(metricsCounts[key], 1)
+	if status >= 400 {
+		metricsErrors[key] = metricsAdd(metricsErrors[key], 1)
+	}
+	metricsDurationCounts[bucketKey] = metricsAdd(metricsDurationCounts[bucketKey], 1)
+	metricsPathCounts[normPath] = metricsAdd(metricsPathCounts[normPath], 1)
+	metricsReqBytesTotal = metricsAdd(metricsReqBytesTotal, reqSize)
+	metricsResBytesTotal = metricsAdd(metricsResBytesTotal, resSize)
+	metricsDurationSumNs = metricsAdd(metricsDurationSumNs, durNs)
 	metricsMu.Unlock()
 }
 
@@ -195,7 +217,7 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 	active := atomic.LoadInt64(&metricsActive)
 	var totalReq int64
 	for _, v := range counts {
-		totalReq += v
+		totalReq = metricsAdd(totalReq, v)
 	}
 
 	optionsMu.Lock()
@@ -251,7 +273,7 @@ func metricsHandler(w http.ResponseWriter, r *http.Request) {
 			parts := strings.SplitN(dk, ":", 3)
 			bi, _ := strconv.Atoi(parts[2])
 			if bi <= i {
-				bucketTotal += dv
+				bucketTotal = metricsAdd(bucketTotal, dv)
 			}
 		}
 		fmt.Fprintf(b, "%s_bucket{le=%q,my_name=\"%s\"} %d\n", metricsReqDuration, fmt.Sprintf("%.3f", metricsDurationBuckets[i]), myName, bucketTotal)
