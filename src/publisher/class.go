@@ -24,14 +24,7 @@ func htWriteTemplateFile(lang string, newFile string, template *ClassTemplateFil
 		return err
 	}
 
-	e := json.NewEncoder(fp)
-	e.SetEscapeHTML(false)
-	e.SetIndent("", "   ")
-	e.Encode(template)
-
-	fp.Close()
-
-	return nil
+	return htEncodeJSONAndClose(fp, template)
 }
 
 func htAddNewClassTemplateToDirectory(newFile string, lang string) error {
@@ -57,7 +50,6 @@ func htAddNewClassTemplateToDirectory(newFile string, lang string) error {
 
 	err = htWriteTemplateFile(lang, newFile, &localTemplateFile)
 	if err != nil {
-		htCommonJSONError(byteValue, err)
 		return err
 	}
 
@@ -88,9 +80,8 @@ func htAddNewFileToIdx(fileName string, newFile string, lang string) error {
 
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if fileWasModified {
-		index.LastUpdate[0] = HTUpdateTimestamp()
 		idxName := strings.TrimSuffix(filepath.Base(fileName), ".json")
-		if err := htUpdateSitemapLastmod(idxName, index.LastUpdate[0]); err != nil {
+		if err := htUpdateSitemapLastmod(idxName, htStampLastUpdate(&index.LastUpdate)); err != nil {
 			return err
 		}
 	}
@@ -100,7 +91,10 @@ func htAddNewFileToIdx(fileName string, newFile string, lang string) error {
 		return err1
 	}
 
-	HTCopyFilesWithoutChanges(fileName, tmpName)
+	if err := HTCopyFilesWithoutChanges(fileName, tmpName); err != nil {
+		os.Remove(tmpName)
+		return err
+	}
 	err = os.Remove(tmpName)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "ERROR", err)

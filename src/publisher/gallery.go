@@ -17,6 +17,7 @@ import (
 var readmeEntryPat = regexp.MustCompile("^- `([^`]+)`: (.+)$")
 var mdLinkPat = regexp.MustCompile(`\[([^\]]+)\]\([^)]+\)`)
 var camelSplitPat = regexp.MustCompile(`([a-z])([A-Z])`)
+var upperSplitPat = regexp.MustCompile(`([A-Z])([A-Z][a-z])`)
 
 func parseGalleryReadme(lang string) ([]common.ClassContentValue, error) {
 	readmeFile := fmt.Sprintf("%s/images/README.md", CFG.SrcPath)
@@ -48,7 +49,6 @@ func parseGalleryReadme(lang string) ([]common.ClassContentValue, error) {
 		desc = strings.TrimRight(desc, ".")
 
 		nameDisplay := camelSplitPat.ReplaceAllString(dirname, "${1} ${2}")
-		upperSplitPat := regexp.MustCompile(`([A-Z])([A-Z][a-z])`)
 		nameDisplay = upperSplitPat.ReplaceAllString(nameDisplay, "${1} ${2}")
 		if len(nameDisplay) > 0 && nameDisplay[0] >= 'a' && nameDisplay[0] <= 'z' {
 			nameDisplay = string(nameDisplay[0]-32) + nameDisplay[1:]
@@ -128,7 +128,9 @@ func HTGenerateGalleryIndex() {
 			fmt.Fprintln(os.Stderr, "gallery: write error:", err)
 			continue
 		}
-		HTCopyFilesWithoutChanges(existingPath, tmpFile)
+		if err := HTCopyFilesWithoutChanges(existingPath, tmpFile); err != nil {
+			fmt.Fprintln(os.Stderr, "gallery: copy error for", existingPath, ":", err)
+		}
 		os.Remove(tmpFile)
 		if verboseFlag {
 			fmt.Println("gallery: updated", existingPath)

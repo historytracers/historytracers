@@ -104,6 +104,9 @@ func TestHTDateToString(t *testing.T) {
 		{name: "negative portuguese", date: negative, lang: "pt-BR", want: "500 A.E.C."},
 		{name: "nil", date: nil, lang: "en-US", want: ""},
 		{name: "non gregorian", date: &HTDate{DateType: "julian", Year: "2024"}, lang: "en-US", want: ""},
+		{name: "zero padded month and day", date: &HTDate{DateType: "gregory", Year: "2015", Month: "04", Day: "06"}, lang: "en-US", want: "April 6, 2015"},
+		{name: "zero padded portuguese july", date: &HTDate{DateType: "gregory", Year: "2015", Month: "07", Day: "26"}, lang: "pt-BR", want: "26 de julho de 2015"},
+		{name: "invalid month", date: &HTDate{DateType: "gregory", Year: "2015", Month: "13", Day: "1"}, lang: "en-US", want: "2015"},
 	}
 
 	for _, tc := range cases {
@@ -423,6 +426,55 @@ func TestHTDirectoryExists(t *testing.T) {
 	}
 	if htDirectoryExists(file) {
 		t.Error("file was reported as a directory")
+	}
+}
+
+func TestHTRemoveFilesWithoutextension(t *testing.T) {
+	dir := t.TempDir()
+	for _, name := range []string{"README.md", "keep.txt", "drop.csv"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("x"), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	htRemoveFilesWithoutextension(dir, ".txt")
+
+	for name, wantExists := range map[string]bool{"README.md": false, "keep.txt": true, "drop.csv": false} {
+		_, err := os.Stat(filepath.Join(dir, name))
+		if exists := err == nil; exists != wantExists {
+			t.Errorf("%s exists = %v, want %v", name, exists, wantExists)
+		}
+	}
+}
+
+func TestHTStampLastUpdate(t *testing.T) {
+	var empty []string
+	ts := htStampLastUpdate(&empty)
+	if len(empty) != 1 || empty[0] != ts {
+		t.Errorf("empty last_update = %v, want [%s]", empty, ts)
+	}
+
+	existing := []string{"1", "2"}
+	ts = htStampLastUpdate(&existing)
+	if len(existing) != 2 || existing[0] != ts || existing[1] != "2" {
+		t.Errorf("existing last_update = %v, want [%s 2]", existing, ts)
+	}
+}
+
+func TestHTUpdateClassSourcesShortPublishDate(t *testing.T) {
+	sourceMap["short-date"] = HTSourceElement{ID: "short-date", PublishDate: "202"}
+	t.Cleanup(func() { delete(sourceMap, "short-date") })
+
+	cf := ClassTemplateFile{Content: []ClassTemplateContent{{Text: []HTText{{
+		Format: "html",
+		Source: []HTSource{{UUID: "short-date"}},
+	}}}}}
+
+	htUpdateClassSources(&cf)
+
+	got := cf.Content[0].Text[0].Source[0].Date
+	if got.Year != "202" || got.Month != "" {
+		t.Errorf("date = %+v, want year 202 without month", got)
 	}
 }
 

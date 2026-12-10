@@ -394,8 +394,9 @@ func htParseFamilySetLicenses(families *Family, lang string) {
 		}
 	}
 
-	families.License[0] = "SPDX-License-Identifier: GPL-3.0-or-later"
-	families.License = append(families.License, "CC BY-NC 4.0 DEED")
+	// Replace the whole vector: indexing an empty license list panics, and
+	// appending to an already two-entry list produced three entries.
+	families.License = []string{"SPDX-License-Identifier: GPL-3.0-or-later", "CC BY-NC 4.0 DEED"}
 
 	familyUpdated = true
 }
@@ -666,8 +667,7 @@ func htParseFamily(fileName string, lang string, rewrite bool) (string, string, 
 	htParseFamilySetLicenses(&family, lang)
 	_, fileWasModified := htGitModifiedMap[localPath]
 	if familyUpdated == true || updateDateFlag == true || fileWasModified {
-		family.LastUpdate[0] = HTUpdateTimestamp()
-		if err := htUpdateSitemapLastmod(fileName, family.LastUpdate[0]); err != nil {
+		if err := htUpdateSitemapLastmod(fileName, htStampLastUpdate(&family.LastUpdate)); err != nil {
 			return "", "", err
 		}
 	}
@@ -678,7 +678,10 @@ func htParseFamily(fileName string, lang string, rewrite bool) (string, string, 
 		return "", "", err
 	}
 
-	HTCopyFilesWithoutChanges(localPath, newFile)
+	if err := HTCopyFilesWithoutChanges(localPath, newFile); err != nil {
+		os.Remove(newFile)
+		return "", "", err
+	}
 	err = os.Remove(newFile)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "ERROR", err)
@@ -718,7 +721,7 @@ func htRewriteFamilyFileTemplate() Family {
 
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if fileWasModified {
-		family.LastUpdate[0] = HTUpdateTimestamp()
+		htStampLastUpdate(&family.LastUpdate)
 	}
 
 	newFile, err := htWriteTmpFile(htLangPaths[0], &family)
@@ -758,8 +761,9 @@ func htParseIndexSetLicenses(families *IdxFamily, lang string) {
 		}
 	}
 
-	families.License[0] = "SPDX-License-Identifier: GPL-3.0-or-later"
-	families.License = append(families.License, "CC BY-NC 4.0 DEED")
+	// Replace the whole vector: indexing an empty license list panics, and
+	// appending to an already two-entry list produced three entries.
+	families.License = []string{"SPDX-License-Identifier: GPL-3.0-or-later", "CC BY-NC 4.0 DEED"}
 
 	indexUpdated = true
 }
@@ -820,9 +824,8 @@ func htParseFamilyIndex(fileName string, lang string, rewrite bool) error {
 	equal, err := HTAreFilesEqual(fileName, newFile)
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if !equal && err == nil || updateDateFlag == true || fileWasModified {
-		index.LastUpdate[0] = HTUpdateTimestamp()
 		idxName := strings.TrimSuffix(filepath.Base(fileName), ".json")
-		if err := htUpdateSitemapLastmod(idxName, index.LastUpdate[0]); err != nil {
+		if err := htUpdateSitemapLastmod(idxName, htStampLastUpdate(&index.LastUpdate)); err != nil {
 			return err
 		}
 		// Re-serialize with the refreshed timestamp so the saved index and the
@@ -893,14 +896,14 @@ func htCleanCSVGEDWorkDirectory(subdir string) {
 }
 
 // Entries
-func htCreateGEDCOM() {
+func htCreateGEDCOM() error {
 	htRewriteFamilyFileTemplate()
 	htRewriteSourceFileTemplate()
 
 	htCleanCSVGEDWorkDirectory("csv")
 	htCleanCSVGEDWorkDirectory("gedcom")
 
-	htUpdateAllFamilies(true)
+	return htUpdateAllFamilies(true)
 }
 
 // Validate

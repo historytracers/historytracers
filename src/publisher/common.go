@@ -29,7 +29,7 @@ var indexFiles []string = []string{"gallery", "first_steps_menu", "first_steps",
 var commonKeywords []string
 var mathKeywords []string
 
-var htMonthCalendarPT []string = []string{"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julio", "agosto", "setembro", "outubro", "novembro", "dezembro"}
+var htMonthCalendarPT []string = []string{"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"}
 var htMonthCalendarES []string = []string{"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"}
 var htMonthCalendarEN []string = []string{"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
 var htAbbrMonthCalendarEN []string = []string{"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"}
@@ -75,18 +75,7 @@ func htReportErrLineCounter(localPath string, fileName string, lang string) {
 }
 
 func htOpenFileReadClose(fileName string) ([]byte, error) {
-	contentFile, err := os.Open(fileName)
-	if err != nil {
-		return nil, err
-	}
-
-	byteValue, err := io.ReadAll(contentFile)
-	if err != nil {
-		return nil, err
-	}
-	contentFile.Close()
-
-	return byteValue, nil
+	return os.ReadFile(fileName)
 }
 
 func HTCopyFilesWithoutChanges(dstFile string, srcFile string) error {
@@ -109,9 +98,13 @@ func HTCopyFilesWithoutChanges(dstFile string, srcFile string) error {
 	if err != nil {
 		return err
 	}
-	defer dfp.Close()
-	bytes, err := io.Copy(dfp, sfp)
-	if bytes == 0 || err != nil {
+	if _, err := io.Copy(dfp, sfp); err != nil {
+		dfp.Close()
+		return err
+	}
+	// Report a failed close: a write error may only surface here, and the
+	// caller must not believe a truncated copy was written successfully.
+	if err := dfp.Close(); err != nil {
 		return err
 	}
 
@@ -182,53 +175,24 @@ func htDateToString(dt *HTDate, lang string, dateAbbreviation bool) string {
 		months = htMonthCalendarEN
 	}
 
-	var month string
-	switch dt.Month {
-	case "1":
-		month = months[0]
-		break
-	case "2":
-		month = months[1]
-		break
-	case "3":
-		month = months[2]
-		break
-	case "4":
-		month = months[3]
-		break
-	case "5":
-		month = months[4]
-		break
-	case "6":
-		month = months[5]
-		break
-	case "7":
-		month = months[6]
-		break
-	case "8":
-		month = months[7]
-		break
-	case "9":
-		month = months[8]
-		break
-	case "10":
-		month = months[9]
-		break
-	case "11":
-		month = months[10]
-		break
-	case "12":
-		month = months[11]
-		break
-	default:
-		ret := fmt.Sprintf("%d%s", year, suffix)
-		return ret
+	// Months and days are stored both with and without a leading zero
+	// ("9" and "09"), so parse them as numbers instead of matching strings.
+	monthNumber, err := strconv.Atoi(dt.Month)
+	if err != nil || monthNumber < 1 || monthNumber > 12 {
+		return fmt.Sprintf("%d%s", year, suffix)
 	}
+	month := months[monthNumber-1]
+
+	day := dt.Day
+	if dayNumber, err := strconv.Atoi(dt.Day); err == nil {
+		day = strconv.Itoa(dayNumber)
+	}
+
 	var ret string
 	if lang == "pt-BR" || lang == "es-ES" {
-		ret = fmt.Sprintf("%s de %s de %d%s", dt.Day, month, year, suffix)
+		ret = fmt.Sprintf("%s de %s de %d%s", day, month, year, suffix)
 	} else {
-		ret = fmt.Sprintf("%s %s, %d%s", month, dt.Day, year, suffix)
+		ret = fmt.Sprintf("%s %s, %d%s", month, day, year, suffix)
 	}
 
 	return ret
@@ -298,14 +262,15 @@ func htUpdateSourceFile(src *HTSourceFile, filename string) {
 		return
 	}
 
-	e := json.NewEncoder(fp)
-	e.SetEscapeHTML(false)
-	e.SetIndent("", "   ")
-	e.Encode(src)
+	if err := htEncodeJSONAndClose(fp, src); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR", err)
+		os.Remove(tmpFile)
+		return
+	}
 
-	fp.Close()
-
-	HTCopyFilesWithoutChanges(filename, tmpFile)
+	if err := HTCopyFilesWithoutChanges(filename, tmpFile); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR", err)
+	}
 	err = os.Remove(tmpFile)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "ERROR", err)
@@ -432,12 +397,10 @@ func htWriteFamilyIndexFile(lang string, index *IdxFamily) (string, error) {
 		return "", err
 	}
 
-	e := json.NewEncoder(fp)
-	e.SetEscapeHTML(false)
-	e.SetIndent("", "   ")
-	e.Encode(index)
-
-	fp.Close()
+	if err := htEncodeJSONAndClose(fp, index); err != nil {
+		os.Remove(tmpFile)
+		return "", err
+	}
 
 	return tmpFile, nil
 }
@@ -485,7 +448,7 @@ func htRomanToInt(roman string) int {
 }
 
 func htReplaceRoman(text string) string {
-	re := regexp.MustCompile(`\((Part|Parte) (I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XII|XIV|XV|XVI|XVII|XVIII|XIX|XX)\)`)
+	re := regexp.MustCompile(`\((Part|Parte) (I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)\)`)
 
 	return re.ReplaceAllStringFunc(text, func(s string) string {
 		submatches := re.FindStringSubmatch(s)
@@ -621,13 +584,13 @@ func htWriteAudioFile(fileName string, lang string, content string) error {
 
 	content = htRemoveLinesWithoutAlphabet(content)
 	content = htAdjustTrailingDots(content)
-	text := []byte(content)
 
-	fp.Write(text)
+	if _, err := fp.WriteString(content); err != nil {
+		fp.Close()
+		return err
+	}
 
-	fp.Close()
-
-	return nil
+	return fp.Close()
 }
 
 type indexContentItem struct {
@@ -685,6 +648,33 @@ func htUpdateFeedInAllLangs(pageType string, arg string, displayName string) {
 	}
 }
 
+// htEncodeJSONAndClose writes data with the formatting used by every source
+// JSON file (no HTML escaping, three-space indentation) and closes fp. Encode
+// and close errors are returned so a partially written temporary file is never
+// copied over a source file.
+func htEncodeJSONAndClose(fp *os.File, data interface{}) error {
+	e := json.NewEncoder(fp)
+	e.SetEscapeHTML(false)
+	e.SetIndent("", "   ")
+	if err := e.Encode(data); err != nil {
+		fp.Close()
+		return err
+	}
+	return fp.Close()
+}
+
+// htStampLastUpdate refreshes the first last_update entry, creating it when
+// the file has none, and returns the new timestamp.
+func htStampLastUpdate(lastUpdate *[]string) string {
+	ts := HTUpdateTimestamp()
+	if len(*lastUpdate) == 0 {
+		*lastUpdate = []string{ts}
+	} else {
+		(*lastUpdate)[0] = ts
+	}
+	return ts
+}
+
 func htWriteTmpFile(lang string, data interface{}) (string, error) {
 	id := uuid.New()
 	strID := id.String()
@@ -696,12 +686,10 @@ func htWriteTmpFile(lang string, data interface{}) (string, error) {
 		return "", err
 	}
 
-	e := json.NewEncoder(fp)
-	e.SetEscapeHTML(false)
-	e.SetIndent("", "   ")
-	e.Encode(data)
-
-	fp.Close()
+	if err := htEncodeJSONAndClose(fp, data); err != nil {
+		os.Remove(tmpFile)
+		return "", err
+	}
 
 	return tmpFile, nil
 }
@@ -758,12 +746,11 @@ func htUpdateClassSources(localTemplateFile *ClassTemplateFile) {
 					} else {
 						fields := strings.Split(element.PublishDate, "-")
 						length = len(fields)
-						if length == 0 {
-							continue
-						}
 
 						dt.Year = fields[0]
-						dt.Month = fields[1]
+						if length > 1 {
+							dt.Month = fields[1]
+						}
 
 						if length == 3 {
 							dt.Day = fields[2]
@@ -798,8 +785,7 @@ func htLoadClassFileFormat(cf *ClassTemplateFile, name string, lang string) (str
 
 	_, fileWasModified := htGitModifiedMap[fileName]
 	if fileWasModified {
-		cf.LastUpdate[0] = HTUpdateTimestamp()
-		if err := htUpdateSitemapLastmod(name, cf.LastUpdate[0]); err != nil {
+		if err := htUpdateSitemapLastmod(name, htStampLastUpdate(&cf.LastUpdate)); err != nil {
 			return "", err
 		}
 	}
@@ -1632,12 +1618,10 @@ func htWriteClassIndexFile(lang string, index *ClassIdx) (string, error) {
 		return "", err
 	}
 
-	e := json.NewEncoder(fp)
-	e.SetEscapeHTML(false)
-	e.SetIndent("", "   ")
-	e.Encode(index)
-
-	fp.Close()
+	if err := htEncodeJSONAndClose(fp, index); err != nil {
+		os.Remove(tmpFile)
+		return "", err
+	}
 
 	return tmpFile, nil
 }
@@ -1648,13 +1632,15 @@ func htAddNewSourceToDirectory(newFile string) {
 
 func htAddNewJSToDirectory(newFile string) {
 	srcPath := fmt.Sprintf("%ssrc/js/ht_classes.js", CFG.SrcPath)
-	dstPath := fmt.Sprintf("%s/js/%s.js", CFG.SrcPath, newFile)
+	dstPath := fmt.Sprintf("%sjs/%s.js", CFG.SrcPath, newFile)
 
 	if verboseFlag {
 		fmt.Println("Copying ", srcPath, " to ", dstPath)
 	}
 
-	HTCopyFilesWithoutChanges(dstPath, srcPath)
+	if err := HTCopyFilesWithoutChanges(dstPath, srcPath); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR copying", srcPath, "to", dstPath, ":", err)
+	}
 }
 
 func htFormatNotExpected(format string) {
@@ -1664,7 +1650,7 @@ func htFormatNotExpected(format string) {
 
 func htDirectoryExists(path string) bool {
 	info, err := os.Stat(path)
-	if os.IsNotExist(err) {
+	if err != nil {
 		return false
 	}
 	return info.IsDir()
@@ -1686,8 +1672,7 @@ func htRemoveFilesWithoutextension(path string, ext string) {
 			continue
 		}
 
-		ext := filepath.Ext(file.Name())
-		if ext == ".md" {
+		if filepath.Ext(file.Name()) == ext {
 			continue
 		}
 

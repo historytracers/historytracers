@@ -60,7 +60,10 @@ func htRunStopFlags() {
 	}
 
 	if GedcomFlag {
-		htCreateGEDCOM()
+		if err := htCreateGEDCOM(); err != nil {
+			fmt.Fprintln(os.Stderr, "ERROR", err)
+			os.Exit(1)
+		}
 		stopRun = true
 	}
 
@@ -91,7 +94,10 @@ func htRunStopFlags() {
 	}
 
 	if MinifyFlag {
-		HTMinifyAllFiles()
+		if err := HTMinifyAllFiles(); err != nil {
+			fmt.Fprintln(os.Stderr, "ERROR", err)
+			os.Exit(1)
+		}
 		stopRun = true
 	}
 

@@ -113,6 +113,23 @@ func TestHTSetCSVMarriage(t *testing.T) {
 	}
 }
 
+func TestHTParseFamilySetLicenses(t *testing.T) {
+	want := []string{"SPDX-License-Identifier: GPL-3.0-or-later", "CC BY-NC 4.0 DEED"}
+	for _, license := range [][]string{nil, {"old"}, {"old", "older"}} {
+		family := Family{License: license}
+		htParseFamilySetLicenses(&family, "en-US")
+		if strings.Join(family.License, "|") != strings.Join(want, "|") {
+			t.Errorf("license %v -> %v, want %v", license, family.License, want)
+		}
+
+		index := IdxFamily{License: license}
+		htParseIndexSetLicenses(&index, "en-US")
+		if strings.Join(index.License, "|") != strings.Join(want, "|") {
+			t.Errorf("index license %v -> %v, want %v", license, index.License, want)
+		}
+	}
+}
+
 func TestHTSetCSVFamily(t *testing.T) {
 	child := &FamilyPersonChild{ID: testUUID1}
 	out := htSetCSVFamily([]string{"[F123]", "", "", "", ""}, child, "en-US")
