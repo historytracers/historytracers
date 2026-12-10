@@ -12,7 +12,7 @@ var (
 )
 
 // allowCloseRequest reports whether a close request (Exit menu, Alt+F4,
-// window close button) should start the close flow. Alt+F4 can arrive both
+// Ctrl+Q, window close button) should start the close flow. Alt+F4 can arrive both
 // as a key event in the page and as a native close message; requests within
 // one second of the previous one are ignored so the unsaved-changes dialog
 // is not shown twice.
@@ -112,7 +112,9 @@ var editorBarJS = `
 	})();
 	// Alt+F4 is normally handled by the window manager, but in environments
 	// without that binding (kiosk sessions, bare X servers) the key reaches the
-	// web view and the editor would stay open. Request the normal close flow
+	// web view and the editor would stay open; Ctrl+Q is the usual "quit
+	// application" shortcut and is never handled by the window manager.
+	// For both, request the normal close flow
 	// instead (closeWindow -> onCloseRequested), which still asks about
 	// unsaved tabs, like the Exit menu item.
 	(function(){
@@ -127,9 +129,15 @@ var editorBarJS = `
 			try{if(typeof t.closeWindow==='function'){t.closeWindow();return}}catch(e){}
 			try{if(typeof closeWindow==='function')closeWindow()}catch(e){}
 		}
-		function isAltF4(e){return !!(e&&e.altKey&&(e.key==='F4'||e.keyCode===115))}
+		// Alt+F4, or Ctrl+Q without other modifiers. e.code is not used for
+		// Q: it names the physical key, which is "A" on AZERTY layouts.
+		function isQuitKey(e){
+			if(!e)return false;
+			if(e.altKey&&(e.key==='F4'||e.keyCode===115))return true;
+			return !!(e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey&&(e.key==='q'||e.key==='Q'||e.keyCode===81));
+		}
 		function onKey(e){
-			if(isAltF4(e)){e.preventDefault();e.stopPropagation();quit()}
+			if(isQuitKey(e)){e.preventDefault();e.stopPropagation();quit()}
 		}
 		function attach(doc){
 			try{
