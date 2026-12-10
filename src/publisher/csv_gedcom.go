@@ -900,10 +900,25 @@ func htCreateGEDCOM() error {
 	htRewriteFamilyFileTemplate()
 	htRewriteSourceFileTemplate()
 
+	csvDir := fmt.Sprintf("%scsv", CFG.SrcPath)
+	before, err := htSnapshotCSV(csvDir)
+	if err != nil {
+		return err
+	}
+
 	htCleanCSVGEDWorkDirectory("csv")
 	htCleanCSVGEDWorkDirectory("gedcom")
 
-	return htUpdateAllFamilies(true)
+	if err := htUpdateAllFamilies(true); err != nil {
+		return err
+	}
+
+	after, err := htSnapshotCSV(csvDir)
+	if err != nil {
+		return err
+	}
+
+	return htConvertCSVToGEDCOM(htChangedCSV(before, after))
 }
 
 // Validate
