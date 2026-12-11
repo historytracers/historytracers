@@ -479,6 +479,12 @@ func TestHTRemoveAsiaticCharacters(t *testing.T) {
 		{name: "chinese", in: "China 中國 today", want: "China  today"},
 		{name: "emoji", in: "hello 😀", want: "hello "},
 		{name: "empty parentheses", in: "a ( ) b", want: "a  b"},
+		{name: "arabic gloss", in: "Both are Banu Qasi (بنو قسي) [translation: descendants of Qasi].", want: "Both are Banu Qasi [translation: descendants of Qasi]."},
+		{name: "arabic line", in: "بنو قسي.", want: "."},
+		{name: "arabic inline with marks", in: "name \u200fبنو قسي\u200e here", want: "name  here"},
+		{name: "arabic presentation forms", in: "x \uFEFB\uFDF2 y", want: "x  y"},
+		{name: "arabic vowel marks", in: "short vowels \u064f, \u064e and \u0651 here", want: "short vowels ,  and  here"},
+		{name: "latin transliteration kept", in: "Musa ibn Fortún, Awriya bint Musa", want: "Musa ibn Fortún, Awriya bint Musa"},
 	}
 
 	for _, tc := range cases {
@@ -1264,5 +1270,50 @@ func TestHTConvertSMGameToAudio(t *testing.T) {
 		if _, err := os.Stat(emptyPath); !os.IsNotExist(err) {
 			t.Errorf("empty screen should not produce audio for %s", lang)
 		}
+	}
+}
+
+func TestHTContentWithoutPlaceholderTags(t *testing.T) {
+	original := `<p><span id="htZoomImageMsg"></span></p><p><span id="htChartMsg"></span></p><p><span id="htAgeMsg"></span></p><p><span id="htAmericaAbyaYalaMsg"></span> (<htcite0>).</p><p style="font-style: italic;" id="htChinaZhongguo"></p><p id="htJapanNipponNihonKoku"></p><p><h3>Prerequisites</h3>Keep this text.</p>`
+	content := []ClassTemplateContent{{ID: "common_prerequisites", Text: []HTText{{Text: original, Format: "html", PostMention: "."}}}}
+
+	got := htContentWithoutPlaceholderTags(content)
+
+	want := `<p></p><p></p><p></p><p></p><p><h3>Prerequisites</h3>Keep this text.</p>`
+	if got[0].Text[0].Text != want {
+		t.Errorf("text = %q, want %q", got[0].Text[0].Text, want)
+	}
+	if got[0].ID != "common_prerequisites" || got[0].Text[0].Format != "html" || got[0].Text[0].PostMention != "." {
+		t.Errorf("other fields changed: %+v", got[0])
+	}
+	if content[0].Text[0].Text != original {
+		t.Error("the original content was modified; it is written back to its file")
+	}
+}
+
+// TestHTTreeAudioPrefixWithoutPlaceholderMessages checks the audio prefix of
+// genealogy files: the tree page placeholders must not add their messages,
+// while a class text with the same tag still gets the message.
+func TestHTTreeAudioPrefixWithoutPlaceholderMessages(t *testing.T) {
+	old := commonKeywords[84]
+	commonKeywords[84] = "<i>For a better view, click on the figure to enlarge it.</i>"
+	t.Cleanup(func() { commonKeywords[84] = old })
+
+	content := []ClassTemplateContent{{ID: "common_prerequisites", Text: []HTText{{
+		Text:   `<p><span id="htZoomImageMsg"></span></p><p><h3>Prerequisites</h3>The study of genealogy.</p>`,
+		Format: "html",
+	}}}}
+
+	prefix := htLoopThroughContentFiles("", htContentWithoutPlaceholderTags(content), "en-US")
+	if strings.Contains(prefix, "click on the figure") {
+		t.Errorf("genealogy prefix contains the zoom message:\n%s", prefix)
+	}
+	if !strings.Contains(prefix, "The study of genealogy") {
+		t.Errorf("genealogy prefix lost its text:\n%s", prefix)
+	}
+
+	classText := htLoopThroughContentFiles("", content, "en-US")
+	if !strings.Contains(classText, "click on the figure") {
+		t.Errorf("a text with the tag no longer gets the message:\n%s", classText)
 	}
 }

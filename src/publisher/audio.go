@@ -376,6 +376,26 @@ func htFamilyAudio(fileName string, lang string) error {
 	return nil
 }
 
+// htPlaceholderTagRegex matches the empty tags that htChangeTag2Keywords
+// replaces with localized messages (and the citation that may follow the
+// America/Abya Yala message).
+var htPlaceholderTagRegex = regexp.MustCompile(`<span id="ht(?:ZoomImage|AmericaAbyaYala|Chart|Age)Msg"></span>(?:\s*\(<htcite\d+>\)\.?)?|<p(?: style="font-style: italic;")? id="ht(?:ChinaZhongguo|JapanNipponNihonKoku)"></p>`)
+
+// htContentWithoutPlaceholderTags returns a copy of content without the
+// placeholder tags, so their messages are not inserted in the audio text.
+// content itself is not modified, because it is written back to its file.
+func htContentWithoutPlaceholderTags(content []ClassTemplateContent) []ClassTemplateContent {
+	ret := make([]ClassTemplateContent, len(content))
+	for i, c := range content {
+		ret[i] = ClassTemplateContent{ID: c.ID, Text: make([]HTText, len(c.Text))}
+		for j, t := range c.Text {
+			t.Text = htPlaceholderTagRegex.ReplaceAllString(t.Text, "")
+			ret[i].Text[j] = t
+		}
+	}
+	return ret
+}
+
 func htLoadTreeData(lang string) {
 	var ctf ClassTemplateFile
 	localPath, err := htLoadClassFileFormat(&ctf, "tree", lang)
@@ -383,7 +403,9 @@ func htLoadTreeData(lang string) {
 		panic(err)
 	}
 
-	defaultFamilyTop = htLoopThroughContentFiles(ctf.Title, ctf.Content, lang)
+	// The placeholders of the tree page (e.g. htZoomImageMsg) describe that
+	// page; they must not add their messages to the audio of every family.
+	defaultFamilyTop = htLoopThroughContentFiles(ctf.Title, htContentWithoutPlaceholderTags(ctf.Content), lang)
 	defaultFamilyTop = htAdjustAudioStringBeforeWrite(defaultFamilyTop, lang)
 	defaultFamilyTop = htRemoveAsiaticCharacters(defaultFamilyTop)
 
@@ -951,6 +973,18 @@ func htRemoveAsiaticCharacters(text string) string {
 
 	emojiSymbolRegex := regexp.MustCompile(`[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}\x{200D}]`)
 	cleaned = emojiSymbolRegex.ReplaceAllString(cleaned, "")
+
+	// Arabic script (e.g. "Banu Qasi (بنو قسي)") cannot be read by the TTS
+	// voices. A parenthesized Arabic gloss is removed with the space before
+	// it; other Arabic text and the bidirectional marks that accompany it
+	// are removed afterwards. The Arabic blocks are listed explicitly because
+	// the vowel marks (e.g. U+064E fatha) belong to the Inherited script, not
+	// to \p{Arabic}.
+	const arabicChars = `\p{Arabic}\x{0600}-\x{06FF}\x{0750}-\x{077F}\x{0870}-\x{08FF}\x{FB50}-\x{FDFF}\x{FE70}-\x{FEFC}\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}`
+	arabicGlossRegex := regexp.MustCompile(`\s*\(\s*[` + arabicChars + `\s]*[` + arabicChars + `][` + arabicChars + `\s]*\)`)
+	cleaned = arabicGlossRegex.ReplaceAllString(cleaned, "")
+	arabicRegex := regexp.MustCompile(`[` + arabicChars + `]+(?:[ \t]+[` + arabicChars + `]+)*`)
+	cleaned = arabicRegex.ReplaceAllString(cleaned, "")
 
 	emptyParenRegex := regexp.MustCompile(`\(\s*\)`)
 	cleaned = emptyParenRegex.ReplaceAllString(cleaned, "")

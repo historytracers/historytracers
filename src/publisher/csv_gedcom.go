@@ -44,8 +44,18 @@ type AddrKey struct {
 	Type  string
 }
 
+// addrMap keeps the place rows of every place, across languages, so a place
+// keeps the same identifier in all CSV files. addrMapLang and addrMapFile
+// record which places were already written to the families_<lang>.csv
+// aggregate and to the current family CSV.
 var addrMap map[AddrKey][]string
 var addrMapLang map[AddrKey][]string
+var addrMapFile map[AddrKey]bool
+
+// addrByID finds the place row of an identifier ("[L...]"), to write the
+// enclosing place together with a place that was first created in another
+// family file.
+var addrByID map[string]AddrKey
 var marriagesMap map[FamilyKey][]string
 var peopleMap map[string][]string
 
@@ -60,6 +70,53 @@ func htNormalizeGEDCOMGender(gender string) string {
 		return "female"
 	}
 	return gender
+}
+
+// htCSVDateLang is the language used to write dates in the CSV files. They are
+// read by English date parsers (the Gramps CSV importer and package gedcom),
+// which keep localized dates such as "26 de Sep de 862" as plain text.
+const htCSVDateLang = "en-US"
+
+// htIsHypothesis reports whether a marriage or child relationship is only a
+// hypothesis: any type other than "theory" (the content files also contain the
+// misspelling "hypothersis").
+func htIsHypothesis(relType string) bool {
+	return relType != "" && relType != "theory"
+}
+
+// htHypothesisNote returns the note that records a hypothetical relationship.
+// GEDCOM (and the CSV format converted to it) cannot mark a marriage or a
+// child link as hypothetical, so the relationship is kept as a family note
+// instead of a MARR event or a CHIL link. childName is empty for marriages.
+func htHypothesisNote(lang string, childName string, source string) string {
+	var text, sourceLabel string
+	switch lang {
+	case "pt-BR":
+		sourceLabel = "Fonte"
+		if childName == "" {
+			text = "Relação hipotética, não confirmada por fontes primárias."
+		} else {
+			text = "Descendente hipotético, não confirmado por fontes primárias: " + childName + "."
+		}
+	case "es-ES":
+		sourceLabel = "Fuente"
+		if childName == "" {
+			text = "Relación hipotética, no confirmada por fuentes primarias."
+		} else {
+			text = "Descendiente hipotético, no confirmado por fuentes primarias: " + childName + "."
+		}
+	default:
+		sourceLabel = "Source"
+		if childName == "" {
+			text = "Hypothetical relationship, not confirmed by primary sources."
+		} else {
+			text = "Hypothetical child, not confirmed by primary sources: " + childName + "."
+		}
+	}
+	if source != "" {
+		text += " " + sourceLabel + ": " + source + "."
+	}
+	return text
 }
 
 func htXrefGEDCOM(prefix string, id string) string {
@@ -177,58 +234,83 @@ func htSetCSVBasicPerson(name string, id string, lang string, child *FamilyPerso
 	return []string{"[" + pID + "]", name, "", "", "", "", "", "", historySource, historyNote, "", "", "", "", "", "", "", "", "", "", "", ""}
 }
 
-func htFillAddrKey(extKey *string, place string, placeType string, date string, enclosed string, PC string) []string {
-	var ret []string = nil
-	if len(place) > 0 {
-		key := AddrKey{Place: place, Type: placeType}
-		if data, ok := addrMap[key]; !ok {
-			if len(*extKey) == 0 {
-				id := uuid.New()
-				strID := id.String()
-				pID := htXrefGEDCOM("L", strID)
-				*extKey = string(pID)
-				familyUpdated = true
-			}
-
-			ret = []string{"[" + *extKey + "]", place, place, placeType, "", "", PC, enclosed, date}
-			addrMap[key] = ret
-			addrMapLang[key] = ret
-			htFamiliesPlaceCSV = append(htFamiliesPlaceCSV, ret)
-			htFamilyPlaceCSV = append(htFamilyPlaceCSV, ret)
-		} else {
-			if _, ok := addrMapLang[key]; !ok {
-				addrMapLang[key] = data
-				htFamilyPlaceCSV = append(htFamilyPlaceCSV, data)
-			}
-			if len(*extKey) == 0 {
-				val := data[0]
-				copyID := val[1 : len(val)-1]
-				*extKey = string(copyID)
-			}
-			ret = data
-		}
+// htFillAddrKey returns the CSV place row for place, creating it when needed,
+// and adds it to the current family CSV and to the language aggregate CSV when
+// they do not have it yet. enclosed is the identifier of the enclosing place
+// ("" when there is none). The date column of the row is left empty: it is the
+// period in which the enclosure is valid, which is unknown.
+func htFillAddrKey(extKey *string, place string, placeType string, enclosed string, PC string) []string {
+	if len(place) == 0 {
+		return nil
 	}
 
-	return ret
+	key := AddrKey{Place: place, Type: placeType}
+	data, ok := addrMap[key]
+	if !ok {
+		if len(*extKey) == 0 {
+			id := uuid.New()
+			strID := id.String()
+			pID := htXrefGEDCOM("L", strID)
+			*extKey = string(pID)
+			familyUpdated = true
+		}
+
+		data = []string{"[" + *extKey + "]", place, place, placeType, "", "", PC, enclosed, ""}
+		addrMap[key] = data
+		addrByID[data[0]] = key
+	} else if len(*extKey) == 0 {
+		val := data[0]
+		copyID := val[1 : len(val)-1]
+		*extKey = string(copyID)
+	}
+
+	htAddPlaceRow(key, data)
+	return data
 }
 
-func htFillAddrKeys(pe *FamilyPersonEvent, date string) []string {
+// htAddPlaceRow adds the place row to the current family CSV and to the
+// language aggregate CSV when they do not have it yet, after its enclosing
+// places, so every enclosed_by reference is defined in the same CSV file.
+func htAddPlaceRow(key AddrKey, data []string) {
+	_, inLang := addrMapLang[key]
+	if inLang && addrMapFile[key] {
+		return
+	}
+	// Mark first: a malformed cycle of enclosures must not recurse forever.
+	if !inLang {
+		addrMapLang[key] = data
+	}
+	inFile := addrMapFile[key]
+	addrMapFile[key] = true
+
+	if parentKey, ok := addrByID[data[7]]; ok {
+		htAddPlaceRow(parentKey, addrMap[parentKey])
+	}
+	if !inLang {
+		htFamiliesPlaceCSV = append(htFamiliesPlaceCSV, data)
+	}
+	if !inFile {
+		htFamilyPlaceCSV = append(htFamilyPlaceCSV, data)
+	}
+}
+
+func htFillAddrKeys(pe *FamilyPersonEvent) []string {
 	if pe == nil {
 		return nil
 	}
 
 	var nextBoundary string = ""
-	retC := htFillAddrKey(&pe.CountryID, pe.Country, "Country", "", date, "")
+	retC := htFillAddrKey(&pe.CountryID, pe.Country, "Country", "", "")
 	if retC != nil {
 		nextBoundary = retC[0]
 	}
 
-	retS := htFillAddrKey(&pe.StateID, pe.State, "State", nextBoundary, date, "")
+	retS := htFillAddrKey(&pe.StateID, pe.State, "State", nextBoundary, "")
 	if retS != nil {
 		nextBoundary = retS[0]
 	}
 
-	retCi := htFillAddrKey(&pe.CityID, pe.City, "City", nextBoundary, date, pe.PC)
+	retCi := htFillAddrKey(&pe.CityID, pe.City, "City", nextBoundary, pe.PC)
 
 	if retCi != nil {
 		return retCi
@@ -271,12 +353,12 @@ func htSetCSVPeople(person *FamilyPerson, lang string) []string {
 
 			if i == 0 {
 				if b.Date != nil && len(b.Date) > 0 {
-					birthDate = htDateToString(&b.Date[0], lang, true)
+					birthDate = htDateToString(&b.Date[0], htCSVDateLang, true)
 					birthSource, _ = htCSVSelectFirstSource(b.Sources)
 				}
 			}
 
-			birthPlaceData := htFillAddrKeys(b, birthDate)
+			birthPlaceData := htFillAddrKeys(b)
 			if birthPlaceData != nil {
 				// birthPlace = birthPlaceData[1]
 				birthPlaceID = birthPlaceData[0]
@@ -290,11 +372,11 @@ func htSetCSVPeople(person *FamilyPerson, lang string) []string {
 
 			if i == 0 {
 				if b.Date != nil && len(b.Date) > 0 {
-					baptismDate = htDateToString(&b.Date[0], lang, true)
+					baptismDate = htDateToString(&b.Date[0], htCSVDateLang, true)
 					baptismSource, _ = htCSVSelectFirstSource(b.Sources)
 				}
 			}
-			baptismPlaceData := htFillAddrKeys(b, baptismDate)
+			baptismPlaceData := htFillAddrKeys(b)
 			if baptismPlaceData != nil {
 				// baptismPlace = baptismPlaceData[1]
 				baptismPlaceID = baptismPlaceData[0]
@@ -308,11 +390,11 @@ func htSetCSVPeople(person *FamilyPerson, lang string) []string {
 
 			if i == 0 {
 				if d.Date != nil && len(d.Date) > 0 {
-					deathDate = htDateToString(&d.Date[0], lang, true)
+					deathDate = htDateToString(&d.Date[0], htCSVDateLang, true)
 					deathSource, _ = htCSVSelectFirstSource(d.Sources)
 				}
 			}
-			deathPlaceData := htFillAddrKeys(d, deathDate)
+			deathPlaceData := htFillAddrKeys(d)
 			if deathPlaceData != nil {
 				// deathPlace = deathPlaceData[1]
 				deathPlaceID = deathPlaceData[0]
@@ -331,11 +413,15 @@ func htSetCSVMarriage(id string, parent1 string, parent2 string, marr *FamilyPer
 	var marrDate string = ""
 
 	if marr.DateTime.Date != nil && len(marr.DateTime.Date) > 0 {
-		marrDate = htDateToString(&marr.DateTime.Date[0], lang, true)
+		marrDate = htDateToString(&marr.DateTime.Date[0], htCSVDateLang, true)
 	}
 
 	marrSource, marrType := htSelectSourceFromText(marr.History)
 	marrNote := htSelectSourceNote(lang, marrType)
+	if htIsHypothesis(marr.Type) {
+		marrSource = ""
+		marrNote = ""
+	}
 
 	pID1 := htXrefGEDCOM("P", parent1)
 	pID2 := htXrefGEDCOM("P", parent2)
@@ -343,6 +429,9 @@ func htSetCSVMarriage(id string, parent1 string, parent2 string, marr *FamilyPer
 }
 
 func htUpdateCSVMarriage(out []string, marr *FamilyPersonMarriage, lang string) {
+	if htIsHypothesis(marr.Type) {
+		return
+	}
 	marrSource, marrType := htSelectSourceFromText(marr.History)
 	marrNote := htSelectSourceNote(lang, marrType)
 
@@ -354,10 +443,23 @@ func htInitializeCSVFamily() [][]string {
 	return [][]string{{"", "", "", "", ""}, {"", "", "", "", ""}, {"family", " child", " source", " note", " gender"}}
 }
 
+// htSetCSVHypotheticalMarriage returns the family row (without child) that
+// keeps a hypothetical marriage, with its citation, as a note of the family.
+func htSetCSVHypotheticalMarriage(data []string, marr *FamilyPersonMarriage, lang string) []string {
+	marrSource, _ := htSelectSourceFromText(marr.History)
+	return []string{data[0], "", "", htHypothesisNote(lang, "", marrSource), ""}
+}
+
 func htSetCSVFamily(data []string, child *FamilyPersonChild, lang string) []string {
 	pID := htXrefGEDCOM("P", child.ID)
 	historySource, historyType := htSelectSourceFromText(child.History)
 	childNote := htSelectSourceNote(lang, historyType)
+
+	// A hypothetical child is not linked to the family (the link would be
+	// exported as a birth pedigree); the hypothesis is kept as a family note.
+	if htIsHypothesis(child.Type) {
+		return []string{data[0], "", "", htHypothesisNote(lang, child.Name, historySource), ""}
+	}
 
 	// Gender is specified in Person
 	return []string{data[0], " [" + pID + "]", historySource, childNote, ""}
@@ -455,6 +557,11 @@ func htFamilyFillGEDCOM(person *FamilyPerson, fileName string, lang string) {
 			marriagesMap[key] = localMarr
 			htFamilyMarriageCSV = append(htFamilyMarriageCSV, localMarr)
 			htFamiliesMarriageCSV = append(htFamiliesMarriageCSV, localMarr)
+			if htIsHypothesis(marr.Type) {
+				hypothesis := htSetCSVHypotheticalMarriage(localMarr, marr, lang)
+				htFamilyFamilyCSV = append(htFamilyFamilyCSV, hypothesis)
+				htFamiliesFamilyCSV = append(htFamiliesFamilyCSV, hypothesis)
+			}
 		} else {
 			htUpdateCSVMarriage(cmp, marr, lang)
 			htFamilyMarriageCSV = append(htFamilyMarriageCSV, cmp)
@@ -637,6 +744,7 @@ func htParseFamily(fileName string, lang string, rewrite bool) (string, string, 
 	htFamilyPeopleCSV = htInitializeCSVPeople()
 	htFamilyMarriageCSV = htInitializeCSVMarriage()
 	htFamilyFamilyCSV = htInitializeCSVFamily()
+	addrMapFile = make(map[AddrKey]bool)
 
 	familyUpdated = false
 	localPath := fmt.Sprintf("%slang/%s/%s.json", CFG.SrcPath, lang, fileName)
@@ -861,6 +969,7 @@ func htParseFamilyIndex(fileName string, lang string, rewrite bool) error {
 func htUpdateAllFamilies(rewrite bool) error {
 	marriagesMap = make(map[FamilyKey][]string)
 	addrMap = make(map[AddrKey][]string)
+	addrByID = make(map[string]AddrKey)
 	for i := 0; i < len(htLangPaths); i++ {
 		indexUpdated = false
 		peopleMap = make(map[string][]string)
@@ -900,10 +1009,35 @@ func htCreateGEDCOM() error {
 	htRewriteFamilyFileTemplate()
 	htRewriteSourceFileTemplate()
 
+	csvDir := fmt.Sprintf("%scsv", CFG.SrcPath)
+	before, err := htSnapshotCSV(csvDir)
+	if err != nil {
+		return err
+	}
+
 	htCleanCSVGEDWorkDirectory("csv")
 	htCleanCSVGEDWorkDirectory("gedcom")
 
-	return htUpdateAllFamilies(true)
+	if err := htUpdateAllFamilies(true); err != nil {
+		return err
+	}
+
+	after, err := htSnapshotCSV(csvDir)
+	if err != nil {
+		return err
+	}
+
+	// -timestamp changes last_update (written to CHAN) without changing the
+	// CSV files, so every file is converted again.
+	force := GedcomForceFlag || updateDateFlag
+	names := htGEDCOMWorklist(before, after, fmt.Sprintf("%sgedcom", CFG.SrcPath), force)
+	failed, convErr := htConvertCSVToGEDCOM(names, GrampsFlag)
+	if len(failed) > 0 {
+		if err := htRestoreCSV(csvDir, failed, before); err != nil {
+			return fmt.Errorf("%v; restoring CSV files: %w", convErr, err)
+		}
+	}
+	return convErr
 }
 
 // Validate

@@ -22,6 +22,8 @@ var (
 	updateDateFlag        bool
 	MinifyFlag            bool
 	GedcomFlag            bool
+	GrampsFlag            bool
+	GedcomForceFlag       bool
 	verboseFlag           bool
 	ValidateFlag          bool
 	AudioFlag             bool
@@ -58,6 +60,8 @@ func HTParseArg() {
 	flag.BoolVar(&updateDateFlag, "timestamp", false, "Update the timestamp fields in all files, including the sitemap lastmod values. (default: false)")
 	flag.BoolVar(&MinifyFlag, "minify", false, "Do not start the server, instead, minify all files. (default: false)")
 	flag.BoolVar(&GedcomFlag, "gedcom", false, "Do not start the server, instead, generate all gedcom files. (default: false)")
+	flag.BoolVar(&GrampsFlag, "gramps", false, "With -gedcom, convert CSV to GEDCOM with Gramps (scripts/python/csv_to_gedcom.py) instead of the built-in converter. Requires Python and Gramps. (default: false)")
+	flag.BoolVar(&GedcomForceFlag, "gedcom-force", false, "With -gedcom, convert every CSV file to GEDCOM, including unchanged ones (e.g. after switching between the built-in converter and -gramps). (default: false)")
 	flag.BoolVar(&ValidateFlag, "validate", false, "Do not start the server, instead, validate JSON files. (default: false)")
 	flag.BoolVar(&verboseFlag, "verbose", false, "Hide information messages during file processing. (default: false)")
 	flag.BoolVar(&AudioFlag, "audiofiles", false, "Converting JSON to TXT for Piper Input. (default: false)")
