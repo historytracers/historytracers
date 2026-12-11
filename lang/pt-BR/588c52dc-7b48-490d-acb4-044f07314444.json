@@ -29,7 +29,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1796956638"
+      "1796998403"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -522,9 +522,9 @@
                      "id": "decbf639-d711-481d-b39f-13b9473b4c13",
                      "marriage_id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
                      "name": "Sancho",
-                     "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
+                     "family_id": "3dcbdd2a-24f2-4fe0-baa7-fd4104033b46",
                      "external_family_file": false,
-                     "add_link": false,
+                     "add_link": true,
                      "history": [
                         {
                            "text": "Este filho é citado em um documento de <htdate0>; Medieval Lands sugere que o documento pode ter sido escrito após a data indicada.",
@@ -571,13 +571,54 @@
                      "adopted_child": false
                   },
                   {
+                     "type": "hypothesis",
+                     "id": "b0428359-3ba6-4250-896b-a649d6246969",
+                     "marriage_id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
+                     "name": "Ordonho",
+                     "family_id": "3dcbdd2a-24f2-4fe0-baa7-fd4104033b46",
+                     "external_family_file": false,
+                     "add_link": false,
+                     "history": [
+                        {
+                           "text": "Uma carta datada de <htdate0> é confirmada por <i>\"Ordonius serenissimus Princeps\"</i>, citado depois de <i>\"Sanctius Princeps\"</i>. Medieval Lands sugere que ele poderia ser filho de Ordonho II, mas nenhum outro documento registra um filho com esse nome",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "917",
+                                 "month": "1",
+                                 "day": "8"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "adopted_child": false
+                  },
+                  {
                      "type": "theory",
                      "id": "49dabcb0-35fe-4561-ab0f-d2ebae6c4780",
                      "marriage_id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
                      "name": "Alfonso",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
-                     "external_family_file": false,
-                     "add_link": false,
+                     "external_family_file": true,
+                     "add_link": true,
                      "history": [
                         {
                            "text": "Este filho é citado em um documento de <htdate0>; Medieval Lands sugere que o documento pode ter sido escrito após a data indicada.",
@@ -825,6 +866,867 @@
                               "year": "",
                               "month": "",
                               "day": ""
+                           }
+                        }
+                     ]
+                  }
+               ]
+            },
+            {
+               "id": "decbf639-d711-481d-b39f-13b9473b4c13",
+               "name": "Sancho",
+               "surname": "",
+               "patronymic": "",
+               "fullname": "Sancho",
+               "sex": "male",
+               "gender": "male",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "<p>Sancho foi filho de Ordonho II. Uma carta a favor da igreja de Santiago, datada de <htdate0>, o chama de <i>\"Sancius...Domini Ordonii genitus\"</i> (Sancho, filho do senhor Ordonho) e é confirmada por <i>\"Goto Regina\"</i>, sua esposa (<htcite0>; <htcite1>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "acba3065-6a0a-4d90-9109-8f7348ee5cb1",
+                           "text": "Flórez, Henriquez",
+                           "page": "España Sagrada XIX, pp. 359",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1765",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "927",
+                           "month": "11",
+                           "day": "21"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "<p>Governou a Galiza como rei. Em uma carta datada de <htdate0>, <i>\"Sancius...rex\"</i> doou bens a Santiago de Compostela (<htcite0>; <htcite1>). Em outro documento, datado de <htdate1>, ele é chamado de <i>\"Gallecie princeps\"</i> (<htcite2>).</p><p>Segundo o Chronicon Iriense, ele foi sepultado no mosteiro de Castrelo, às margens do rio Minho (<htcite3>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "e0daf9ce-dfb4-4898-ad98-1edfffa61081",
+                           "text": "Lopez Ferreiro, Antonio",
+                           "page": "Apéndice L, pp. 111",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1898",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "927",
+                           "month": "8",
+                           "day": "25"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "929",
+                           "month": "6",
+                           "day": "10"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": false,
+                     "father_family": "3dcbdd2a-24f2-4fe0-baa7-fd4104033b46",
+                     "father_id": "181525b9-4fa5-4ef3-9fc0-06c20f3f5d86",
+                     "father_name": "Ordonho",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
+                     "mother_name": "Desconhecida"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "e8950aa6-94ce-43f3-b534-01d458e6b5f4",
+                     "gedcom_id": "F569f8e6b-2871-4d1a",
+                     "official": false,
+                     "family_id": "",
+                     "external_family_file": false,
+                     "name": "Goto Muñoz",
+                     "history": [
+                        {
+                           "text": "Goto aparece como rainha ao lado de Sancho em cartas datadas entre <htdate0> e <htdate1>. Após a morte dele, tornou-se monja no mosteiro de Castrelo, onde ainda aparece em <htdate2>",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "acba3065-6a0a-4d90-9109-8f7348ee5cb1",
+                                 "text": "Flórez, Henriquez",
+                                 "page": "España Sagrada XIX, pp. 359",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1765",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "927",
+                                 "month": "-1",
+                                 "day": "-1"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "929",
+                                 "month": "-1",
+                                 "day": "-1"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "947",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": [],
+               "death": null
+            }
+         ]
+      },
+      {
+         "id": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
+         "name": "Descendentes de Alfonso IV",
+         "history": [
+            {
+               "text": "Esta seção apresenta Alfonso IV e aqueles de seus filhos que possuem sua própria entrada, mas não têm descendentes registrados. Os filhos cuja linhagem continua são apresentados em suas próprias seções",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
+            {
+               "id": "49dabcb0-35fe-4561-ab0f-d2ebae6c4780",
+               "name": "Alfonso",
+               "surname": "",
+               "patronymic": "",
+               "fullname": "Alfonso",
+               "sex": "male",
+               "gender": "male",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "<p>Após a morte de seu tio Fruela II, Alfonso, filho de Ordonho II, assumiu o trono em <htdate0> como Alfonso IV (<htcite0>; <htcite1>). Mais tarde, decidiu deixar o reino para seu irmão Ramiro e retirou-se para o mosteiro de Domnis Sanctis, às margens do rio Cea (<htcite2>; <htcite3>).</p><p>Quando saiu do mosteiro e tentou recuperar o trono, Ramiro II cercou León e o capturou. Ramiro também capturou os filhos de Fruela II e ordenou que todos eles, junto com Alfonso, fossem cegados no mesmo dia. A crônica afirma que Alfonso reinou sete anos e sete meses (<htcite4>; <htcite5>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 49",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 49 - 50",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 50",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "925",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "Medieval Lands, seguindo Salazar y Acha, situa sua morte no mosteiro de San Julián de Ruiforco por volta do fim de <htdate0> ou do início de <htdate1>, onde também foi sepultado",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "933",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "934",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": true,
+                     "father_family": "588c52dc-7b48-490d-acb4-044f07314444",
+                     "father_id": "181525b9-4fa5-4ef3-9fc0-06c20f3f5d86",
+                     "father_name": "Ordonho",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
+                     "mother_name": "Desconhecida"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "b17d72c8-504a-4385-bb97-2599721f5e17",
+                     "gedcom_id": "Ff6a8023b-866c-41e1",
+                     "official": false,
+                     "family_id": "",
+                     "external_family_file": false,
+                     "name": "Oneca Sánchez",
+                     "history": [
+                        {
+                           "text": "O Códice de Roda nomeia Oneca, filha de Sancho Garcés I de Pamplona e de Toda Aznárez, como esposa de Alfonso, rei de León. Uma interpolação na crônica de Sampiro chama sua esposa de Xemena",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "652569a1-a629-402f-936c-34e4ad7b098d",
+                                 "text": "Lacarra, José M.",
+                                 "page": "pp. 236",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1945",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "be46c8ab-c26c-4b6f-bfc5-f7c8a446cf62",
+                                 "text": "Chronicon Sampiri, España Sagrada XIV",
+                                 "page": "pp. 465",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1758",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": [
+                  {
+                     "type": "theory",
+                     "id": "92dd63b3-e531-4c60-b2ab-8cb58b75fe3f",
+                     "marriage_id": "b17d72c8-504a-4385-bb97-2599721f5e17",
+                     "name": "Ordonho",
+                     "family_id": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
+                     "external_family_file": false,
+                     "add_link": true,
+                     "history": [
+                        {
+                           "text": "O Códice de Roda nomeia Ordonho como filho do rei Alfonso de León e de Oneca. Uma interpolação na crônica de Sampiro o chama de Ordonho, o Mau",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "652569a1-a629-402f-936c-34e4ad7b098d",
+                                 "text": "Lacarra, José M.",
+                                 "page": "pp. 236",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1945",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "be46c8ab-c26c-4b6f-bfc5-f7c8a446cf62",
+                                 "text": "Chronicon Sampiri, España Sagrada XIV",
+                                 "page": "pp. 465",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1758",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "adopted_child": false
+                  },
+                  {
+                     "type": "theory",
+                     "id": "9cb137af-b2c3-4efc-bd26-e21b6a172f43",
+                     "marriage_id": "b17d72c8-504a-4385-bb97-2599721f5e17",
+                     "name": "Fruela",
+                     "family_id": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
+                     "external_family_file": false,
+                     "add_link": false,
+                     "history": [
+                        {
+                           "text": "Fruela, filho do rei Alfonso, confirma cartas datadas entre <htdate0> e <htdate1>",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "958",
+                                 "month": "-1",
+                                 "day": "-1"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "975",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "adopted_child": false
+                  }
+               ],
+               "death": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "933",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  }
+               ]
+            },
+            {
+               "id": "92dd63b3-e531-4c60-b2ab-8cb58b75fe3f",
+               "name": "Ordonho",
+               "surname": "",
+               "patronymic": "",
+               "fullname": "Ordonho",
+               "sex": "male",
+               "gender": "male",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "<p>Em <htdate0>, os magnatas do reino, junto com o conde Fernán González de Castela, expulsaram Sancho I e escolheram como rei Ordonho, filho do rei Alfonso IV. Ele reinou como Ordonho IV (<htcite0>; <htcite1>). Fernán González deu-lhe como esposa sua filha Urraca, viúva de Ordonho III (<htcite2>; <htcite3>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 55",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 55",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "958",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "<p>Quando Sancho I voltou com um exército, Ordonho IV fugiu de León à noite para as Astúrias. Depois foi para Burgos, onde os castelhanos lhe tomaram a esposa e os dois filhos e o enviaram para terras muçulmanas, onde passou o resto de sua vida (<htcite0>; <htcite1>). O Códice de Roda afirma que ele morreu em Córdoba (<htcite2>; <htcite3>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 55",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "652569a1-a629-402f-936c-34e4ad7b098d",
+                           "text": "Lacarra, José M.",
+                           "page": "pp. 236",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1945",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": false,
+                     "father_family": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
+                     "father_id": "49dabcb0-35fe-4561-ab0f-d2ebae6c4780",
+                     "father_name": "Alfonso",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "b17d72c8-504a-4385-bb97-2599721f5e17",
+                     "mother_name": "Oneca Sánchez"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "83fa8e52-5c2d-4882-b0d6-c3e9137fd8a4",
+                     "gedcom_id": "Ff944b2a2-a680-4f04",
+                     "official": false,
+                     "family_id": "",
+                     "external_family_file": false,
+                     "name": "Urraca Fernández",
+                     "history": [
+                        {
+                           "text": "Urraca, filha do conde Fernán González de Castela, era viúva de Ordonho III. A crônica a descreve como <i>\"relictam ab Ordonio Ranimiri filio\"</i> (deixada por Ordonho, filho de Ramiro)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                                 "text": "Santos, Francisco C. et al.",
+                                 "page": "pp. 55",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1921",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": [],
+               "death": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "962",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 0,
+                           "uuid": "652569a1-a629-402f-936c-34e4ad7b098d",
+                           "text": "Lacarra, José M.",
+                           "page": "pp. 236",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1945",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
                            }
                         }
                      ]
@@ -1476,8 +2378,8 @@
                      "marriage_id": "7a492e1e-3dc4-4cc6-9344-46885b482a6f",
                      "name": "Sancho",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
-                     "external_family_file": false,
-                     "add_link": false,
+                     "external_family_file": true,
+                     "add_link": true,
                      "history": [
                         {
                            "text": "Este filho é citado no Códice Roda.",
@@ -1521,9 +2423,9 @@
                      "id": "c36deca3-e3fc-42a0-8186-27e90574d620",
                      "marriage_id": "7a492e1e-3dc4-4cc6-9344-46885b482a6f",
                      "name": "Elvira",
-                     "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
+                     "family_id": "892e3e9d-960f-4ae5-9286-5fd4f00de1b4",
                      "external_family_file": false,
-                     "add_link": false,
+                     "add_link": true,
                      "history": [
                         {
                            "text": "Esta filha é citada no Códice Roda.",
@@ -1968,6 +2870,163 @@
                   }
                ],
                "death": null
+            },
+            {
+               "id": "c36deca3-e3fc-42a0-8186-27e90574d620",
+               "name": "Elvira",
+               "surname": "",
+               "patronymic": "",
+               "fullname": "Elvira",
+               "sex": "female",
+               "gender": "female",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "<p>O Códice de Roda nomeia Elvira, consagrada a Deus, como filha do rei Ramiro II e da rainha Urraca (<htcite0>). Seu pai a consagrou a Deus e construiu em seu nome o mosteiro de San Salvador, dentro da cidade de León, junto ao palácio real (<htcite1>; <htcite2>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "652569a1-a629-402f-936c-34e4ad7b098d",
+                           "text": "Lacarra, José M.",
+                           "page": "pp. 238",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1945",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 52 - 53",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "<p>Quando seu irmão Sancho I morreu, ela governou como regente de seu sobrinho Ramiro III, que tinha cinco anos (<htcite0>; <htcite1>). Cartas do mosteiro de Sahagún a mostram fazendo doações junto com o jovem rei e usando o título de rainha (<htcite2>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": false,
+                     "father_family": "892e3e9d-960f-4ae5-9286-5fd4f00de1b4",
+                     "father_id": "3c510ae4-d045-4f57-8eb5-f1a7091f3d53",
+                     "father_name": "Ramiro",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "7a492e1e-3dc4-4cc6-9344-46885b482a6f",
+                     "mother_name": "Urraca"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [],
+               "divorced": null,
+               "children": [],
+               "death": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "986",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  }
+               ]
             }
          ]
       },
@@ -2352,6 +3411,675 @@
                               "year": "",
                               "month": "",
                               "day": ""
+                           }
+                        }
+                     ]
+                  }
+               ]
+            }
+         ]
+      },
+      {
+         "id": "680c3cec-1498-4287-8fc7-bc0fb88ec723",
+         "name": "Descendentes de Sancho I",
+         "history": [
+            {
+               "text": "Esta seção apresenta Sancho I e aqueles de seus filhos que possuem sua própria entrada, mas não têm descendentes registrados. Os filhos cuja linhagem continua são apresentados em suas próprias seções",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
+            {
+               "id": "66bd75d3-968a-4aed-9f60-313a1b3c2167",
+               "name": "Sancho",
+               "surname": "",
+               "patronymic": "",
+               "fullname": "Sancho",
+               "sex": "male",
+               "gender": "male",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "<p>O Códice de Roda nomeia Sancho como filho do rei Ramiro II e da rainha Urraca (<htcite0>). Isso concorda com a crônica de Sampiro, que chama García, rei de Pamplona, de seu tio materno (<htcite1>; <htcite2>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "652569a1-a629-402f-936c-34e4ad7b098d",
+                           "text": "Lacarra, José M.",
+                           "page": "pp. 238",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1945",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 53 - 54",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "<p>Junto com seu tio García de Pamplona e o conde Fernán González, Sancho tentou expulsar seu irmão Ordonho III, sem sucesso. Quando Ordonho III morreu, Sancho assumiu pacificamente o trono em <htdate0> como Sancho I (<htcite0>; <htcite1>). Depois do primeiro ano de seu reinado, foi expulso de León e foi para Pamplona e depois para Córdoba, onde médicos muçulmanos trataram sua obesidade, origem de seu apelido <i>\"o Gordo\"</i> (<i>el Craso</i>). Voltou com um grande exército e recuperou o reino (<htcite2>; <htcite3>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 53 - 54",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 54 - 55",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "956",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "<p>Enquanto tentava cobrar tributo nas terras além do rio Douro, foi envenenado pelo duque Gonzalo com uma fruta e morreu três dias depois. As crônicas afirmam que ele reinou doze anos (<htcite0>; <htcite1>; <htcite2>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "05dd6c77-0a99-45d5-a57a-b95746ef5595",
+                           "text": "Chronicon Compostellani, España Sagrada XXIII",
+                           "page": "pp. 326",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1799",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": true,
+                     "father_family": "588c52dc-7b48-490d-acb4-044f07314444",
+                     "father_id": "3c510ae4-d045-4f57-8eb5-f1a7091f3d53",
+                     "father_name": "Ramiro",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "7a492e1e-3dc4-4cc6-9344-46885b482a6f",
+                     "mother_name": "Urraca"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "45ae9ec2-683b-40a4-a9dd-79c78a42f314",
+                     "gedcom_id": "F4029ee1b-534c-4849",
+                     "official": false,
+                     "family_id": "",
+                     "external_family_file": false,
+                     "name": "Teresa Ansúrez",
+                     "history": [
+                        {
+                           "text": "Um manuscrito da crônica de Sampiro afirma que o rei Sancho se casou com Teresa, com quem teve um filho chamado Ramiro. Ela aparece com seu filho Ramiro III em cartas datadas de <htdate0> e <htdate1>",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "be46c8ab-c26c-4b6f-bfc5-f7c8a446cf62",
+                                 "text": "Chronicon Sampiri, España Sagrada XIV",
+                                 "page": "pp. 470",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1758",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "968",
+                                 "month": "-1",
+                                 "day": "-1"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "978",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": [
+                  {
+                     "type": "theory",
+                     "id": "0610756d-2767-4d96-9b6b-c08e3b37cbc2",
+                     "marriage_id": "45ae9ec2-683b-40a4-a9dd-79c78a42f314",
+                     "name": "Ramiro",
+                     "family_id": "680c3cec-1498-4287-8fc7-bc0fb88ec723",
+                     "external_family_file": false,
+                     "add_link": true,
+                     "history": [
+                        {
+                           "text": "A crônica de Sampiro nomeia Ramiro como filho do rei Sancho e de Teresa, e afirma que ele sucedeu seu pai",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "be46c8ab-c26c-4b6f-bfc5-f7c8a446cf62",
+                                 "text": "Chronicon Sampiri, España Sagrada XIV",
+                                 "page": "pp. 470",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1758",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                                 "text": "Santos, Francisco C. et al.",
+                                 "page": "pp. 56",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1921",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "adopted_child": false
+                  }
+               ],
+               "death": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "966",
+                           "month": "12",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  }
+               ]
+            },
+            {
+               "id": "0610756d-2767-4d96-9b6b-c08e3b37cbc2",
+               "name": "Ramiro",
+               "surname": "",
+               "patronymic": "",
+               "fullname": "Ramiro",
+               "sex": "male",
+               "gender": "male",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "<p>Após a morte de Sancho I, seu filho Ramiro, então com cinco anos, tornou-se rei como Ramiro III, governando com o conselho de sua tia Elvira, consagrada a Deus (<htcite0>; <htcite1>). Durante seu reinado, frotas normandas atacaram a Galiza e mataram Sisnando, bispo de Santiago (<htcite2>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56 - 57",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  },
+                  {
+                     "text": "<p>Os condes da Galiza rebelaram-se contra Ramiro e aclamaram como rei Vermudo, filho de Ordonho III; Vermudo foi coroado em Santiago em <htdate0>. Os dois reis combateram em Portela de Arenas sem um resultado decisivo. Ramiro voltou para León, onde morreu no décimo sexto ano de seu reinado (<htcite0>; <htcite1>). O Chronicon Compostellani lhe atribui quinze anos de reinado (<htcite2>).</p>",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 57",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 0,
+                           "uuid": "05dd6c77-0a99-45d5-a57a-b95746ef5595",
+                           "text": "Chronicon Compostellani, España Sagrada XXIII",
+                           "page": "pp. 326",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1799",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "982",
+                           "month": "10",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": " "
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": false,
+                     "father_family": "680c3cec-1498-4287-8fc7-bc0fb88ec723",
+                     "father_id": "66bd75d3-968a-4aed-9f60-313a1b3c2167",
+                     "father_name": "Sancho",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "45ae9ec2-683b-40a4-a9dd-79c78a42f314",
+                     "mother_name": "Teresa Ansúrez"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "012770dc-cdc6-44db-9bf4-4ca91ff2572d",
+                     "gedcom_id": "F26fa04c2-2347-4d98",
+                     "official": false,
+                     "family_id": "",
+                     "external_family_file": false,
+                     "name": "Sancha",
+                     "history": [
+                        {
+                           "text": "Um documento de <htdate0> do arquivo do mosteiro de Sahagún nomeia <i>\"Ranimirus Rex...cum uxore sua Sanctia Regina\"</i>. Uma interpolação na crônica de Sampiro chama sua esposa de Urraca e afirma que ela foi sepultada em Oviedo. Fontes secundárias a identificam como Sancha Gómez, mas Medieval Lands não encontrou uma fonte primária que o confirme",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "1fd1b665-4e6c-4326-a60e-5a55fbcaa4fb",
+                                 "text": "Escalona, Romualdo",
+                                 "page": "Lib. I, cap. VIII.3, pp. 44",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1782",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "be46c8ab-c26c-4b6f-bfc5-f7c8a446cf62",
+                                 "text": "Chronicon Sampiri, España Sagrada XIV",
+                                 "page": "pp. 471",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1758",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "980",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": [
+                  {
+                     "type": "hypothesis",
+                     "id": "72bfe7dd-7890-4012-83ea-74ca08e17632",
+                     "marriage_id": "012770dc-cdc6-44db-9bf4-4ca91ff2572d",
+                     "name": "Ordonho",
+                     "family_id": "680c3cec-1498-4287-8fc7-bc0fb88ec723",
+                     "external_family_file": false,
+                     "add_link": false,
+                     "history": [
+                        {
+                           "text": "O Chronicon Regum Legionensium afirma que a infanta Cristina, filha de Vermudo II, casou-se com o infante cego Ordonho, filho do infante Ramiro. Medieval Lands considera incerta a exatidão desse relato",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "adopted_child": false
+                  }
+               ],
+               "death": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "984",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 57",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
                            }
                         }
                      ]

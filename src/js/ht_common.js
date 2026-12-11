@@ -3403,6 +3403,11 @@ function htUpdateCanonical() {
         return;
     }
     canonical.setAttribute("href", url);
+    // The Markdown alternate and the homepage WebPage JSON-LD node describe
+    // only the homepage; drop them when another page is displayed.
+    if (url !== base && typeof window.htRemoveHomepageSignals === "function") {
+        window.htRemoveHomepageSignals();
+    }
 }
 
 // Whether the current address already identifies the requested page. When it
