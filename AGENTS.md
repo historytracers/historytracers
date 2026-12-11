@@ -152,6 +152,12 @@ Class content (`lang/XX-YY/<class-uuid>.json`) has a smartphone counterpart in `
 ## Content JSON conventions
 
 - `exercise_v2[].yesNoAnswer` must always be the literal string `"Yes"` or `"No"` (English). These values are used by the application algorithm, not displayed to the user. Never translate them to `"Sí"`, `"Sim"`, or any other language.
+- Never hard-code a date (year, month or day) in any text of this project. Readers can display dates in other calendars (Hispanic era, Hebrew, Islamic, Chinese, etc.), so a hard-coded year shows the wrong value outside the Gregorian calendar. Always write `<htdateN>` in the text and add the matching object to the `date_time` array of the same entry:
+  - `<htdate0>` is replaced by `date_time[0]`, `<htdate1>` by `date_time[1]`, and so on (`htOverwriteHTDateWithText` in `src/js/ht_common.js`). Number the markers sequentially from `0`, use each index once, and keep `len(date_time)` equal to the number of distinct markers; set `"date_time": null` only when the text has no `<htdateN>`.
+  - Use `{"type": "gregory", "year": "<year>", "month": "-1", "day": "-1"}` for a year only. With `day` `> 0` the full date is shown (`month`/`day` without leading zeros, e.g. `"month": "11", "day": "21"`); with `day` `-1` only the converted year is shown, so write month names in the text only when the full date is given.
+  - Example: `"text": "Goto appears as queen in charters dated between <htdate0> and <htdate1>"` with `"date_time": [{"type": "gregory", "year": "927", "month": "-1", "day": "-1"}, {"type": "gregory", "year": "929", "month": "-1", "day": "-1"}]`.
+  - This applies to every text that is displayed (`history`, `content[].text[]`, captions, family/person/marriage/child histories) and to the three languages, which must keep the same markers and `date_time` arrays. Dates inside quoted primary-source excerpts (e.g. `"Era 955"`) and bibliographic data (`source[].page`, `source[].date_time`) are not affected.
+  - Verify before finishing: no 3–4 digit year remains in the text outside `<i>` quotes and `<htciteN>`/`<htdateN>` tags, and `set(re.findall(r'<htdate(\d+)>', text)) == {str(i) for i in range(len(date_time))}`.
 
 ## Genealogy files: one family block per continuing lineage
 
