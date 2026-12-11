@@ -152,6 +152,7 @@ Class content (`lang/XX-YY/<class-uuid>.json`) has a smartphone counterpart in `
 ## Content JSON conventions
 
 - `exercise_v2[].yesNoAnswer` must always be the literal string `"Yes"` or `"No"` (English). These values are used by the application algorithm, not displayed to the user. Never translate them to `"Sí"`, `"Sim"`, or any other language.
+- Reflections (reflection questions/prompts to the reader) must always be written inside a reflection box (`first_steps_reflection_parent` / `first_steps_reflection` markup, with the brain icon), not as a direct question in plain text. See existing examples in content JSON (e.g. `lang/en-US/9cd69f67-2f4e-43f2-a5b9-355ea760dc8e.json`).
 
 ## Genealogy files: one family block per continuing lineage
 
