@@ -153,6 +153,7 @@ Class content (`lang/XX-YY/<class-uuid>.json`) has a smartphone counterpart in `
 
 - `exercise_v2[].yesNoAnswer` must always be the literal string `"Yes"` or `"No"` (English). These values are used by the application algorithm, not displayed to the user. Never translate them to `"Sí"`, `"Sim"`, or any other language.
 - Reflections (reflection questions/prompts to the reader) must always be written inside a reflection box (`first_steps_reflection_parent` / `first_steps_reflection` markup, with the brain icon), not as a direct question in plain text. See existing examples in content JSON (e.g. `lang/en-US/9cd69f67-2f4e-43f2-a5b9-355ea760dc8e.json`).
+- Never reuse the same `<htciteN>` or `<htdateN>` marker more than once within the same `text` block. Each `text` block has its own `source` and `date_time` arrays, and every marker must reference a valid index in that block's array (`<htciteN>` → `source[N]`, `<htdateN>` → `date_time[N]`). If you need to cite the same source/date again in the same block, either add a separate `text` block (with its own `source`/`date_time`) or restructure the sentence so the citation appears only once. Reused markers can render as broken/empty citations (e.g. `(; )`).
 
 ## Genealogy files: one family block per continuing lineage
 
