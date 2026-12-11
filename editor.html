@@ -3729,7 +3729,13 @@ function openConfig(){
 		if(typeof tabs==='undefined'||tabs.length===0){finalizeClose();return}
 		processUnsavedBeforeClose();
 	}
+	function cancelCloseFlow(){
+		window.__ht_close_pending=false;
+		try{if(typeof cancelCloseRequest==='function')cancelCloseRequest()}catch(e){}
+	}
 	function processUnsavedBeforeClose(){
+		if(window.__ht_close_pending)return;
+		window.__ht_close_pending=true;
 		var unsaved=[];
 		for(var i=0;i<tabs.length;i++){
 			if(tabs[i].modified&&tabs[i].type!=='config')unsaved.push(i);
@@ -3739,9 +3745,16 @@ function openConfig(){
 			var idx=unsaved.shift();
 			showSaveDiscardDialog(tabs[idx].path,function(action){
 				if(action==='save'){
-					saveTabByIndex(idx).then(next).catch(function(e){toast(e.message,'error');next()});
+					saveTabByIndex(idx).then(next).catch(function(e){
+						toast(e.message,'error');
+						// Stop before finalizeClose: leave the tab open so the
+						// source can be corrected, saved again, or discarded.
+						cancelCloseFlow();
+					});
 				}else if(action==='discard'){
 					next();
+				}else{
+					cancelCloseFlow();
 				}
 			});
 		}

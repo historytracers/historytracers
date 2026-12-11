@@ -546,7 +546,7 @@ func TestViewerTabScrollRestore(t *testing.T) {
 
 func TestViewerAltF4ClosesApp(t *testing.T) {
 	js := addressBarJS
-	if !strings.Contains(js, "__htIsAltF4") || !strings.Contains(js, "__htQuitViewer") {
+	if !strings.Contains(js, "__htIsQuitKey") || !strings.Contains(js, "__htQuitViewer") {
 		t.Errorf("expected Alt+F4 handling in addressBarJS")
 	}
 	if !strings.Contains(js, "e.keyCode===115") {
@@ -557,6 +557,20 @@ func TestViewerAltF4ClosesApp(t *testing.T) {
 	}
 	if !strings.Contains(welcomePage, "keyCode===115") {
 		t.Errorf("expected Alt+F4 handling in welcomePage")
+	}
+}
+
+func TestViewerCtrlQClosesApp(t *testing.T) {
+	for name, js := range map[string]string{"addressBarJS": addressBarJS, "welcomePage": welcomePage} {
+		if !strings.Contains(js, "e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey") {
+			t.Errorf("expected Ctrl+Q modifier check in %s", name)
+		}
+		if !strings.Contains(js, "e.keyCode===81") {
+			t.Errorf("expected Q key code check in %s", name)
+		}
+		if strings.Contains(js, "KeyQ") {
+			t.Errorf("%s must not match the physical KeyQ position (Ctrl+A on AZERTY)", name)
+		}
 	}
 }
 

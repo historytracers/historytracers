@@ -22,7 +22,7 @@ L['en']=L['en-US'];
 var l=L[loc]||L[loc.substring(0,2)]||L['en-US'];
 document.getElementById('msg').textContent=l.msg;
 document.querySelector('button').textContent=l.close;
-document.addEventListener('keydown',function(e){if(e.altKey&&(e.key==='F4'||e.keyCode===115)){e.preventDefault();closeWindow()}});
+document.addEventListener('keydown',function(e){if((e.altKey&&(e.key==='F4'||e.keyCode===115))||(e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey&&(e.key==='q'||e.key==='Q'||e.keyCode===81))){e.preventDefault();closeWindow()}});
 function closeWin(){closeWindow()}
 </script>
 </body>
@@ -119,23 +119,29 @@ var addressBarJS = `
 	}
 	// Alt+F4 is normally handled by the window manager, but in environments
 	// without that binding (kiosk sessions, bare X servers) the key reaches the
-	// web view and the app would stay open. End the viewer explicitly instead.
+	// web view and the app would stay open; Ctrl+Q is the usual "quit
+	// application" shortcut and is never handled by the window manager. For
+	// both, end the viewer explicitly.
 	function __htQuitViewer(){
 		try{ if(typeof closeWindow==='function'){ closeWindow(); return; } }catch(e){}
 		try{ if(window.top && window.top!==window && typeof window.top.closeWindow==='function'){ window.top.closeWindow(); } }catch(e){}
 	}
-	function __htIsAltF4(e){
-		return !!(e && e.altKey && (e.key==='F4' || e.keyCode===115));
+	// Alt+F4, or Ctrl+Q without other modifiers. e.code is not used for Q:
+	// it names the physical key, which is "A" on AZERTY layouts.
+	function __htIsQuitKey(e){
+		if(!e) return false;
+		if(e.altKey && (e.key==='F4' || e.keyCode===115)) return true;
+		return !!(e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey&&(e.key==='q'||e.key==='Q'||e.keyCode===81));
 	}
 	// Auxiliary iframes (Dev panel, print preview) are not tabs, so their
-	// keydown events never reach the handlers above. Attach the same Alt+F4
-	// handling to each such document once it has loaded.
+	// keydown events never reach the handlers above. Attach the same Alt+F4 /
+	// Ctrl+Q handling to each such document once it has loaded.
 	function __htAttachAltF4(doc){
 		try{
 			if(!doc || doc.__htAltF4Attached) return;
 			doc.__htAltF4Attached=true;
 			doc.addEventListener('keydown', function(e){
-				if(__htIsAltF4(e)){
+				if(__htIsQuitKey(e)){
 					e.preventDefault();
 					e.stopPropagation();
 					__htQuitViewer();
@@ -145,7 +151,7 @@ var addressBarJS = `
 	}
 	try{
 		document.addEventListener('keydown', function(e){
-			if(__htIsAltF4(e)){
+			if(__htIsQuitKey(e)){
 				e.preventDefault();
 				e.stopPropagation();
 				__htQuitViewer();
@@ -1756,7 +1762,7 @@ L['en']=L['en-US'];
 					}
 				}catch(e){}
 				doc.addEventListener('keydown', function(e){
-					if(__htIsAltF4(e)){
+					if(__htIsQuitKey(e)){
 						e.preventDefault();
 						e.stopPropagation();
 						try{

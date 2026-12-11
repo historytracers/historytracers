@@ -296,7 +296,7 @@ func runWindow() {
 		return savePDFFile(w.Window(), html, title, base)
 	})
 
-	if _, err := os.Stat(filepath.Join(contentDir, "index.html")); os.IsNotExist(err) {
+	if !contentIndexAvailable() {
 		w.SetHtml(welcomePage)
 		C.bringWindowToFront(w.Window())
 		w.Run()

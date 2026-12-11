@@ -1,6 +1,49 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package main
 
+import (
+	"sync"
+	"time"
+)
+
+var (
+	closeReqMu      sync.Mutex
+	lastCloseReq    time.Time
+	closeInProgress bool
+)
+
+// allowCloseRequest reports whether a close request (Exit menu, Alt+F4,
+// Ctrl+Q, window close button) should start the close flow. Alt+F4 can arrive both
+// as a key event in the page and as a native close message; requests within
+// one second of the previous one are ignored so the unsaved-changes dialog
+// is not shown twice. Once a flow has started, all further requests are
+// refused until it finishes or is cancelled, so a pending prompt is never
+// stacked with a second one.
+func allowCloseRequest() bool {
+	closeReqMu.Lock()
+	defer closeReqMu.Unlock()
+	if closeInProgress {
+		return false
+	}
+	now := time.Now()
+	if !lastCloseReq.IsZero() && now.Sub(lastCloseReq) < time.Second {
+		return false
+	}
+	closeInProgress = true
+	lastCloseReq = now
+	return true
+}
+
+// cancelCloseRequest clears an in-progress close flow after the user cancels
+// a prompt or a save fails. Without this, the remaining one-second interval
+// (or the in-progress flag itself) would silently swallow a later request.
+func cancelCloseRequest() {
+	closeReqMu.Lock()
+	defer closeReqMu.Unlock()
+	closeInProgress = false
+	lastCloseReq = time.Time{}
+}
+
 var welcomePage = `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><title>HistoryTracers Editor</title></head>
@@ -30,13 +73,13 @@ var editorBarJS = `
 		window.__ht_dev=true;
 		var _ce=console.error;
 		console.error=function(){
-			try{_ce.apply(console,arguments);var msg=Array.prototype.join.call(arguments,' ');fetch('/api/dev/log',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'type=error&message='+encodeURIComponent(msg)+'&url='+encodeURIComponent(window.location.href)+'&time='+Date.now()})}catch(e){}
+			try{_ce.apply(console,arguments);var msg=Array.prototype.join.call(arguments,' ');fetch('/api/dev/log',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-HT-Token':_htToken()},body:'type=error&message='+encodeURIComponent(msg)+'&url='+encodeURIComponent(window.location.href)+'&time='+Date.now()})}catch(e){}
 		};
 		window.addEventListener('error',function(e){
-			try{fetch('/api/dev/log',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'type=error&message='+encodeURIComponent(String(e.message||e.error||''))+'&url='+encodeURIComponent(window.location.href)+'&time='+Date.now()})}catch(ex){}
+			try{fetch('/api/dev/log',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-HT-Token':_htToken()},body:'type=error&message='+encodeURIComponent(String(e.message||e.error||''))+'&url='+encodeURIComponent(window.location.href)+'&time='+Date.now()})}catch(ex){}
 		});
 		window.addEventListener('unhandledrejection',function(e){
-			try{var msg=e.reason&&e.reason.message||String(e.reason||'');fetch('/api/dev/log',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'type=error&message='+encodeURIComponent(msg)+'&url='+encodeURIComponent(window.location.href)+'&time='+Date.now()})}catch(ex){}
+			try{var msg=e.reason&&e.reason.message||String(e.reason||'');fetch('/api/dev/log',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-HT-Token':_htToken()},body:'type=error&message='+encodeURIComponent(msg)+'&url='+encodeURIComponent(window.location.href)+'&time='+Date.now()})}catch(ex){}
 		});
 		function _htToken(){var t=window.__ht_token;if(!t)try{t=parent.__ht_token}catch(e){}if(!t)try{t=sessionStorage.__ht_token}catch(e){}return t||''}
 		function _htSetToken(v){window.__ht_token=v;try{sessionStorage.__ht_token=v}catch(e){}try{if(parent&&parent.__ht_token!==undefined)parent.__ht_token=v}catch(e){}}
@@ -83,6 +126,53 @@ var editorBarJS = `
 			};
 			return x;
 		};
+	})();
+	// Alt+F4 is normally handled by the window manager, but in environments
+	// without that binding (kiosk sessions, bare X servers) the key reaches the
+	// web view and the editor would stay open; Ctrl+Q is the usual "quit
+	// application" shortcut and is never handled by the window manager.
+	// For both, request the normal close flow
+	// instead (closeWindow -> onCloseRequested), which still asks about
+	// unsaved tabs, like the Exit menu item.
+	(function(){
+		function quit(){
+			var t=window;
+			try{if(window.top&&typeof window.top.closeWindow==='function')t=window.top}catch(e){}
+			// A close flow with a pending prompt is already in progress; do
+			// not start another one. The flag is set by the page's close flow
+			// and cleared on cancellation or a failed save.
+			try{if(t.__ht_close_pending)return}catch(e){}
+			try{if(typeof t.closeWindow==='function'){t.closeWindow();return}}catch(e){}
+			try{if(typeof closeWindow==='function')closeWindow()}catch(e){}
+		}
+		// Alt+F4, or Ctrl+Q without other modifiers. e.code is not used for
+		// Q: it names the physical key, which is "A" on AZERTY layouts.
+		function isQuitKey(e){
+			if(!e)return false;
+			if(e.altKey&&(e.key==='F4'||e.keyCode===115))return true;
+			return !!(e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey&&(e.key==='q'||e.key==='Q'||e.keyCode===81));
+		}
+		function onKey(e){
+			if(isQuitKey(e)){e.preventDefault();e.stopPropagation();quit()}
+		}
+		function attach(doc){
+			try{
+				if(!doc||doc.__ht_altf4)return;
+				doc.__ht_altf4=true;
+				doc.addEventListener('keydown',onKey,true);
+			}catch(e){}
+		}
+		attach(document);
+		// Same-origin iframes (configuration, viewer preview, Dev panel) keep
+		// their own keydown events: attach to each one whenever it loads.
+		// load does not bubble, so listen in the capture phase.
+		try{
+			document.addEventListener('load',function(e){
+				var f=e.target;
+				if(!f||f.tagName!=='IFRAME')return;
+				try{attach(f.contentDocument||(f.contentWindow&&f.contentWindow.document))}catch(ex){}
+			},true);
+		}catch(e){}
 	})();
 	if(window!==window.top)return;
 	window.onCloseRequested=window.onCloseRequested||function(){finalizeClose()};
