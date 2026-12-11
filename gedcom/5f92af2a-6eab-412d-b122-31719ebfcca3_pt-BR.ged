@@ -1,9 +1,9 @@
 0 HEAD
-1 SOUR Gramps
-2 VERS 5.2.4
-2 NAME Gramps
-1 DATE 4 NOV 2026
-2 TIME 22:57:57
+1 SOUR HistoryTracers
+2 VERS 1.0
+2 NAME History Tracers
+1 DATE 10 DEC 2026
+2 TIME 21:55:01
 1 SUBM @SUBM@
 1 FILE /gedcom/5f92af2a-6eab-412d-b122-31719ebfcca3_pt-BR.ged
 1 COPR Copyright (c) 2026 .
@@ -54,9 +54,10 @@
 1 SEX F
 1 DEAT
 2 DATE 1627
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 CITY São Paulo
+3 CTRY Brasil
 2 SOUR @S0001@
 1 FAMC @F7ef1f26a-a352-4ae7@
 2 PEDI birth
@@ -97,9 +98,10 @@
 1 SEX F
 1 DEAT
 2 DATE 1670
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 CITY São Paulo
+3 CTRY Brasil
 2 SOUR @S0001@
 1 FAMC @Fd1e0838f-42ae-4dff@
 2 PEDI birth
@@ -118,9 +120,10 @@
 1 SEX M
 1 DEAT
 2 DATE 1615
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 CITY São Paulo
+3 CTRY Brasil
 2 SOUR @S0001@
 1 FAMC @Fc21591bc-52c4-4b1b@
 2 PEDI birth
@@ -179,9 +182,10 @@
 1 SEX F
 1 DEAT
 2 DATE 1615
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 CITY São Paulo
+3 CTRY Brasil
 2 SOUR @S0001@
 1 FAMC @Fc21591bc-52c4-4b1b@
 2 PEDI birth
@@ -252,11 +256,8 @@
 2 TYPE birth
 2 GIVN Fulana Guassú
 1 SEX F
-1 FAMC @F953e107a-29c5-43f5@
-2 PEDI birth
 1 FAMS @Fdde15a3a-6aa3-49c4@
 1 SOUR @S0000@
-1 SOUR @S0004@
 1 NOTE @N0009@
 1 CHAN
 2 DATE 4 NOV 2026
@@ -269,9 +270,10 @@
 1 SEX F
 1 DEAT
 2 DATE 1668
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 CITY São Paulo
+3 CTRY Brasil
 2 SOUR @S0001@
 1 FAMC @Fc21591bc-52c4-4b1b@
 2 PEDI birth
@@ -321,7 +323,7 @@
 0 @F953e107a-29c5-43f5@ FAM
 1 HUSB @P6b5d9281-28fa-4428@
 1 WIFE @Pb9474938-5c6e-4aab@
-1 CHIL @Pbcb338cf-a370-48b6@
+1 NOTE @N0020@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 00:19:58
@@ -387,9 +389,7 @@
 0 @Fdde15a3a-6aa3-49c4@ FAM
 1 HUSB @P244b4b23-aedd-4359@
 1 WIFE @Pbcb338cf-a370-48b6@
-1 MARR
-2 NOTE @N0020@
-2 SOUR @S0004@
+1 NOTE @N0021@
 1 CHAN
 2 DATE 4 NOV 2026
 3 TIME 00:19:58
@@ -448,7 +448,6 @@
 0 @N0007@ NOTE Confirmado por fontes primárias.
 0 @N0008@ NOTE Não foram encontradas fontes primárias.
 0 @N0009@ NOTE Confirmado por fontes primárias.
-1 CONT Não foram encontradas fontes primárias.
 0 @N0010@ NOTE Não foram encontradas fontes primárias.
 0 @N0011@ NOTE Confirmado por fontes primárias.
 0 @N0012@ NOTE Confirmado por fontes primárias.
@@ -459,7 +458,11 @@
 0 @N0017@ NOTE Confirmado por fontes primárias.
 0 @N0018@ NOTE Confirmado por fontes primárias.
 0 @N0019@ NOTE Confirmado por fontes primárias.
-0 @N0020@ NOTE Não foram encontradas fontes primárias.
-0 @N0021@ NOTE Objects referenced by this note were missing in a file imported o
-1 CONC n 11/04/2026 10:57:57 PM.
+0 @N0020@ NOTE Relação hipotética, não confirmada por fontes primárias.
+1 CONT Descendente hipotético, não confirmado por fontes primárias: Fulana Guas
+1 CONC sú. Fonte: Silva Leme, Luiz G. (1904). Genealogia Paulistana. São Paulo
+1 CONC . Duprat, (https://archive.org/details/GenealogiaPaulistana).
+0 @N0021@ NOTE Relação hipotética, não confirmada por fontes primárias. Fonte: Sil
+1 CONC va Leme, Luiz G. (1904). Genealogia Paulistana. São Paulo. Duprat, (http
+1 CONC s://archive.org/details/GenealogiaPaulistana).
 0 TRLR

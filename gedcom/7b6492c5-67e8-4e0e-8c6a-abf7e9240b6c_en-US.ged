@@ -1,9 +1,9 @@
 0 HEAD
-1 SOUR Gramps
-2 VERS 5.2.4
-2 NAME Gramps
-1 DATE 4 NOV 2026
-2 TIME 22:58:46
+1 SOUR HistoryTracers
+2 VERS 1.0
+2 NAME History Tracers
+1 DATE 10 DEC 2026
+2 TIME 21:55:01
 1 SUBM @SUBM@
 1 FILE /gedcom/7b6492c5-67e8-4e0e-8c6a-abf7e9240b6c_en-US.ged
 1 COPR Copyright (c) 2026 .
@@ -84,9 +84,10 @@
 1 SEX F
 1 DEAT
 2 DATE 1560
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 STAE São Paulo
+3 CTRY Brasil
 2 SOUR @S0000@
 1 FAMS @F9f674482-89a5-4fc0@
 1 SOUR @S0001@
@@ -167,15 +168,17 @@
 1 SEX F
 1 BIRT
 2 DATE 1552
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 STAE São Paulo
+3 CTRY Brasil
 2 SOUR @S0003@
 1 DEAT
 2 DATE 1634
-2 PLAC São Paulo
+2 PLAC São Paulo, Brasil
 2 ADDR
 3 STAE São Paulo
+3 CTRY Brasil
 2 SOUR @S0004@
 1 FAMC @F7fa82d86-3871-4e7b@
 2 PEDI birth
@@ -395,9 +398,7 @@
 0 @F4e407ee5-f23d-4729@ FAM
 1 HUSB @Pa9dec09d-ae6c-435b@
 1 WIFE @Pcc1f0d0f-9f64-49e2@
-1 MARR
-2 NOTE @N0030@
-2 SOUR @S0010@
+1 NOTE @N0030@
 1 CHAN
 2 DATE 1 NOV 2026
 3 TIME 18:53:27
@@ -607,8 +608,9 @@
 0 @N0027@ NOTE According to Primary Sources.
 0 @N0028@ NOTE According to Primary Sources.
 0 @N0029@ NOTE No primary source was found to confirm this.
-0 @N0030@ NOTE No primary source was found to confirm this.
+0 @N0030@ NOTE Hypothetical relationship, not confirmed by primary sources. Source
+1 CONC : Castro Coelho, H. C. (2012). Povoadores de S. Paulo - Pedro Dias (Aden
+1 CONC das às Primeiras Gerações). São Paulo. ASBRAP, pp. 93 - 110, (https://ww
+1 CONC w.asbrap.org.br/artigos/rev18_art6.pdf).
 0 @N0031@ NOTE According to Primary Sources.
-0 @N0032@ NOTE Objects referenced by this note were missing in a file imported o
-1 CONC n 11/04/2026 10:58:46 PM.
 0 TRLR

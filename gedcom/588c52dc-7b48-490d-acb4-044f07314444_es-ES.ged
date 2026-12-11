@@ -1,9 +1,9 @@
 0 HEAD
-1 SOUR Gramps
-2 VERS 5.2.4
-2 NAME Gramps
-1 DATE 23 NOV 2026
-2 TIME 15:13:27
+1 SOUR HistoryTracers
+2 VERS 1.0
+2 NAME History Tracers
+1 DATE 10 DEC 2026
+2 TIME 21:55:01
 1 SUBM @SUBM@
 1 FILE /gedcom/588c52dc-7b48-490d-acb4-044f07314444_es-ES.ged
 1 COPR Copyright (c) 2026 .
@@ -48,11 +48,7 @@
 2 TYPE birth
 2 GIVN Velasquita
 1 SEX F
-1 FAMC @F03421ff6-1a1a-427e@
-2 PEDI birth
 1 FAMS @F73ae41c6-cf7e-471e@
-1 SOUR @S0018@
-1 NOTE @N0052@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
@@ -98,7 +94,7 @@
 1 SEX M
 1 DEAT
 2 DATE 1037
-2 PLAC León, Unknown
+2 PLAC León
 2 ADDR
 3 CTRY León
 2 SOUR @S0007@
@@ -120,7 +116,7 @@
 2 GIVN Ramiro
 1 SEX M
 1 DEAT
-2 DATE 1 de Jan de 951
+2 DATE 1 JAN 951
 2 SOUR @S0001@
 1 FAMC @F8719b98c-72c4-45aa@
 2 PEDI birth
@@ -180,8 +176,6 @@
 1 NAME Aboazar Lovesendes //
 2 TYPE birth
 2 GIVN Aboazar Lovesendes
-1 FAMC @F159b1317-cf5b-41a4@
-2 PEDI birth
 1 SOUR @S0011@
 1 NOTE @N0016@
 1 CHAN
@@ -317,12 +311,9 @@
 2 TYPE birth
 2 GIVN Lovesendo
 1 SEX M
-1 FAMC @F4168d204-1451-4f4b@
-2 PEDI birth
 1 FAMS @F159b1317-cf5b-41a4@
 1 FAMS @F0b893c80-6cc5-4a68@
 1 SOUR @S0003@
-1 SOUR @S0011@
 1 NOTE @N0002@
 1 CHAN
 2 DATE 23 NOV 2026
@@ -422,8 +413,8 @@
 2 GIVN Alfonso
 1 SEX M
 1 DEAT
-2 DATE 7 de Aug de 1028
-2 PLAC León, Unknown
+2 DATE 7 AUG 1028
+2 PLAC León
 2 ADDR
 3 CTRY León
 2 SOUR @S0006@
@@ -442,8 +433,6 @@
 1 NAME Auria //
 2 TYPE birth
 2 GIVN Auria
-1 FAMC @F8719b98c-72c4-45aa@
-2 PEDI birth
 1 SOUR @S0004@
 1 NOTE @N0011@
 1 CHAN
@@ -533,8 +522,6 @@
 1 NAME Aboazar (Ramires) //
 2 TYPE birth
 2 GIVN Aboazar (Ramires)
-1 FAMC @F4168d204-1451-4f4b@
-2 PEDI birth
 1 SOUR @S0009@
 1 NOTE @N0015@
 1 CHAN
@@ -555,8 +542,6 @@
 1 NAME Aboazar Lovesendes //
 2 TYPE birth
 2 GIVN Aboazar Lovesendes
-1 FAMC @F0b893c80-6cc5-4a68@
-2 PEDI birth
 1 SOUR @S0012@
 1 NOTE @N0017@
 1 CHAN
@@ -597,8 +582,6 @@
 1 NAME Jimena //
 2 TYPE birth
 2 GIVN Jimena
-1 FAMC @F115be6a3-8cd1-44ed@
-2 PEDI birth
 1 SOUR @S0004@
 1 NOTE @N0029@
 1 CHAN
@@ -628,8 +611,6 @@
 1 NAME Nuño Alfonso //
 2 TYPE birth
 2 GIVN Nuño Alfonso
-1 FAMC @F7ba09658-636c-4d0d@
-2 PEDI birth
 1 SOUR @S0016@
 1 NOTE @N0030@
 1 CHAN
@@ -638,17 +619,14 @@
 0 @F03421ff6-1a1a-427e@ FAM
 1 HUSB @P3c510ae4-d045-4f57@
 1 WIFE @P9ee01ad2-4827-46aa@
-1 CHIL @P13c43015-84de-45c4@
+1 NOTE @N0050@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
 0 @F0b893c80-6cc5-4a68@ FAM
 1 HUSB @P72ca5af9-89ec-4425@
 1 WIFE @Pa2bd38aa-bf3f-4ff7@
-1 MARR
-2 NOTE @N0040@
-2 SOUR @S0012@
-1 CHIL @Pd836d5f0-c2e1-4211@
+1 NOTE @N0052@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
@@ -656,7 +634,7 @@
 1 HUSB @P19ca45ba-442d-4bc0@
 1 WIFE @P7009497b-b358-4f7d@
 1 MARR
-2 NOTE @N0050@
+2 NOTE @N0047@
 2 SOUR @S0017@
 1 CHAN
 2 DATE 23 NOV 2026
@@ -665,19 +643,16 @@
 1 HUSB @P90abbba3-a609-47a0@
 1 WIFE @P67de8543-75ae-49d6@
 1 MARR
-2 NOTE @N0048@
+2 NOTE @N0045@
 2 SOUR @S0017@
-1 CHIL @Pec32cc0d-3fa3-4966@
+1 NOTE @N0054@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
 0 @F159b1317-cf5b-41a4@ FAM
 1 HUSB @P72ca5af9-89ec-4425@
 1 WIFE @P4e722ebc-6a6f-422a@
-1 MARR
-2 NOTE @N0039@
-2 SOUR @S0011@
-1 CHIL @P49e92cee-4e27-41f5@
+1 NOTE @N0051@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
@@ -685,7 +660,7 @@
 1 HUSB @P19ca45ba-442d-4bc0@
 1 WIFE @Pb692c305-56c5-41dd@
 1 MARR
-2 NOTE @N0049@
+2 NOTE @N0046@
 2 SOUR @S0017@
 1 CHAN
 2 DATE 23 NOV 2026
@@ -693,11 +668,7 @@
 0 @F4168d204-1451-4f4b@ FAM
 1 HUSB @P3c510ae4-d045-4f57@
 1 WIFE @P8b13ce67-cf44-4a85@
-1 MARR
-2 NOTE @N0038@
-2 SOUR @S0009@
-1 CHIL @Pc59e2e5b-45ca-4199@
-1 CHIL @P72ca5af9-89ec-4425@
+1 NOTE @N0049@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
@@ -726,7 +697,7 @@
 1 HUSB @P5fcda57a-2d93-4054@
 1 WIFE @P13c43015-84de-45c4@
 1 MARR
-2 NOTE @N0044@
+2 NOTE @N0041@
 2 SOUR @S0018@
 1 CHIL @P41c89a0f-a5ad-48d2@
 1 CHAN
@@ -736,7 +707,7 @@
 1 HUSB @P19ca45ba-442d-4bc0@
 1 WIFE @P680c754e-177a-4e50@
 1 MARR
-2 NOTE @N0051@
+2 NOTE @N0048@
 2 SOUR @S0008@
 1 CHAN
 2 DATE 23 NOV 2026
@@ -745,7 +716,7 @@
 1 HUSB @P5fcda57a-2d93-4054@
 1 WIFE @P3e43aaf0-f390-4a64@
 1 MARR
-2 NOTE @N0046@
+2 NOTE @N0043@
 2 SOUR @S0004@
 1 CHIL @Pa840a252-f572-4ce8@
 1 CHIL @Pa4146027-75f2-4795@
@@ -759,7 +730,7 @@
 0 @F7ba09658-636c-4d0d@ FAM
 1 HUSB @P90abbba3-a609-47a0@
 1 WIFE @P63dc4467-e5b6-43ef@
-1 CHIL @Pff7b1b09-c101-454b@
+1 NOTE @N0055@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
@@ -772,7 +743,7 @@
 1 CHIL @P3c510ae4-d045-4f57@
 1 CHIL @P83e39a77-f66c-416c@
 1 CHIL @P77b97cad-f4a4-4c32@
-1 CHIL @P948c4e13-a123-40b6@
+1 NOTE @N0053@
 1 CHAN
 2 DATE 23 NOV 2026
 3 TIME 12:14:01
@@ -787,7 +758,7 @@
 1 HUSB @P539e6b5a-55de-46e9@
 1 WIFE @P1892d678-57e9-49bc@
 1 MARR
-2 NOTE @N0042@
+2 NOTE @N0039@
 2 SOUR @S0004@
 1 CHAN
 2 DATE 23 NOV 2026
@@ -818,7 +789,7 @@
 1 HUSB @P90abbba3-a609-47a0@
 1 WIFE @P0deddae1-aada-459c@
 1 MARR
-2 NOTE @N0047@
+2 NOTE @N0044@
 2 SOUR @S0008@
 1 CHIL @P533f89b7-05d5-447c@
 1 CHIL @P19ca45ba-442d-4bc0@
@@ -829,7 +800,7 @@
 1 HUSB @P539e6b5a-55de-46e9@
 1 WIFE @Paa136df3-bf86-4f16@
 1 MARR
-2 NOTE @N0043@
+2 NOTE @N0040@
 2 SOUR @S0004@
 1 CHIL @P5fcda57a-2d93-4054@
 1 CHAN
@@ -839,7 +810,7 @@
 1 HUSB @P5fcda57a-2d93-4054@
 1 WIFE @P1837d205-abfe-4037@
 1 MARR
-2 NOTE @N0045@
+2 NOTE @N0042@
 2 SOUR @S0008@
 1 CHIL @P6c5b30a4-ccd0-4486@
 1 CHIL @P74a4245a-c2af-45e4@
@@ -852,7 +823,7 @@
 1 HUSB @P539e6b5a-55de-46e9@
 1 WIFE @P83fa8e52-5c2d-4882@
 1 MARR
-2 NOTE @N0041@
+2 NOTE @N0038@
 2 SOUR @S0017@
 1 CHAN
 2 DATE 23 NOV 2026
@@ -1057,18 +1028,68 @@
 0 @N0038@ NOTE De acuerdo con fuentes primarias.
 0 @N0039@ NOTE No se encontraron fuentes primarias.
 0 @N0040@ NOTE No se encontraron fuentes primarias.
-0 @N0041@ NOTE De acuerdo con fuentes primarias.
-0 @N0042@ NOTE No se encontraron fuentes primarias.
+0 @N0041@ NOTE No se encontraron fuentes primarias.
+0 @N0042@ NOTE De acuerdo con fuentes primarias.
 0 @N0043@ NOTE No se encontraron fuentes primarias.
-0 @N0044@ NOTE No se encontraron fuentes primarias.
+0 @N0044@ NOTE De acuerdo con fuentes primarias.
 0 @N0045@ NOTE De acuerdo con fuentes primarias.
-0 @N0046@ NOTE No se encontraron fuentes primarias.
+0 @N0046@ NOTE De acuerdo con fuentes primarias.
 0 @N0047@ NOTE De acuerdo con fuentes primarias.
 0 @N0048@ NOTE De acuerdo con fuentes primarias.
-0 @N0049@ NOTE De acuerdo con fuentes primarias.
-0 @N0050@ NOTE De acuerdo con fuentes primarias.
-0 @N0051@ NOTE De acuerdo con fuentes primarias.
-0 @N0052@ NOTE No se encontraron fuentes primarias.
-0 @N0053@ NOTE Objects referenced by this note were missing in a file imported o
-1 CONC n 11/23/2026 03:13:27 PM.
+0 @N0049@ NOTE Relación hipotética, no confirmada por fuentes primarias. Fuente: H
+1 CONC erculano, Alexandre (1860). Portvgaliae monvmenta historica : a saecul
+1 CONC o octavo post Christum usque ad quintumdecimum... / iussu Academiae Scie
+1 CONC ntiarum Olisiponensis edita. - Olisipone : Typis Academicis. 1856-1977
+1 CONC , Diplomata et Chartae, Portugal. <i>Typis Academics</i>, (https://purl.
+1 CONC pt/12270).
+1 CONT Descendiente hipotético, no confirmado por fuentes primarias: Aboazar (R
+1 CONC amires). Fuente: Herculano, Alexandre (1860). Portvgaliae monvmenta hist
+1 CONC orica : a saeculo octavo post Christum usque ad quintumdecimum... / iuss
+1 CONC u Academiae Scientiarum Olisiponensis edita. - Olisipone : Typis Academi
+1 CONC cis. 1856-1977, Diplomata et Chartae, Portugal. <i>Typis Academics</i>
+1 CONC , (https://purl.pt/12270).
+1 CONT Descendiente hipotético, no confirmado por fuentes primarias: Lovesend
+1 CONC o Ramires. Fuente: Rei, Antonio (2013). DA ASCENDÊNCIA ÁRABE DOS SENHORE
+1 CONC S DA MAIA (SÉCULOS X - XIII). NOVOS DADOS. Portugal. Raízes e Memórias
+1 CONC . Associação Portuguesa de Genealogia., (https://www.academia.edu/185763
+1 CONC 66/DA_ASCEND%C3%8ANCIA_%C3%81RABE_DOS_SENHORES_DA_MAIA_S%C3%89CULOS_X_XI
+1 CONC II_NOVOS_DADOS_Ra%C3%ADzes_e_Mem%C3%B3rias_30_2013_Associa%C3%A7%C3%A3o_
+1 CONC Portuguesa_de_Genealogia_pp_21_36).
+0 @N0050@ NOTE Relación hipotética, no confirmada por fuentes primarias.
+1 CONT Descendiente hipotético, no confirmado por fuentes primarias: Velasquita
+1 CONC . Fuente: Garcia Alvarez, M. Rubén (1960). La Reina Velasquita, nieta d
+1 CONC e Mumiadomna Diaz?. <i>Revista de Guimarães</i>, 70 (1-2) Jan.-Jun. 1960
+1 CONC , p. 197-230., (https://www.csarmento.uminho.pt/site/s/rgmr/page/1960-a-
+1 CONC 1979).
+0 @N0051@ NOTE Relación hipotética, no confirmada por fuentes primarias. Fuente: R
+1 CONC ei, Antonio (2013). DA ASCENDÊNCIA ÁRABE DOS SENHORES DA MAIA (SÉCULO
+1 CONC S X - XIII). NOVOS DADOS. Portugal. Raízes e Memórias. Associação Portug
+1 CONC uesa de Genealogia., (https://www.academia.edu/18576366/DA_ASCEND%C3%8AN
+1 CONC CIA_%C3%81RABE_DOS_SENHORES_DA_MAIA_S%C3%89CULOS_X_XIII_NOVOS_DADOS_Ra%C
+1 CONC 3%ADzes_e_Mem%C3%B3rias_30_2013_Associa%C3%A7%C3%A3o_Portuguesa_de_Genea
+1 CONC logia_pp_21_36).
+1 CONT Descendiente hipotético, no confirmado por fuentes primarias: Aboazar Lo
+1 CONC vesendes. Fuente: Rei, Antonio (2013). DA ASCENDÊNCIA ÁRABE DOS SENHORE
+1 CONC S DA MAIA (SÉCULOS X - XIII). NOVOS DADOS. Portugal. Raízes e Memórias
+1 CONC . Associação Portuguesa de Genealogia., (https://www.academia.edu/185763
+1 CONC 66/DA_ASCEND%C3%8ANCIA_%C3%81RABE_DOS_SENHORES_DA_MAIA_S%C3%89CULOS_X_XI
+1 CONC II_NOVOS_DADOS_Ra%C3%ADzes_e_Mem%C3%B3rias_30_2013_Associa%C3%A7%C3%A3o_
+1 CONC Portuguesa_de_Genealogia_pp_21_36).
+0 @N0052@ NOTE Relación hipotética, no confirmada por fuentes primarias. Fuente: G
+1 CONC eneall (2001). Abunazares da Maia e o Profeta, (https://geneall.net/pt/f
+1 CONC orum/5399/abunazares-da-maia-e-o-profeta/).
+1 CONT Descendiente hipotético, no confirmado por fuentes primarias: Aboazar Lo
+1 CONC vesendes. Fuente: Geneall (2001). Abunazares da Maia e o Profeta, (https
+1 CONC ://geneall.net/pt/forum/5399/abunazares-da-maia-e-o-profeta/).
+0 @N0053@ NOTE Descendiente hipotético, no confirmado por fuentes primarias: Auria
+1 CONC . Fuente: Medieval Lands (2019). Asturias & Leon. Kings, (https://fmg.ac
+1 CONC /Projects/MedLands/ASTURIAS,%20LEON.htm).
+0 @N0054@ NOTE Descendiente hipotético, no confirmado por fuentes primarias: Jimen
+1 CONC a. Fuente: Medieval Lands (2019). Asturias & Leon. Kings, (https://fmg.a
+1 CONC c/Projects/MedLands/ASTURIAS,%20LEON.htm).
+0 @N0055@ NOTE Descendiente hipotético, no confirmado por fuentes primarias: Nuñ
+1 CONC o Alfonso. Fuente: Sousa, Manuel de F., 1590-1649; Villafranca Malagón
+1 CONC , Dom Pedro, approximately 1615-1684; Paredes, Alonso V. de (1646). Madr
+1 CONC id. Alonso Paredes, (https://archive.org/details/nobiliariodelcon00pedr)
+1 CONC .
 0 TRLR
