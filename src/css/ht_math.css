@@ -6868,3 +6868,52 @@ p.desc svg {
     flex: 1 1 100%;
   }
 }
+
+/* Playing with Consonants and Vowels (052e06b9): explicit Consonant (C) and
+   Vowel (V) buttons replace the old up/down arrow toggles. The feedback line
+   below the table explains why a selection is wrong. */
+.htCvGameTable .htCvControls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.htCvGameTable .htCvBtn {
+  box-sizing: border-box;
+  min-width: 8em;
+  margin: 0;
+}
+
+@media screen and (max-width: 600px) {
+  /* The tawa table has a fixed layout with narrow columns, so stack it on
+     small screens to give the two buttons the full width of the page. */
+  .htCvGameTable,
+  .htCvGameTable tbody,
+  .htCvGameTable tr,
+  .htCvGameTable td,
+  .htCvGameTable th {
+    display: block;
+    box-sizing: border-box;
+    width: 100% !important;
+  }
+
+  .htCvGameTable .htCvControls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+
+  .htCvGameTable .htCvBtn {
+    flex: 1 1 8em;
+    width: auto;
+    min-width: 0;
+    padding: 0.5em 0.4em;
+    font-size: 0.9rem;
+    overflow-wrap: break-word;
+  }
+
+  #cvFeedback {
+    font-size: 0.85rem;
+    overflow-wrap: break-word;
+  }
+}

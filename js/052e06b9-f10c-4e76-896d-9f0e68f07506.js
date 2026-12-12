@@ -103,19 +103,8 @@ function htSetValues() {
 function htWriteValuesOnScreen()
 {
     idxOnScreen052e06b9 = 0;
+    $("#cvFeedback").hide().html("");
     $("#cvtop").html(textOnScreen);
-    $("#cv0").html("__");
-    if (level052e06b9 < 2) {
-        $("#cv1").html("");
-        $("#cv2").html("");
-        return;
-    }
-
-    $("#cv1").html("__");
-    if (level052e06b9 < 7) {
-        return;
-    }
-    $("#cv2").html("__");
 }
 
 function htSetAnswer() {
@@ -142,35 +131,43 @@ function htSetAnswer() {
     level052e06b9++;
 }
 
-function htCheckAnswer(startValue) {
-    var val = $("#cv"+idxOnScreen052e06b9).html();
+// Explains why the pressed button is wrong. The letter being classified and
+// the two localized templates (with a %LETTER% placeholder) are taken from the
+// page, so every language can explain the reason in its own words.
+function htShowWrongSelectionMessage(selection) {
+    var letters = $("#cvtop").text();
+    var letter = letters.charAt(idxOnScreen052e06b9);
+    var templateId = (selection === "C") ? "#cvWordWrongConsonant" : "#cvWordWrongVowel";
+    var message = $(templateId).text().split("%LETTER%").join(letter);
+    $("#cvFeedback").text(message).show();
+}
 
+// The user presses an explicit Consonant (C) or Vowel (V) button instead of
+// toggling the letter with the arrow keys. A wrong selection shows an
+// explanation; a correct one advances to the next letter of the syllable.
+function htCheckAnswer(selection) {
     if ($("#nextLevel").is(":visible") || level052e06b9 > 9) {
-        return;
+        return false;
     }
 
-    if (val == "__") {
-        $("#cv"+idxOnScreen052e06b9).html(startValue);
-        val = startValue;
-    } else {
-        val = (val == "V")? "C": "V";
-        $("#cv"+idxOnScreen052e06b9).html(val);
+    var expectedVowel = gameVectorVowel052e06b9[idxOnScreen052e06b9];
+    if ((selection === "V" && expectedVowel !== true) ||
+        (selection === "C" && expectedVowel !== false)) {
+        htShowWrongSelectionMessage(selection);
+        return false;
     }
 
-    if ((val == "V" && gameVectorVowel052e06b9[idxOnScreen052e06b9] == false) ||
-        (val == "C" && gameVectorVowel052e06b9[idxOnScreen052e06b9] == true)) {
-            return;
-    }
-
+    $("#cvFeedback").hide().html("");
     idxOnScreen052e06b9++;
     if (level052e06b9 > 1) {
-        if (level052e06b9 < 7 && idxOnScreen052e06b9 < 2) { 
-            return;
-        } else if (level052e06b9 > 6 && idxOnScreen052e06b9 < 3) { 
-            return;
+        if (level052e06b9 < 7 && idxOnScreen052e06b9 < 2) {
+            return false;
+        } else if (level052e06b9 > 6 && idxOnScreen052e06b9 < 3) {
+            return false;
         }
     }
     htSetAnswer();
+    return false;
 }
 
 function htLoadContent() {
@@ -188,12 +185,12 @@ function htLoadContent() {
         $("#gameImage").html("");
     });
 
-    $("#selectUp").on("click", function() {
-        htCheckAnswer("C");
+    $("#selectConsonant").on("click", function() {
+        return htCheckAnswer("C");
     });
 
-    $("#selectDown").on("click", function() {
-        htCheckAnswer("V");
+    $("#selectVowel").on("click", function() {
+        return htCheckAnswer("V");
     });
 
     localGameVector052e06b9 = htLoadGameData();
