@@ -70,6 +70,18 @@
   }
   </script>
   <script type="text/javascript">
+    // Keep the original homepage-only head signals, so they can be restored
+    // when the SPA navigates back to the homepage.
+    (function () {
+      var alternate = document.getElementById("htMarkdownAlternate");
+      var ld = document.getElementById("htJsonLd");
+      window.htHomepageSignals = {
+        alternate: alternate,
+        parent: alternate ? alternate.parentNode : null,
+        next: alternate ? alternate.nextSibling : null,
+        ld: ld ? ld.textContent : null
+      };
+    })();
     // Remove the homepage-only head signals (Markdown alternate and the
     // homepage WebPage JSON-LD node) when another page is displayed.
     window.htRemoveHomepageSignals = function () {
@@ -90,6 +102,21 @@
           ld.textContent = JSON.stringify(data);
         }
       } catch (error) {
+      }
+    };
+    // Put back the Markdown alternate and the homepage JSON-LD saved above.
+    window.htRestoreHomepageSignals = function () {
+      var saved = window.htHomepageSignals;
+      if (!saved) {
+        return;
+      }
+      if (saved.alternate && !document.getElementById("htMarkdownAlternate") && saved.parent) {
+        var next = (saved.next && saved.next.parentNode === saved.parent) ? saved.next : null;
+        saved.parent.insertBefore(saved.alternate, next);
+      }
+      var ld = document.getElementById("htJsonLd");
+      if (ld && saved.ld !== null) {
+        ld.textContent = saved.ld;
       }
     };
   </script>
@@ -148,24 +175,24 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <link rel="stylesheet" href="css/ht_common.css?v=1796992190">
-  <link rel="stylesheet" href="css/ht_math.css?v=1796992190">
+  <link rel="stylesheet" href="css/ht_common.css?v=1797040801">
+  <link rel="stylesheet" href="css/ht_math.css?v=1797040801">
   <!-- https://docs.fontawesome.com/v5/web/setup/host-font-awesome-yourself -->
   <link rel="stylesheet" href="css/fa_6_5_2.min.css?v=bb7aa57e-fe8d-4884-aae5-1826d8a04e8b">
 
-  <script type="text/javascript" src="js/calendar.js?v=1796992190"></script>
-  <script type="text/javascript" src="js/jquery-4.1.0.min.js?v=1796992190-78e1-45bb-a4d2-f1da72fdb76a"></script>
+  <script type="text/javascript" src="js/calendar.js?v=1797040801"></script>
+  <script type="text/javascript" src="js/jquery-4.1.0.min.js?v=1797040801-78e1-45bb-a4d2-f1da72fdb76a"></script>
   <script type="text/javascript" async src="js/showdown.210.min.js?v=da938423-af12-4b7a-ac3f-9d203eedd62d"></script>
   <script type="text/javascript" async src="js/astro.js?v=a560bbae-0ac0-4bcf-9dcb-e9f2dba9ab98"></script>
 
-  <!-- script type="text/javascript" async src="js/tex-mml-chtml_3.js?v=1796992190dd2-52a2-423d-884f-4cefa04090ec"></script -->
+  <!-- script type="text/javascript" async src="js/tex-mml-chtml_3.js?v=1797040801dd2-52a2-423d-884f-4cefa04090ec"></script -->
 
-  <script type="text/javascript" src="js/chart_4_6_2.js?v=1796992190d23ee-5b69-47c7-8a4b-4dda07ee1596"></script>
-  <script type="text/javascript" src="js/ht_common.js?v=1796992190"></script>
-  <script type="text/javascript" src="js/ht_math.js?v=1796992190"></script>
-  <script type="text/javascript" src="js/ht_chart.js?v=1796992190"></script>
-  <script type="text/javascript" src="js/ht_update.js?v=1796992190"></script>
-  <script type="text/javascript" src="js/index.js?v=1796992190fe5ae3-d2ce-459c-83a7-3fe372bb3a2e"></script>
+  <script type="text/javascript" src="js/chart_4_6_2.js?v=1797040801d23ee-5b69-47c7-8a4b-4dda07ee1596"></script>
+  <script type="text/javascript" src="js/ht_common.js?v=1797040801"></script>
+  <script type="text/javascript" src="js/ht_math.js?v=1797040801"></script>
+  <script type="text/javascript" src="js/ht_chart.js?v=1797040801"></script>
+  <script type="text/javascript" src="js/ht_update.js?v=1797040801"></script>
+  <script type="text/javascript" src="js/index.js?v=1797040801fe5ae3-d2ce-459c-83a7-3fe372bb3a2e"></script>
 </head>
 
 <body>

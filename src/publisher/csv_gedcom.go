@@ -358,8 +358,10 @@ func htSetCSVPeople(person *FamilyPerson, lang string) []string {
 				}
 			}
 
+			// Every place is registered, but only the first entry fills the
+			// row, so date, place and source come from the same event.
 			birthPlaceData := htFillAddrKeys(b)
-			if birthPlaceData != nil {
+			if i == 0 && birthPlaceData != nil {
 				// birthPlace = birthPlaceData[1]
 				birthPlaceID = birthPlaceData[0]
 			}
@@ -376,8 +378,10 @@ func htSetCSVPeople(person *FamilyPerson, lang string) []string {
 					baptismSource, _ = htCSVSelectFirstSource(b.Sources)
 				}
 			}
+			// Every place is registered, but only the first entry fills the
+			// row, so date, place and source come from the same event.
 			baptismPlaceData := htFillAddrKeys(b)
-			if baptismPlaceData != nil {
+			if i == 0 && baptismPlaceData != nil {
 				// baptismPlace = baptismPlaceData[1]
 				baptismPlaceID = baptismPlaceData[0]
 			}
@@ -394,8 +398,10 @@ func htSetCSVPeople(person *FamilyPerson, lang string) []string {
 					deathSource, _ = htCSVSelectFirstSource(d.Sources)
 				}
 			}
+			// Every place is registered, but only the first entry fills the
+			// row, so date, place and source come from the same event.
 			deathPlaceData := htFillAddrKeys(d)
-			if deathPlaceData != nil {
+			if i == 0 && deathPlaceData != nil {
 				// deathPlace = deathPlaceData[1]
 				deathPlaceID = deathPlaceData[0]
 			}
