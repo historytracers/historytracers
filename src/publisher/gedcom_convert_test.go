@@ -117,3 +117,9 @@ func TestHTRestoreCSV(t *testing.T) {
 		t.Errorf("new CSV changed to %q", data)
 	}
 }
+
+func TestHTGEDCOMTimestampAggregateHasNoCHAN(t *testing.T) {
+	if got := htGEDCOMTimestamp("families_en-US.csv"); !got.IsZero() {
+		t.Errorf("aggregate timestamp = %v, want the zero time", got)
+	}
+}

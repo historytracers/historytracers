@@ -1087,3 +1087,24 @@ func TestOptionsHandlerMtObjPartialUpdate(t *testing.T) {
 		t.Fatalf("expected 403 for missing token, got %d", rec.Code)
 	}
 }
+
+// Tree links (Father/Mother in another family block) use target="_blank" with
+// onclick="htLoadPage(...); return false;": the page navigates in place. The
+// viewer's _blank handlers must skip clicks the page already cancelled, or the
+// same page is also opened in a new tab, unlike Firefox/Chromium.
+func TestViewerBlankLinkRespectsHandledClick(t *testing.T) {
+	js := addressBarJS
+	if n := strings.Count(js, "if(ie.defaultPrevented)return;"); n != 1 {
+		t.Errorf("iframe click handler: found %d defaultPrevented checks, want 1", n)
+	}
+	if n := strings.Count(js, "if(e.defaultPrevented)return;"); n != 1 {
+		t.Errorf("document click handler: found %d defaultPrevented checks, want 1", n)
+	}
+	for _, h := range []string{"if(ie.defaultPrevented)return;", "if(e.defaultPrevented)return;"} {
+		i := strings.Index(js, h)
+		j := strings.Index(js[i:], "openOrExternal(")
+		if i < 0 || j < 0 {
+			t.Errorf("expected %q before the openOrExternal call", h)
+		}
+	}
+}

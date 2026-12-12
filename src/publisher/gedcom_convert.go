@@ -127,6 +127,9 @@ func htConvertCSVToGEDCOM(names []string, useGramps bool) ([]string, error) {
 // htGEDCOMTimestamp returns the last_update of the JSON file that produced the
 // CSV file <uuid>_<lang>.csv (lang/<lang>/<uuid>.json), or the zero time when
 // it is unknown. It is the same timestamp csv_to_gedcom.py writes to CHAN.
+// The aggregate families_<lang>.csv joins records from every family file, so
+// the last_update of the families index does not date its records: it gets
+// the zero time and its CHAN records are omitted.
 func htGEDCOMTimestamp(csvName string) time.Time {
 	stem := strings.TrimSuffix(csvName, filepath.Ext(csvName))
 	idx := strings.LastIndex(stem, "_")
@@ -134,6 +137,9 @@ func htGEDCOMTimestamp(csvName string) time.Time {
 		return time.Time{}
 	}
 	id, lang := stem[:idx], stem[idx+1:]
+	if id == "families" {
+		return time.Time{}
+	}
 	data, err := os.ReadFile(filepath.Join(CFG.SrcPath, "lang", lang, id+".json"))
 	if err != nil {
 		return time.Time{}
