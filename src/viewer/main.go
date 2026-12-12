@@ -235,6 +235,20 @@ func clampLen(s string, max int) string {
 	return s
 }
 
+// validPersonID reports whether s is a usable person_id: a short identifier
+// made of ASCII letters, digits and hyphens (person IDs are UUIDs).
+func validPersonID(s string) bool {
+	if s == "" || len(s) > 64 {
+		return false
+	}
+	for _, c := range s {
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-') {
+			return false
+		}
+	}
+	return true
+}
+
 // isValidHomeOrLastPage reports whether s is a safe in-app home/last-page
 // URL: an index.html path optionally followed by ?/#/& query, without
 // characters that break out of HTML/JS/HTTP contexts.
@@ -1396,6 +1410,13 @@ func historyAddHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	arg := clampLen(r.FormValue("arg"), 256)
 	people := clampLen(r.FormValue("people"), 256)
+	// person_id selects a person inside a tree page. It is set by the site
+	// with history.replaceState after the page loads, and it must be kept in
+	// the last page so the viewer reopens on the same person.
+	personID := r.FormValue("person_id")
+	if !validPersonID(personID) {
+		personID = ""
+	}
 	lang := r.FormValue("lang")
 	if !validLangs[lang] {
 		lang = ""
@@ -1446,6 +1467,9 @@ func historyAddHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if people != "" {
 		last += "&people=" + url.QueryEscape(people)
+	}
+	if personID != "" {
+		last += "&person_id=" + url.QueryEscape(personID)
 	}
 	if lang != "" {
 		last += "&lang=" + url.QueryEscape(lang)
