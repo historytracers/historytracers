@@ -1150,6 +1150,11 @@ L['en']=L['en-US'];
 					var mo=new MutationObserver(update);
 					mo.observe(titleEl,{childList:true,subtree:true,characterData:true});
 					idoc.addEventListener('click',function(ie){
+						// A link whose own handler already cancelled the click
+						// (e.g. tree links: onclick="htLoadPage(...); return false;")
+						// navigates in place, as in Firefox/Chromium; opening it in a
+						// new tab too would duplicate the navigation.
+						if(ie.defaultPrevented)return;
 						var ia=ie.target.closest('a');
 						if(ia&&ia.target==='_blank'){ie.preventDefault();openOrExternal(ia.href)}
 					});
@@ -1483,6 +1488,8 @@ L['en']=L['en-US'];
 			document.documentElement.appendChild(dp);
 		}
 		document.addEventListener('click',function(e){
+			// Respect links handled in place by the page (see the iframe listener).
+			if(e.defaultPrevented)return;
 			var a=e.target.closest('a');
 			if(a&&a.target==='_blank'){e.preventDefault();openOrExternal(a.href)}
 		});

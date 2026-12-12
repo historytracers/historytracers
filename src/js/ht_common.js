@@ -1378,7 +1378,9 @@ function htAppendFamilyMarriagesData(prefix, id, familyID, table, page) {
     genealogicalStats.marriages += marriages.length;
     for (const i in marriages) {
         var marriage = marriages[i];
-        var rel_id = prefix+"-relationship-"+marriage.id;
+        // The spouse id alone is not unique: the same spouse can marry two
+        // people of the file, so the container also carries the owner id.
+        var rel_id = prefix+"-relationship-"+id+"-"+marriage.id;
 
         var marriage_class;
         var type = marriage.type; 
@@ -1434,7 +1436,7 @@ function htAppendFamilyChildrenData(prefix, id, familyID, table, page) {
     for (const i in children) {
         var child = children[i];
         var child_id = prefix+"-children-"+child.id;
-        var relationship_id = prefix+"-relationship-";
+        var relationship_id = prefix+"-relationship-"+id+"-";
         if (child.marriage_id != undefined) {
             relationship_id += child.marriage_id;
         }
@@ -3403,6 +3405,16 @@ function htUpdateCanonical() {
         return;
     }
     canonical.setAttribute("href", url);
+    // The Markdown alternate and the homepage WebPage JSON-LD node describe
+    // only the homepage; drop them when another page is displayed and put
+    // them back when the navigation returns to the homepage.
+    if (url !== base) {
+        if (typeof window.htRemoveHomepageSignals === "function") {
+            window.htRemoveHomepageSignals();
+        }
+    } else if (typeof window.htRestoreHomepageSignals === "function") {
+        window.htRestoreHomepageSignals();
+    }
 }
 
 // Whether the current address already identifies the requested page. When it

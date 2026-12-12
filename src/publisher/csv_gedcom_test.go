@@ -229,3 +229,32 @@ func TestHTFillAddrKeyWritesEnclosingPlace(t *testing.T) {
 		t.Errorf("family CSV places = %v, want the enclosing country before the state", htFamilyPlaceCSV)
 	}
 }
+
+func TestHTSetCSVPeopleUsesFirstDeathEntry(t *testing.T) {
+	oldAddrMap, oldAddrMapLang, oldAddrMapFile, oldAddrByID := addrMap, addrMapLang, addrMapFile, addrByID
+	oldFamiliesPlaceCSV, oldFamilyPlaceCSV, oldFamilyUpdated := htFamiliesPlaceCSV, htFamilyPlaceCSV, familyUpdated
+	t.Cleanup(func() {
+		addrMap, addrMapLang, addrMapFile, addrByID = oldAddrMap, oldAddrMapLang, oldAddrMapFile, oldAddrByID
+		htFamiliesPlaceCSV, htFamilyPlaceCSV, familyUpdated = oldFamiliesPlaceCSV, oldFamilyPlaceCSV, oldFamilyUpdated
+	})
+	addrMap = make(map[AddrKey][]string)
+	addrMapLang = make(map[AddrKey][]string)
+	addrMapFile = make(map[AddrKey]bool)
+	addrByID = make(map[string]AddrKey)
+	htFamiliesPlaceCSV, htFamilyPlaceCSV = nil, nil
+
+	person := &FamilyPerson{
+		ID: testUUID1, Name: "Musa", Sex: "male", IsReal: true,
+		Death: []FamilyPersonEvent{
+			{Date: []HTDate{{DateType: "gregory", Year: "789", Month: "-1", Day: "-1"}}, CityID: "LTudela", City: "Tudela"},
+			{Date: []HTDate{{DateType: "gregory", Year: "802", Month: "-1", Day: "-1"}}, CityID: "LZaragoza", City: "Zaragoza"},
+		},
+	}
+	got := htSetCSVPeople(person, "en-US")
+	if got[18] != "789" || got[20] != "[LTudela]" {
+		t.Errorf("death = %q at %q, want 789 at [LTudela]", got[18], got[20])
+	}
+	if _, ok := addrMap[AddrKey{Place: "Zaragoza", Type: "City"}]; !ok {
+		t.Errorf("the place of a later death entry was not registered")
+	}
+}

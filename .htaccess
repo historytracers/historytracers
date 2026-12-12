@@ -1,13 +1,26 @@
 # Agent-friendly discovery headers and Markdown content negotiation.
 AddType text/markdown .md
 
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Flag the bare homepage ("/" or "/index.html" without a query string).
+    # index.md is the Markdown version of the homepage only; announcing it as
+    # the alternate of every "/?page=..." content page makes search engines
+    # group those pages with the homepage.
+    RewriteCond %{QUERY_STRING} ^$
+    RewriteRule ^(index\.html)?$ - [E=HT_HOME:1]
+</IfModule>
+
 <IfModule mod_headers.c>
-    Header always set Link '<https://www.historytracers.org/llms.txt>; rel="llms-txt", <https://www.historytracers.org/index.md>; rel="alternate"; type="text/markdown"'
+    Header always set Link '<https://www.historytracers.org/llms.txt>; rel="llms-txt"'
+    # DirectoryIndex and the Markdown rewrite are internal redirects, which
+    # rename the variable to REDIRECT_HT_HOME.
+    Header always append Link '<https://www.historytracers.org/index.md>; rel="alternate"; type="text/markdown"' env=HT_HOME
+    Header always append Link '<https://www.historytracers.org/index.md>; rel="alternate"; type="text/markdown"' env=REDIRECT_HT_HOME
     Header append Vary Accept
 </IfModule>
 
 <IfModule mod_rewrite.c>
-    RewriteEngine On
     # Keep a single canonical host. Both www.historytracers.org and
     # historytracers.org serve the same pages, so without this redirect every
     # content page exists at two URLs and Google may choose the non-www one.
