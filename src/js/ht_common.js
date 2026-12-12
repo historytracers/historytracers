@@ -3440,6 +3440,26 @@ function htURLMatchesPage(page, arg) {
     return (params.get("arg") || "") === (arg || "") && !params.has("person_id");
 }
 
+// Return the arg (with "&person_id=" when present) of the current address when
+// it shows the given page, otherwise an empty string.
+function htCurrentURLArg(page) {
+    var params;
+    try {
+        params = new URLSearchParams(window.location.search);
+    } catch (error) {
+        return "";
+    }
+    if (params.get("page") !== page) {
+        return "";
+    }
+    var arg = params.get("arg") || "";
+    if (arg.length == 0) {
+        return "";
+    }
+    var person = params.get("person_id") || "";
+    return (person.length > 0) ? arg + "&person_id=" + person : arg;
+}
+
 function htLoadPage(page, ext, arg, reload) {
     $("#messages").html("&nbsp;").hide();
     $("#ht_index_latex").append("");
@@ -3459,7 +3479,15 @@ function htLoadPage(page, ext, arg, reload) {
             case "tree":
             case "genealogical_map_list":
             case "class_content":
-                if (reload == true && lastTreeLoaded.arg != null && lastTreeLoaded.arg.length > 0) {
+                // A reload (language or calendar change) must keep the current
+                // selection: the address bar may carry a person_id set after the
+                // page was loaded (see htSetCurrentLinkBasis), so prefer it.
+                var currentURLArg = (reload == true) ? htCurrentURLArg(page) : "";
+                if (currentURLArg.length > 0) {
+                    arg = currentURLArg;
+                    lastTreeLoaded.page = page;
+                    lastTreeLoaded.arg = arg;
+                } else if (reload == true && lastTreeLoaded.arg != null && lastTreeLoaded.arg.length > 0) {
                     arg = lastTreeLoaded.arg;
                 } else {
                     lastTreeLoaded.page = page;
