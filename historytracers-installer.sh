@@ -112,6 +112,11 @@ compile() {
         ls -la build/
         exit 1
     fi
+    if [ -n "$TARGET_UUID" ]; then
+        publish_uuid
+        return
+    fi
+
     # Pre-validation: check source dates before running publisher pipeline
     echo "=== pre-validating source dates ==="
     ./build/$PUBLISHER_BIN -checksources -src "${LOCALPATH}/" 2>&1 | tee -a historytracers.log || echo "WARNING: checksources found issues"
@@ -131,11 +136,51 @@ compile() {
     echo "=== publisher run complete (see historytracers.log) ==="
 }
 
+# Publish only the group of files of one UUID (lang/??-??/<uuid>.json,
+# smGame/smartphone, js/<uuid>.js, lang/sources/<uuid>.json from the database,
+# csv and gedcom) on top of the content already published in www/. The global
+# steps (checksources, globalangtest, -audiofiles and -gedcom) are skipped, so
+# run the installer without --uuid after changing shared files or when the
+# CSV/GEDCOM exports must be regenerated.
+publish_uuid() {
+    echo "=== validating UUID $TARGET_UUID across languages ==="
+    ./build/$PUBLISHER_BIN -langtest "en-US:${TARGET_UUID}" -src "${LOCALPATH}/" 2>&1 | tee -a historytracers.log || echo "WARNING: langtest found issues"
+
+    if [ "$JS_CHECK" = "1" ]; then
+        echo "=== checking JavaScript sources with semgrep/jshunter ==="
+        ./build/$PUBLISHER_BIN -jscheck -src "${LOCALPATH}/" 2>&1 | tee -a historytracers.log || echo "WARNING: jscheck found issues"
+    fi
+
+    ./build/$PUBLISHER_BIN -minify -uuid "$TARGET_UUID" -verbose >> historytracers.log 2> >(tee -a historytracers.log >&2)
+    echo "=== publisher run for UUID $TARGET_UUID complete (see historytracers.log) ==="
+}
+
+usage() {
+    echo "Usage: $0 [--update-submodules|-u] [--disable-editor] [--disable-viewer] [--jscheck|-j] [--uuid <UUID>|<UUID>]"
+}
+
+set_target_uuid() {
+    if ! [[ "$1" =~ $UUID_RE ]]; then
+        echo "Invalid UUID: $1"
+        usage
+        exit 1
+    fi
+    if [ -n "$TARGET_UUID" ] && [ "$TARGET_UUID" != "${1,,}" ]; then
+        echo "Only one UUID can be given."
+        usage
+        exit 1
+    fi
+    TARGET_UUID="${1,,}"
+}
+
 DISABLE_EDITOR=0
 DISABLE_VIEWER=0
 JS_CHECK=0
+TARGET_UUID=""
+UUID_RE='^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
 
-for arg in "$@"; do
+while [ $# -gt 0 ]; do
+    arg="$1"
     case "$arg" in
         --update-submodules|-u)
             update_submodules
@@ -149,12 +194,29 @@ for arg in "$@"; do
         --jscheck|-j)
             JS_CHECK=1
             ;;
+        --uuid)
+            if [ $# -lt 2 ]; then
+                echo "Missing value for --uuid"
+                usage
+                exit 1
+            fi
+            shift
+            set_target_uuid "$1"
+            ;;
+        --uuid=*)
+            set_target_uuid "${arg#--uuid=}"
+            ;;
         *)
-            echo "Unknown option: $arg"
-            echo "Usage: $0 [--update-submodules|-u] [--disable-editor] [--disable-viewer] [--jscheck|-j]"
-            exit 1
+            if [[ "$arg" =~ $UUID_RE ]]; then
+                set_target_uuid "$arg"
+            else
+                echo "Unknown option: $arg"
+                usage
+                exit 1
+            fi
             ;;
     esac
+    shift
 done
 
 compile

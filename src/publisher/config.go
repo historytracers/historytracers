@@ -44,6 +44,7 @@ var (
 	insertAfterID         string
 	smGameTemplate        string
 	langTestFlag          string
+	uuidFlag              string
 	checkSourcesFlag      bool
 	jsCheckFlag           bool
 	CreateDBFlag          bool
@@ -59,6 +60,7 @@ var (
 func HTParseArg() {
 	flag.BoolVar(&updateDateFlag, "timestamp", false, "Update the timestamp fields in all files, including the sitemap lastmod values. (default: false)")
 	flag.BoolVar(&MinifyFlag, "minify", false, "Do not start the server, instead, minify all files. (default: false)")
+	flag.StringVar(&uuidFlag, "uuid", "", "With -minify, publish only the group of files of this UUID (lang/??-??/<uuid>.json, smGame/smartphone, js/<uuid>.js, lang/sources/<uuid>.json from the database, csv and gedcom) without rebuilding the whole content directory.")
 	flag.BoolVar(&GedcomFlag, "gedcom", false, "Do not start the server, instead, generate all gedcom files. (default: false)")
 	flag.BoolVar(&GrampsFlag, "gramps", false, "With -gedcom, convert CSV to GEDCOM with Gramps (scripts/python/csv_to_gedcom.py) instead of the built-in converter. Requires Python and Gramps. (default: false)")
 	flag.BoolVar(&GedcomForceFlag, "gedcom-force", false, "With -gedcom, convert every CSV file to GEDCOM, including unchanged ones (e.g. after switching between the built-in converter and -gramps). (default: false)")
