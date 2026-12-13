@@ -17,10 +17,12 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1797187564"
+      "1797192122"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -74,7 +76,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><b>Objetivo:</b> Tu reto es identificar las vocales (V) y las consonantes (C) que forman una sílaba. Cada vez que aciertes, conocerás algo creado por pueblos indígenas de América (<i>Abya Yala</i>).</p><p><b>Reglas:</b> Haz clic en el botón <b>Consonante (C)</b> o <b>Vocal (V)</b> para clasificar la letra. Si tu elección es incorrecta, un mensaje te explicará por qué. Haz clic en <i class=\"fa-solid fa-play\" style=\"color: Tomato;\"></i> para pasar a la siguiente sílaba.</p><p><table id=\"yupana1\" class=\"tawapukllay htCvGameTable\"><tr><th colspan=\"3\">Clasifica cada letra de la sílaba como consonante (C) o vocal (V).</th><th>Controles</th></tr> <tr id=\"tf1\"><td id=\"tc1f1\" colspan=\"3\"><span id=\"cvtop\" class=\"text_to_paint\"></span></td> <td id=\"tc4f1\"><div class=\"htCvControls\"><button type=\"button\" class=\"orderGameBtn htCvBtn\" id=\"selectConsonant\">Consonante (C)</button><button type=\"button\" class=\"orderGameBtn htCvBtn\" id=\"selectVowel\">Vocal (V)</button></div></td></tr> <tr id=\"tf3\"><td colspan=\"3\" id=\"tc1f3\"><span id=\"gameImage\"></span></td><td id=\"tc4f3\"><div id=\"descImage\"></div> <span style=\"font-size: 3em; color: Tomato;\"><i id=\"nextLevel\" class=\"fa-solid fa-play\"></i></span></td></tr> </table></p><p id=\"cvFeedback\" class=\"orderFeedback\" style=\"display: none;\"></p><span id=\"cvWordWrongConsonant\" style=\"display: none\">%LETTER% es una vocal, no una consonante. Las vocales son sonidos que se hacen con la boca abierta, sin que la lengua toque los dientes ni los labios. Elige Vocal (V).</span><span id=\"cvWordWrongVowel\" style=\"display: none\">%LETTER% es una consonante, no una vocal. Las consonantes son sonidos que se hacen al detener, parcial o completamente, el aire que sale por la boca. Elige Consonante (C).</span>",
+               "text": "<p><b>Objetivo:</b> Tu reto es identificar las vocales (V) y las consonantes (C) que forman una sílaba. Cada vez que aciertes, conocerás algo creado por pueblos indígenas de América (<i>Abya Yala</i>).</p><p><b>Reglas:</b> Haz clic en el botón <b>Consonante (C)</b> o <b>Vocal (V)</b> para clasificar la letra. Si tu elección es incorrecta, un mensaje te explicará por qué. Haz clic en <i class=\"fa-solid fa-play\" style=\"color: Tomato;\"></i> para pasar a la siguiente sílaba.</p><p><table id=\"yupana1\" class=\"tawapukllay htCvGameTable\"><tr><th colspan=\"3\">Clasifica cada letra de la sílaba como consonante (C) o vocal (V).</th><th>Controles</th></tr> <tr id=\"tf1\"><td id=\"tc1f1\" colspan=\"3\"><span id=\"cvtop\" class=\"text_to_paint\"></span></td> <td id=\"tc4f1\"><div class=\"htCvControls\"><button type=\"button\" class=\"orderGameBtn htCvBtn\" id=\"selectConsonant\">Consonante (C)</button><button type=\"button\" class=\"orderGameBtn htCvBtn\" id=\"selectVowel\">Vocal (V)</button></div></td></tr> <tr id=\"tf3\"><td colspan=\"3\" id=\"tc1f3\"><span id=\"gameImage\"></span></td><td id=\"tc4f3\"><div id=\"descImage\"></div> <button type=\"button\" id=\"nextLevel\" aria-label=\"Siguiente sílaba\" style=\"font-size: 3em; color: Tomato; background: none; border: none; padding: 0; cursor: pointer;\"><i class=\"fa-solid fa-play\" aria-hidden=\"true\"></i></button></td></tr> </table></p><p id=\"cvFeedback\" class=\"orderFeedback\" style=\"display: none;\"></p><span id=\"cvWordWrongConsonant\" style=\"display: none\">%LETTER% es una vocal, no una consonante. Las vocales son sonidos que se hacen con la boca abierta, sin que la lengua toque los dientes ni los labios. Elige Vocal (V).</span><span id=\"cvWordWrongVowel\" style=\"display: none\">%LETTER% es una consonante, no una vocal. Las consonantes son sonidos que se hacen al detener, parcial o completamente, el aire que sale por la boca. Elige Consonante (C).</span>",
                "source": null,
                "date_time": null,
                "isTable": false,
