@@ -1743,18 +1743,75 @@ function htSetMapFamily(id, father, mother, type)
 // Count the people and the relationships shown in one family block (book
 // page). A relationship is counted once even when both sides list it (e.g.
 // a child entry in the parent and a parents entry in the child); type
-// "theory" is real, any other type is hypothetical.
+// "theory" is real, any other type is hypothetical. A relationship with an
+// unknown person (placeholder named "Unknown", "Desconocido", ...) is not a
+// known relationship, so it is not counted at all, unless that person had a
+// child with a known spouse: the child proves the relationship, so the
+// person is identified as that spouse's partner and is counted.
+function htIsUnknownPersonName(name) {
+    if (typeof name != "string") {
+        return false;
+    }
+    return /^(unknown|not known|desconocid[oa]s?|desconhecid[oa]s?)(\s*\(.*\))?\.?$/i.test(name.trim());
+}
+
 function htFamilyPageStats(family) {
     var stats = { realPeople: 0, hypPeople: 0, realRel: 0, hypRel: 0 };
     var relations = new Map();
     var seenPeople = new Set();
+    var people = family.people || [];
+    // Names of the people listed on this page: their own entry decides
+    // whether they are unknown, the name used in the reference is the
+    // fallback for people listed elsewhere.
+    var peopleNames = new Map();
+    for (const i in people) {
+        if (people[i] != undefined && people[i].id != undefined) {
+            peopleNames.set(people[i].id, people[i].name);
+        }
+    }
+    // Unknown people identified by a child they had with a known spouse.
+    var identified = new Set();
+    for (const i in people) {
+        var owner = people[i];
+        if (owner == undefined || owner.id == undefined) {
+            continue;
+        }
+        var spouseNames = new Map();
+        var ownerMarriages = owner.marriages || [];
+        for (const j in ownerMarriages) {
+            if (ownerMarriages[j].id != undefined) {
+                spouseNames.set(ownerMarriages[j].id, ownerMarriages[j].name);
+            }
+        }
+        var ownerChildren = owner.children || [];
+        for (const j in ownerChildren) {
+            var spouse = ownerChildren[j].marriage_id;
+            if (ownerChildren[j].id == undefined || !spouse) {
+                continue;
+            }
+            var spouseName = peopleNames.has(spouse) ? peopleNames.get(spouse) : spouseNames.get(spouse);
+            var ownerUnknown = htIsUnknownPersonName(owner.name);
+            var spouseUnknown = htIsUnknownPersonName(spouseName);
+            if (ownerUnknown && !spouseUnknown) {
+                identified.add(owner.id);
+            } else if (!ownerUnknown && spouseUnknown) {
+                identified.add(spouse);
+            }
+        }
+    }
+    var isUnknown = function(id, refName) {
+        if (identified.has(id)) {
+            return false;
+        }
+        var name = peopleNames.has(id) ? peopleNames.get(id) : refName;
+        return htIsUnknownPersonName(name);
+    };
     var addRelation = function(key, type) {
         if (!relations.has(key)) {
             relations.set(key, type == "theory");
         }
     };
 
-    var people = family.people || [];
     for (const i in people) {
         var person = people[i];
         if (person == undefined || person.id == undefined || person.name == undefined || seenPeople.has(person.id)) {
@@ -1768,13 +1825,17 @@ function htFamilyPageStats(family) {
             stats.hypPeople++;
         }
 
+        if (isUnknown(person.id, person.name)) {
+            continue;
+        }
+
         var parents = person.parents || [];
         for (const j in parents) {
             var couple = parents[j];
-            if (couple.father_id) {
+            if (couple.father_id && !isUnknown(couple.father_id, couple.father_name)) {
                 addRelation("c:"+couple.father_id+":"+person.id, couple.type);
             }
-            if (couple.mother_id) {
+            if (couple.mother_id && !isUnknown(couple.mother_id, couple.mother_name)) {
                 addRelation("c:"+couple.mother_id+":"+person.id, couple.type);
             }
         }
@@ -1782,7 +1843,7 @@ function htFamilyPageStats(family) {
         var marriages = person.marriages || [];
         for (const j in marriages) {
             var marriage = marriages[j];
-            if (marriage.id == undefined) {
+            if (marriage.id == undefined || isUnknown(marriage.id, marriage.name)) {
                 continue;
             }
             var pair = [person.id, marriage.id].sort();
@@ -1792,7 +1853,7 @@ function htFamilyPageStats(family) {
         var children = person.children || [];
         for (const j in children) {
             var child = children[j];
-            if (child.id == undefined) {
+            if (child.id == undefined || isUnknown(child.id, child.name)) {
                 continue;
             }
             addRelation("c:"+person.id+":"+child.id, child.type);
