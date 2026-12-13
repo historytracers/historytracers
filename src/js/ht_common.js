@@ -3700,7 +3700,7 @@ function htFillStringOnPage(data, idx, page)
     const allowedPages = [
         "families", "history", "literature", "first_steps",
         "first_steps_menu", "first_steps_volume2", "sun_tzu_chess",
-        "indigenous_who", "myths_believes", "math_games", "online_games", "text_game", "board_game",
+        "indigenous_who", "myths_believes", "math_games", "online_games", "texts", "text_game", "board_game",
         "historical_events", "biology", "physics", "chemistry",
         "philosophy", "atlas", "gallery", "shapes", "documentation"
     ];

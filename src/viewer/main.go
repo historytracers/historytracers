@@ -1202,7 +1202,7 @@ func allowedPage(name string) bool {
 		"biology", "chemistry", "history", "families", "myths_believes",
 		"first_steps_menu", "first_steps", "first_steps_volume2", "shapes",
 		"indigenous_who", "indigenous_time", "math_games", "online_games", "text_game", "board_game", "release",
-		"literature", "atlas", "gallery", "documentation", "tree", "class_content":
+		"texts", "literature", "atlas", "gallery", "documentation", "tree", "class_content":
 		return true
 	}
 	return false
