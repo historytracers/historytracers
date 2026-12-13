@@ -161,7 +161,8 @@ function htCleanSources()
 }
 
 function htResetGenealogicalStats() {
-    return { "primary_src" : 0, "reference_src" : 0, "holy_src": 0, "social_media_src": 0, "families": 0, "people": 0, "marriages": 0, "children": 0 };
+    return { "primary_src" : 0, "reference_src" : 0, "holy_src": 0, "social_media_src": 0, "families": 0, "people": 0, "marriages": 0, "children": 0,
+             "real_people": 0, "hypothetical_people": 0, "real_relationships": 0, "hypothetical_relationships": 0 };
 }
 
 function htResetAllIndexes()
@@ -1739,6 +1740,91 @@ function htSetMapFamily(id, father, mother, type)
     familyMap.set(id, parent_idx);
 }
 
+// Count the people and the relationships shown in one family block (book
+// page). A relationship is counted once even when both sides list it (e.g.
+// a child entry in the parent and a parents entry in the child); type
+// "theory" is real, any other type is hypothetical.
+function htFamilyPageStats(family) {
+    var stats = { realPeople: 0, hypPeople: 0, realRel: 0, hypRel: 0 };
+    var relations = new Map();
+    var seenPeople = new Set();
+    var addRelation = function(key, type) {
+        if (!relations.has(key)) {
+            relations.set(key, type == "theory");
+        }
+    };
+
+    var people = family.people || [];
+    for (const i in people) {
+        var person = people[i];
+        if (person == undefined || person.id == undefined || person.name == undefined || seenPeople.has(person.id)) {
+            continue;
+        }
+        seenPeople.add(person.id);
+
+        if (person.is_real) {
+            stats.realPeople++;
+        } else {
+            stats.hypPeople++;
+        }
+
+        var parents = person.parents || [];
+        for (const j in parents) {
+            var couple = parents[j];
+            if (couple.father_id) {
+                addRelation("c:"+couple.father_id+":"+person.id, couple.type);
+            }
+            if (couple.mother_id) {
+                addRelation("c:"+couple.mother_id+":"+person.id, couple.type);
+            }
+        }
+
+        var marriages = person.marriages || [];
+        for (const j in marriages) {
+            var marriage = marriages[j];
+            if (marriage.id == undefined) {
+                continue;
+            }
+            var pair = [person.id, marriage.id].sort();
+            addRelation("m:"+pair[0]+":"+pair[1], marriage.type);
+        }
+
+        var children = person.children || [];
+        for (const j in children) {
+            var child = children[j];
+            if (child.id == undefined) {
+                continue;
+            }
+            addRelation("c:"+person.id+":"+child.id, child.type);
+        }
+    }
+
+    relations.forEach(function(isReal) {
+        if (isReal) {
+            stats.realRel++;
+        } else {
+            stats.hypRel++;
+        }
+    });
+
+    return stats;
+}
+
+function htFamilyPageStatsHtml(family) {
+    var stats = htFamilyPageStats(family);
+    var rows = [
+        [keywords[149], stats.realPeople],
+        [keywords[150], stats.hypPeople],
+        [keywords[151], stats.realRel],
+        [keywords[152], stats.hypRel]
+    ];
+    var html = "<div class=\"tree-text family-page-stats\"><h4>"+keywords[148]+"</h4><table class=\"indigenous_period\"><tr><th>"+keywords[63]+"</th><th>"+keywords[64]+"</th></tr>";
+    for (const i in rows) {
+        html += "<tr><td>"+rows[i][0]+"</td><td>"+rows[i][1]+"</td></tr>";
+    }
+    return html + "</table></div>";
+}
+
 function htFillFamilies(page, table) {
     if (table.title) {
         $(document).prop('title', table.title);
@@ -2055,6 +2141,9 @@ function htFillFamilies(page, table) {
         // create book page for this family
         htAddPaperDivs("#paper", "family-"+family_id, "", "", "", paperIdx++);
 
+        // statistics of the people and relationships shown on this page
+        $("#paper-family-"+family_id).append(htFamilyPageStatsHtml(family));
+
         // family header/history container inside book page
         $("#paper-family-"+family_id).append("<div id=\"hist-"+family_id+"\"></div>");
 
@@ -2136,6 +2225,17 @@ function htFillFamilies(page, table) {
     }
 
     genealogicalStats.people = totalPeople;
+
+    // totals of the family statistics for the whole file (Page Statistics)
+    var allPeople = [];
+    for (var ai = 0; ai < validFamilies.length; ai++) {
+        allPeople = allPeople.concat(validFamilies[ai].people || []);
+    }
+    var fileStats = htFamilyPageStats({ people: allPeople });
+    genealogicalStats.real_people = fileStats.realPeople;
+    genealogicalStats.hypothetical_people = fileStats.hypPeople;
+    genealogicalStats.real_relationships = fileStats.realRel;
+    genealogicalStats.hypothetical_relationships = fileStats.hypRel;
 
 
     var destination = $("#selector").val();
@@ -4050,22 +4150,34 @@ function htFillWebPage(page, data)
     const htmlFields = [
         "#tree-common-stats", "#statsDescription", "#genStatRow00", "#genStatRow01",
         "#genStatRow10", "#genStatRow20", "#genStatRow30", "#genStatRow40",
-        "#genStatRow50", "#genStatRow60", "#genStatRow70"
+        "#genStatRow50", "#genStatRow60", "#genStatRow70", "#genStatRow80",
+        "#genStatRow90", "#genStatRow100", "#genStatRow110"
     ];
-    const labelIndexes = [61, 62, 63, 64, 5, 6, 7, 65, 66, 67, 68, 69];
+    const labelIndexes = [61, 62, 63, 64, 5, 6, 7, 65, 66, 67, 68, 149, 150, 151, 152];
 
     htmlFields.forEach((selector, i) => {
         $(selector).html(keywords[labelIndexes[i]]);
     });
 
-    const htmlValues = [
-        "#genStatRow11", "#genStatRow21", "#genStatRow31",
-        "#genStatRow41", "#genStatRow51", "#genStatRow61", "#genStatRow71"
-    ];
+    // Each row shows the value of its own key (social media sources have no
+    // row, so a positional mapping would shift the values).
+    const htmlValues = {
+        "#genStatRow11": "primary_src",
+        "#genStatRow21": "reference_src",
+        "#genStatRow31": "holy_src",
+        "#genStatRow41": "families",
+        "#genStatRow51": "people",
+        "#genStatRow61": "marriages",
+        "#genStatRow71": "children",
+        "#genStatRow81": "real_people",
+        "#genStatRow91": "hypothetical_people",
+        "#genStatRow101": "real_relationships",
+        "#genStatRow111": "hypothetical_relationships"
+    };
 
-    Object.values(genealogicalStats).forEach((val, i) => {
-        $(htmlValues[i]).html(val);
-    });
+    for (const [selector, key] of Object.entries(htmlValues)) {
+        $(selector).html(genealogicalStats[key] || 0);
+    }
 }
 
 //
