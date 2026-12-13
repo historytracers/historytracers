@@ -213,6 +213,7 @@ function htParseIndexRequest() {
                 case 'indigenous_time':
                 case 'math_games':
                 case 'online_games':
+                case 'text_game':
                 case 'board_game':
                 case 'release':
                 case 'literature':
