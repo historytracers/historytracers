@@ -212,8 +212,11 @@ function htParseIndexRequest() {
                 case 'indigenous_who':
                 case 'indigenous_time':
                 case 'math_games':
+                case 'online_games':
+                case 'text_game':
                 case 'board_game':
                 case 'release':
+                case 'texts':
                 case 'literature':
                 case 'atlas':
                 case 'gallery':

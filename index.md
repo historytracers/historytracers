@@ -11,7 +11,7 @@ History Tracers is a free, open-source educational project that teaches mathemat
 - [Atlas](https://www.historytracers.org/?page=atlas): Geography, maps and human migration.
 - [General History](https://www.historytracers.org/?page=history): History lessons and primary sources.
 - [Genealogical Trees](https://www.historytracers.org/?page=families): Family history and genealogy.
-- [Understanding texts](https://www.historytracers.org/?page=literature): Literature and reading lessons.
+- [Understanding texts](https://www.historytracers.org/?page=texts): Literature and reading lessons.
 - [Mathematical Games](https://www.historytracers.org/?page=math_games): Free educational games and applications.
 - [Board Games](https://www.historytracers.org/?page=board_game): Printable versions of the games and applications, to play on a board.
 - [Gallery](https://www.historytracers.org/?page=gallery): Images and museum collections used in the lessons.

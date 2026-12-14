@@ -1,0 +1,225 @@
+{
+   "title": "Jogo das sílabas: consoantes e vogais",
+   "header": "Jogo das sílabas: consoantes e vogais",
+   "sources": [
+      "7a6d09a6-b44b-4c15-8fc2-37514c571e5f"
+   ],
+   "scripts": [
+      "7a6d09a6-b44b-4c15-8fc2-37514c571e5f"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/7a6d09a6-b44b-4c15-8fc2-37514c571e5f_pt-BR.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/62SQFocNcw6slgFD04aKjy?si=ezNJdUTCTjqtYvzixpkj3Q",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "literature",
+      "text_game"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1797192167"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Pré-requisitos\n\nEste jogo ajuda você a praticar o que aprende no texto abaixo. Recomendamos lê-lo antes:\n\n- **Consoantes, vogais e o alfabeto**: como as consoantes e as vogais se unem para formar sílabas (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "052e06b9-f10c-4e76-896d-9f0e68f07506",
+                     "text": "History Tracers Team",
+                     "page": "Consoantes, vogais e o alfabeto",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### Jogo\n\nPara continuar nosso estudo, apresentamos um pequeno jogo para distinguir consoantes e vogais.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><b>Objetivo:</b> Seu desafio é identificar as vogais (V) e as consoantes (C) que formam uma sílaba. A cada acerto, você conhecerá algo criado por povos indígenas das Américas (<i>Abya Yala</i>).</p><p><b>Regras:</b> Clique no botão <b>Consoante (C)</b> ou <b>Vogal (V)</b> para classificar a letra. Se sua escolha estiver errada, uma mensagem explicará o motivo. Clique em <i class=\"fa-solid fa-play\" style=\"color: Tomato;\"></i> para ir para a próxima sílaba.</p><p><table id=\"yupana1\" class=\"tawapukllay htCvGameTable\"><tr><th colspan=\"3\">Classifique cada letra da sílaba como consoante (C) ou vogal (V).</th><th>Controles</th></tr> <tr id=\"tf1\"><td id=\"tc1f1\" colspan=\"3\"><span id=\"cvtop\" class=\"text_to_paint\"></span></td> <td id=\"tc4f1\"><div class=\"htCvControls\"><button type=\"button\" class=\"orderGameBtn htCvBtn\" id=\"selectConsonant\">Consoante (C)</button><button type=\"button\" class=\"orderGameBtn htCvBtn\" id=\"selectVowel\">Vogal (V)</button></div></td></tr> <tr id=\"tf3\"><td colspan=\"3\" id=\"tc1f3\"><span id=\"gameImage\"></span></td><td id=\"tc4f3\"><div id=\"descImage\"></div> <button type=\"button\" id=\"nextLevel\" aria-label=\"Próxima sílaba\" style=\"font-size: 3em; color: Tomato; background: none; border: none; padding: 0; cursor: pointer;\"><i class=\"fa-solid fa-play\" aria-hidden=\"true\"></i></button></td></tr> </table></p><p id=\"cvFeedback\" class=\"orderFeedback\" style=\"display: none;\"></p><span id=\"cvWordWrongConsonant\" style=\"display: none\">%LETTER% é uma vogal, não uma consoante. As vogais são sons feitos com a boca aberta, sem que a língua toque os dentes ou os lábios. Escolha Vogal (V).</span><span id=\"cvWordWrongVowel\" style=\"display: none\">%LETTER% é uma consoante, não uma vogal. As consoantes são sons feitos ao deter, parcial ou completamente, o ar que sai pela boca. Escolha Consoante (C).</span>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": [
+      {
+         "imagePath": "images/AntopologyPeru/CeramicaAntropologiaPeru.jpg",
+         "imageDesc": "Figura 1: Cerâmicas andinas do período formativo. Foto tirada em <htdate0>, durante uma visita ao Museu de Antropologia em Lima, Peru.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2017",
+               "month": "5",
+               "day": "28"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/CahalPech/ChocolatPot.jpg",
+         "imageDesc": "Figura 2: Pote de cerâmica mesoamericano. Foto tirada em <htdate0>, durante uma visita ao sítio arqueológico de Cahal Pech, Belize.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2016",
+               "month": "7",
+               "day": "19"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/GuatemalaAntropologia/EstelaAntropologiaGuatemala.jpg",
+         "imageDesc": "Figura 3: Estela Maia. Foto tirada em <htdate0>, durante uma visita ao Museu de Antropologia de Ciudad de Guatemala, Guatemala.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2014",
+               "month": "10",
+               "day": "21"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/GuatemalaKaminaljuyu/Kaminaljuyu.jpg",
+         "imageDesc": "Figura 4: Estela Maia. Foto tirada em <htdate0>, durante uma visita ao sítio arqueológico de Kaminaljuyu, Guatemala.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2014",
+               "month": "10",
+               "day": "19"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/SanJoseCRJade/MayaCRJade.jpg",
+         "imageDesc": "Figura 5: Texto Maia. Foto tirada em <htdate0>, durante uma visita ao Museu de Jade de San José, Costa Rica.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2016",
+               "month": "2",
+               "day": "6"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/Teotihuacan/MetateTeotihuacan.jpg",
+         "imageDesc": "Figura 6: Metate para moer milho. Foto tirada em <htdate0>, durante uma visita ao sítio arqueológico de Teotihuacan, México.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2016",
+               "month": "10",
+               "day": "19"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/SanJoseCRMuseo/SanJoseCRAntropologia.jpg",
+         "imageDesc": "Figura 7: Metate para moer milho - Pós-clássico. Foto tirada em <htdate0>, durante uma visita ao Museu de Antropologia de San José, Costa Rica.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2015",
+               "month": "10",
+               "day": "17"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/ElSalvadorMuseo/SanSalvadorESAntropologia.jpg",
+         "imageDesc": "Figura 8: Metate para moer milho - Pós-clássico. Foto tirada em <htdate0>, durante uma visita ao Museu de Antropologia de San Salvador, El Salvador.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2015",
+               "month": "7",
+               "day": "25"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/Copan/StelaACopan.jpg",
+         "imageDesc": "Figura 9: Estela 'A' Maia. Foto tirada em <htdate0>, durante uma visita ao sítio arqueológico de Copán, Honduras.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2015",
+               "month": "4",
+               "day": "26"
+            }
+         ]
+      },
+      {
+         "imagePath": "images/SanJoseCRMuseo/MusicCR.jpg",
+         "imageDesc": "Figura 10: Instrumentos musicais. Foto tirada em <htdate0>, durante uma visita ao Museu de Antropologia de San José, Costa Rica.",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2015",
+               "month": "10",
+               "day": "17"
+            }
+         ]
+      }
+   ],
+   "date_time": null
+}

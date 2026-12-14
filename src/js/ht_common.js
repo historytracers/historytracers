@@ -43,6 +43,7 @@ var htFirstStepsVolume2Idx = new Map();
 var htSunTzuChessIdx = new Map();
 var htShapesIdx = new Map();
 var htMathGamesIdx = new Map();
+var htTextGameIdx = new Map();
 var htBoardGameIdx = new Map();
 var htIndigenousWhoIdx = new Map();
 var htMythsBelievesIdx = new Map();
@@ -192,6 +193,7 @@ function htResetAllIndexes()
         htSunTzuChessIdx,
         htShapesIdx,
         htMathGamesIdx,
+        htTextGameIdx,
         htBoardGameIdx,
         htFamilyIdx,
         htIndigenousWhoIdx,
@@ -1874,12 +1876,12 @@ function htFamilyPageStats(family) {
 function htFamilyPageStatsHtml(family) {
     var stats = htFamilyPageStats(family);
     var rows = [
-        [keywords[149], stats.realPeople],
-        [keywords[150], stats.hypPeople],
-        [keywords[151], stats.realRel],
-        [keywords[152], stats.hypRel]
+        [keywords[150], stats.realPeople],
+        [keywords[151], stats.hypPeople],
+        [keywords[152], stats.realRel],
+        [keywords[153], stats.hypRel]
     ];
-    var html = "<div class=\"tree-text family-page-stats\"><h4>"+keywords[148]+"</h4><table class=\"indigenous_period\"><tr><th>"+keywords[63]+"</th><th>"+keywords[64]+"</th></tr>";
+    var html = "<div class=\"tree-text family-page-stats\"><h4>"+keywords[149]+"</h4><table class=\"indigenous_period\"><tr><th>"+keywords[63]+"</th><th>"+keywords[64]+"</th></tr>";
     for (const i in rows) {
         html += "<tr><td>"+rows[i][0]+"</td><td>"+rows[i][1]+"</td></tr>";
     }
@@ -2645,6 +2647,7 @@ function htSelectIndexMap(index)
         sun_tzu_chess: htSunTzuChessIdx,
         shapes: htShapesIdx,
         math_games: htMathGamesIdx,
+        text_game: htTextGameIdx,
         board_game: htBoardGameIdx,
         families: htFamilyIdx,
         indigenous_who: htIndigenousWhoIdx,
@@ -2682,6 +2685,7 @@ function htSelectIndexName(index) {
         myths_believes: keywords[124],
         history: keywords[125],
         math_games: keywords[126],
+        text_game: keywords[148],
         physics: keywords[127],
         chemistry: keywords[128],
         biology: keywords[129],
@@ -3885,7 +3889,7 @@ function htFillStringOnPage(data, idx, page)
     const allowedPages = [
         "families", "history", "literature", "first_steps",
         "first_steps_menu", "first_steps_volume2", "sun_tzu_chess",
-        "indigenous_who", "myths_believes", "math_games", "board_game",
+        "indigenous_who", "myths_believes", "math_games", "online_games", "texts", "text_game", "board_game",
         "historical_events", "biology", "physics", "chemistry",
         "philosophy", "atlas", "gallery", "shapes", "documentation"
     ];
@@ -4387,6 +4391,7 @@ function htLoadIndex(data, arg, page)
         indigenous_who: htIndigenousWhoIdx,
         literature: htLiteratureIdx,
         math_games: htMathGamesIdx,
+        text_game: htTextGameIdx,
         board_game: htBoardGameIdx,
         myths_believes: htMythsBelievesIdx,
         physics: htPhysicsIdx,
