@@ -1074,6 +1074,38 @@ ul {
   overflow-x: auto;
 }
 
+/* "Around the World" box: connects events that happened at the same time in
+   different content (e.g. Visigoths and the Sui dynasty). */
+.ht_around_world {
+  margin: 15px auto;
+  width: 90%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 15px;
+  border-radius: 25px;
+  background-color: lightblue;
+  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.4);
+  overflow-wrap: anywhere;
+}
+
+.ht_around_world_title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.ht_around_world_icon {
+  font-size: 1.3em;
+  vertical-align: middle;
+}
+
+.ht_around_world_text {
+  text-align: left;
+}
+
+.ht_around_world_text p {
+  margin: 0.5em 0;
+}
+
 .first_steps_lab_parent {
   margin-left: auto;
   border-radius: 25px;
@@ -2097,6 +2129,7 @@ div[id^="paper-family-"] .book_navigation tr:nth-child(2) td {
 .design-dark .reflection{background:#37474f;color:#eceff1;box-shadow:0 8px 16px 0 rgba(0,0,0,0.6)}
 .design-dark .first_steps_reflection_parent{background:#37474f!important;color:#eceff1}
 .design-dark .first_steps_reflection{background:#37474f!important;color:#eceff1}
+.design-dark .ht_around_world{background:#2c3e50!important;color:#eceff1}
 .design-dark .first_steps_lab_parent{background:#37474f!important;color:#eceff1}
 .design-dark .first_steps_lab{background:#37474f!important;color:#eceff1}
 .design-dark .personal_events_class{background:#37474f;color:#eceff1}
@@ -2141,7 +2174,7 @@ div[id^="paper-family-"] .book_navigation tr:nth-child(2) td {
     li.menu { font-size: 0.82em; }
     .menu-slogan { font-size: 0.7em; }
     .reflection, .lab, .personal_events_class, .no_personal_events_class { width: 90%; }
-    .first_steps_reflection_parent, .first_steps_lab_parent { width: 95%; }
+    .first_steps_reflection_parent, .first_steps_lab_parent, .ht_around_world { width: 95%; }
     .ht-grid-container { grid-template-columns: auto auto; }
     .side-bar:hover { left: -55%; }
     .side-bar.active:hover { left: 0; }
