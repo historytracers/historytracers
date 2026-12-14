@@ -77,27 +77,9 @@ function htThreeLetters()
 }
 
 function htSetValues() {
-    textOnScreen = "";
-    var previousValue = gameVectorVowel052e06b9[0];
-
-    if (level052e06b9 < 2) {
-        textOnScreen += htGetLetter(0);
-        if (previousValue == null) {
-            return;
-        }
-
-        if (previousValue == false && gameVectorVowel052e06b9[0] == false) {
-            textOnScreen = htGetVowel(-1, 0);
-        } else if (previousValue == true && gameVectorVowel052e06b9[0] == true) {
-            textOnScreen = htGetConsonant(0, consonants.length - 1, 0);
-        }
-    } else if (level052e06b9 < 4) {
-        textOnScreen = htGetConsonant(0, 10, 0) + htGetVowel(-1, 1);
-    } else if (level052e06b9 < 7) {
-        textOnScreen = htGetConsonant(11, consonants.length - 1, 0) + htGetVowel(-1, 1);
-    } else {
-        textOnScreen = htThreeLetters();
-    }
+    // Each round shows a single letter, so the Consonant (C) / Vowel (V)
+    // choice always refers to exactly one letter.
+    textOnScreen = htGetLetter(0);
 }
 
 function htWriteValuesOnScreen()
@@ -142,9 +124,9 @@ function htShowWrongSelectionMessage(selection) {
     $("#cvFeedback").text(message).show();
 }
 
-// The user presses an explicit Consonant (C) or Vowel (V) button instead of
-// toggling the letter with the arrow keys. A wrong selection shows an
-// explanation; a correct one advances to the next letter of the syllable.
+// The user presses an explicit Consonant (C) or Vowel (V) button. A wrong
+// selection shows an explanation; a correct one completes the round and
+// reveals the next image.
 function htCheckAnswer(selection) {
     if ($("#nextLevel").is(":visible") || level052e06b9 > 9) {
         return false;
@@ -159,13 +141,6 @@ function htCheckAnswer(selection) {
 
     $("#cvFeedback").hide().html("");
     idxOnScreen052e06b9++;
-    if (level052e06b9 > 1) {
-        if (level052e06b9 < 7 && idxOnScreen052e06b9 < 2) {
-            return false;
-        } else if (level052e06b9 > 6 && idxOnScreen052e06b9 < 3) {
-            return false;
-        }
-    }
     htSetAnswer();
     return false;
 }

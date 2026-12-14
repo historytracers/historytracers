@@ -6884,6 +6884,18 @@ p.desc svg {
   margin: 0;
 }
 
+/* The pictures shown after a correct answer are large photos, some of them
+   portrait. Keep them inside their cell and limit their height so they do not
+   take over the screen, while letting the browser scale them with the aspect
+   ratio on phones, tablets and desktops. */
+.htCvGameTable #gameImage img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(50vh, 520px);
+  object-fit: contain;
+}
+
 @media screen and (max-width: 600px) {
   /* The tawa table has a fixed layout with narrow columns, so stack it on
      small screens to give the two buttons the full width of the page. */
