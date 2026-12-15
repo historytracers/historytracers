@@ -1108,3 +1108,45 @@ func TestViewerBlankLinkRespectsHandledClick(t *testing.T) {
 		}
 	}
 }
+
+// The person selected in a tree page (person_id) must survive in the last page,
+// so the viewer reopens on the same person; invalid values are dropped.
+func TestHistoryAddKeepsPersonIDInLastPage(t *testing.T) {
+	dir := t.TempDir()
+	oldHistory, oldOptions, oldSaved := historyFile, optionsFile, savedOptions
+	historyFile = filepath.Join(dir, "history.csv")
+	optionsFile = filepath.Join(dir, "options.bin")
+	defer func() { historyFile, optionsFile, savedOptions = oldHistory, oldOptions, oldSaved }()
+
+	post := func(body string) string {
+		t.Helper()
+		rotateToken()
+		req := httptest.NewRequest(http.MethodPost, "/api/history/add", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("X-HT-Token", currentToken())
+		rec := httptest.NewRecorder()
+		historyAddHandler(rec, req)
+		if rec.Code != http.StatusNoContent {
+			t.Fatalf("history add failed: status=%d body=%s", rec.Code, rec.Body.String())
+		}
+		data, err := readOptions()
+		if err != nil {
+			t.Fatalf("cannot read options: %v", err)
+		}
+		return data.LastPage
+	}
+
+	got := post("page=tree&arg=3c463a57-284b-4f4a-a52e-033124b389d0&person_id=0dff9a38-37d2-4af8-a692-9e8f499c872d&lang=en-US&cal=gregory")
+	want := "/index.html?page=tree&arg=3c463a57-284b-4f4a-a52e-033124b389d0&person_id=0dff9a38-37d2-4af8-a692-9e8f499c872d&lang=en-US&cal=gregory"
+	if got != want {
+		t.Fatalf("LastPage=%q, want %q", got, want)
+	}
+	if !isValidHomeOrLastPage(got) {
+		t.Fatalf("LastPage %q is not accepted on startup", got)
+	}
+
+	got = post("page=tree&arg=3c463a57-284b-4f4a-a52e-033124b389d0&person_id=%3Cscript%3E&lang=en-US")
+	if strings.Contains(got, "person_id") {
+		t.Fatalf("invalid person_id kept in LastPage: %q", got)
+	}
+}

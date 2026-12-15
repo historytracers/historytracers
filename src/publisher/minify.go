@@ -454,54 +454,79 @@ func htMinifySourcesFromDB() {
 			panic(fmt.Errorf("failed to scan file ID: %w", err))
 		}
 
-		sf, err := htLoadHTSourceFileFromDB(db, fileID)
+		job, ok, err := htSourceFileMinifyJob(db, fileID, outDir)
 		if err != nil {
-			panic(fmt.Errorf("failed to load source file %s: %w", fileID, err))
+			panic(err)
 		}
-		if sf == nil {
+		if !ok {
 			continue
 		}
-
-		outFile := outDir + fileID + ".json"
-
-		id := uuid.New()
-		tmpFile := fmt.Sprintf("%s%s.tmp", outDir, id.String())
-
-		fp, err := os.Create(tmpFile)
-		if err != nil {
-			panic(fmt.Errorf("failed to create tmp file %s: %w", tmpFile, err))
-		}
-		e := json.NewEncoder(fp)
-		e.SetEscapeHTML(false)
-		if err := e.Encode(sf); err != nil {
-			fp.Close()
-			panic(fmt.Errorf("failed to write tmp file %s: %w", tmpFile, err))
-		}
-		if err := fp.Close(); err != nil {
-			panic(fmt.Errorf("failed to close tmp file %s: %w", tmpFile, err))
-		}
-
-		jobs = append(jobs, htMinifyJob{
-			MinifyType: "application/json",
-			InFile:     tmpFile,
-			OutFile:    outFile,
-		})
+		jobs = append(jobs, job)
 	}
 	if err := rows.Err(); err != nil {
 		panic(fmt.Errorf("failed to iterate files: %w", err))
 	}
 
-	err = htRunMinifyParallel(jobs)
+	if err := htRunSourceFileJobs(jobs); err != nil {
+		panic(err)
+	}
+}
+
+// htSourceFileMinifyJob writes the sources of one file, read from the
+// database, to a temporary JSON file in outDir and returns the job that
+// minifies it into outDir/<fileID>.json. ok is false when the database has no
+// source file for fileID.
+func htSourceFileMinifyJob(db *sql.DB, fileID string, outDir string) (htMinifyJob, bool, error) {
+	sf, err := htLoadHTSourceFileFromDB(db, fileID)
 	if err != nil {
-		panic(fmt.Errorf("failed to minify source files: %w", err))
+		return htMinifyJob{}, false, fmt.Errorf("failed to load source file %s: %w", fileID, err)
+	}
+	if sf == nil {
+		return htMinifyJob{}, false, nil
 	}
 
-	for _, job := range jobs {
-		err = os.Remove(job.InFile)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "ERROR removing tmp %s: %v\n", job.InFile, err)
-		}
+	id := uuid.New()
+	tmpFile := fmt.Sprintf("%s%s.tmp", outDir, id.String())
+
+	fp, err := os.Create(tmpFile)
+	if err != nil {
+		return htMinifyJob{}, false, fmt.Errorf("failed to create tmp file %s: %w", tmpFile, err)
 	}
+	e := json.NewEncoder(fp)
+	e.SetEscapeHTML(false)
+	if err := e.Encode(sf); err != nil {
+		fp.Close()
+		os.Remove(tmpFile)
+		return htMinifyJob{}, false, fmt.Errorf("failed to write tmp file %s: %w", tmpFile, err)
+	}
+	if err := fp.Close(); err != nil {
+		os.Remove(tmpFile)
+		return htMinifyJob{}, false, fmt.Errorf("failed to close tmp file %s: %w", tmpFile, err)
+	}
+
+	return htMinifyJob{
+		MinifyType: "application/json",
+		InFile:     tmpFile,
+		OutFile:    outDir + fileID + ".json",
+	}, true, nil
+}
+
+// htRunSourceFileJobs minifies the temporary source files created by
+// htSourceFileMinifyJob and removes them afterwards, also when minification
+// fails.
+func htRunSourceFileJobs(jobs []htMinifyJob) error {
+	defer func() {
+		for _, job := range jobs {
+			if err := os.Remove(job.InFile); err != nil {
+				fmt.Fprintf(os.Stderr, "ERROR removing tmp %s: %v\n", job.InFile, err)
+			}
+		}
+	}()
+
+	if err := htRunMinifyParallel(jobs); err != nil {
+		return fmt.Errorf("failed to minify source files: %w", err)
+	}
+	return nil
 }
 
 func htCopyJSONWithoutChanges() {
@@ -1111,6 +1136,186 @@ func HTMinifyAllFiles() error {
 	htCopyAgentFiles()
 	if verboseFlag {
 		fmt.Println("Completed successfully!")
+	}
+	return nil
+}
+
+// htCopyIfExists copies srcFile to dstFile when srcFile exists. It reports
+// whether the file was copied.
+func htCopyIfExists(dstFile string, srcFile string) (bool, error) {
+	if _, err := os.Stat(srcFile); err != nil {
+		if os.IsNotExist(err) {
+			return false, nil
+		}
+		return false, err
+	}
+	if verboseFlag {
+		fmt.Println("Copying", srcFile, "to", dstFile)
+	}
+	return true, HTCopyFilesWithoutChanges(dstFile, srcFile)
+}
+
+// htFileExists reports whether path exists and is a regular file.
+func htFileExists(path string) bool {
+	stat, err := os.Stat(path)
+	return err == nil && !stat.IsDir()
+}
+
+// htSitemapHasUUID reports whether both the source and the published sitemaps
+// already list the page of the given UUID.
+func htSitemapHasUUID(id string) bool {
+	for _, path := range []string{CFG.SrcPath + "sitemap.xml", CFG.ContentPath + "sitemap.xml"} {
+		data, err := os.ReadFile(path)
+		if err != nil || !strings.Contains(string(data), "arg="+id+"</loc>") {
+			return false
+		}
+	}
+	return true
+}
+
+// HTMinifyUUIDGroup publishes only the group of files identified by one UUID,
+// instead of rebuilding the whole content directory as HTMinifyAllFiles does.
+// The existing published content is kept, so a complete -minify run must have
+// been done before. The group is made of:
+//
+//   - lang/<lang>/<uuid>.json for every language;
+//   - lang/<lang>/smGame/<uuid>.json and common/src/smartphone/<lang>/<uuid>.json;
+//   - js/<uuid>.js;
+//   - lang/sources/<uuid>.json, generated from lang/sources/history_tracers.db;
+//   - csv/<uuid>_<lang>.csv and gedcom/<uuid>_<lang>.ged.
+//
+// The sitemap is regenerated only when it does not list the UUID yet (new
+// content). Shared files (index.html, ht_*.js, CSS, images, indexes) are not
+// touched: run a complete -minify after changing them.
+func HTMinifyUUIDGroup(id string) error {
+	parsed, err := uuid.Parse(id)
+	if err != nil {
+		return fmt.Errorf("invalid UUID %q: %w", id, err)
+	}
+	id = parsed.String()
+
+	if !htFileExists(CFG.ContentPath + "index.html") {
+		return fmt.Errorf("published content not found in %s: run a complete -minify before publishing a single UUID", CFG.ContentPath)
+	}
+
+	dbPath := fmt.Sprintf("%slang/sources/history_tracers.db", CFG.SrcPath)
+	if !htFileExists(dbPath) {
+		return fmt.Errorf("database file not found: %s", dbPath)
+	}
+
+	// Never removes the previous content: only missing directories are created.
+	htMinifyCreateDirectories()
+
+	var jobs []htMinifyJob
+	var tmpFiles []string
+	defer func() {
+		for _, tmpFile := range tmpFiles {
+			if err := os.Remove(tmpFile); err != nil && !os.IsNotExist(err) {
+				fmt.Fprintf(os.Stderr, "ERROR removing tmp %s: %v\n", tmpFile, err)
+			}
+		}
+	}()
+
+	found := 0
+	addJSON := func(inFile string, outFile string) {
+		jobs = append(jobs, htMinifyJob{MinifyType: "application/json", InFile: inFile, OutFile: outFile})
+		found++
+	}
+
+	// Sources of the group, used by the smGame/smartphone transformations.
+	htLoadSourceFromDB([]string{id})
+
+	for _, lang := range htLangPaths {
+		inFile := fmt.Sprintf("%slang/%s/%s.json", CFG.SrcPath, lang, id)
+		if htFileExists(inFile) {
+			addJSON(inFile, fmt.Sprintf("%slang/%s/%s.json", CFG.ContentPath, lang, id))
+		}
+
+		smGameFile := fmt.Sprintf("%slang/%s/smGame/%s.json", CFG.SrcPath, lang, id)
+		if htFileExists(smGameFile) {
+			if err := htRewriteSMGame(lang, smGameFile); err != nil {
+				return fmt.Errorf("rewriting SMGame %s: %w", smGameFile, err)
+			}
+			addJSON(smGameFile, fmt.Sprintf("%slang/%s/smGame/%s.json", CFG.ContentPath, lang, id))
+		}
+
+		// Smartphone content lives in another repository (common), so it is
+		// transformed into a temporary file and never rewritten.
+		smartphoneFile := fmt.Sprintf("%scommon/src/smartphone/%s/%s.json", CFG.SrcPath, lang, id)
+		if htFileExists(smartphoneFile) {
+			tmpFile, err := htTransformSMGame(lang, smartphoneFile)
+			if err != nil {
+				return fmt.Errorf("transforming smartphone file %s: %w", smartphoneFile, err)
+			}
+			tmpFiles = append(tmpFiles, tmpFile)
+			addJSON(tmpFile, fmt.Sprintf("%slang/%s/smartphone/%s.json", CFG.ContentPath, lang, id))
+		}
+	}
+
+	jsFile := fmt.Sprintf("%sjs/%s.js", CFG.SrcPath, id)
+	if htFileExists(jsFile) {
+		jobs = append(jobs, htMinifyJob{
+			MinifyType: "application/javascript",
+			InFile:     jsFile,
+			OutFile:    fmt.Sprintf("%sjs/%s.js", CFG.ContentPath, id),
+		})
+		found++
+	}
+
+	if err := htRunMinifyParallel(jobs); err != nil {
+		return err
+	}
+
+	// Source file generated from the database.
+	db, err := sql.Open("sqlite", dbPath)
+	if err != nil {
+		return fmt.Errorf("failed to open database: %w", err)
+	}
+	defer db.Close()
+
+	var inFiles int
+	if err := db.QueryRow("SELECT COUNT(*) FROM files WHERE fil_id = ?", id).Scan(&inFiles); err != nil {
+		return fmt.Errorf("failed to query files: %w", err)
+	}
+	if inFiles > 0 {
+		job, ok, err := htSourceFileMinifyJob(db, id, fmt.Sprintf("%slang/sources/", CFG.ContentPath))
+		if err != nil {
+			return err
+		}
+		if ok {
+			if err := htRunSourceFileJobs([]htMinifyJob{job}); err != nil {
+				return err
+			}
+			found++
+		}
+	} else {
+		fmt.Fprintf(os.Stderr, "WARNING: %s is not registered in the files table of %s\n", id, dbPath)
+	}
+
+	// Genealogical exports, generated by -gedcom.
+	for _, lang := range htLangPaths {
+		for _, pair := range [][2]string{{"csv", "csv"}, {"gedcom", "ged"}} {
+			name := fmt.Sprintf("%s/%s_%s.%s", pair[0], id, lang, pair[1])
+			copied, err := htCopyIfExists(CFG.ContentPath+name, CFG.SrcPath+name)
+			if err != nil {
+				return err
+			}
+			if copied {
+				found++
+			}
+		}
+	}
+
+	if found == 0 {
+		return fmt.Errorf("no files found for UUID %s", id)
+	}
+
+	if !htSitemapHasUUID(id) {
+		htGenerateSitemap()
+	}
+
+	if verboseFlag {
+		fmt.Printf("Published %d files for UUID %s.\n", found, id)
 	}
 	return nil
 }

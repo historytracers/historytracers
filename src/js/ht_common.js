@@ -163,7 +163,8 @@ function htCleanSources()
 }
 
 function htResetGenealogicalStats() {
-    return { "primary_src" : 0, "reference_src" : 0, "holy_src": 0, "social_media_src": 0, "families": 0, "people": 0, "marriages": 0, "children": 0 };
+    return { "primary_src" : 0, "reference_src" : 0, "holy_src": 0, "social_media_src": 0, "families": 0, "people": 0, "marriages": 0, "children": 0,
+             "real_people": 0, "hypothetical_people": 0, "real_relationships": 0, "hypothetical_relationships": 0 };
 }
 
 function htResetAllIndexes()
@@ -1742,6 +1743,169 @@ function htSetMapFamily(id, father, mother, type)
     familyMap.set(id, parent_idx);
 }
 
+// Count the people and the relationships shown in one family block (book
+// page). A relationship is counted once even when both sides list it (e.g.
+// a child entry in the parent and a parents entry in the child); type
+// "theory" is real, any other type is hypothetical. A relationship with an
+// unknown person (placeholder named "Unknown", "Desconocido", ...) is not a
+// known relationship, so it is not counted at all, unless that person had a
+// child with a known spouse: the child proves the relationship, so the
+// person is identified as that spouse's partner and is counted.
+function htIsUnknownPersonName(name) {
+    if (typeof name != "string") {
+        return false;
+    }
+    return /^(unknown|not known|desconocid[oa]s?|desconhecid[oa]s?)(\s*\(.*\))?\.?$/i.test(name.trim());
+}
+
+function htFamilyPageStats(family) {
+    var stats = { realPeople: 0, hypPeople: 0, realRel: 0, hypRel: 0 };
+    var relations = new Map();
+    var seenPeople = new Set();
+    var people = family.people || [];
+    // Names of the people listed on this page: their own entry decides
+    // whether they are unknown, the name used in the reference is the
+    // fallback for people listed elsewhere.
+    var peopleNames = new Map();
+    for (const i in people) {
+        if (people[i] != undefined && people[i].id != undefined) {
+            peopleNames.set(people[i].id, people[i].name);
+        }
+    }
+    // Unknown people identified by a child they had with a known spouse.
+    var identified = new Set();
+    for (const i in people) {
+        var owner = people[i];
+        if (owner == undefined || owner.id == undefined) {
+            continue;
+        }
+        var spouseNames = new Map();
+        var ownerMarriages = owner.marriages || [];
+        for (const j in ownerMarriages) {
+            if (ownerMarriages[j].id != undefined) {
+                spouseNames.set(ownerMarriages[j].id, ownerMarriages[j].name);
+            }
+        }
+        var ownerChildren = owner.children || [];
+        for (const j in ownerChildren) {
+            var spouse = ownerChildren[j].marriage_id;
+            if (ownerChildren[j].id == undefined || !spouse) {
+                continue;
+            }
+            var spouseName = peopleNames.has(spouse) ? peopleNames.get(spouse) : spouseNames.get(spouse);
+            var ownerUnknown = htIsUnknownPersonName(owner.name);
+            var spouseUnknown = htIsUnknownPersonName(spouseName);
+            if (ownerUnknown && !spouseUnknown) {
+                identified.add(owner.id);
+            } else if (!ownerUnknown && spouseUnknown) {
+                identified.add(spouse);
+            }
+        }
+    }
+    var isUnknown = function(id, refName) {
+        if (identified.has(id)) {
+            return false;
+        }
+        var name = peopleNames.has(id) ? peopleNames.get(id) : refName;
+        return htIsUnknownPersonName(name);
+    };
+    // When both sides list the same relationship with different types, the
+    // hypothetical type wins, so the result does not depend on the order of
+    // the people in the family.
+    var addRelation = function(key, type) {
+        var isReal = (type == "theory");
+        if (!relations.has(key)) {
+            relations.set(key, isReal);
+        } else if (!isReal) {
+            relations.set(key, false);
+        }
+    };
+
+    for (const i in people) {
+        var person = people[i];
+        if (person == undefined || person.id == undefined || person.name == undefined || seenPeople.has(person.id)) {
+            continue;
+        }
+        seenPeople.add(person.id);
+
+        if (person.is_real) {
+            stats.realPeople++;
+        } else {
+            stats.hypPeople++;
+        }
+
+        if (isUnknown(person.id, person.name)) {
+            continue;
+        }
+
+        var parents = person.parents || [];
+        for (const j in parents) {
+            var couple = parents[j];
+            if (couple.father_id && !isUnknown(couple.father_id, couple.father_name)) {
+                addRelation("c:"+couple.father_id+":"+person.id, couple.type);
+            }
+            if (couple.mother_id && !isUnknown(couple.mother_id, couple.mother_name)) {
+                addRelation("c:"+couple.mother_id+":"+person.id, couple.type);
+            }
+        }
+
+        var marriages = person.marriages || [];
+        for (const j in marriages) {
+            var marriage = marriages[j];
+            if (marriage.id == undefined || isUnknown(marriage.id, marriage.name)) {
+                continue;
+            }
+            var pair = [person.id, marriage.id].sort();
+            addRelation("m:"+pair[0]+":"+pair[1], marriage.type);
+        }
+
+        var spouseRefNames = new Map();
+        for (const j in marriages) {
+            if (marriages[j].id != undefined) {
+                spouseRefNames.set(marriages[j].id, marriages[j].name);
+            }
+        }
+        var children = person.children || [];
+        for (const j in children) {
+            var child = children[j];
+            if (child.id == undefined || isUnknown(child.id, child.name)) {
+                continue;
+            }
+            addRelation("c:"+person.id+":"+child.id, child.type);
+            // The child's other parent, who may not list the child.
+            var otherParent = child.marriage_id;
+            if (otherParent && otherParent != person.id && !isUnknown(otherParent, spouseRefNames.get(otherParent))) {
+                addRelation("c:"+otherParent+":"+child.id, child.type);
+            }
+        }
+    }
+
+    relations.forEach(function(isReal) {
+        if (isReal) {
+            stats.realRel++;
+        } else {
+            stats.hypRel++;
+        }
+    });
+
+    return stats;
+}
+
+function htFamilyPageStatsHtml(family) {
+    var stats = htFamilyPageStats(family);
+    var rows = [
+        [keywords[151], stats.realPeople],
+        [keywords[152], stats.hypPeople],
+        [keywords[153], stats.realRel],
+        [keywords[154], stats.hypRel]
+    ];
+    var html = "<div class=\"tree-text family-page-stats\"><h4>"+keywords[150]+"</h4><table class=\"indigenous_period\"><tr><th>"+keywords[63]+"</th><th>"+keywords[64]+"</th></tr>";
+    for (const i in rows) {
+        html += "<tr><td>"+rows[i][0]+"</td><td>"+rows[i][1]+"</td></tr>";
+    }
+    return html + "</table></div>";
+}
+
 function htFillFamilies(page, table) {
     if (table.title) {
         $(document).prop('title', table.title);
@@ -2058,6 +2222,9 @@ function htFillFamilies(page, table) {
         // create book page for this family
         htAddPaperDivs("#paper", "family-"+family_id, "", "", "", paperIdx++);
 
+        // statistics of the people and relationships shown on this page
+        $("#paper-family-"+family_id).append(htFamilyPageStatsHtml(family));
+
         // family header/history container inside book page
         $("#paper-family-"+family_id).append("<div id=\"hist-"+family_id+"\"></div>");
 
@@ -2139,6 +2306,17 @@ function htFillFamilies(page, table) {
     }
 
     genealogicalStats.people = totalPeople;
+
+    // totals of the family statistics for the whole file (Page Statistics)
+    var allPeople = [];
+    for (var ai = 0; ai < validFamilies.length; ai++) {
+        allPeople = allPeople.concat(validFamilies[ai].people || []);
+    }
+    var fileStats = htFamilyPageStats({ people: allPeople });
+    genealogicalStats.real_people = fileStats.realPeople;
+    genealogicalStats.hypothetical_people = fileStats.hypPeople;
+    genealogicalStats.real_relationships = fileStats.realRel;
+    genealogicalStats.hypothetical_relationships = fileStats.hypRel;
 
 
     var destination = $("#selector").val();
@@ -3447,6 +3625,26 @@ function htURLMatchesPage(page, arg) {
     return (params.get("arg") || "") === (arg || "") && !params.has("person_id");
 }
 
+// Return the arg (with "&person_id=" when present) of the current address when
+// it shows the given page, otherwise an empty string.
+function htCurrentURLArg(page) {
+    var params;
+    try {
+        params = new URLSearchParams(window.location.search);
+    } catch (error) {
+        return "";
+    }
+    if (params.get("page") !== page) {
+        return "";
+    }
+    var arg = params.get("arg") || "";
+    if (arg.length == 0) {
+        return "";
+    }
+    var person = params.get("person_id") || "";
+    return (person.length > 0) ? arg + "&person_id=" + person : arg;
+}
+
 function htLoadPage(page, ext, arg, reload) {
     $("#messages").html("&nbsp;").hide();
     $("#ht_index_latex").append("");
@@ -3466,7 +3664,15 @@ function htLoadPage(page, ext, arg, reload) {
             case "tree":
             case "genealogical_map_list":
             case "class_content":
-                if (reload == true && lastTreeLoaded.arg != null && lastTreeLoaded.arg.length > 0) {
+                // A reload (language or calendar change) must keep the current
+                // selection: the address bar may carry a person_id set after the
+                // page was loaded (see htSetCurrentLinkBasis), so prefer it.
+                var currentURLArg = (reload == true) ? htCurrentURLArg(page) : "";
+                if (currentURLArg.length > 0) {
+                    arg = currentURLArg;
+                    lastTreeLoaded.page = page;
+                    lastTreeLoaded.arg = arg;
+                } else if (reload == true && lastTreeLoaded.arg != null && lastTreeLoaded.arg.length > 0) {
                     arg = lastTreeLoaded.arg;
                 } else {
                     lastTreeLoaded.page = page;
@@ -4029,22 +4235,34 @@ function htFillWebPage(page, data)
     const htmlFields = [
         "#tree-common-stats", "#statsDescription", "#genStatRow00", "#genStatRow01",
         "#genStatRow10", "#genStatRow20", "#genStatRow30", "#genStatRow40",
-        "#genStatRow50", "#genStatRow60", "#genStatRow70"
+        "#genStatRow50", "#genStatRow60", "#genStatRow70", "#genStatRow80",
+        "#genStatRow90", "#genStatRow100", "#genStatRow110"
     ];
-    const labelIndexes = [61, 62, 63, 64, 5, 6, 7, 65, 66, 67, 68, 69];
+    const labelIndexes = [61, 62, 63, 64, 5, 6, 7, 65, 66, 67, 68, 151, 152, 153, 154];
 
     htmlFields.forEach((selector, i) => {
         $(selector).html(keywords[labelIndexes[i]]);
     });
 
-    const htmlValues = [
-        "#genStatRow11", "#genStatRow21", "#genStatRow31",
-        "#genStatRow41", "#genStatRow51", "#genStatRow61", "#genStatRow71"
-    ];
+    // Each row shows the value of its own key (social media sources have no
+    // row, so a positional mapping would shift the values).
+    const htmlValues = {
+        "#genStatRow11": "primary_src",
+        "#genStatRow21": "reference_src",
+        "#genStatRow31": "holy_src",
+        "#genStatRow41": "families",
+        "#genStatRow51": "people",
+        "#genStatRow61": "marriages",
+        "#genStatRow71": "children",
+        "#genStatRow81": "real_people",
+        "#genStatRow91": "hypothetical_people",
+        "#genStatRow101": "real_relationships",
+        "#genStatRow111": "hypothetical_relationships"
+    };
 
-    Object.values(genealogicalStats).forEach((val, i) => {
-        $(htmlValues[i]).html(val);
-    });
+    for (const [selector, key] of Object.entries(htmlValues)) {
+        $(selector).html(genealogicalStats[key] || 0);
+    }
 }
 
 //

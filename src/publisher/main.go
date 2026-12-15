@@ -93,7 +93,18 @@ func htRunStopFlags() {
 		stopRun = true
 	}
 
-	if MinifyFlag {
+	if len(uuidFlag) > 0 && !MinifyFlag {
+		fmt.Fprintln(os.Stderr, "ERROR -uuid can only be used together with -minify")
+		os.Exit(1)
+	}
+
+	if MinifyFlag && len(uuidFlag) > 0 {
+		if err := HTMinifyUUIDGroup(uuidFlag); err != nil {
+			fmt.Fprintln(os.Stderr, "ERROR", err)
+			os.Exit(1)
+		}
+		stopRun = true
+	} else if MinifyFlag {
 		if err := HTMinifyAllFiles(); err != nil {
 			fmt.Fprintln(os.Stderr, "ERROR", err)
 			os.Exit(1)
