@@ -174,6 +174,37 @@ Genealogy content (`lang/<lang>/<uuid>.json` with `type: "genealogy"`) must neve
 6. Patronymic particles in names (e.g. Arabic `ibn`/`bin` "son of" and `bint` "daughter of"; similar forms such as Hebrew `ben`/`bat`) state a relationship: `Muhammad ibn Lubb ibn Musa` is Muhammad, son of Lubb, son of Musa. When such a name appears, check that every person in the chain exists as a person entry, and create the missing ones (a person entry with `parents`, and a `children` entry with `add_link: true` in the parent) so the relationship is kept in the tree. Only do this when a source supports the person; a person known only from the name chain gets `is_real` according to the sources and the relationship type `theory` or `hypothesis` as the sources allow. Do not create a person for a name that only shares the particle without a stated relationship.
 7. A child is listed in the `children[]` of only one parent. When both parents have a person entry in the same file, do not repeat the child under the second parent: the other parent keeps the marriage (`"children": null` if no children remain), and the child's own `parents[]` entry still names both parents. For European families, list the children with the **father**. Before removing the duplicate, check that its `history` text and sources are already in the entry that stays; move anything missing there (reference: Witiza and his sister are listed under Egica, not under Cixilo, in `3c463a57-284b-4f4a-a52e-033124b389d0`).
 
+## "Around the World" and "Contradictions" boxes
+
+Genealogy and family tree content (`type: "genealogy"` / `"family_tree"`) uses two boxed blocks inside the `history` arrays (of a family, person, marriage or child). Both are a `history` entry with `"format": "html"` and `"PostMention": ""`, written in **all three languages** with the same structure, the same `source` entries and the same `date_time` arrays. Their styles are in `src/css/ht_common.css` (light and `.design-dark` rules, and the 95% width rule of the small-screen media query); never put inline styles in the JSON.
+
+### "Around the World"
+
+Connects the person or family with events that happened at the same time in other regions (e.g. China, *Abya Yala*, Africa), each linked to another History Tracers page.
+
+- Markup (titles: `Around the World` / `Alrededor del mundo` / `Ao redor do mundo`):
+  ```html
+  <div class="ht_around_world"><div class="ht_around_world_title"><span class="ht_around_world_icon">🌍</span> <b>Around the World</b></div><div class="ht_around_world_text"><p>... (<htcite0>).</p><p>... (<htcite1>).</p></div></div>
+  ```
+- Always the **last** entry of its `history` array.
+- One `<p>` per event, ending with its `(<htciteN>)`. Each `source[]` entry is the cited History Tracers page: `{"type": 1, "uuid": "<src_id>", "text": "History Tracers Team", "page": "<title of the page in the same language>", "date_time": {...}}`, where `<src_id>` is the `sources` row whose `src_url` is `index.html?page=...&arg=<page-uuid>`. Register it in `citation` with `cit_type` 1 (see "Source evaluation").
+- Dates follow the `<htdateN>` rules in "Content JSON conventions"; check the dates against the cited page (e.g. reigns, accessions, abdications), and describe separate events with separate dates instead of merging them.
+- The box is context, not evidence about the person: the CSV/GEDCOM exporter skips it when selecting a source (`htIsContextText` in `src/publisher/csv_gedcom.go`). Keep the `ht_around_world` class so that this keeps working.
+
+### "Contradictions"
+
+Summarises, as a list, the versions of different sources that contradict each other (e.g. Gaio, Count Pedro de Barcelos, Bernardo de Brito or Alão de Morais against primary sources or each other).
+
+- Markup (titles: `Contradictions` / `Contradicciones` / `Contradições`; intro: `The sources give versions that contradict each other:` / `Las fuentes presentan versiones que se contradicen:` / `As fontes apresentam versões que se contradizem:`):
+  ```html
+  <div class="ht_contradictions"><div class="ht_contradictions_title"><span class="ht_contradictions_icon">❗</span> <b>Contradictions</b></div><div class="ht_contradictions_text"><p>The sources give versions that contradict each other:</p><ul><li><b>Gaio, title Barbosas</b>: claim (<htcite0>)</li><li><b>Documents cited on this page</b>: claim</li></ul></div></div>
+  ```
+- Add it only where the narrative text of the same `history` array already explains the contradiction; the box summarises it and adds no new claims. Place it at the end of that array, **before** an "Around the World" box. Use one box per array; when the array already has one, add the new `<li>` items to it instead of creating a second box.
+- Prefer the relationship entry (a `children[]` or `marriages[]` item) or the person's own history where the contradiction is discussed; do not repeat the same box in several places.
+- Each `<li>` has the source name in **bold** before the colon (e.g. `<b>Morais, title Tavoras</b>`, `<b>Notes by Juan Bautista Lavanha</b>`, `<b>Bernardo de Brito, following Count Pedro</b>`), then a short claim, then its citation at the end. Sources that are not in the box's `source` array are written as `<b>... cited on this page</b>` (or `Documents cited on this page`, `Other sources cited on this page`) without a marker.
+- The box has its own `source` array: copy the entries from the narrative blocks of the same language. Every `<htciteN>` is used once and indexes `source[N]`; when the same source supports two items, repeat the entry in `source`. Dates use `<htdateN>` with the box's own `date_time` array (`null` when there are none).
+- Verify after editing: in every box, `sorted(<htciteN>) == list(range(len(source)))` and `sorted(<htdateN>) == list(range(len(date_time or [])))`; the three language files keep the same line count; `build/historytracers-publisher -globalangtest` passes; `-gedcom` leaves the CSV/GEDCOM files unchanged (no HTML from the boxes reaches them); render a page with the box in headless Chromium at ~320px, ~768px and desktop widths and check `scrollWidth <= clientWidth`.
+
 ## Citation style in lists
 
 When a text lists recommended content (for example in `SECTION_prerequisites`), use one bullet per citation with the cited title in **bold** (not italic), a colon, a short description of what the reader will find in it, and the `(<htciteN>)` marker at the **end of the line**:
