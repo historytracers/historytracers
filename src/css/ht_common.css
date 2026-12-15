@@ -1107,7 +1107,7 @@ ul {
 }
 
 /* "Contradictions" box: lists the versions of the sources that contradict
-   each other, with an exclamation mark to call attention. */
+   each other, with a caution sign (U+26A0) to call attention. */
 .ht_contradictions {
   margin: 15px auto;
   width: 90%;
@@ -1121,7 +1121,7 @@ ul {
 }
 
 .ht_contradictions_title {
-  text-align: left;
+  text-align: center;
   margin-bottom: 8px;
 }
 
