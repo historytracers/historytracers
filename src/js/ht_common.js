@@ -38,6 +38,7 @@ var htCurrentArg = "";
 var htAllowJsonLoad = false;
 var htHistoryIdx = new Map();
 var htLiteratureIdx = new Map();
+var htWordsIdx = new Map();
 var htFirstStepsIdx = new Map();
 var htFirstStepsVolume2Idx = new Map();
 var htSunTzuChessIdx = new Map();
@@ -186,7 +187,7 @@ function htResetAllIndexes()
     const indexMaps = [
         htHistoryIdx,
         htLiteratureIdx,
-        htHistoryIdx,
+        htWordsIdx,
         htFirstStepsIdx,
         htFirstStepsVolume2Idx,
         htSunTzuChessIdx,
@@ -2481,6 +2482,7 @@ function htSelectIndexMap(index)
     const map = {
         history: htHistoryIdx,
         literature: htLiteratureIdx,
+        words: htWordsIdx,
         first_steps: htFirstStepsIdx,
         first_steps_volume2: htFirstStepsVolume2Idx,
         sun_tzu_chess: htSunTzuChessIdx,
@@ -2520,6 +2522,7 @@ function htSelectIndexName(index) {
         shapes: keywords[142],
         atlas: "Atlas",
         literature: keywords[122],
+        words: keywords[149],
         indigenous_who: keywords[123],
         myths_believes: keywords[124],
         history: keywords[125],
@@ -3698,7 +3701,7 @@ function htFillStringOnPage(data, idx, page)
 
     // Case 3: append to group-map for specific pages
     const allowedPages = [
-        "families", "history", "literature", "first_steps",
+        "families", "history", "literature", "words", "first_steps",
         "first_steps_menu", "first_steps_volume2", "sun_tzu_chess",
         "indigenous_who", "myths_believes", "math_games", "online_games", "texts", "text_game", "board_game",
         "historical_events", "biology", "physics", "chemistry",
@@ -4189,6 +4192,7 @@ function htLoadIndex(data, arg, page)
         historical_events: htHistoricalEventsIdx,
         indigenous_who: htIndigenousWhoIdx,
         literature: htLiteratureIdx,
+        words: htWordsIdx,
         math_games: htMathGamesIdx,
         text_game: htTextGameIdx,
         board_game: htBoardGameIdx,
