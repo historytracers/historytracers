@@ -1809,9 +1809,15 @@ function htFamilyPageStats(family) {
         var name = peopleNames.has(id) ? peopleNames.get(id) : refName;
         return htIsUnknownPersonName(name);
     };
+    // When both sides list the same relationship with different types, the
+    // hypothetical type wins, so the result does not depend on the order of
+    // the people in the family.
     var addRelation = function(key, type) {
+        var isReal = (type == "theory");
         if (!relations.has(key)) {
-            relations.set(key, type == "theory");
+            relations.set(key, isReal);
+        } else if (!isReal) {
+            relations.set(key, false);
         }
     };
 
@@ -1853,6 +1859,12 @@ function htFamilyPageStats(family) {
             addRelation("m:"+pair[0]+":"+pair[1], marriage.type);
         }
 
+        var spouseRefNames = new Map();
+        for (const j in marriages) {
+            if (marriages[j].id != undefined) {
+                spouseRefNames.set(marriages[j].id, marriages[j].name);
+            }
+        }
         var children = person.children || [];
         for (const j in children) {
             var child = children[j];
@@ -1860,6 +1872,11 @@ function htFamilyPageStats(family) {
                 continue;
             }
             addRelation("c:"+person.id+":"+child.id, child.type);
+            // The child's other parent, who may not list the child.
+            var otherParent = child.marriage_id;
+            if (otherParent && otherParent != person.id && !isUnknown(otherParent, spouseRefNames.get(otherParent))) {
+                addRelation("c:"+otherParent+":"+child.id, child.type);
+            }
         }
     }
 
@@ -4221,7 +4238,7 @@ function htFillWebPage(page, data)
         "#genStatRow50", "#genStatRow60", "#genStatRow70", "#genStatRow80",
         "#genStatRow90", "#genStatRow100", "#genStatRow110"
     ];
-    const labelIndexes = [61, 62, 63, 64, 5, 6, 7, 65, 66, 67, 68, 149, 150, 151, 152];
+    const labelIndexes = [61, 62, 63, 64, 5, 6, 7, 65, 66, 67, 68, 151, 152, 153, 154];
 
     htmlFields.forEach((selector, i) => {
         $(selector).html(keywords[labelIndexes[i]]);

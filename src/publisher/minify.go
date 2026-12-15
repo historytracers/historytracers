@@ -467,7 +467,9 @@ func htMinifySourcesFromDB() {
 		panic(fmt.Errorf("failed to iterate files: %w", err))
 	}
 
-	htRunSourceFileJobs(jobs)
+	if err := htRunSourceFileJobs(jobs); err != nil {
+		panic(err)
+	}
 }
 
 // htSourceFileMinifyJob writes the sources of one file, read from the
@@ -510,19 +512,21 @@ func htSourceFileMinifyJob(db *sql.DB, fileID string, outDir string) (htMinifyJo
 }
 
 // htRunSourceFileJobs minifies the temporary source files created by
-// htSourceFileMinifyJob and removes them afterwards.
-func htRunSourceFileJobs(jobs []htMinifyJob) {
-	err := htRunMinifyParallel(jobs)
-	if err != nil {
-		panic(fmt.Errorf("failed to minify source files: %w", err))
-	}
-
-	for _, job := range jobs {
-		err = os.Remove(job.InFile)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "ERROR removing tmp %s: %v\n", job.InFile, err)
+// htSourceFileMinifyJob and removes them afterwards, also when minification
+// fails.
+func htRunSourceFileJobs(jobs []htMinifyJob) error {
+	defer func() {
+		for _, job := range jobs {
+			if err := os.Remove(job.InFile); err != nil {
+				fmt.Fprintf(os.Stderr, "ERROR removing tmp %s: %v\n", job.InFile, err)
+			}
 		}
+	}()
+
+	if err := htRunMinifyParallel(jobs); err != nil {
+		return fmt.Errorf("failed to minify source files: %w", err)
 	}
+	return nil
 }
 
 func htCopyJSONWithoutChanges() {
@@ -1157,14 +1161,16 @@ func htFileExists(path string) bool {
 	return err == nil && !stat.IsDir()
 }
 
-// htSitemapHasUUID reports whether the source sitemap already lists the page of
-// the given UUID.
+// htSitemapHasUUID reports whether both the source and the published sitemaps
+// already list the page of the given UUID.
 func htSitemapHasUUID(id string) bool {
-	data, err := os.ReadFile(CFG.SrcPath + "sitemap.xml")
-	if err != nil {
-		return false
+	for _, path := range []string{CFG.SrcPath + "sitemap.xml", CFG.ContentPath + "sitemap.xml"} {
+		data, err := os.ReadFile(path)
+		if err != nil || !strings.Contains(string(data), "arg="+id+"</loc>") {
+			return false
+		}
 	}
-	return strings.Contains(string(data), "arg="+id+"</loc>")
+	return true
 }
 
 // HTMinifyUUIDGroup publishes only the group of files identified by one UUID,
@@ -1277,7 +1283,9 @@ func HTMinifyUUIDGroup(id string) error {
 			return err
 		}
 		if ok {
-			htRunSourceFileJobs([]htMinifyJob{job})
+			if err := htRunSourceFileJobs([]htMinifyJob{job}); err != nil {
+				return err
+			}
 			found++
 		}
 	} else {

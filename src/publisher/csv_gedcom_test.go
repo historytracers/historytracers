@@ -164,7 +164,7 @@ func TestHTSetCSVFamily(t *testing.T) {
 	if out[0] != "[F123]" || !strings.HasPrefix(out[1], " [P") {
 		t.Errorf("family ids = %v", out)
 	}
-	if out[2] != "" || out[3] != "No primary source was found to confirm this." || out[4] != "" {
+	if out[2] != "" || out[3] != "Parentage: No primary source was found to confirm this." || out[4] != "" {
 		t.Errorf("family details = %v", out)
 	}
 }

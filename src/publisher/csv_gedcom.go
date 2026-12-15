@@ -184,11 +184,17 @@ func htSelectCSVSource(sources []HTSource) (string, int) {
 	return "", -1
 }
 
+// htIsContextText reports whether a history block is a context box (e.g.
+// "Around the World"): its sources support the context, not the person.
+func htIsContextText(text *HTText) bool {
+	return strings.Contains(text.Text, "ht_around_world")
+}
+
 func htSelectSourceFromText(texts []HTText) (string, int) {
 	for i := 0; i < len(texts); i++ {
 		text := &texts[i]
 
-		if text.Source == nil {
+		if text.Source == nil || htIsContextText(text) {
 			continue
 		}
 		ret, sourceType := htSelectCSVSource(text.Source)
@@ -456,10 +462,23 @@ func htSetCSVHypotheticalMarriage(data []string, marr *FamilyPersonMarriage, lan
 	return []string{data[0], "", "", htHypothesisNote(lang, "", marrSource), ""}
 }
 
+// htParentageNote labels the assessment of a child row: it is about the
+// parentage, and the GEDCOM import appends it to the note of the person, next
+// to the assessment of the biography.
+func htParentageNote(lang string, src int) string {
+	label := "Parentage: "
+	if lang == "pt-BR" {
+		label = "Filiação: "
+	} else if lang == "es-ES" {
+		label = "Filiación: "
+	}
+	return label + htSelectSourceNote(lang, src)
+}
+
 func htSetCSVFamily(data []string, child *FamilyPersonChild, lang string) []string {
 	pID := htXrefGEDCOM("P", child.ID)
 	historySource, historyType := htSelectSourceFromText(child.History)
-	childNote := htSelectSourceNote(lang, historyType)
+	childNote := htParentageNote(lang, historyType)
 
 	// A hypothetical child is not linked to the family (the link would be
 	// exported as a birth pedigree); the hypothesis is kept as a family note.
