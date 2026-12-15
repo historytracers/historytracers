@@ -14,23 +14,25 @@
          "spotify": false
       },
       {
-         "url": "https://spotifycreators-web.app.link/e/g4ufGB7uuVb",
+         "url": "https://open.spotify.com/episode/0ISeRTrocvBAhxAvBeCGkG?si=77qVBX-zT4qMQjyERQ601g",
          "external": true,
          "spotify": true
       }
    ],
    "index": [
-      "literature"
+      "words"
    ],
    "license": [
       "SPDX-License-Identifier: GPL-3.0-or-later",
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1797113553"
+      "1797286967"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -68,13 +70,50 @@
                "PostMention": ""
             },
             {
-               "text": "### Pré-requisitos\n\nEste texto aborda conceitos de adição apresentados na *pré-matemática*. Por isso, recomendamos que você estude previamente os textos *Correndo entre os números* e *Consoantes, vogais e o alfabeto*, além de seus respectivos pré-requisitos, antes de prosseguir",
-               "source": null,
+               "text": "### Pré-requisitos\n\nEste texto usa ideias de adição que aparecem na *pré-matemática* (<htcite0>). Antes de continuar, recomendamos estudar os textos abaixo e seus pré-requisitos:\n\n- **Correndo entre os números**: como somar números maiores, passo a passo (<htcite1>).\n- **Consoantes, vogais e o alfabeto**: como consoantes e vogais se juntam para formar sílabas (<htcite2>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "696e5833-e134-4b57-ad3f-8438fe0ec495",
+                     "text": "González Redondo, Francisco A.",
+                     "page": "00:08:20",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "cf2853c5-db17-4793-a5f9-110b71eae84d",
+                     "text": "History Tracers Team",
+                     "page": "Correndo entre os números",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "052e06b9-f10c-4e76-896d-9f0e68f07506",
+                     "text": "History Tracers Team",
+                     "page": "Consoantes, vogais e o alfabeto",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
-               "PostMention": "."
+               "PostMention": ""
             }
          ]
       },
@@ -82,7 +121,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introdução\n\nNo texto anterior, exploramos os sons das letras e como a combinação de vogais pode formar novas palavras, como ocorre nas interjeições. No entanto, além das letras, as palavras também são compostas por sílabas. Neste texto, vamos estudá-las em mais detalhes",
+               "text": "### Introdução\n\nNo texto anterior, vimos os sons das letras e como juntar vogais pode formar palavras novas, por exemplo as interjeições. Mas as palavras não são feitas só de letras: também são feitas de sílabas. Neste texto, vamos estudá-las melhor",
                "source": [
                   {
                      "type": 1,
@@ -109,7 +148,7 @@
          "id": "SECTION_building",
          "text": [
             {
-               "text": "### Construindo um Texto\n\nUm texto pode ser comparado a um caminho, mas essa não é a única analogia possível. Também podemos associá-lo a construções verticais, pois, em ambos os casos, há um processo estruturado que ocorre por etapas bem definidas, assim como na operação de adição",
+               "text": "### Construindo um texto\n\nUm texto pode ser comparado a um caminho, mas essa não é a única comparação possível. Também podemos comparar um texto a uma construção. Textos e construções são feitos passo a passo, em uma ordem definida, assim como uma adição",
                "source": [
                   {
                      "type": 1,
@@ -131,7 +170,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgCopanTemple\" onclick=\"htImageZoom('imgCopanTemple', '0%')\" class=\"imgcenter\"/><b>Figura 1</b>: Cartaz no sítio arqueológico de Copán (<htcite0>). Foto tirada em <htdate1> em uma visita ao sitio.</p>",
+               "text": "<p class=\"desc\"><img id=\"imgCopanTemple\" onclick=\"htImageZoom('imgCopanTemple', '0%')\" class=\"imgcenter\"/><b>Figura 1</b>: Cartaz no sítio arqueológico de Copán (<htcite0>). Foto tirada em <htdate0>, durante uma visita ao sítio.</p>",
                "source": [
                   {
                      "type": 1,
@@ -149,12 +188,6 @@
                "date_time": [
                   {
                      "type": "gregory",
-                     "year": "2024",
-                     "month": "-1",
-                     "day": "-1"
-                  },
-                  {
-                     "type": "gregory",
                      "year": "2015",
                      "month": "7",
                      "day": "30"
@@ -166,7 +199,7 @@
                "PostMention": ""
             },
             {
-               "text": "Para compreendermos melhor essa nova analogia, utilizaremos o mesmo modelo empregado no ensino da adição: o Templo 16 de Copán, mostrado na Figura 1. Em algumas culturas mesoamericanas, as construções passavam por processos de reconstrução, onde uma estrutura anterior servia de base para a edificação do nível seguinte (<htcite0>; <htcite1>).\n\nCom isso em mente, podemos comparar a estrutura do Templo 16 à construção de um texto da seguinte maneira:\n\n- O período de <htdate0> a <htdate1> representaria as letras formando sílabas, que, por sua vez, compõem o título.\n- Ao chegarmos ao governante 2, entre <htdate2> e <htdate3>, teríamos o primeiro parágrafo, que introduz a ideia central do texto.\n- Do governo do governante 3 ao governante 15, entre <htdate3> e <htdate4>, teríamos o desenvolvimento da narrativa. Em alguns casos, esse trecho não contém todas as informações necessárias, mas deixa indícios de que há mais conteúdo implícito, ilustrado na Figura 2.\n- O período do último governante corresponderia à conclusão do texto.",
+               "text": "Para entender melhor essa ideia, usaremos um modelo muito usado para ensinar adição: o Templo 16 de Copán, mostrado na Figura 1. Em algumas culturas mesoamericanas, as construções eram feitas por etapas. Cada etapa servia de base para a seguinte (<htcite0>; <htcite1>).\n\nCom isso em mente, podemos comparar o Templo 16 com a maneira como um texto é construído:\n\n- O período de <htdate0> a <htdate1> representa as letras que formam uma sílaba. Juntas, essas letras farão parte de um título.\n- O reinado do governante 2, entre <htdate2> e <htdate3>, é o primeiro parágrafo. Ele apresenta a ideia principal do texto.\n- O período dos governantes de 3 a 15, entre <htdate4> e <htdate5>, é onde a história avança. Às vezes essa parte deixa de fora alguns detalhes, mas sugere que há mais por vir, como mostra a Figura 2.\n- O período do último governante marca o fim do texto.",
                "source": [
                   {
                      "type": 1,
@@ -237,7 +270,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgCopanTemple2\" onclick=\"htImageZoom('imgCopanTemple2', '0%')\" class=\"imgcenter\" style=\"width:40%;\"/><b>Figura 2</b>: Vista interna do Templo 16 de Copán (<htcite0>). Foto tirada em <htdate1> em uma visita ao sitio.</p>",
+               "text": "<p class=\"desc\"><img id=\"imgCopanTemple2\" onclick=\"htImageZoom('imgCopanTemple2', '0%')\" class=\"imgcenter\" style=\"width:40%;\"/><b>Figura 2</b>: Vista interna do Templo 16 de Copán (<htcite0>). Foto tirada em <htdate0>, durante uma visita ao sítio.</p>",
                "source": [
                   {
                      "type": 1,
@@ -255,12 +288,6 @@
                "date_time": [
                   {
                      "type": "gregory",
-                     "year": "2024",
-                     "month": "-1",
-                     "day": "-1"
-                  },
-                  {
-                     "type": "gregory",
                      "year": "2015",
                      "month": "7",
                      "day": "30"
@@ -272,7 +299,7 @@
                "PostMention": ""
             },
             {
-               "text": "Essa comparação nos oferece uma visão geral do processo de construção textual, mas sem entrar nos detalhes essenciais para a compreensão aprofundada do tema. Note que mencionamos o Templo 16 sem citar os nomes dos governantes – ainda que muitos sejam conhecidos – e tampouco justificamos o espaçamento entre a Rosalila e a próxima etapa construtiva. Da mesma forma, para entender um texto e o que seus autores expressam, ou o que os construtores realizaram, é necessário aprofundar-se nos detalhes e contextos que dão sentido à estrutura geral.",
+               "text": "Essa comparação é interessante, mas não conta tudo sobre como um texto é construído. Por exemplo, mencionamos o Templo 16 sem citar o nome dos governantes, embora muitos sejam conhecidos. Também não explicamos por que há um espaço entre a Rosalila e a próxima etapa de construção. Da mesma forma, para entender bem um texto — ou uma construção — é preciso olhar de perto os detalhes e a história por trás deles.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -286,7 +313,7 @@
          "id": "SECTION_brick",
          "text": [
             {
-               "text": "### Os fundamentos da construção\n\nAntes de voltarmos aos textos, vamos nos aprofundar um pouco mais no sítio arqueológico de Copán, em Honduras. Ao fundo da Figura 3, podemos observar um texto maia escrito em hieróglifos. Uma particularidade desse texto, que se relaciona com construções, é que ele está disposto no formato de uma escadaria.",
+               "text": "### Os fundamentos da construção\n\nAntes de voltarmos aos textos, vamos olhar um pouco mais de perto o sítio arqueológico de Copán, em Honduras. Ao fundo da Figura 3, vemos um texto maia escrito em hieróglifos. Esse texto tem uma particularidade: ele está disposto no formato de uma escadaria.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -295,7 +322,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgCopanWholeTextSA\" onclick=\"htImageZoom('imgCopanWholeTextSA', '0%')\" class=\"imgcenter\"/><b>Figura 3</b>: Altar, estela, e o maior texto hieróglifico existente no sítio de Copán (<htcite0>). Foto tirada em <htdate1> em uma visita ao sitio.</p>",
+               "text": "<p class=\"desc\"><img id=\"imgCopanWholeTextSA\" onclick=\"htImageZoom('imgCopanWholeTextSA', '0%')\" class=\"imgcenter\"/><b>Figura 3</b>: Altar, estela e o maior texto hieróglifico existente no sítio de Copán (<htcite0>). Foto tirada em <htdate0>, durante uma visita ao sítio.</p>",
                "source": [
                   {
                      "type": 1,
@@ -311,12 +338,6 @@
                   }
                ],
                "date_time": [
-                  {
-                     "type": "gregory",
-                     "year": "2024",
-                     "month": "-1",
-                     "day": "-1"
-                  },
                   {
                      "type": "gregory",
                      "year": "2015",
@@ -330,7 +351,7 @@
                "PostMention": ""
             },
             {
-               "text": "Assim como o texto maia, a fachada externa do Templo 16 também é composta por elementos menores em sua estrutura, como demonstrado na Figura 4.",
+               "text": "Assim como o texto maia, a fachada externa do Templo 16 também é feita de peças menores, como mostra a Figura 4",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -339,7 +360,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgCopanTemple3\" onclick=\"htImageZoom('imgCopanTemple3', '0%')\" class=\"imgcenter\" style=\"width:40%;\"/><b>Figura 4</b>: Vista externa do Templo 16 de Copán (<htcite0>). Foto tirada em <htdate1> em uma visita ao sitio.</p><p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 1: Sobre os Fundamentos</b><br /><br />Nesta analogia entre a fachada externa do Templo 16 e um texto escrito, seria impreciso afirmar que as rochas que compõem as paredes do templo correspondem a letras, pois seu tamanho é significativamente maior.<br /><br />Diante disso, qual seria a melhor analogia entre as rochas exteriores e os elementos de um texto?</div></div></center></p>",
+               "text": "<p class=\"desc\"><img id=\"imgCopanTemple3\" onclick=\"htImageZoom('imgCopanTemple3', '0%')\" class=\"imgcenter\" style=\"width:40%;\"/><b>Figura 4</b>: Vista externa do Templo 16 de Copán (<htcite0>). Foto tirada em <htdate0>, durante uma visita ao sítio.</p><p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 1: Sobre os fundamentos</b><br /><br />Ao comparar a fachada externa do Templo 16 com um texto escrito, não é correto dizer que cada rocha é uma letra, porque as rochas são muito maiores.<br /><br />Com isso em mente, o que as rochas e as demais peças de fora poderiam representar em um texto?</div></div></center></p>",
                "source": [
                   {
                      "type": 1,
@@ -355,12 +376,6 @@
                   }
                ],
                "date_time": [
-                  {
-                     "type": "gregory",
-                     "year": "2024",
-                     "month": "-1",
-                     "day": "-1"
-                  },
                   {
                      "type": "gregory",
                      "year": "2015",
@@ -379,7 +394,7 @@
          "id": "SECTION_syllable",
          "text": [
             {
-               "text": "### Sílabas\n\nObservando que as rochas estão separadas por espaços na Figura 4, podemos compará-las a palavras em um texto.\n\nNo entanto, limitar essa comparação apenas às palavras omite alguns detalhes importantes. As palavras são formadas por letras, mas essa não é a única maneira de dividi-las. Elas também possuem sílabas, que são definidas como",
+               "text": "### Sílabas\n\nNa Figura 4 vemos que as rochas estão separadas por espaços. Podemos comparar esses espaços com as palavras de um texto.\n\nMas as palavras não se dividem só em letras: também se dividem em sílabas. O Dicionário da Língua Portuguesa (<htcite0>) define sílaba como",
                "source": [
                   {
                      "type": 0,
@@ -401,7 +416,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p><ul class=\"citation\"><li><i>\"...fonemas de uma palavra que se pronunciam numa só emissão de voz.\"</i></li> </ul></p><p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 1: Fala</b><br />Pronuncie a palavra em negrito: <b>como</b>.<br /><br />Agora, pronuncie-a separando suas sílabas: <b>co - mo</b><br /><br />Vamos modificar uma sílaba e repetir o exercício com a palavra <b>tomo</b>, que se divide em: <b>to - mo</b></div></div></p>",
+               "text": "<p><ul class=\"citation\"><li><i>\"...fonemas de uma palavra que se pronunciam numa só emissão de voz.\"</i></li> </ul></p><p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 1: Fala</b><br />Pronuncie a palavra em negrito: <b>como</b>.<br /><br />Agora, pronuncie-a separando suas sílabas: <b>co - mo</b>.<br /><br />Vamos modificar uma sílaba e repetir o exercício com a palavra <b>tomo</b>, que se divide em: <b>to - mo</b>.</div></div></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -410,7 +425,7 @@
                "PostMention": ""
             },
             {
-               "text": "Essa prática nos permite observar que, ao falar uma palavra, a pronunciamos em etapas – as sílabas – que, quando unidas, formam a palavra completa.",
+               "text": "Essa prática nos mostra que, ao falar uma palavra, a dizemos aos poucos: sílaba por sílaba. Quando se juntam, essas sílabas formam a palavra completa.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -424,7 +439,7 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusão\n\nNeste texto, discutimos a existência das sílabas e sua relação com as palavras.\n\nAlém disso, exploramos uma analogia entre palavras e construções, utilizando como referência o Templo 16 de Copán, em Honduras.",
+               "text": "### Conclusão\n\nNeste texto, aprendemos o que são as sílabas e como elas se relacionam com as palavras.\n\nTambém comparamos palavras e construções, usando como exemplo o Templo 16 de Copán, em Honduras.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -439,12 +454,12 @@
       {
          "question": "Textos são construídos por etapas?",
          "yesNoAnswer": "Yes",
-         "additionalInfo": "Assim como nos cálculos matemáticos, que realizamos por etapas, os textos também são construídos de forma gradual, seguindo uma lógica entre essas etapas."
+         "additionalInfo": "Assim como um cálculo matemático é feito por etapas, um texto também é construído aos poucos, em uma ordem definida."
       },
       {
          "question": "As palavras são divididas apenas em letras?",
          "yesNoAnswer": "No",
-         "additionalInfo": "Além das letras, as palavras também são compostas por sílabas. Essas divisões têm o objetivo de nos ajudar a compreender melhor o que estamos dizendo, e não de tornar as coisas mais complexas."
+         "additionalInfo": "As palavras são feitas de letras, mas também de sílabas. Dividir as palavras em sílabas nos ajuda a entender melhor o que dizemos. Isso não torna as coisas mais difíceis."
       }
    ],
    "game_v2": null,

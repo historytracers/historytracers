@@ -217,6 +217,7 @@ function htParseIndexRequest() {
                 case 'board_game':
                 case 'release':
                 case 'texts':
+                case 'words':
                 case 'literature':
                 case 'atlas':
                 case 'gallery':
