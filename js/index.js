@@ -214,6 +214,7 @@ function htParseIndexRequest() {
                 case 'math_games':
                 case 'online_games':
                 case 'text_game':
+                case 'historical_game':
                 case 'board_game':
                 case 'release':
                 case 'texts':

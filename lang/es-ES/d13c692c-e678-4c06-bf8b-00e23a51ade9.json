@@ -1,0 +1,519 @@
+{
+   "title": "Jugando con Fuentes",
+   "header": "Jugando con Fuentes",
+   "sources": [
+      "d13c692c-e678-4c06-bf8b-00e23a51ade9"
+   ],
+   "scripts": [
+      "d13c692c-e678-4c06-bf8b-00e23a51ade9"
+   ],
+   "audio": null,
+   "index": [
+      "historical_game"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1797390615"
+   ],
+   "authors": null,
+   "reviewers": null,
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Prerrequisitos\n\nEste juego usa los árboles genealógicos de History Tracers. Antes de jugar, recomendamos leer:\n\n- **Fuentes**: la diferencia entre las fuentes primarias y otras referencias (<htcite0>)\n- **Reyes de León**: la familia usada en el primer grupo de niveles (<htcite1>)\n- **Visigodos**: la familia usada en el segundo grupo de niveles (<htcite2>)\n- **Banu Qasi**: la familia usada en el tercer grupo de niveles (<htcite3>)",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "0d449896-8388-4a24-8885-11e20a687d88",
+                     "text": "History Tracers Team",
+                     "page": "Fuentes",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "74c5d8b0-9a31-47e2-bb4f-c3c6d85318ed",
+                     "text": "History Tracers Team",
+                     "page": "Reyes de León",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "8389be3c-29ce-4d64-8577-7ed6d3f09a2b",
+                     "text": "History Tracers Team",
+                     "page": "Visigodos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "14fbd9a7-f358-4824-b16d-6ce5090b68f6",
+                     "text": "History Tracers Team",
+                     "page": "Banu Qasi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introducción\n\nCuando estudiamos una familia, encontramos información en muchos lugares. Algunos textos se escribieron durante la vida de las personas que describen, o poco después: documentos, leyes y crónicas. Estas son las **fuentes primarias**. Otros textos, como los nobiliarios y los libros de linajes, se escribieron cientos o incluso miles de años después, muchas veces sin mostrar los documentos que usaron.\n\nCuando estos textos no concuerdan, preferimos las fuentes primarias. Y cuando dos fuentes primarias no concuerdan entre sí, podemos afirmar que el hecho ocurrió, pero no sus detalles exactos, como la fecha.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión: Sobre los libros antiguos</b><br />Si un libro fue escrito hace quinientos años sobre una persona que vivió hace mil años, ¿está más cerca de esa persona o de nosotros?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### Juego\n\nAhora es tu turno de evaluar las fuentes.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><b>Objetivo:</b> Lee lo que dicen diferentes fuentes sobre una familia y decide cuál es la información más confiable.</p><p><b>Reglas:</b> Primero, elige una familia. Cada familia tiene nueve niveles, y cada partida sortea cinco de ellos, así que puedes jugar de nuevo y encontrar niveles nuevos. Cada nivel tiene dos preguntas. Haz clic en la respuesta que consideres correcta. Un mensaje explica cada respuesta. Cuando respondas correctamente, haz clic en <b>Siguiente</b> para continuar.</p><div class=\"htSrcGame\" id=\"htSrcGame\"><div class=\"htSrcFamilies\" id=\"htSrcFamilies\"><p>Elige la familia que quieres estudiar:</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Reyes de León</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigodos</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button></div></div><div class=\"htSrcBoard\" id=\"htSrcBoard\" style=\"display: none;\"><p class=\"htSrcProgress\" id=\"htSrcProgress\"></p><div class=\"htSrcCard\"><p class=\"htSrcCardTitle\" id=\"htSrcLevelTitle\"></p><p><b>Lo que dicen las fuentes:</b></p><ul class=\"htSrcFactList\" id=\"htSrcFacts\"></ul></div><p class=\"htSrcQuestionText\" id=\"htSrcQuestion\"></p><div class=\"htSrcAnswers\" id=\"htSrcAnswers\"></div><p class=\"htSrcFeedback\" id=\"htSrcFeedback\" style=\"display: none;\"></p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcNext\" style=\"display: none;\">Siguiente</button></p></div><div class=\"htSrcEnd\" id=\"htSrcEnd\" style=\"display: none;\"><p class=\"orderCongrats\"><i class=\"fa-solid fa-medal htSrcMedal\"></i></p><p class=\"orderCongrats htSrcCongrats\">¡Felicidades! Terminaste todos los niveles de esta familia.</p><p class=\"orderCongrats\" id=\"htSrcScore\"></p><p>Recuerda: prefiere los documentos escritos durante la vida de las personas (fuentes primarias) a los libros escritos siglos después. Cuando dos fuentes primarias no concuerdan, afirma que el hecho ocurrió, sin precisar los detalles en los que discrepan.</p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcPlayAgain\">Jugar de nuevo</button></p><p class=\"htSrcEndHint\">Haz clic en <b>Jugar de nuevo</b> para recibir un nuevo grupo de niveles de esta familia, o selecciona otra familia abajo.</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Reyes de León</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigodos</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button></div></div></div><span id=\"htSrcLevelMsg\" style=\"display: none\">Nivel %LEVEL% de %TOTAL%</span><span id=\"htSrcQuestionMsg\" style=\"display: none\">Pregunta %QUESTION% de %TOTAL%</span><span id=\"htSrcScoreMsg\" style=\"display: none\">Respondiste correctamente %SCORE% de %TOTAL% preguntas en el primer intento.</span>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusión\n\nLa genealogía no es solo una lista de nombres: es un estudio cuidadoso de evidencias. Los libros de linajes pueden ayudarnos a encontrar personas e historias, pero cada afirmación debe compararse con las fuentes primarias antes de entrar en un árbol genealógico.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": [
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La muerte de Ramiro II</b></p><ul class=\"htSrcFacts\"><li>La crónica de Sampiro, escrita en el reino de León cerca de medio siglo después de los hechos, y los cronistas árabes dicen que Ramiro II abdicó y murió en <htdate0>.</li><li>Felgueiras Gaio, que escribió su <i>Nobiliário</i> más de ocho siglos después, dice en el título Araujos que Ramiro II murió en <htdate1>.</li><li>En otro título de la misma obra (Coelhos), Gaio dice que Ramiro II murió en <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cuál es la información más confiable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Las crónicas medievales, escritas más cerca de la vida del rey.</span><span class=\"htSrcWhy\">¡Correcto! Fueron escritas mucho más cerca de los hechos, y los cronistas cristianos y árabes concuerdan entre sí.</span></li><li><span class=\"htSrcOption\">Gaio, en el título Araujos.</span><span class=\"htSrcWhy\">Gaio escribió más de ocho siglos después del rey y no presenta ningún documento de la época para esta fecha.</span></li><li><span class=\"htSrcOption\">Gaio, en el título Coelhos.</span><span class=\"htSrcWhy\">Ninguna fuente primaria apoya esta fecha, y el propio Gaio da otro año en otro título.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio da dos años diferentes para la muerte del mismo rey. ¿Es posible que una persona muera dos veces?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Al menos una de las fechas está equivocada, así que no podemos confiar en el autor en este punto sin documentos.</span><span class=\"htSrcWhy\">¡Exacto! Cuando un libro se contradice, debemos buscar fuentes primarias.</span></li><li><span class=\"htSrcOption\">Sí, si las dos fechas están escritas en el mismo libro.</span><span class=\"htSrcWhy\">Una persona muere solo una vez. Dos fechas en el mismo libro muestran que el autor se equivocó.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "951",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "950",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "988",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La esposa de Alfonso IV</b></p><ul class=\"htSrcFacts\"><li>El Códice de Roda, compilado pocas décadas después de la muerte de Alfonso IV (hacia <htdate0>), dice que su esposa fue Oneca.</li><li>El conde Pedro de Barcelos, en un libro de linajes escrito unos cuatro siglos después, la llama Urraca.</li><li>Felgueiras Gaio, más de ocho siglos después, la llama Urraca, hija de Sancho Abarca.</li><li>Las notas de Álvaro Ferreira de Vera la llaman reina Sancha, y Bernardo de Brito la llama Ximena.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué nombre debemos escribir en un árbol genealógico?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Oneca, el nombre que da el Códice de Roda.</span><span class=\"htSrcWhy\">¡Correcto! Es la fuente más cercana a la vida de Alfonso IV.</span></li><li><span class=\"htSrcOption\">Urraca, porque dos autores lo usan.</span><span class=\"htSrcWhy\">El conde Pedro y Gaio escribieron siglos después, y el autor más reciente puede haber copiado simplemente al más antiguo.</span></li><li><span class=\"htSrcOption\">Sancha o Ximena.</span><span class=\"htSrcWhy\">Estos nombres solo aparecen en libros muy posteriores, sin un documento de la época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Cuatro libros tardíos dan tres nombres diferentes. ¿Un nombre se vuelve más confiable porque más libros lo repiten?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Lo que importa es cuán cerca de los hechos está la fuente, no cuántos libros la repiten.</span><span class=\"htSrcWhy\">¡Correcto! Los autores posteriores a menudo se copian entre sí, así que la repetición no crea pruebas.</span></li><li><span class=\"htSrcOption\">Sí, el nombre que aparece más veces es el verdadero.</span><span class=\"htSrcWhy\">Contar libros no es un método: un error copiado muchas veces sigue siendo un error.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "933",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>El padre de Ordoño IV</b></p><ul class=\"htSrcFacts\"><li>El Códice de Roda dice que Ordoño, más tarde llamado \"el Malo\", fue hijo de Alfonso IV y Oneca.</li><li>El historiador César Álvarez Álvarez también afirma que Alfonso IV dejó un único hijo, Ordoño IV.</li><li>Felgueiras Gaio, en el título Coelhos, hace a Ordoño hijo de Ordoño II, es decir, hermano de Alfonso IV en lugar de su hijo.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Quién fue el padre de Ordoño IV?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Alfonso IV, como dice el Códice de Roda.</span><span class=\"htSrcWhy\">¡Correcto! Una fuente medieval nombra a sus padres, y los historiadores modernos concuerdan con ella.</span></li><li><span class=\"htSrcOption\">Ordoño II, como dice Gaio.</span><span class=\"htSrcWhy\">Gaio no presenta ningún documento, y seguirlo convertiría a un hijo en un hermano.</span></li><li><span class=\"htSrcOption\">No podemos saber nada sobre sus padres.</span><span class=\"htSrcWhy\">Sí podemos: una fuente medieval nombra a sus padres.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Puede una persona tener dos padres biológicos diferentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Cuando dos fuentes nombran padres diferentes, al menos una está equivocada, y seguimos la fuente más cercana a los hechos.</span><span class=\"htSrcWhy\">¡Exacto! Solo una de las versiones puede ser verdadera.</span></li><li><span class=\"htSrcOption\">Sí, si dos libros lo dicen.</span><span class=\"htSrcWhy\">Una persona tiene un solo padre biológico. Dos libros que dicen cosas diferentes muestran que uno de ellos está equivocado.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La primera esposa de Ramiro II</b></p><ul class=\"htSrcFacts\"><li>Un documento del monasterio de Celanova nombra a Adosinda como la primera esposa de Ramiro II, y los historiadores la nombran como madre de Vermudo y del futuro Ordoño III.</li><li>El conde Pedro de Barcelos la llama Aldora, y Bernardo de Brito y Felgueiras Gaio la llaman Aldara o Urraca.</li><li>Estos libros, escritos siglos después, cuentan que la reina fue llevada a Gaia y que, después de rescatarla, el rey la mandó arrojar al río (o al mar).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué nombre apoyan los documentos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Adosinda, el nombre del documento de Celanova.</span><span class=\"htSrcWhy\">¡Correcto! El documento es la evidencia más cercana a la reina.</span></li><li><span class=\"htSrcOption\">Aldara o Urraca, como dicen los libros de linajes.</span><span class=\"htSrcWhy\">Estos nombres vienen de libros escritos siglos después, que además no concuerdan entre sí.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">La historia de la reina arrojada al río solo aparece en libros escritos siglos después, sin ningún documento de la época. ¿Cómo debemos llamarla?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Una leyenda, o una hipótesis sin una fuente primaria confiable.</span><span class=\"htSrcWhy\">¡Correcto! Sin una fuente primaria, la historia no puede tratarse como un hecho.</span></li><li><span class=\"htSrcOption\">Un hecho probado, porque tres autores lo cuentan.</span><span class=\"htSrcWhy\">Brito y Gaio siguen al conde Pedro, así que los tres relatos son una sola historia copiada, no tres testigos independientes.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>La muerte de Ramiro III</b></p><ul class=\"htSrcFacts\"><li>La crónica de Sampiro dice que Ramiro III murió en León en el decimosexto año de su reinado, después de la guerra civil contra Vermudo.</li><li>El <i>Chronicon Compostellani</i>, otra crónica medieval, le da quince años de reinado.</li><li>Los investigadores modernos sitúan su muerte en <htdate0> (Medieval Lands) o en <htdate1> (Margarita Torres Sevilla).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Las dos crónicas son fuentes primarias y no concuerdan. ¿Qué podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Ramiro III murió en León después de la guerra civil contra Vermudo, sin precisar el año exacto.</span><span class=\"htSrcWhy\">¡Correcto! Las dos fuentes confirman el hecho; solo su fecha es incierta.</span></li><li><span class=\"htSrcOption\">Que murió en el decimosexto año de su reinado, porque Sampiro es más famoso.</span><span class=\"htSrcWhy\">Las dos son fuentes primarias medievales. Elegir una de ellas sin nuevas evidencias sería adivinar.</span></li><li><span class=\"htSrcOption\">Nada: el desacuerdo muestra que el rey nunca existió.</span><span class=\"htSrcWhy\">Las fuentes solo discrepan sobre el número de años. Concuerdan en que Ramiro III reinó y murió.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Cuando dos fuentes primarias dan fechas diferentes para el mismo hecho, ¿cómo debemos escribirlo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Escribir que el hecho ocurrió y presentar las fechas posibles, citando las dos fuentes.</span><span class=\"htSrcWhy\">¡Exacto! El lector puede ver las evidencias y la incertidumbre.</span></li><li><span class=\"htSrcOption\">Elegir la fecha que más nos guste.</span><span class=\"htSrcWhy\">Nuestra preferencia no es una evidencia. Ocultar una fuente oculta la incertidumbre al lector.</span></li><li><span class=\"htSrcOption\">Calcular el promedio de las dos fechas.</span><span class=\"htSrcWhy\">Un promedio crea una fecha que ninguna fuente da.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "984",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La muerte de Égica</b></p><ul class=\"htSrcFacts\"><li>Según el historiador Luis Agustín García Moreno, a finales de <htdate0> Égica y su hijo Witiza promulgaron, en Córdoba, la última ley fechada del reino de Toledo. Égica murió poco después.</li><li>Bernardo de Brito, que escribió unos nueve siglos después, dice que Égica murió en Toledo en <htdate1>, después de catorce años de reinado.</li><li>Felgueiras Gaio, en el título Pinheiros, también fecha su muerte en <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cuál es la información más confiable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">La ley promulgada por el propio Égica, un documento de su época.</span><span class=\"htSrcWhy\">¡Correcto! Un documento hecho en vida del rey muestra que todavía estaba vivo.</span></li><li><span class=\"htSrcOption\">Brito y Gaio, porque concuerdan entre sí.</span><span class=\"htSrcWhy\">Dos autores tardíos que concuerdan no superan a un documento de la época; Gaio puede haber seguido simplemente a Brito.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Según Brito y Gaio, Égica ya estaba muerto cuando se promulgó esta ley. ¿Puede un rey muerto promulgar una ley?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. El año dado por los libros debe estar equivocado.</span><span class=\"htSrcWhy\">¡Exacto! El documento de la época corrige a los libros posteriores.</span></li><li><span class=\"htSrcOption\">Sí, porque los libros son muy antiguos.</span><span class=\"htSrcWhy\">Ser antiguo no basta: los libros se escribieron siglos después de Égica, mientras que la ley se hizo en vida de él.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "702",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "701",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "701",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>El final de Tulga</b></p><ul class=\"htSrcFacts\"><li>La crónica de Fredegario, escrita en el mismo siglo de los hechos, cuenta que Chindasvinto hizo tonsurar a Tulga como clérigo.</li><li>Otras crónicas antiguas también dicen que Tulga fue depuesto y tonsurado en <htdate0>.</li><li>Bernardo de Brito, que escribió casi mil años después, dice que Tulga murió en Toledo después de dos años de reinado.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué le pasó a Tulga?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Fue depuesto y tonsurado, lo que lo dejó incapacitado para reinar.</span><span class=\"htSrcWhy\">¡Correcto! Es lo que dicen las fuentes más cercanas a los hechos.</span></li><li><span class=\"htSrcOption\">Murió en Toledo cuando todavía era rey.</span><span class=\"htSrcWhy\">Esta versión viene de un libro escrito casi mil años después, en contra del testimonio de las fuentes primarias.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿El final de un reinado significa siempre la muerte del rey?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Un rey podía ser depuesto, tonsurado o enviado a un monasterio y vivir años después.</span><span class=\"htSrcWhy\">¡Exacto! El final de un reinado y la muerte de una persona son hechos diferentes.</span></li><li><span class=\"htSrcOption\">Sí, un reinado solo termina con la muerte.</span><span class=\"htSrcWhy\">Muchos reyes visigodos fueron depuestos cuando todavía estaban vivos, como Tulga y Wamba.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "642",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Los padres de Sisenando</b></p><ul class=\"htSrcFacts\"><li>Fredegario, una crónica del mismo siglo, presenta a Sisenando como uno de los nobles godos que se rebelaron contra el rey Suintila con la ayuda del rey franco Dagoberto y lo depusieron en <htdate0>.</li><li>Lucas de Tuy, que escribió unos seis siglos después, llama a Sisenando hijo de Suintila. Bernardo de Brito relata esta versión, pero él mismo la rechaza.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Fue Sisenando hijo de Suintila?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No hay pruebas: la fuente primaria lo presenta como un noble que se rebeló contra Suintila, no como su hijo.</span><span class=\"htSrcWhy\">¡Correcto! El parentesco solo aparece en una fuente escrita siglos después.</span></li><li><span class=\"htSrcOption\">Sí, como dice Lucas de Tuy.</span><span class=\"htSrcWhy\">Lucas de Tuy escribió unos seis siglos después, e incluso Brito, que relata su versión, la rechaza.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Antes de confiar en un texto, ¿qué debemos preguntar primero?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">¿Cuándo y por quién fue escrito, y cuán cerca estaba el autor de los hechos?</span><span class=\"htSrcWhy\">¡Exacto! Estas preguntas separan las fuentes primarias de los relatos posteriores.</span></li><li><span class=\"htSrcOption\">Cuán famoso es el autor.</span><span class=\"htSrcWhy\">Los autores famosos también se equivocan. Lo que importa es la evidencia que tenían.</span></li><li><span class=\"htSrcOption\">Cuántas páginas tiene el libro.</span><span class=\"htSrcWhy\">El tamaño de un libro no dice nada sobre la calidad de su información.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "631",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>El padre de Teodofredo</b></p><ul class=\"htSrcFacts\"><li>La crónica de Alfonso III, escrita en el reino de Asturias y mucho más cerca de los hechos que los libros posteriores, dice que Teodofredo fue hijo del rey Chindasvinto.</li><li>Bernardo de Brito, en algunos pasajes de su libro, llama a Teodofredo hijo del rey Recesvinto, y en otros pasajes del mismo libro, hijo de Chindasvinto.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Quién fue el padre de Teodofredo, según la fuente más confiable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Chindasvinto, como dice la crónica de Alfonso III.</span><span class=\"htSrcWhy\">¡Correcto! La crónica medieval es la fuente más cercana a Teodofredo.</span></li><li><span class=\"htSrcOption\">Recesvinto, como dicen algunos pasajes de Brito.</span><span class=\"htSrcWhy\">Brito escribió siglos después y se contradice en otros pasajes del mismo libro.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito da dos padres diferentes en el mismo libro. ¿Puede una persona tener dos padres?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. El autor se contradice, así que debemos comprobar las fuentes más antiguas.</span><span class=\"htSrcWhy\">¡Exacto! Una contradicción dentro del mismo libro es una señal de alerta.</span></li><li><span class=\"htSrcOption\">Sí, si los dos eran reyes.</span><span class=\"htSrcWhy\">Ser rey no cambia la biología: una persona tiene un solo padre.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Witiza en dos crónicas</b></p><ul class=\"htSrcFacts\"><li>La Crónica mozárabe de <htdate0>, escrita pocas décadas después de su muerte, recuerda a Witiza por su generosidad: devolvió bienes confiscados y quemó documentos de deudas.</li><li>La crónica de Alfonso III, escrita más tarde en Asturias, culpa a Witiza de la destrucción de España.</li><li>El historiador García Moreno escribe que Witiza murió a finales de <htdate1> o a principios de <htdate2>, y Rodrigo fue elegido rey en <htdate3>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Las dos crónicas describen a Witiza de maneras opuestas. ¿Qué podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Witiza reinó y que su memoria se contó de maneras diferentes; su carácter sigue siendo una cuestión de interpretación.</span><span class=\"htSrcWhy\">¡Correcto! Las dos fuentes primarias confirman su reinado; solo discrepan en cómo lo juzgan.</span></li><li><span class=\"htSrcOption\">Que fue un rey generoso.</span><span class=\"htSrcWhy\">Esta es la visión de una fuente primaria. Otra fuente primaria dice lo contrario.</span></li><li><span class=\"htSrcOption\">Que fue un rey malvado.</span><span class=\"htSrcWhy\">Esta es la visión de una fuente primaria. Otra fuente primaria dice lo contrario.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Por qué el historiador da dos años posibles para la muerte de Witiza?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque las fuentes no permiten una fecha precisa: podemos afirmar que Witiza murió antes de la elección de Rodrigo, sin precisar el año exacto.</span><span class=\"htSrcWhy\">¡Exacto! Afirmamos el hecho y mantenemos la incertidumbre sobre su fecha.</span></li><li><span class=\"htSrcOption\">Porque Witiza murió dos veces.</span><span class=\"htSrcWhy\">Una persona muere solo una vez. Dos años posibles muestran incertidumbre, no dos muertes.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "754",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "709",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La esposa de Fruela II</b></p><ul class=\"htSrcFacts\"><li>Documentos del rey Fruela II, escritos en <htdate0> y <htdate1>, es decir, en vida de la reina, muestran a Urraca como reina.</li><li>Ibn Hazm nombra a Urraca, hija de Abd Allah de los Banu Qasi, como esposa de Fruela II y madre de Ramiro y Ordoño.</li><li>Felgueiras Gaio, más de ocho siglos después, no menciona a Urraca. Llama a la esposa de Fruela II Numilha en el título Ribeiros, Nunila Jimena en el título Froes y Jimena en el título Cunhas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Quién fue la esposa de Fruela II?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, como muestran los documentos de su propia época e Ibn Hazm.</span><span class=\"htSrcWhy\">¡Correcto! Los documentos escritos durante su vida son la mejor evidencia que tenemos.</span></li><li><span class=\"htSrcOption\">Numilha, como dice Gaio en el título Ribeiros.</span><span class=\"htSrcWhy\">Gaio escribió más de ocho siglos después, y ningún documento de la época la llama Numilha.</span></li><li><span class=\"htSrcOption\">Jimena, como dice Gaio en el título Cunhas.</span><span class=\"htSrcWhy\">Esta es otra de las versiones de Gaio, y no está apoyada por documentos de la época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio da tres nombres diferentes en tres títulos. ¿Pueden estar todos correctos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. El mismo autor da tres versiones, y ninguna está apoyada por los documentos de la época, que la llaman Urraca.</span><span class=\"htSrcWhy\">¡Exacto! Cuando un libro da varias versiones, las comparamos con las fuentes primarias.</span></li><li><span class=\"htSrcOption\">Sí, ella pudo haber usado tres nombres.</span><span class=\"htSrcWhy\">Una persona puede tener más de un nombre, pero ninguno de estos nombres aparece en los documentos de la época.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "924",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "925",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>El padre de Alfonso IV</b></p><ul class=\"htSrcFacts\"><li>En el título Ribeiros, Felgueiras Gaio dice que Alfonso IV fue hijo de Fruela II.</li><li>En el título Coelhos, el mismo autor dice que Alfonso IV fue hijo de Ordoño II.</li><li>La página Reyes de León, siguiendo las crónicas medievales y a los historiadores modernos, presenta a Alfonso IV como hijo de Ordoño II y hermano de Ramiro II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué padre debemos aceptar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ordoño II, porque concuerda con las fuentes más cercanas a los hechos.</span><span class=\"htSrcWhy\">¡Correcto! No aceptamos una afirmación solo porque está escrita; la comparamos con las fuentes primarias.</span></li><li><span class=\"htSrcOption\">Fruela II, como dice el título Ribeiros.</span><span class=\"htSrcWhy\">Esta versión no está apoyada por las fuentes primarias, y el propio Gaio dice otra cosa en otro título.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué significa que un autor dé dos padres diferentes para la misma persona?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que el autor no es confiable en este punto, y cada afirmación debe compararse con fuentes primarias.</span><span class=\"htSrcWhy\">¡Exacto! Un libro que se contradice no puede usarse como prueba.</span></li><li><span class=\"htSrcOption\">Que la persona tuvo dos padres.</span><span class=\"htSrcWhy\">Una persona tiene un solo padre biológico, así que al menos una de las versiones está equivocada.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>La muerte de Lubb ibn Muhammad</b></p><ul class=\"htSrcFacts\"><li>Al-Udri registra que Lubb ibn Muhammad murió en <htdate0> mientras atacaba Zaragoza.</li><li>El Códice de Roda registra que \"Lupe\" fue muerto por el rey Sancho en <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Las dos son fuentes primarias medievales. ¿Qué podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Lubb murió en combate, sin precisar el año exacto.</span><span class=\"htSrcWhy\">¡Correcto! Las dos fuentes confirman su muerte violenta; solo discrepan sobre el año.</span></li><li><span class=\"htSrcOption\">Que murió en el año que da al-Udri, porque al-Udri da más detalles.</span><span class=\"htSrcWhy\">Más detalles no hacen una fecha más precisa. Sin nuevas evidencias, no podemos elegir entre dos fuentes primarias.</span></li><li><span class=\"htSrcOption\">Que murió dos veces, una en cada año.</span><span class=\"htSrcWhy\">Una persona muere solo una vez. Dos años muestran que las fuentes discrepan sobre la fecha.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cómo debemos escribir esta muerte en un árbol genealógico?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Escribir que fue muerto y dar los dos años, citando las dos fuentes.</span><span class=\"htSrcWhy\">¡Exacto! Así mostramos la evidencia y su incertidumbre.</span></li><li><span class=\"htSrcOption\">Escribir solo el año que preferimos y ocultar la otra fuente.</span><span class=\"htSrcWhy\">Ocultar una fuente primaria da al lector una falsa certeza.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "907",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "908",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>¿Fortun ibn Musa después de su muerte?</b></p><ul class=\"htSrcFacts\"><li>Al-Udri registra que Fortun ibn Musa murió en Tudela en <htdate0>.</li><li>La Crónica Albeldense, escrita en el reino de Asturias en esos mismos años, registra que \"Fortunio Iben Muza\" tenía el castillo de Tudela en <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Puede un hombre tener un castillo ocho años después de su muerte?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. O una de las fuentes tiene una fecha equivocada, o hablan de dos personas diferentes con el mismo nombre.</span><span class=\"htSrcWhy\">¡Correcto! Las fuentes primarias también pueden equivocarse, y los nombres se repiten en las familias.</span></li><li><span class=\"htSrcOption\">Sí, las dos fuentes son primarias, así que las dos deben estar en lo cierto.</span><span class=\"htSrcWhy\">Las fuentes primarias también pueden equivocarse. Cuando se contradicen, no podemos aceptar las dos sin preguntas.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué podemos afirmar sobre Fortun ibn Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que vivió y tuvo Tudela; la fecha exacta de su muerte sigue siendo incierta.</span><span class=\"htSrcWhy\">¡Exacto! Afirmamos lo que las fuentes comparten y mantenemos la duda sobre el resto.</span></li><li><span class=\"htSrcOption\">Que murió en el año que da al-Udri, sin ninguna duda.</span><span class=\"htSrcWhy\">Otra fuente primaria contradice esta fecha, así que hay duda.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "874",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "882",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>La muerte de Musa ibn Musa</b></p><ul class=\"htSrcFacts\"><li>En <htdate0>, Musa ibn Musa murió en Tudela a causa de heridas recibidas en una lucha en Guadalajara.</li><li>Al-Udri registra que Musa luchó en Guadalajara junto con su yerno Azraq ibn Mantil.</li><li>Ibn al-Qutiyya da otra versión: Azraq se rebeló contra su suegro y le causó las heridas que lo mataron.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Fue Azraq aliado o enemigo de Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Las fuentes primarias discrepan, así que no podemos afirmarlo.</span><span class=\"htSrcWhy\">¡Correcto! Sin nuevas evidencias, las dos versiones siguen siendo posibles.</span></li><li><span class=\"htSrcOption\">Un aliado, como dice al-Udri.</span><span class=\"htSrcWhy\">Otra fuente primaria, Ibn al-Qutiyya, dice lo contrario.</span></li><li><span class=\"htSrcOption\">Un enemigo, como dice Ibn al-Qutiyya.</span><span class=\"htSrcWhy\">Otra fuente primaria, al-Udri, dice lo contrario.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿En qué concuerdan las dos fuentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">En que Musa ibn Musa fue herido en una lucha en Guadalajara y murió por esas heridas.</span><span class=\"htSrcWhy\">¡Exacto! Cuando las fuentes primarias discrepan, afirmamos solo lo que tienen en común.</span></li><li><span class=\"htSrcOption\">En nada, así que la muerte de Musa es una leyenda.</span><span class=\"htSrcWhy\">Las fuentes concuerdan en la batalla, las heridas y la muerte; solo discrepan sobre el papel de Azraq.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "862",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Los padres de Ordoño el Ciego</b></p><ul class=\"htSrcFacts\"><li>El <i>Chronicon Regum Legionensium</i>, una crónica medieval, afirma que la infanta Cristina, hija de Vermudo II, se casó con el infante ciego Ordoño, hijo del infante Ramiro.</li><li>En el título Ribeiros, Felgueiras Gaio hace a Ordoño hijo de Ramiro, hijo del rey Fruela II, y registra otras opiniones: hijo de Ramiro II y de la reina Teresa (Felipe de la Gándara), hijo de Ramiro III y de la reina Urraca (José Freire Montarroyo) e hijo de Fruela II (otros autores).</li><li>En los títulos Botos y Vargas, el mismo autor lo llama hijo de Ramiro II e hijo de Fruela II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué podemos decir sobre el padre de Ordoño el Ciego?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">La crónica medieval lo llama hijo de un infante Ramiro; las otras versiones son hipótesis sin fuente primaria.</span><span class=\"htSrcWhy\">¡Correcto! Seguimos la crónica medieval y tratamos las opiniones posteriores como hipótesis.</span></li><li><span class=\"htSrcOption\">Era hijo de Ramiro II, porque Gaio lo dice en el título Botos.</span><span class=\"htSrcWhy\">En otros títulos Gaio da otros padres. Ninguna fuente primaria apoya esta versión.</span></li><li><span class=\"htSrcOption\">Era hijo de Ramiro III, como dice Montarroyo.</span><span class=\"htSrcWhy\">Esta es solo una de las opiniones posteriores registradas por Gaio, sin un documento de la época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio enumera cinco padres posibles tomados de diferentes autores. ¿Esta lista prueba alguno de ellos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Una lista de opiniones muestra que los autores no lo sabían; cada versión sigue necesitando una fuente primaria.</span><span class=\"htSrcWhy\">¡Exacto! Muchas opiniones sin evidencias no suman una prueba.</span></li><li><span class=\"htSrcOption\">Sí, la versión que aparece en más títulos está probada.</span><span class=\"htSrcWhy\">Repetir una versión en varios títulos del mismo libro no crea nuevas evidencias.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La esposa de Ordoño III</b></p><ul class=\"htSrcFacts\"><li>Según la historiadora Margarita Torres Sevilla, los documentos muestran que la esposa de Ordoño III fue Urraca Fernández, hija del conde Fernán González, y que fue la madre de Vermudo II.</li><li>En el título Castros, Felgueiras Gaio también nombra a Urraca, hija de Fernán González, como esposa de Ordoño III.</li><li>En el título Barbosas, el mismo autor nombra a una reina Elvira Omelezinda, del linaje Barbosa, como esposa de Ordoño III.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué esposa de Ordoño III está apoyada por los documentos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, hija de Fernán González.</span><span class=\"htSrcWhy\">¡Correcto! Los documentos nombran a Urraca.</span></li><li><span class=\"htSrcOption\">Elvira Omelezinda, como dice el título Barbosas.</span><span class=\"htSrcWhy\">Ningún documento de la época nombra a esta reina; solo aparece en un libro de linajes escrito siglos después.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio concuerda con los documentos en un título y no en otro. ¿Por qué aceptamos a Urraca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque los documentos la nombran, no porque Gaio lo haga.</span><span class=\"htSrcWhy\">¡Exacto! Un libro posterior solo acierta donde las fuentes primarias lo confirman.</span></li><li><span class=\"htSrcOption\">Porque el título Castros es más confiable que el título Barbosas.</span><span class=\"htSrcWhy\">Los dos títulos vienen del mismo autor tardío. Solo los documentos nos permiten decidir.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Vermudo II en dos crónicas</b></p><ul class=\"htSrcFacts\"><li>Vermudo II comenzó a gobernar el reino en <htdate0>.</li><li>La crónica de Sampiro lo llama prudente (<i>prudens</i>).</li><li>El <i>Chronicon Regum Legionensium</i> lo describe como \"necio y tirano en todo lo que hacía\".</li><li>Según Margarita Torres Sevilla, los documentos muestran que nació hacia <htdate1> o <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Dos crónicas medievales describen al rey de maneras opuestas. ¿Qué podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Vermudo II reinó y que los cronistas lo juzgaron de forma diferente; su carácter es una cuestión de interpretación.</span><span class=\"htSrcWhy\">¡Correcto! Las dos fuentes primarias confirman su reinado, pero no la misma opinión sobre él.</span></li><li><span class=\"htSrcOption\">Que fue prudente, como dice Sampiro.</span><span class=\"htSrcWhy\">Otra fuente primaria dice lo contrario, así que no podemos afirmarlo.</span></li><li><span class=\"htSrcOption\">Que fue un tirano, como dice la otra crónica.</span><span class=\"htSrcWhy\">Otra fuente primaria dice lo contrario, así que no podemos afirmarlo.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Por qué la historiadora escribe que Vermudo nació \"hacia\" uno de dos años?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque los documentos confirman su nacimiento, pero no dan su fecha exacta.</span><span class=\"htSrcWhy\">¡Exacto! Afirmamos el hecho y mostramos la incertidumbre sobre su fecha.</span></li><li><span class=\"htSrcOption\">Porque nació dos veces.</span><span class=\"htSrcWhy\">Una persona nace solo una vez. Dos años posibles muestran incertidumbre, no dos nacimientos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "952",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "953",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Jimena y el campesino Tello</b></p><ul class=\"htSrcFacts\"><li>Un documento del monasterio de Sahagún menciona a Jimena, hija de Ordoño II.</li><li>Siguiendo el libro de linajes del conde Pedro, Bernardo de Brito cuenta que Jimena huyó de la corte y se casó con un campesino llamado Tello, del que descendería el linaje Meneses. El propio Brito cuenta esta historia con dudas.</li><li>Cristóvão Alão de Morais llama apócrifa a esta tradición, porque el apellido Telles viene de Tello Pires, hijo de Pedro Bernardes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué nos dice la fuente primaria sobre Jimena?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que existió como hija de Ordoño II; la historia de Tello no tiene fuente primaria.</span><span class=\"htSrcWhy\">¡Correcto! El documento confirma a la persona, no la leyenda contada sobre ella.</span></li><li><span class=\"htSrcOption\">Que se casó con el campesino Tello.</span><span class=\"htSrcWhy\">Este matrimonio solo aparece en libros de linajes escritos siglos después.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito cuenta la historia con dudas, y Morais la llama apócrifa. ¿Qué debemos concluir?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que ni siquiera los autores de libros de linajes confiaban en ella; es una hipótesis sin una fuente primaria confiable.</span><span class=\"htSrcWhy\">¡Exacto! Cuando incluso los libros que cuentan una historia dudan de ella, debemos tener cuidado.</span></li><li><span class=\"htSrcOption\">Que los Meneses descienden con certeza de Jimena.</span><span class=\"htSrcWhy\">Ninguna fuente primaria muestra esta descendencia, y los propios autores dudan de ella.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La esposa de Recaredo</b></p><ul class=\"htSrcFacts\"><li>Gregorio de Tours y Pablo el Diácono, cronistas de aquel periodo, cuentan que Recaredo fue prometido a las princesas francas Rigundis y Clodosinda, pero estos matrimonios no se realizaron.</li><li>Bernardo de Brito afirma que Recaredo se casó con Clodosinda, hermana de Ingundis.</li><li>Felgueiras Gaio la llama Flavia Clodozuinda, hija del rey Sigeberto de Austrasia, y la hace madre de Suintila.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Se casó Recaredo con Clodosinda?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No hay pruebas: los cronistas del periodo dicen que el matrimonio no se realizó.</span><span class=\"htSrcWhy\">¡Correcto! Un compromiso no es un matrimonio, y las fuentes de la época dicen que no se completó.</span></li><li><span class=\"htSrcOption\">Sí, como dicen Brito y Gaio.</span><span class=\"htSrcWhy\">Brito y Gaio escribieron unos mil años después, en contra del testimonio de los cronistas del periodo.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio también hace a esta princesa madre de Suintila. ¿Qué podemos decir sobre esta afirmación?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Es una hipótesis sin fuente primaria, construida sobre un matrimonio que probablemente nunca ocurrió.</span><span class=\"htSrcWhy\">¡Exacto! Una afirmación construida sobre otra afirmación no probada es aún más débil.</span></li><li><span class=\"htSrcOption\">Está probada, porque Gaio da su nombre completo.</span><span class=\"htSrcWhy\">Un nombre detallado no es una evidencia. Sin una fuente primaria, los detalles pueden ser inventados o copiados.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Los padres de Leovigildo</b></p><ul class=\"htSrcFacts\"><li>Las crónicas del periodo, como la de Juan de Biclaro, dicen que Leovigildo era hermano del rey Liuva I, que lo instaló como rey de la Hispania Citerior en <htdate0>. No nombran a sus padres.</li><li>En el título Barbosas, Felgueiras Gaio presenta una genealogía tomada de Morales, la <i>Monarchia Lusitana</i>, Salazar y otros autores posteriores, en la que Leovigildo es hijo del rey Amalarico y de Flavia Docide, hija de Clodoveo I.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Quiénes fueron los padres de Leovigildo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No lo sabemos: las fuentes primarias no los nombran.</span><span class=\"htSrcWhy\">¡Correcto! A veces la respuesta honesta es que no lo sabemos.</span></li><li><span class=\"htSrcOption\">El rey Amalarico y Flavia Docide, como dice Gaio.</span><span class=\"htSrcWhy\">Este parentesco viene solo de autores posteriores; las crónicas del periodo no lo mencionan.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio construyó su genealogía a partir de varios libros posteriores. ¿Una combinación de libros posteriores se convierte en fuente primaria?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Una fuente primaria debe venir de la época de los hechos o de personas cercanas a ellos.</span><span class=\"htSrcWhy\">¡Exacto! Juntar textos tardíos no los acerca a los hechos.</span></li><li><span class=\"htSrcOption\">Sí, si se combinan suficientes libros.</span><span class=\"htSrcWhy\">El número de libros no cambia cuándo fueron escritos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "569",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>¿Tres reyes en una persona?</b></p><ul class=\"htSrcFacts\"><li>La crónica de Alfonso III dice que Witiza era hijo de Égica y Cixilo, y que Égica mandó cegar a Teodofredo.</li><li>En el título Barbosas, Felgueiras Gaio comienza el linaje con \"Flavio Égica o Flavio Wetiza, a quien otros llamarán Teodofredo\", es decir, trata a los tres como una sola persona.</li><li>En la generación siguiente del mismo título, Gaio hace a Witiza hijo de Égica.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Égica, Witiza y Teodofredo eran la misma persona?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. La crónica medieval muestra tres personas diferentes: un padre, su hijo y un hombre cegado por el padre.</span><span class=\"htSrcWhy\">¡Correcto! La fuente primaria separa a las tres personas.</span></li><li><span class=\"htSrcOption\">Sí, como dice Gaio.</span><span class=\"htSrcWhy\">El propio Gaio hace a Witiza hijo de Égica pocas líneas después, y la crónica muestra tres personas.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Puede una persona ser su propio hijo, o el hombre al que mandó cegar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. El autor confundió a personas diferentes, así que su genealogía debe compararse con las fuentes primarias.</span><span class=\"htSrcWhy\">¡Exacto! Fusionar personas es uno de los errores más comunes de las genealogías tardías.</span></li><li><span class=\"htSrcOption\">Sí, si tenían el mismo título.</span><span class=\"htSrcWhy\">Compartir un título no convierte a personas diferentes en la misma persona.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>El retrato de Rodrigo</b></p><ul class=\"htSrcFacts\"><li>Rodrigo fue elegido rey de los visigodos en <htdate0>, y fue derrotado y muerto por el ejército de Tariq ibn Ziyad en la batalla de Guadalete en <htdate1>.</li><li>El <i>Ajbar Machmua</i>, una crónica árabe, dice que no era de linaje real, probablemente para denigrarlo.</li><li>Las crónicas musulmanas cuentan que Rodrigo abusó de la hija de Julián, gobernador de Ceuta, quien entonces animó a los musulmanes a conquistar la península. Medieval Lands señala que estos relatos están novelados.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Las fuentes primarias son siempre neutrales?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Sus autores tenían sus propios intereses, así que también debemos leerlas de forma crítica.</span><span class=\"htSrcWhy\">¡Correcto! Una fuente primaria puede describir a un enemigo de forma negativa a propósito.</span></li><li><span class=\"htSrcOption\">Sí, todo lo que dicen es verdad.</span><span class=\"htSrcWhy\">Las fuentes primarias son la mejor evidencia que tenemos, pero sus autores podían exagerar o tomar partido.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué podemos afirmar sobre Rodrigo con más confianza?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que fue elegido rey y murió en la batalla de Guadalete.</span><span class=\"htSrcWhy\">¡Exacto! Estos hechos están confirmados por diferentes fuentes; las historias sobre su carácter no.</span></li><li><span class=\"htSrcOption\">Que abusó de la hija de Julián.</span><span class=\"htSrcWhy\">Esta historia se considera novelada, y pudo haberse contado para explicar la conquista.</span></li><li><span class=\"htSrcOption\">Que no era de linaje real.</span><span class=\"htSrcWhy\">Esta afirmación probablemente se hizo para denigrarlo, así que no es confiable por sí sola.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "711",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>La muerte de Musa ibn Fortun</b></p><ul class=\"htSrcFacts\"><li>Musa ibn Fortun es el primer miembro de los Banu Qasi registrado por crónicas de su época. En <htdate0> expulsó a un rebelde de Zaragoza.</li><li>Las fuentes no concuerdan sobre su muerte, que ocurrió en <htdate1> o en <htdate2>.</li><li>La historiadora Julia Pavón Benito, siguiendo a Ibn Idhari, registra que murió en Zaragoza en <htdate3>, pero aconseja prudencia, porque estos testimonios se escribieron algo después de los hechos.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué podemos afirmar sobre la muerte de Musa ibn Fortun?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que murió después de expulsar al rebelde de Zaragoza, sin precisar el año exacto.</span><span class=\"htSrcWhy\">¡Correcto! La muerte es segura; su año no.</span></li><li><span class=\"htSrcOption\">Que murió en el año más tardío, porque una historiadora lo prefiere.</span><span class=\"htSrcWhy\">La propia historiadora aconseja prudencia. Una preferencia no es una prueba.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Por qué la historiadora aconseja prudencia con testimonios escritos algo después de los hechos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque cuanto más lejos está un texto de los hechos, mayor es la posibilidad de errores.</span><span class=\"htSrcWhy\">¡Exacto! La distancia en el tiempo es una de las primeras cosas que debemos comprobar.</span></li><li><span class=\"htSrcOption\">Porque los textos antiguos son siempre falsos.</span><span class=\"htSrcWhy\">Los textos antiguos no son siempre falsos; solo necesitamos saber cuán cerca están de los hechos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "788",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "789",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "802",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "802",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>El conde Casio</b></p><ul class=\"htSrcFacts\"><li>Ibn Hazm, que escribió unos tres siglos después, nombra a Qasi como conde de la Marca y menciona a sus cinco hijos.</li><li>Los historiadores modernos lo identifican con un conde Casio, que se habría convertido al islam durante las campañas musulmanas en el valle del Ebro entre <htdate0> y <htdate1>.</li><li>Jesús Lorenzo Jiménez señala que ningún documento ni crónica lo menciona directamente, y plantea la posibilidad de que \"este conde Casio no es sino un personaje mítico\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Está probada la existencia del conde Casio?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Solo se le conoce por una genealogía escrita siglos después; su existencia es posible, pero no está probada.</span><span class=\"htSrcWhy\">¡Correcto! Sin un documento o crónica de su época, sigue siendo una hipótesis.</span></li><li><span class=\"htSrcOption\">Sí, porque la familia lleva su nombre.</span><span class=\"htSrcWhy\">Las familias a menudo crearon ancestros fundadores más tarde. Un nombre de familia por sí solo no prueba que el ancestro existiera.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cómo debemos presentar al conde Casio en un árbol genealógico?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como un posible ancestro, explicando que ninguna fuente de su época lo menciona.</span><span class=\"htSrcWhy\">¡Exacto! El lector debe saber qué está probado y qué no.</span></li><li><span class=\"htSrcOption\">Como un ancestro probado, sin ninguna nota.</span><span class=\"htSrcWhy\">Ocultar la duda convertiría una hipótesis en una falsa certeza.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "713",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "714",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>¿Una hija llamada Aurea?</b></p><ul class=\"htSrcFacts\"><li>El Códice de Roda menciona a una Aurea, posiblemente la esposa de Fortún Garcia, pero no identifica a sus padres.</li><li>Algunos investigadores sugirieron recientemente que era hija de Lubb ibn Musa.</li><li>Este parentesco se basa solo en menciones informales en foros y grupos de discusión en internet.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Era Aurea hija de Lubb ibn Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No está probado: la fuente primaria nombra a Aurea, pero no a sus padres.</span><span class=\"htSrcWhy\">¡Correcto! El parentesco es una hipótesis sin evidencias.</span></li><li><span class=\"htSrcOption\">Sí, muchas personas lo repiten en internet.</span><span class=\"htSrcWhy\">La repetición en internet no es una evidencia, sin importar cuántas personas la repitan.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Puede un foro de internet usarse como fuente en un árbol genealógico?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Solo como pista para buscar documentos, nunca como prueba.</span><span class=\"htSrcWhy\">¡Exacto! Un foro puede indicar una fuente, pero no es una.</span></li><li><span class=\"htSrcOption\">Sí, si el foro es popular.</span><span class=\"htSrcWhy\">La popularidad no reemplaza a la evidencia.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Un nombre en muchas lenguas</b></p><ul class=\"htSrcFacts\"><li>Las fuentes árabes lo llaman Lubb ibn Musa.</li><li>Las fuentes latinas, como el <i>Chronicon Sebastiani</i> y la crónica de Alfonso III, lo llaman Lupus y dicen que fue gobernador de Toledo.</li><li>En español su nombre es Lope, y los sitios genealógicos portugueses lo llaman Lopo. Recientemente, un autor usó este nombre para afirmar una \"conversión al judaísmo\" sin presentar evidencias.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Lubb, Lupus, Lope y Lopo son personas diferentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Son formas del mismo nombre en lenguas diferentes.</span><span class=\"htSrcWhy\">¡Correcto! Los nombres cambian cuando se escriben en otras lenguas.</span></li><li><span class=\"htSrcOption\">Sí, cada fuente habla de una persona diferente.</span><span class=\"htSrcWhy\">Las fuentes describen al mismo hombre con el mismo papel; solo cambia la lengua.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Puede la forma de un nombre por sí sola probar la religión de una persona?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Una afirmación sobre la religión necesita evidencias de las fuentes, no solo un nombre.</span><span class=\"htSrcWhy\">¡Exacto! Sin evidencias, una afirmación así es solo especulación.</span></li><li><span class=\"htSrcOption\">Sí, los nombres siempre muestran la religión.</span><span class=\"htSrcWhy\">El mismo nombre aparece en textos árabes, latinos, españoles y portugueses; no revela una conversión.</span></li></ul></div></div>",
+         "date_time": null
+      }
+   ],
+   "date_time": null
+}
