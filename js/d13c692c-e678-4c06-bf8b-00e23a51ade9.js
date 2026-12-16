@@ -17,6 +17,8 @@ var htSrcStepd13c692c = 0;
 var htSrcScored13c692c = 0;
 var htSrcTotald13c692c = 0;
 var htSrcFirstTryd13c692c = true;
+// Position of the right answer for every question of the current game.
+var htSrcPositionsd13c692c = {};
 
 function htSrcParseLevels() {
     htSrcLevelsd13c692c = {};
@@ -83,6 +85,41 @@ function htSrcShuffle(total) {
         order[k] = tmp;
     }
     return order;
+}
+
+// Chooses where the right answer is shown for every question of one game. The
+// positions are drawn from balanced bags, so in one game the right answer is
+// shown about the same number of times in each place, in random order.
+function htSrcDrawPositions(levels) {
+    var positions = {};
+    var bags = {};
+    for (var i = 0; i < levels.length; i++) {
+        for (var j = 0; j < levels[i].steps.length; j++) {
+            var total = levels[i].steps[j].options.length;
+            if (!(total in bags) || bags[total].length == 0) {
+                bags[total] = htSrcShuffle(total);
+            }
+            positions[i + "_" + j] = bags[total].pop();
+        }
+    }
+    return positions;
+}
+
+// Returns the option indexes in the order they are shown: the wrong options are
+// shuffled and the right one is put at the position drawn for the question.
+function htSrcOptionOrder(step, position) {
+    var wrong = [];
+    var order = htSrcShuffle(step.options.length);
+    for (var i = 0; i < order.length; i++) {
+        if (order[i] != step.answer) {
+            wrong.push(order[i]);
+        }
+    }
+    if (position < 0 || position > wrong.length) {
+        position = Math.floor(Math.random() * (wrong.length + 1));
+    }
+    wrong.splice(position, 0, step.answer);
+    return wrong;
 }
 
 // Minimum number of levels of each kind in one game. "primary": two primary
@@ -155,7 +192,9 @@ function htSrcShowStep() {
 
     var answers = $("#htSrcAnswers");
     answers.html("");
-    var order = htSrcShuffle(step.options.length);
+    var key = htSrcLeveld13c692c + "_" + htSrcStepd13c692c;
+    var position = (key in htSrcPositionsd13c692c) ? htSrcPositionsd13c692c[key] : -1;
+    var order = htSrcOptionOrder(step, position);
     for (var j = 0; j < order.length; j++) {
         var btn = $("<button type=\"button\" class=\"orderGameBtn htSrcAnswerBtn\"></button>");
         btn.attr("data-option", order[j]);
@@ -215,6 +254,7 @@ function htSrcStart(family) {
     htSrcTotald13c692c = 0;
     htSrcGamed13c692c = htSrcDrawLevels(htSrcLevelsd13c692c[family]);
     var levels = htSrcGamed13c692c;
+    htSrcPositionsd13c692c = htSrcDrawPositions(levels);
     for (var i = 0; i < levels.length; i++) {
         htSrcTotald13c692c += levels[i].steps.length;
     }
