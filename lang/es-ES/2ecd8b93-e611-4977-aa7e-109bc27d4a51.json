@@ -14,7 +14,7 @@
          "spotify": false
       },
       {
-         "url": "https://spotifycreators-web.app.link/e/koWGczliVUb",
+         "url": "https://open.spotify.com/episode/2aO9r9h8FGYjPzl2jFjHYa?si=qRkkxHT5Rq6qgDxEDEpIMw",
          "external": true,
          "spotify": true
       }
@@ -27,16 +27,18 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765770"
+      "1797380848"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
    "content": [
       {
-         "id": "prerequisites",
+         "id": "SECTION_prerequisites",
          "text": [
             {
                "text": "<span id=\"htZoomImageMsg\"></span>",
@@ -48,7 +50,7 @@
                "PostMention": ""
             },
             {
-               "text": "### Prerrequisitos\n\nEn este texto estudiaremos en mayor profundidad el concepto de palabra. Para una mejor comprensión, recomendamos revisar los textos anteriores de este capítulo, además del texto *¿Las sumas siempre dan el mismo resultado?*, de la sección *Primeros Pasos*",
+               "text": "### Prerrequisitos\n\nEn este texto estudiaremos más a fondo el concepto de palabra. Para comprenderlo mejor, recomendamos leer los textos anteriores de este capítulo y también *¿Las sumas siempre dan el mismo resultado?*, de la sección *Primeros Pasos*",
                "source": [
                   {
                      "type": 1,
@@ -84,10 +86,10 @@
          ]
       },
       {
-         "id": "introduction",
+         "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introducción\n\nAl consultar un diccionario sobre la definición de \"palabra\", encontramos la siguiente descripción",
+               "text": "### Introducción\n\nSi buscamos la palabra \"palabra\" en un diccionario, encontramos esta descripción",
                "source": [
                   {
                      "type": 0,
@@ -118,7 +120,7 @@
                "PostMention": ""
             },
             {
-               "text": "Aunque esta definición es precisa, hay un aspecto que merece ser discutido en este texto —y que está profundamente relacionado con las reglas de suma abordadas en otro estudio",
+               "text": "Aunque esta definición es correcta, hay un aspecto que conviene comentar más a fondo — y que está muy relacionado con las reglas de suma que vimos en otro estudio",
                "source": [
                   {
                      "type": 1,
@@ -140,7 +142,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 1: El significado en el tiempo</b><br /><br />¿Puede una palabra cambiar su significado con el paso del tiempo? ¿Sería posible medir estos cambios?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 1: El significado en el tiempo</b><br /><br />¿Puede cambiar el significado de una palabra con el paso del tiempo? ¿Y podríamos medir esos cambios?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -151,10 +153,10 @@
          ]
       },
       {
-         "id": "dictionary",
+         "id": "SECTION_dictionary",
          "text": [
             {
-               "text": "### Diccionario\n\nCuando tenemos dudas sobre el significado de una palabra, lo recomendable es consultar el diccionario para comprenderlo según las normas lingüísticas reconocidas.\n\nSin embargo, las personas tienen la libertad de crear nuevos términos o modificar el significado de las palabras en su vida cotidiana. Este fenómeno fue abordado, incluso, por Elena Herraiz en uno de sus vídeos, en el cual responde a la pregunta: *¿La ortografía es clasista?*",
+               "text": "### Diccionario\n\nCuando no sabemos qué significa una palabra, conviene buscarla en un diccionario para aprender el sentido que le dan las personas.\n\nAun así, cualquiera puede inventar palabras nuevas o cambiar el sentido de otras en la vida diaria. Elena Herraiz habló de esto en uno de sus vídeos, donde responde a la pregunta: *¿La ortografía es clasista?*",
                "source": [
                   {
                      "type": 1,
@@ -176,7 +178,7 @@
                "PostMention": "."
             },
             {
-               "text": "Estos cambios, incorporados a nuestra vida diaria, también pueden observarse en obras ortográficas. Por ejemplo, el Dicionário da Língua Portuguesa actualmente indica que el verbo **filhar** está en desuso, aunque fue ampliamente utilizado en textos medievales",
+               "text": "Estos cambios llegan a nuestra vida diaria y también se reflejan en las obras ortográficas. Por ejemplo, el Dicionário da Língua Portuguesa indica hoy que el verbo **filhar** ya no se usa, aunque era muy común en textos medievales",
                "source": [
                   {
                      "type": 0,
@@ -222,7 +224,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 2: Cambios</b><br /><br />En esta sección vimos que cambios ocurridos en un período relativamente “corto” —menos de un milenio— pueden llevar al desuso de ciertas palabras. ¿Podría un período aún más extenso provocar transformaciones aún mayores en sus significados?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 2: Cambios</b><br /><br />Aquí vimos que las palabras pueden caer en desuso en un período relativamente “corto” — menos de un milenio. ¿Podría un tiempo aún mayor cambiar todavía más sus significados?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -233,10 +235,10 @@
          ]
       },
       {
-         "id": "timeframe",
+         "id": "SECTION_timeframe",
          "text": [
             {
-               "text": "### Cambios en la percepción del tiempo\n\n#### Los desafíos\n\nA medida que retrocedemos en el tiempo, los desafíos para comprender los textos y lo que las personas realmente entendían en su época aumentan considerablemente. Además de la ausencia de diccionarios, con frecuencia nos encontramos con textos incompletos sobre distintos temas. Esto nos obliga a inferir sus pensamientos originales mediante la comparación entre diferentes registros",
+               "text": "### Cambios en la percepción del tiempo\n\n#### Los desafíos\n\nCuanto más atrás vamos en el tiempo, más cuesta leer los textos y entender lo que las personas creían en su época. Además de que faltan diccionarios, muchas veces solo tenemos registros incompletos. Por eso tenemos que deducir sus ideas a partir de pocas pruebas",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -245,7 +247,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 3: Contradicciones</b><br /><br />Cuanto más nos adentramos en los estudios, más evidente se vuelve cuánto nos queda por descubrir y cuántas preguntas permanecen sin una respuesta definitiva.<br /><br />Considerando que, en un pasado lejano, el conocimiento era mucho más limitado que el actual, ¿los textos antiguos sobre la naturaleza se encontraban más cerca o más lejos de la realidad que hoy conocemos?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 3: Contradicciones</b><br /><br />Cuanto más estudiamos estas cuestiones, más vemos cuánto sigue sin conocerse — y cuántas respuestas aún no tenemos.<br /><br />Hace mucho tiempo, la gente sabía mucho menos que hoy. ¿Los textos antiguos sobre la naturaleza estaban más cerca o más lejos de lo que sabemos ahora?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -254,7 +256,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Día es día… ¿realmente?\n\nA veces, aquello que nos parece absolutamente obvio por vivirlo diariamente puede hacernos creer que siempre fue comprendido de la misma manera. Sin embargo, al mirar hacia el pasado, notamos que lo evidente hoy no siempre lo fue. Un buen ejemplo de ello es la medición del tiempo.\n\nAl analizar antiguos textos sumerios, como la Lista de los Reyes Sumerios, observamos un dato curioso: los primeros reyes registrados tenían reinados de miles de años, llegando incluso a los 43.200 años",
+               "text": "#### Día es día… ¿realmente?\n\nA veces algo nos parece obvio solo porque lo vivimos cada día, y pensamos que siempre se entendió así. Pero al mirar el pasado vemos que lo claro hoy no siempre lo fue hace mucho tiempo. La medición del tiempo es un buen ejemplo.\n\nTextos sumerios antiguos, como la Lista de los Reyes Sumerios, hablan de los primeros reyes, con reinados de miles de años; uno de ellos llegó a gobernar 43.200 años",
                "source": [
                   {
                      "type": 0,
@@ -312,7 +314,7 @@
                "PostMention": "."
             },
             {
-               "text": "Dada la imposibilidad biológica de tales longevidades, es razonable suponer que los sumerios también tenían una comprensión limitada de períodos más breves, como el día.\n\nAl consultar el diccionario, encontramos varias definiciones para “día”",
+               "text": "Nadie puede vivir tanto tiempo, así que es probable que los sumerios contaran el tiempo de otra manera — incluso lo que llamaban “día”.\n\nHoy los diccionarios definen “día” así",
                "source": [
                   {
                      "type": 0,
@@ -343,7 +345,7 @@
                "PostMention": ""
             },
             {
-               "text": "Y enciclopedia para datos adicionales",
+               "text": "Y las enciclopedias dan más detalles",
                "source": [
                   {
                      "type": 1,
@@ -374,7 +376,7 @@
                "PostMention": ""
             },
             {
-               "text": "Como no disponemos de diccionarios redactados por los sumerios, debemos estudiar sus textos originales. H. Radau, al investigar su cosmología, señaló que el concepto de día/noche estaba vinculado al movimiento del sol, mencionando un \"edificio del mundo\" como estructura cósmica. Posteriormente, Samuel Noah Kramer, al estudiar tablillas del Museo Pushkin, reveló que los sumerios creían que el sol atravesaba el inframundo durante la noche, lo que sugiere que no comprendían el concepto de rotación terrestre",
+               "text": "No tenemos diccionarios hechos por los sumerios, así que leemos sus textos para saber cómo veían el tiempo. H. Radau estudió su cosmología y vio que unían el día y la noche al movimiento del sol; también hablaban de una estructura llamada \"edificio del mundo\". Más tarde, Samuel Noah Kramer estudió tablillas (como las del Museo Pushkin). En ellas, el sol viaja por el inframundo de noche — lo que sugiere que los sumerios no sabían que la Tierra gira",
                "source": [
                   {
                      "type": 1,
@@ -408,7 +410,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 4: Sobre el tiempo</b><br /><br />Si los sumerios ignoraban el movimiento de rotación de la Tierra, ¿podría este desconocimiento explicar sus cronologías tan dilatadas?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 4: Sobre el tiempo</b><br /><br />Los sumerios no sabían que la Tierra gira ni que da vueltas alrededor del sol. ¿Podría explicar esto sus cronologías tan largas?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -417,7 +419,7 @@
                "PostMention": ""
             },
             {
-               "text": "Heródoto confirma esta concepción del día al afirmar que los griegos adoptaron de los babilonios la división del día en 12 horas. Los babilonios, a su vez, dividían el tiempo en dos períodos principales: día y noche, cada uno con 12 intervalos iguales",
+               "text": "Heródoto confirma esta idea: dice que los griegos aprendieron de los babilonios a dividir el día en 12 horas. Los babilonios, a su vez, dividían el tiempo en dos partes — día y noche —, cada una con 12 intervalos iguales",
                "source": [
                   {
                      "type": 1,
@@ -439,7 +441,7 @@
                "PostMention": "."
             },
             {
-               "text": "Esta visión geocéntrica no fue exclusiva de Mesopotamia. Como señala Aguilar-Moreno en su estudio sobre las civilizaciones mesoamericanas",
+               "text": "Esta idea de que todo gira alrededor de la Tierra no fue solo de Mesopotamia. Como señala Aguilar-Moreno sobre las civilizaciones mesoamericanas",
                "source": [
                   {
                      "type": 1,
@@ -488,10 +490,10 @@
          ]
       },
       {
-         "id": "contexts",
+         "id": "SECTION_contexts",
          "text": [
             {
-               "text": "### Contextos\n\nEn la sección **\"Primeros pasos\"**, al trabajar con sumas, observamos que no podíamos responder con precisión a la pregunta \"¿Cuánto es 40 + 40?\" sin saber qué elementos estaban siendo sumados",
+               "text": "### Contextos\n\nEn la sección **\"Primeros pasos\"**, al trabajar con sumas, vimos que no podíamos responder con seguridad a la pregunta \"¿Cuánto es 40 + 40?\" si no sabíamos qué estábamos sumando",
                "source": [
                   {
                      "type": 1,
@@ -513,7 +515,7 @@
                "PostMention": "."
             },
             {
-               "text": "De manera similar, al analizar textos antiguos, comprendemos que para concluir que los sumerios no poseían el mismo conocimiento del universo —y, por lo tanto, de lo que constituía un “día”— debemos recurrir a múltiples fuentes",
+               "text": "De la misma manera, al estudiar textos antiguos, tenemos que comparar varias fuentes para saber qué sabían los sumerios del universo — y, con eso, qué era un “día” para ellos",
                "source": [
                   {
                      "type": 1,
@@ -547,7 +549,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 5: El elemento común</b><br /><br />Así como las matemáticas son la base de todas las ciencias, también están intrínsecamente relacionadas con el lenguaje.<br /><br />Presentamos aquí dos situaciones comunes:<br />1. No podemos realizar una suma sin comprender qué se está contando.<br/>2. No podemos comprender una palabra de manera aislada.<br /><br />¿Qué tienen en común sumar y comprender una palabra?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexión 5: El elemento común</b><br /><br />Las matemáticas son la base de las demás ciencias y también están muy ligadas al lenguaje.<br /><br />Aquí van dos situaciones comunes:<br />1. No podemos sumar si no sabemos qué estamos contando.<br/>2. No podemos entender una palabra si la leemos aislada.<br /><br />¿Qué tienen en común estas dos situaciones?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -556,7 +558,7 @@
                "PostMention": ""
             },
             {
-               "text": "Cuando combinamos sílabas para formar una palabra, construimos un conjunto de letras con un significado específico. Sin embargo, este significado puede variar según el contexto —y, en textos antiguos, incluso diferir del actual. Para comprender plenamente lo que se dice, es fundamental analizar el entorno que rodea a la palabra, al igual que a la operación matemática.\n\nSegún la definición de la Real Academia Española",
+               "text": "Cuando juntamos sílabas para formar una palabra, creamos un grupo de letras con un significado. Pero ese significado cambia según el contexto — y en textos antiguos puede ser muy distinto del de hoy. Para entender del todo una palabra o una operación matemática, el contexto es esencial.\n\nLa Real Academia Española define contexto así",
                "source": [
                   {
                      "type": 0,
@@ -589,10 +591,10 @@
          ]
       },
       {
-         "id": "conclusion",
+         "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusión\n\nA lo largo de este análisis, comprendimos que aunque las palabras aisladas poseen significados, estos están sujetos a transformaciones a lo largo del tiempo. Para interpretarlas correctamente, es indispensable considerar no solo el contexto inmediato en el que aparecen, sino también el momento histórico en que fueron escritas",
+               "text": "### Conclusión\n\nEste estudio nos muestra que las palabras tienen significado, pero ese significado cambia con el tiempo. Para leerlas bien, hay que mirar no solo las palabras de alrededor, sino también la época en que fueron escritas",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -605,14 +607,14 @@
    ],
    "exercise_v2": [
       {
-         "question": "¿Es posible que ciertos términos lingüísticos sean incorporados o eliminados del uso cotidiano con el paso del tiempo?",
+         "question": "¿Pueden entrar palabras nuevas al lenguaje cotidiano y salir otras viejas a lo largo de la historia?",
          "yesNoAnswer": "Yes",
-         "additionalInfo": "El lenguaje es vivo, y al comparar diccionarios de épocas diferentes, podemos observar que las transformaciones lingüísticas ocurren constantemente."
+         "additionalInfo": "El lenguaje está vivo y siempre cambia. Si comparamos diccionarios de épocas distintas, vemos que aparecen palabras nuevas y otras caen en desuso."
       },
       {
-         "question": "La alternancia entre el día y la noche corresponde al movimiento de rotación de la Tierra. ¿Ha sido este fenómeno comprendido de la misma manera por todas las culturas a lo largo de la historia?",
+         "question": "El día y la noche se deben a que la Tierra gira. ¿Todas las culturas de la historia lo han entendido igual?",
          "yesNoAnswer": "No",
-         "additionalInfo": "Los textos antiguos demuestran que nuestra comprensión actual sobre el día, la noche y el universo en su conjunto es relativamente reciente. Por lo tanto, al aplicar nuestros conceptos modernos de medición temporal a épocas pasadas, cometemos lo que se denomina anacronismo."
+         "additionalInfo": "Los textos antiguos muestran que nuestra forma de ver el día, la noche y el universo es bastante reciente. Así que, si usamos nuestras ideas modernas del tiempo para hablar del pasado lejano, cometemos un error llamado anacronismo."
       }
    ],
    "game_v2": null,
