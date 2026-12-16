@@ -3602,6 +3602,109 @@ function htUpdateCanonical() {
     }
 }
 
+// Homepage description from the static head, restored when the SPA returns to
+// the homepage.
+var htHomepageDescription = null;
+
+// Plain text of the first paragraph of real prose in a content JSON, used as
+// the page description. Paragraphs with dates (<htdateN>) are skipped because
+// the date depends on the calendar chosen by the reader.
+function htFirstParagraph(data) {
+    var blocks = [];
+    var groups = [];
+    var prerequisites = [];
+    // Prerequisite sections repeat the same recommendation on many pages, so
+    // they are used only when no other section has prose.
+    if (Array.isArray(data.content)) {
+        for (var c = 0; c < data.content.length; c++) {
+            if (!data.content[c]) {
+                continue;
+            }
+            if (/prerequisites/i.test(data.content[c].id || "")) {
+                prerequisites.push(data.content[c].text);
+            } else {
+                groups.push(data.content[c].text);
+            }
+        }
+    }
+    if (Array.isArray(data.common)) {
+        groups.push(data.common);
+    }
+    if (Array.isArray(data.families) && data.families.length > 0) {
+        groups.push(data.families[0].history);
+    }
+    groups = groups.concat(prerequisites);
+    for (var i = 0; i < groups.length; i++) {
+        if (!Array.isArray(groups[i])) {
+            continue;
+        }
+        for (var j = 0; j < groups[i].length; j++) {
+            if (groups[i][j] && typeof groups[i][j].text === "string") {
+                blocks.push(groups[i][j].text);
+            }
+        }
+    }
+
+    for (var k = 0; k < blocks.length; k++) {
+        var paragraphs = blocks[k].split(/\n\s*\n|<\/p>|<br\s*\/?>/i);
+        for (var p = 0; p < paragraphs.length; p++) {
+            var text = paragraphs[p];
+            if (/<htdate\d+>/.test(text) || /^\s*#/.test(text) || /^\s*[-*|]/.test(text)) {
+                continue;
+            }
+            text = text.replace(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/gi, " ")
+                       .replace(/\(\s*<htcite\d+>[^)]*\)/g, "")
+                       .replace(/<htcite\d+>/g, "")
+                       .replace(/<[^>]*>/g, " ")
+                       .replace(/[*_`]/g, "")
+                       .replace(/\s+/g, " ")
+                       .replace(/\s+([.,;:)])/g, "$1")
+                       .trim();
+            if (text.length >= 60) {
+                return text;
+            }
+        }
+    }
+    return "";
+}
+
+// Give every content page its own meta description. Without it every page
+// keeps the homepage description, one of the signals that makes search engines
+// group content pages as duplicates of another page.
+function htUpdateMetaDescription(data) {
+    var meta = document.querySelector('meta[name="description"]');
+    if (!meta) {
+        return;
+    }
+    if (htHomepageDescription === null) {
+        htHomepageDescription = meta.getAttribute("content") || "";
+    }
+    var canonical = document.getElementById("htCanonical");
+    if (!data || !canonical || canonical.getAttribute("href") === "https://www.historytracers.org/") {
+        meta.setAttribute("content", htHomepageDescription);
+        return;
+    }
+
+    var desc = htFirstParagraph(data);
+    var title = (typeof data.title === "string") ? data.title.replace(/<[^>]*>/g, "").trim() : "";
+    if (title.length > 0) {
+        desc = (desc.length > 0) ? title + ": " + desc : title + " - History Tracers";
+    }
+    if (desc.length === 0) {
+        meta.setAttribute("content", htHomepageDescription);
+        return;
+    }
+    if (desc.length > 160) {
+        desc = desc.substring(0, 157);
+        var cut = desc.lastIndexOf(" ");
+        if (cut > 100) {
+            desc = desc.substring(0, cut);
+        }
+        desc = desc.replace(/[\s.,;:]+$/, "") + "...";
+    }
+    meta.setAttribute("content", desc);
+}
+
 // Whether the current address already identifies the requested page. When it
 // does, the SPA must leave the URL untouched: changing the URL while the page
 // is being rendered makes search engines treat the requested URL as a
@@ -3953,6 +4056,11 @@ function htFillWebPage(page, data)
     }
     if (data?.title?.length) {
         $(document).prop("title", data.title);
+    }
+    // Only the main file of a page has a title; shared files loaded with it
+    // (e.g. the genealogy prerequisites) must not replace its description.
+    if (isContentPage && data?.title?.length) {
+        htUpdateMetaDescription(data);
     }
 
     // Header
