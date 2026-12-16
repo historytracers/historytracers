@@ -16,7 +16,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1797442810"
+      "1797447213"
    ],
    "authors": null,
    "reviewers": null,
@@ -37,7 +37,7 @@
                "PostMention": ""
             },
             {
-               "text": "### Prerequisites\n\nThis game uses the genealogical trees of History Tracers. Before playing, we recommend reading:\n\n- **Sources**: the difference between primary sources and other references (<htcite0>)\n- **Kings of Leon**: the family used in the first set of levels (<htcite1>)\n- **Visigoths**: the family used in the second set of levels (<htcite2>)\n- **Banu Qasi**: the family used in the third set of levels (<htcite3>)\n- **Incas (*Tawantinsuyu*)**: the family used in the fourth set of levels (<htcite4>)",
+               "text": "### Prerequisites\n\nThis game uses the genealogical trees of History Tracers. Before playing, we recommend reading:\n\n- **Sources**: the difference between primary sources and other references (<htcite0>)\n- **Kings of Leon**: the family used in the first set of levels (<htcite1>)\n- **Visigoths**: the family used in the second set of levels (<htcite2>)\n- **Banu Qasi**: the family used in the third set of levels (<htcite3>)\n- **Incas (*Tawantinsuyu*)**: the family used in the fourth set of levels (<htcite4>)\n- **Indigenous (Copan)**: the family used in the fifth set of levels (<htcite5>)",
                "source": [
                   {
                      "type": 1,
@@ -98,6 +98,18 @@
                         "month": "",
                         "day": ""
                      }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "40720958-0917-420e-8504-8c73be6da1bd",
+                     "text": "History Tracers Team",
+                     "page": "Indigenous (Copan)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
                   }
                ],
                "date_time": null,
@@ -112,7 +124,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introduction\n\nWhen we study a family, we find information in many places. Some texts were written during the life of the people they describe, or shortly afterwards: charters, laws and chronicles. These are **primary sources**. Other texts, such as nobiliaries and lineage books, were written hundreds or even thousands of years later, often without showing the documents they used.\n\nWhen these texts disagree, we prefer the primary sources. And when two primary sources disagree with each other, we can affirm that the event happened, but not its exact details, such as the date.\n\nThe fourth set of levels studies the Incas (*Tawantinsuyu*). The Incas did not leave texts written with an alphabet, so almost everything we read about their kings was written by Spanish and indigenous chroniclers after the conquest. A chronicle can be a primary source for the time of its author and, at the same time, a late reference for kings who would have lived centuries earlier. We must also ask what each author wanted: to explain the past with the beliefs of his readers, to defend the family that kept the power, or to reach a number with a symbolic meaning. To keep such a list, some people can disappear from the story.",
+               "text": "### Introduction\n\nWhen we study a family, we find information in many places. Some texts were written during the life of the people they describe, or shortly afterwards: charters, laws and chronicles. These are **primary sources**. Other texts, such as nobiliaries and lineage books, were written hundreds or even thousands of years later, often without showing the documents they used.\n\nWhen these texts disagree, we prefer the primary sources. And when two primary sources disagree with each other, we can affirm that the event happened, but not its exact details, such as the date.\n\nThe fourth set of levels studies the Incas (*Tawantinsuyu*). The Incas did not leave texts written with an alphabet, so almost everything we read about their kings was written by Spanish and indigenous chroniclers after the conquest. A chronicle can be a primary source for the time of its author and, at the same time, a late reference for kings who would have lived centuries earlier. We must also ask what each author wanted: to explain the past with the beliefs of his readers, to defend the family that kept the power, or to reach a number with a symbolic meaning. To keep such a list, some people can disappear from the story.\n\nThe fifth set of levels studies the rulers (*ajawob*) of Copán. Unlike the Incas, the Maya carved texts on monuments during the lives of their rulers. Even so, Altar Q, which shows sixteen rulers, was built centuries after the first of them: it shows sixteen reigns, not sixteen generations, and some of these rulers may have been brothers. In these levels, you will also see that we can accept that a person existed even when we cannot say his name for sure.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -153,7 +165,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><b>Goal:</b> Read what different sources say about a family and decide which information is the most reliable.</p><p><b>Rules:</b> First, choose a family. Each family has at least nine levels, and every game draws five of them at random, so you can play again and find new levels. Each level has two questions. Click the answer that you consider correct. A message explains every answer. When you answer correctly, click <b>Next</b> to continue.</p><div class=\"htSrcGame\" id=\"htSrcGame\"><div class=\"htSrcFamilies\" id=\"htSrcFamilies\"><p>Choose the family you want to study:</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Kings of Leon</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigoths</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button></div></div><div class=\"htSrcBoard\" id=\"htSrcBoard\" style=\"display: none;\"><p class=\"htSrcProgress\" id=\"htSrcProgress\"></p><div class=\"htSrcCard\"><p class=\"htSrcCardTitle\" id=\"htSrcLevelTitle\"></p><p><b>What the sources say:</b></p><ul class=\"htSrcFactList\" id=\"htSrcFacts\"></ul></div><p class=\"htSrcQuestionText\" id=\"htSrcQuestion\"></p><div class=\"htSrcAnswers\" id=\"htSrcAnswers\"></div><p class=\"htSrcFeedback\" id=\"htSrcFeedback\" style=\"display: none;\"></p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcNext\" style=\"display: none;\">Next</button></p></div><div class=\"htSrcEnd\" id=\"htSrcEnd\" style=\"display: none;\"><p class=\"orderCongrats\"><i class=\"fa-solid fa-medal htSrcMedal\"></i></p><p class=\"orderCongrats htSrcCongrats\">Congratulations! You finished all levels for this family.</p><p class=\"orderCongrats\" id=\"htSrcScore\"></p><p>Remember: prefer documents written during the life of the people (primary sources) to books written centuries later. When two primary sources disagree, affirm that the event happened, without fixing the details on which they disagree. Also ask what the author wanted to show, and look for the people who may have been left out of the story.</p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcPlayAgain\">Play again</button></p><p class=\"htSrcEndHint\">Click <b>Play again</b> to receive a new set of levels for this family, or select another family below.</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Kings of Leon</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigoths</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button></div></div></div><span id=\"htSrcLevelMsg\" style=\"display: none\">Level %LEVEL% of %TOTAL%</span><span id=\"htSrcQuestionMsg\" style=\"display: none\">Question %QUESTION% of %TOTAL%</span><span id=\"htSrcScoreMsg\" style=\"display: none\">You answered %SCORE% of %TOTAL% questions correctly on the first try.</span>",
+               "text": "<p><b>Goal:</b> Read what different sources say about a family and decide which information is the most reliable.</p><p><b>Rules:</b> First, choose a family. Each family has at least nine levels, and every game draws five of them at random, so you can play again and find new levels. Each level has two questions. Click the answer that you consider correct. A message explains every answer. When you answer correctly, click <b>Next</b> to continue.</p><div class=\"htSrcGame\" id=\"htSrcGame\"><div class=\"htSrcFamilies\" id=\"htSrcFamilies\"><p>Choose the family you want to study:</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Kings of Leon</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigoths</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\">Copan</button></div></div><div class=\"htSrcBoard\" id=\"htSrcBoard\" style=\"display: none;\"><p class=\"htSrcProgress\" id=\"htSrcProgress\"></p><div class=\"htSrcCard\"><p class=\"htSrcCardTitle\" id=\"htSrcLevelTitle\"></p><p><b>What the sources say:</b></p><ul class=\"htSrcFactList\" id=\"htSrcFacts\"></ul></div><p class=\"htSrcQuestionText\" id=\"htSrcQuestion\"></p><div class=\"htSrcAnswers\" id=\"htSrcAnswers\"></div><p class=\"htSrcFeedback\" id=\"htSrcFeedback\" style=\"display: none;\"></p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcNext\" style=\"display: none;\">Next</button></p></div><div class=\"htSrcEnd\" id=\"htSrcEnd\" style=\"display: none;\"><p class=\"orderCongrats\"><i class=\"fa-solid fa-medal htSrcMedal\"></i></p><p class=\"orderCongrats htSrcCongrats\">Congratulations! You finished all levels for this family.</p><p class=\"orderCongrats\" id=\"htSrcScore\"></p><p>Remember: prefer documents written during the life of the people (primary sources) to books written centuries later. When two primary sources disagree, affirm that the event happened, without fixing the details on which they disagree. Also ask what the author wanted to show, and look for the people who may have been left out of the story.</p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcPlayAgain\">Play again</button></p><p class=\"htSrcEndHint\">Click <b>Play again</b> to receive a new set of levels for this family, or select another family below.</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Kings of Leon</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigoths</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\">Copan</button></div></div></div><span id=\"htSrcLevelMsg\" style=\"display: none\">Level %LEVEL% of %TOTAL%</span><span id=\"htSrcQuestionMsg\" style=\"display: none\">Question %QUESTION% of %TOTAL%</span><span id=\"htSrcScoreMsg\" style=\"display: none\">You answered %SCORE% of %TOTAL% questions correctly on the first try.</span>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -644,6 +656,143 @@
             {
                "type": "gregory",
                "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Sixteen rulers, sixteen generations?</b></p><ul class=\"htSrcFacts\"><li>Altar Q, built in <htdate0> by Yax Pasaj Chan Yopaat, shows sixteen rulers (<i>ajawob</i>), from K’inich Yax K’uk’ Mo’ to Yax Pasaj himself.</li><li>Stela 9 links Moon Jaguar, the tenth ruler, to his father Bahlam Nehn, the seventh ruler.</li><li>Researchers propose that the eighth and the ninth rulers may also be sons of Bahlam Nehn, that is, brothers of Moon Jaguar.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does Altar Q show sixteen generations of one family?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. It shows sixteen rulers in order of succession, and some of them may be brothers, so there are fewer generations.</span><span class=\"htSrcWhy\">Correct! A list of rulers is a list of reigns, not a list of fathers and sons.</span></li><li><span class=\"htSrcOption\">Yes. Each ruler is the son of the ruler before him.</span><span class=\"htSrcWhy\">Nothing on the altar says this, and Stela 9 shows that three consecutive rulers may be brothers.</span></li><li><span class=\"htSrcOption\">Yes, because sixteen people are shown.</span><span class=\"htSrcWhy\">Counting people does not tell us how they were related.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we draw these rulers in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Place the brothers in the same generation, as children of Bahlam Nehn, and mark as hypotheses the relationships that are not documented.</span><span class=\"htSrcWhy\">Exactly! This is how History Tracers shows the descendants of Bahlam Nehn.</span></li><li><span class=\"htSrcOption\">As a single line of sixteen fathers and sons.</span><span class=\"htSrcWhy\">This would invent relationships that no source confirms.</span></li><li><span class=\"htSrcOption\">Remove the rulers whose relationship is unknown.</span><span class=\"htSrcWhy\">Not knowing the parents of a ruler does not mean that he did not rule.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>The first ruler on the altar</b></p><ul class=\"htSrcFacts\"><li>Altar Q begins with K’inich Yax K’uk’ Mo’ and was built in <htdate0>, centuries after his death.</li><li>The isotopes of skeletons linked to the royal lineage are typical of regions in Belize, Guatemala and western Honduras, and the evidence suggests that Yax K’uk’ Mo’ was not born in Copán and was not the founder of the city.</li><li>To legitimize his position, he married into the local elite of Copán, and his successors showed great respect for him.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The altar starts its list with K’inich Yax K’uk’ Mo’. Was he the founder of Copán?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The city existed before him: the altar starts with the origin of the ruling lineage, the beginning that its author wanted to honour.</span><span class=\"htSrcWhy\">Correct! A monument chooses where its story begins.</span></li><li><span class=\"htSrcOption\">Yes, because he is the first person on the altar.</span><span class=\"htSrcWhy\">Being first on a list made centuries later does not make someone the founder of a city.</span></li><li><span class=\"htSrcOption\">Yes, because his successors respected him.</span><span class=\"htSrcWhy\">Respect shows his importance for the lineage, not that he founded the city.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why would later rulers keep honouring a man who came from outside Copán?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Being linked to him gave them legitimacy, so the monuments of each ruler connected him to the founder of the dynasty.</span><span class=\"htSrcWhy\">Exactly! The wish to be legitimate shapes what a monument shows.</span></li><li><span class=\"htSrcOption\">Because they did not know where he came from.</span><span class=\"htSrcWhy\">The question is not what they knew, but what they wanted to show.</span></li><li><span class=\"htSrcOption\">Because every ruler had to be his son.</span><span class=\"htSrcWhy\">The altar does not show that, and several rulers were not his sons.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Why was Altar Q built?</b></p><ul class=\"htSrcFacts\"><li>It is impossible to determine with certainty who the father of Yax Pasaj Chan Yopaat was, but his mother, a noblewoman from Palenque, is mentioned on Altar U and Stela 8.</li><li>In <htdate0>, Yax Pasaj built Altar Q, showing himself at the end of a line of sixteen rulers that began with K’inich Yax K’uk’ Mo’.</li><li>The altar contained an offering of fifteen jaguars to invoke the protection of his predecessors.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What could Yax Pasaj want to show with this altar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That he was the legitimate heir of the founder of the lineage, connected to all the previous rulers, even without a well-known father.</span><span class=\"htSrcWhy\">Correct! The altar is also a political message from its author.</span></li><li><span class=\"htSrcOption\">Only a decoration, without any message.</span><span class=\"htSrcWhy\">An altar with the portraits of all the previous rulers and an offering to them carries a clear message.</span></li><li><span class=\"htSrcOption\">That he was not related to the previous rulers.</span><span class=\"htSrcWhy\">The altar does the opposite: it places him in the same line as them.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Is Altar Q proof that the sixteen rulers were one family?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. It is a primary source for what Yax Pasaj wanted to show in his time; the family links need other evidence.</span><span class=\"htSrcWhy\">Exactly! A primary source shows the wishes of its author, too.</span></li><li><span class=\"htSrcOption\">Yes. A king would never make a mistake about his ancestors.</span><span class=\"htSrcWhy\">A king may choose how to present his ancestors, especially when his own legitimacy is at stake.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Rewriting a defeat</b></p><ul class=\"htSrcFacts\"><li>In <htdate0>, Waxaklajuun Ubaah K’awiil supervised the accession of the ruler of Quiriguá. Later, a conflict between the two cities led to his execution in <htdate1>.</li><li>K’ahk’ Yipyaj Chan K’awiil completed the changes to the hieroglyphic stairway on <htdate2>.</li><li>These changes doubled the length of the text and rewrote the incident involving Waxaklajuun Ubaah K’awiil.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why would a later ruler rewrite the story of the execution of Waxaklajuun Ubaah K’awiil?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">To present the history of the dynasty in a way that protected the honour of Copán after a defeat.</span><span class=\"htSrcWhy\">Correct! Monuments are made by people with wishes, and a defeat is hard to show.</span></li><li><span class=\"htSrcOption\">Because the first text had no mistakes.</span><span class=\"htSrcWhy\">If the text had no problem for its author, there would be no reason to rewrite it.</span></li><li><span class=\"htSrcOption\">Because stairways had to be rebuilt every few years.</span><span class=\"htSrcWhy\">The changes were made to the content of the text, not only to the stones.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we read the hieroglyphic stairway?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a primary source for the time of K’ahk’ Yipyaj Chan K’awiil, compared with other sources, such as monuments from other cities.</span><span class=\"htSrcWhy\">Exactly! A primary source can be close to the events and still defend its author.</span></li><li><span class=\"htSrcOption\">As the final truth, because it was carved in stone.</span><span class=\"htSrcWhy\">Carving in stone makes a text durable, not neutral.</span></li><li><span class=\"htSrcOption\">We must ignore it, because it was rewritten.</span><span class=\"htSrcWhy\">A rewritten text still tells us a lot, especially about the purposes of the people who rewrote it.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "724",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "738",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "755",
+               "month": "5",
+               "day": "5"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>A king without a name</b></p><ul class=\"htSrcFacts\"><li>The beginning of the reign of the ninth ruler, in <htdate0>, is recorded on the hieroglyphic stairway of Structure 10L-26.</li><li>His rule ended in <htdate1>, when Moon Jaguar ascended to the throne.</li><li>His name cannot be read with certainty, so History Tracers calls him \"Unknown\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Did the ninth ruler exist?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. A monument records the dates of his reign, so we accept that he existed, even without knowing his name for sure.</span><span class=\"htSrcWhy\">Correct! Existence and name are two different questions.</span></li><li><span class=\"htSrcOption\">No. A person without a name cannot be real.</span><span class=\"htSrcWhy\">Many real people are known only by what they did. The dates of his reign are evidence of his existence.</span></li><li><span class=\"htSrcOption\">We cannot say anything about him.</span><span class=\"htSrcWhy\">We can: we know when he started and stopped ruling.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which name should we write for him in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">\"Unknown\", explaining that he existed but that his name cannot be stated with certainty.</span><span class=\"htSrcWhy\">Exactly! It is better to show the uncertainty than to invent a name.</span></li><li><span class=\"htSrcOption\">A name invented by us, so the tree looks complete.</span><span class=\"htSrcWhy\">An invented name would turn our wish for a complete tree into a false fact.</span></li><li><span class=\"htSrcOption\">The name of his brother, because they were probably brothers.</span><span class=\"htSrcWhy\">Brothers are different people, and the relationship is only a hypothesis.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "551",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "553",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Rulers with little information</b></p><ul class=\"htSrcFacts\"><li>Between <htdate0> and <htdate1>, the evidence about the rulers of Copán is very scarce, and even the translation of some names from the altar continues to present uncertainties.</li><li>The fourth ruler, K’altuun Hix, is mentioned on Stela 34 and in the Papagayo Structure.</li><li>The fifth ruler may be mentioned on Quiriguá Monument 26, but this cannot be stated with certainty. The sixth ruler is mentioned only on Altar Q.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which of these rulers is the best documented?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">K’altuun Hix, mentioned on several monuments besides Altar Q.</span><span class=\"htSrcWhy\">Correct! The more independent monuments mention a person, the more we can say about him.</span></li><li><span class=\"htSrcOption\">The sixth ruler, because he is on Altar Q.</span><span class=\"htSrcWhy\">Altar Q was made centuries later, and it is the only place where he appears.</span></li><li><span class=\"htSrcOption\">The fifth ruler, because he appears in another city.</span><span class=\"htSrcWhy\">The identification on Quiriguá Monument 26 is not certain.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The altar shows a sixth ruler, but no other monument mentions him. What should we do?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Accept that the altar shows a ruler in this position, but treat his name and details as uncertain, because only a monument made centuries later supports them.</span><span class=\"htSrcWhy\">Exactly! We keep the person in the list and we are honest about what we do not know.</span></li><li><span class=\"htSrcOption\">Give him the name and the deeds of another ruler.</span><span class=\"htSrcWhy\">This would mix two people and create false information.</span></li><li><span class=\"htSrcOption\">Write a full biography based on the portrait on the altar.</span><span class=\"htSrcWhy\">A portrait made centuries later does not tell us what he did.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "437",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "524",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Question marks on the altar</b></p><ul class=\"htSrcFacts\"><li>In the images of Altar Q on History Tracers, the positions of the third, fifth, sixth and ninth rulers are marked with \"?\" instead of a name.</li><li>Waxaklajuun Ubaah K’awiil is commonly known in modern books as 18 Rabbit.</li><li>Bahlam Nehn was also known by other epithets, including \"Jaguar Sun God\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does a \"?\" mean that nobody occupied that position?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The altar shows a ruler there; we accept that a person occupied the position, but we cannot say his name for sure.</span><span class=\"htSrcWhy\">Correct! The question mark is about the name, not about the existence of the person.</span></li><li><span class=\"htSrcOption\">Yes. The positions with \"?\" were empty.</span><span class=\"htSrcWhy\">The altar shows a figure in every position. What we cannot read with certainty is the name.</span></li><li><span class=\"htSrcOption\">Yes, the authors of the altar invented these rulers.</span><span class=\"htSrcWhy\">We have no evidence for this. Not knowing a name is different from proving that a person was invented.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are Waxaklajuun Ubaah K’awiil and 18 Rabbit two different kings?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They are the same person: one is the Maya name read in the inscriptions, the other is a nickname used in modern books.</span><span class=\"htSrcWhy\">Exactly! One person can have several names; we record them and say where each one comes from.</span></li><li><span class=\"htSrcOption\">Yes. Two names always mean two people.</span><span class=\"htSrcWhy\">Kings had titles and epithets, and modern researchers also created nicknames.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>A king without stelae</b></p><ul class=\"htSrcFacts\"><li>K’ahk’ Joplaj Chan K’awiil ruled for a short period, between <htdate0> and <htdate1>.</li><li>No stela made during his reign has been found.</li><li>He and his son, K’ahk’ Yipyaj Chan K’awiil, are mentioned close to each other on the hieroglyphic stairway, and his son succeeded him.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does the absence of stelae mean that K’ahk’ Joplaj Chan K’awiil did not exist?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Another monument of the dynasty, the hieroglyphic stairway, mentions him, so we accept his existence.</span><span class=\"htSrcWhy\">Correct! The absence of one kind of evidence is not proof of absence.</span></li><li><span class=\"htSrcOption\">Yes. Every real king made stelae.</span><span class=\"htSrcWhy\">A short reign may leave few monuments, and other sources can still record the king.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How do we know that K’ahk’ Yipyaj Chan K’awiil was his son?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Both are mentioned close to each other on the hieroglyphic stairway, a monument made by the dynasty shortly afterwards.</span><span class=\"htSrcWhy\">Exactly! This is why the relationship is presented as a theory supported by a source.</span></li><li><span class=\"htSrcOption\">Because he appears after him on Altar Q.</span><span class=\"htSrcWhy\">The order of succession alone does not prove filiation: on the same altar, brothers follow each other.</span></li><li><span class=\"htSrcOption\">Because they have similar names.</span><span class=\"htSrcWhy\">Similar names may suggest a link, but they are not evidence of filiation.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "738",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "749",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Butz’ Chan: a king without known parents</b></p><ul class=\"htSrcFacts\"><li>Stelae that have survived show that Butz’ Chan ruled Copán between <htdate0> and <htdate1>.</li><li>On Altar Q, Butz’ Chan comes right after Moon Jaguar.</li><li>The ancestry of Moon Jaguar is explicit, but no source links him to the following rulers, and Butz’ Chan cannot be associated definitively with his ancestors or descendants.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we make Butz’ Chan a son of Moon Jaguar because he comes after him on the altar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Succession is not filiation, so Butz’ Chan starts a new block in the family tree.</span><span class=\"htSrcWhy\">Correct! This is why History Tracers divides the lineage at this point.</span></li><li><span class=\"htSrcOption\">Yes. A successor is always a son.</span><span class=\"htSrcWhy\">On the same altar, brothers succeed each other; a successor can be a brother, a cousin or someone else.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we say that Butz’ Chan existed?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. Stelae made during his reign record him; what we do not know are his parents and children.</span><span class=\"htSrcWhy\">Exactly! We accept the person and leave the relationships open.</span></li><li><span class=\"htSrcOption\">No. Without parents, a person cannot be placed in history.</span><span class=\"htSrcWhy\">Many people in history are known without their parents. His stelae are evidence of his existence.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "578",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "628",
                "month": "-1",
                "day": "-1"
             }
