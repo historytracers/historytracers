@@ -85,19 +85,23 @@ function htSrcShuffle(total) {
     return order;
 }
 
-// Draws the levels of one game. Every game has at least one level where two
-// primary sources disagree ("primary") and two levels that compare a later
-// book with the primary sources ("book"); the other levels are drawn from the
-// rest of the pool. The levels keep the order of the pool.
+// Minimum number of levels of each kind in one game. "primary": two primary
+// sources disagree; "book": a later book is compared with the primary sources;
+// "validate": the reader decides whether a source is primary for a fact;
+// "wish": the reader looks for the wishes of the author. A family only uses
+// the kinds that exist in its pool.
+var htSrcMinKindsd13c692c = {"primary": 1, "book": 2, "validate": 2, "wish": 2};
+
+// Draws the levels of one game: first the minimum of every kind, then the
+// other levels are drawn from the rest of the pool. The levels keep the order
+// of the pool.
 function htSrcDrawLevels(pool) {
-    var primary = [];
-    var book = [];
+    var kinds = {};
     for (var i = 0; i < pool.length; i++) {
-        if (pool[i].kind == "primary") {
-            primary.push(i);
-        } else {
-            book.push(i);
+        if (!(pool[i].kind in kinds)) {
+            kinds[pool[i].kind] = [];
         }
+        kinds[pool[i].kind].push(i);
     }
 
     var chosen = [];
@@ -111,8 +115,11 @@ function htSrcDrawLevels(pool) {
             }
         }
     };
-    pick(primary, 1);
-    pick(book, 2);
+    for (var kind in htSrcMinKindsd13c692c) {
+        if (kind in kinds) {
+            pick(kinds[kind], htSrcMinKindsd13c692c[kind]);
+        }
+    }
     var all = [];
     for (var k = 0; k < pool.length; k++) {
         all.push(k);
