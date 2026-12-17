@@ -375,7 +375,7 @@ L['en']=L['en-US'];
 			b.appendChild(btn);
 		}
 		navBtn('__ht_firststeps','\uD83D\uDC63',l.firstStepsTitle,'index.html?page=first_steps_menu');
-		navBtn('__ht_game','\uD83C\uDFAE',l.gameTitle,'index.html?page=math_games');
+		navBtn('__ht_game','\uD83C\uDFAE',l.gameTitle,'index.html?page=online_games');
 		navBtn('__ht_atlas','\uD83C\uDF0D',l.atlasTitle,'index.html?page=atlas');
 		navBtn('__ht_family','\uD83C\uDF33',l.familyTitle,'index.html?page=families');
 		var sepPrint=document.createElement('div');

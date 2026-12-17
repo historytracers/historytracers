@@ -492,7 +492,7 @@ func TestContentTitlePrefersJSONTitle(t *testing.T) {
 		},
 		{
 			name:   "stale stored title is overridden by JSON title",
-			page:   "math_games",
+			page:   "online_games",
 			stored: "Universe",
 			want:   "Online Games",
 		},

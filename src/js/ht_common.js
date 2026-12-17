@@ -45,6 +45,7 @@ var htSunTzuChessIdx = new Map();
 var htShapesIdx = new Map();
 var htMathGamesIdx = new Map();
 var htTextGameIdx = new Map();
+var htHistoricalGameIdx = new Map();
 var htBoardGameIdx = new Map();
 var htIndigenousWhoIdx = new Map();
 var htMythsBelievesIdx = new Map();
@@ -195,6 +196,7 @@ function htResetAllIndexes()
         htShapesIdx,
         htMathGamesIdx,
         htTextGameIdx,
+        htHistoricalGameIdx,
         htBoardGameIdx,
         htFamilyIdx,
         htIndigenousWhoIdx,
@@ -2667,6 +2669,7 @@ function htSelectIndexMap(index)
         shapes: htShapesIdx,
         math_games: htMathGamesIdx,
         text_game: htTextGameIdx,
+        historical_game: htHistoricalGameIdx,
         board_game: htBoardGameIdx,
         families: htFamilyIdx,
         indigenous_who: htIndigenousWhoIdx,
@@ -2706,6 +2709,7 @@ function htSelectIndexName(index) {
         history: keywords[125],
         math_games: keywords[126],
         text_game: keywords[148],
+        historical_game: keywords[155],
         physics: keywords[127],
         chemistry: keywords[128],
         biology: keywords[129],
@@ -3602,6 +3606,122 @@ function htUpdateCanonical() {
     }
 }
 
+// Homepage description from the static head, restored when the SPA returns to
+// the homepage.
+var htHomepageDescription = null;
+
+// Plain text without HTML tags. Tags are removed until the text no longer
+// changes, because a single pass can rebuild a tag from its pieces (e.g.
+// "<scr<b>ipt>"), and any remaining "<" or ">" is dropped, so the result never
+// contains markup.
+function htStripTags(text, replacement) {
+    var previous;
+    do {
+        previous = text;
+        text = text.replace(/<[^>]*>/g, replacement);
+    } while (text !== previous);
+    return text.replace(/[<>]/g, "");
+}
+
+// Plain text of the first paragraph of real prose in a content JSON, used as
+// the page description. Paragraphs with dates (<htdateN>) are skipped because
+// the date depends on the calendar chosen by the reader.
+function htFirstParagraph(data) {
+    var blocks = [];
+    var groups = [];
+    var prerequisites = [];
+    // Prerequisite sections repeat the same recommendation on many pages, so
+    // they are used only when no other section has prose.
+    if (Array.isArray(data.content)) {
+        for (var c = 0; c < data.content.length; c++) {
+            if (!data.content[c]) {
+                continue;
+            }
+            if (/prerequisites/i.test(data.content[c].id || "")) {
+                prerequisites.push(data.content[c].text);
+            } else {
+                groups.push(data.content[c].text);
+            }
+        }
+    }
+    if (Array.isArray(data.common)) {
+        groups.push(data.common);
+    }
+    if (Array.isArray(data.families) && data.families.length > 0) {
+        groups.push(data.families[0].history);
+    }
+    groups = groups.concat(prerequisites);
+    for (var i = 0; i < groups.length; i++) {
+        if (!Array.isArray(groups[i])) {
+            continue;
+        }
+        for (var j = 0; j < groups[i].length; j++) {
+            if (groups[i][j] && typeof groups[i][j].text === "string") {
+                blocks.push(groups[i][j].text);
+            }
+        }
+    }
+
+    for (var k = 0; k < blocks.length; k++) {
+        var paragraphs = blocks[k].split(/\n\s*\n|<\/p>|<br\s*\/?>/i);
+        for (var p = 0; p < paragraphs.length; p++) {
+            var text = paragraphs[p];
+            if (/<htdate\d+>/.test(text) || /^\s*#/.test(text) || /^\s*[-*|]/.test(text)) {
+                continue;
+            }
+            text = text.replace(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/gi, " ")
+                       .replace(/\(\s*<htcite\d+>[^)]*\)/g, "")
+                       .replace(/<htcite\d+>/g, "");
+            text = htStripTags(text, " ")
+                       .replace(/[*_`]/g, "")
+                       .replace(/\s+/g, " ")
+                       .replace(/\s+([.,;:)])/g, "$1")
+                       .trim();
+            if (text.length >= 60) {
+                return text;
+            }
+        }
+    }
+    return "";
+}
+
+// Give every content page its own meta description. Without it every page
+// keeps the homepage description, one of the signals that makes search engines
+// group content pages as duplicates of another page.
+function htUpdateMetaDescription(data) {
+    var meta = document.querySelector('meta[name="description"]');
+    if (!meta) {
+        return;
+    }
+    if (htHomepageDescription === null) {
+        htHomepageDescription = meta.getAttribute("content") || "";
+    }
+    var canonical = document.getElementById("htCanonical");
+    if (!data || !canonical || canonical.getAttribute("href") === "https://www.historytracers.org/") {
+        meta.setAttribute("content", htHomepageDescription);
+        return;
+    }
+
+    var desc = htFirstParagraph(data);
+    var title = (typeof data.title === "string") ? htStripTags(data.title, "").trim() : "";
+    if (title.length > 0) {
+        desc = (desc.length > 0) ? title + ": " + desc : title + " - History Tracers";
+    }
+    if (desc.length === 0) {
+        meta.setAttribute("content", htHomepageDescription);
+        return;
+    }
+    if (desc.length > 160) {
+        desc = desc.substring(0, 157);
+        var cut = desc.lastIndexOf(" ");
+        if (cut > 100) {
+            desc = desc.substring(0, cut);
+        }
+        desc = desc.replace(/[\s.,;:]+$/, "") + "...";
+    }
+    meta.setAttribute("content", desc);
+}
+
 // Whether the current address already identifies the requested page. When it
 // does, the SPA must leave the URL untouched: changing the URL while the page
 // is being rendered makes search engines treat the requested URL as a
@@ -3909,7 +4029,7 @@ function htFillStringOnPage(data, idx, page)
     const allowedPages = [
         "families", "history", "literature", "words", "first_steps",
         "first_steps_menu", "first_steps_volume2", "sun_tzu_chess",
-        "indigenous_who", "myths_believes", "math_games", "online_games", "texts", "text_game", "board_game",
+        "indigenous_who", "myths_believes", "math_games", "online_games", "texts", "text_game", "historical_game", "board_game",
         "historical_events", "biology", "physics", "chemistry",
         "philosophy", "atlas", "gallery", "shapes", "documentation"
     ];
@@ -3953,6 +4073,15 @@ function htFillWebPage(page, data)
     }
     if (data?.title?.length) {
         $(document).prop("title", data.title);
+    }
+    // Only the main file of a page has a title; shared files loaded with it
+    // (e.g. the genealogy prerequisites) must not replace its description.
+    // Legacy pages without a type (e.g. families, under_construction) are
+    // recognized because they are the page on screen; background loads with a
+    // title (the menu file "index") and source files never are.
+    const isDisplayedPage = isContentPage || (page !== "" && page === htCurrentPage);
+    if (isDisplayedPage && data?.title?.length) {
+        htUpdateMetaDescription(data);
     }
 
     // Header
@@ -4413,6 +4542,7 @@ function htLoadIndex(data, arg, page)
         words: htWordsIdx,
         math_games: htMathGamesIdx,
         text_game: htTextGameIdx,
+        historical_game: htHistoricalGameIdx,
         board_game: htBoardGameIdx,
         myths_believes: htMythsBelievesIdx,
         physics: htPhysicsIdx,

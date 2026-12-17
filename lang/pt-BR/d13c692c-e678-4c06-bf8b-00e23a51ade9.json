@@ -1,0 +1,1005 @@
+{
+   "title": "Jogando com Fontes",
+   "header": "Jogando com Fontes",
+   "sources": [
+      "d13c692c-e678-4c06-bf8b-00e23a51ade9"
+   ],
+   "scripts": [
+      "d13c692c-e678-4c06-bf8b-00e23a51ade9"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/d13c692c-e678-4c06-bf8b-00e23a51ade9_pt-BR.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/2U11l05Dvvv8LsnTAsIp3f?si=2M3ZH7nASFiQSloEyJ7feg",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "historical_game"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1797470520"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Pré-requisitos\n\nEste jogo usa as árvores genealógicas do History Tracers. Antes de jogar, recomendamos ler:\n\n- **Fontes**: a diferença entre as fontes primárias e outras referências (<htcite0>)\n- **Reis de Leão**: a família usada no primeiro grupo de níveis (<htcite1>)\n- **Visigodos**: a família usada no segundo grupo de níveis (<htcite2>)\n- **Banu Qasi**: a família usada no terceiro grupo de níveis (<htcite3>)\n- **Incas (*Tawantinsuyu*)**: a família usada no quarto grupo de níveis (<htcite4>)\n- **Indígenas (Copán)**: a família usada no quinto grupo de níveis (<htcite5>)\n- **Sumérios - Reis mitológicos**: os reis antes do dilúvio, no sexto grupo de níveis (<htcite6>)\n- **Sumérios - Dinastias de Kish**: Enmebaragesi, o primeiro rei de Kish confirmado por uma inscrição, no sexto grupo de níveis (<htcite7>)\n- **Sumérios - Reis de Uruk**: Enmerkar, Lugalbanda e Gilgamesh, no sexto grupo de níveis (<htcite8>)\n- **Sumérios - Primeira Dinastia de Ur**: reis confirmados por objetos e tábuas, e reis conhecidos apenas pela lista, no sexto grupo de níveis (<htcite9>)\n- **Elamitas – Dinastia de Awan**: as duas listas dos reis de Awan, no sexto grupo de níveis (<htcite10>)\n- **Sumérios - Dinastias de Kish (Parte II)**: reis conhecidos apenas pela lista, e as médias dos seus reinados, no sexto grupo de níveis (<htcite11>)",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "0d449896-8388-4a24-8885-11e20a687d88",
+                     "text": "History Tracers Team",
+                     "page": "Fontes",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "74c5d8b0-9a31-47e2-bb4f-c3c6d85318ed",
+                     "text": "History Tracers Team",
+                     "page": "Reis de Leão",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "8389be3c-29ce-4d64-8577-7ed6d3f09a2b",
+                     "text": "History Tracers Team",
+                     "page": "Visigodos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "14fbd9a7-f358-4824-b16d-6ce5090b68f6",
+                     "text": "History Tracers Team",
+                     "page": "Banu Qasi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "922ae4e4-8a1a-40ed-9fa3-ca7d541a05e1",
+                     "text": "History Tracers Team",
+                     "page": "Incas (Tawantinsuyu)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "40720958-0917-420e-8504-8c73be6da1bd",
+                     "text": "History Tracers Team",
+                     "page": "Indígenas (Copán)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "55e5065b-f9c7-4a51-a1bd-bf2df0f1fb2a",
+                     "text": "History Tracers Team",
+                     "page": "Sumérios - Reis mitológicos",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "360c94d8-f1aa-4607-94a7-2773a57c08e8",
+                     "text": "History Tracers Team",
+                     "page": "Sumérios - Dinastias de Kish",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "588efb78-d411-4179-bbb4-3a45b7c5212b",
+                     "text": "History Tracers Team",
+                     "page": "Sumérios - Reis de Uruk",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "dea51388-86f3-4f89-ace6-b0e2ad59f7c3",
+                     "text": "History Tracers Team",
+                     "page": "Sumérios - Primeira Dinastia de Ur",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "476957d7-8570-459f-860d-5bd6fd148a86",
+                     "text": "History Tracers Team",
+                     "page": "Elamitas – Dinastia de Awan",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "1462a3f9-7f4a-4de0-991b-a766108f6172",
+                     "text": "History Tracers Team",
+                     "page": "Sumérios - Dinastias de Kish (Parte II)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introdução\n\nQuando estudamos uma família, encontramos informações em muitos lugares. Alguns textos foram escritos durante a vida das pessoas que descrevem, ou pouco depois: documentos, leis e crônicas. Estas são as **fontes primárias**. Outros textos, como os nobiliários e os livros de linhagens, foram escritos centenas ou até milhares de anos depois, muitas vezes sem mostrar os documentos que usaram.\n\nQuando estes textos não concordam, preferimos as fontes primárias. E quando duas fontes primárias não concordam entre si, podemos afirmar que o fato aconteceu, mas não os seus detalhes exatos, como a data.\n\nO quarto grupo de níveis estuda os incas (*Tawantinsuyu*). Os incas não deixaram textos escritos com um alfabeto, então quase tudo o que lemos sobre os seus reis foi escrito por cronistas espanhóis e indígenas depois da conquista. Uma crônica pode ser fonte primária para a época do seu autor e, ao mesmo tempo, uma referência tardia para reis que teriam vivido séculos antes. Também devemos perguntar o que cada autor queria: explicar o passado com as crenças dos seus leitores, defender a família que manteve o poder ou chegar a um número com significado simbólico. Para manter uma lista assim, algumas pessoas podem desaparecer da história.\n\nO quinto grupo de níveis estuda os governantes (*ajawob*) de Copán. Diferentemente dos incas, os maias esculpiram textos em monumentos durante a vida dos seus governantes. Mesmo assim, o Altar Q, que mostra dezesseis governantes, foi construído séculos depois do primeiro deles: ele mostra dezesseis reinados, não dezesseis gerações, e alguns destes governantes podem ter sido irmãos. Nestes níveis, você também verá que podemos aceitar que uma pessoa existiu mesmo quando não podemos dizer o seu nome com certeza.\n\nO sexto grupo de níveis estuda os sumérios e os elamitas de Awan, reunindo todas as famílias do Capítulo 9 da página de Famílias. A maioria das pessoas destas famílias só é conhecida pela *Lista dos Reis Sumérios*, um texto escrito muito depois dos reis que descreve, com reinados impossíveis para seres humanos. Apenas alguns reis são confirmados por fontes da sua própria época, como inscrições, selos e tábuas. Nestes níveis, você vai comparar estas fontes com a lista e decidir quando uma pessoa, uma relação ou um detalhe pode ser aceito.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão: Sobre os livros antigos</b><br />Se um livro foi escrito há quinhentos anos sobre uma pessoa que viveu há mil anos, ele está mais perto dessa pessoa ou de nós?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão: Sobre os desejos de um autor</b><br />Quando você conta a história da sua própria família, você escolhe o que contar e o que deixar de fora? Por quê?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### Jogo\n\nAgora é a sua vez de avaliar as fontes.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><b>Objetivo:</b> Leia o que diferentes fontes dizem sobre uma família e decida qual é a informação mais confiável.</p><p><b>Regras:</b> Primeiro, escolha uma família. Cada família tem pelo menos nove níveis, e cada partida sorteia cinco deles, então você pode jogar de novo e encontrar níveis novos. Cada nível tem duas perguntas. Clique na resposta que você considera correta. Uma mensagem explica cada resposta. Quando você responder corretamente, clique em <b>Próximo</b> para continuar.</p><div class=\"htSrcGame\" id=\"htSrcGame\"><div class=\"htSrcFamilies\" id=\"htSrcFamilies\"><p>Escolha a família que você quer estudar:</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Reis de Leão</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigodos</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\">Copán</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\">Sumérios</button></div></div><div class=\"htSrcBoard\" id=\"htSrcBoard\" style=\"display: none;\"><p class=\"htSrcProgress\" id=\"htSrcProgress\"></p><div class=\"htSrcCard\"><p class=\"htSrcCardTitle\" id=\"htSrcLevelTitle\"></p><p><b>O que as fontes dizem:</b></p><ul class=\"htSrcFactList\" id=\"htSrcFacts\"></ul></div><p class=\"htSrcQuestionText\" id=\"htSrcQuestion\"></p><div class=\"htSrcAnswers\" id=\"htSrcAnswers\"></div><p class=\"htSrcFeedback\" id=\"htSrcFeedback\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style=\"display: none;\"></p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcNext\" style=\"display: none;\">Próximo</button></p></div><div class=\"htSrcEnd\" id=\"htSrcEnd\" style=\"display: none;\"><p class=\"orderCongrats\"><i class=\"fa-solid fa-medal htSrcMedal\"></i></p><p class=\"orderCongrats htSrcCongrats\">Parabéns! Você terminou todos os níveis desta família.</p><p class=\"orderCongrats\" id=\"htSrcScore\"></p><p>Lembre-se: prefira os documentos escritos durante a vida das pessoas (fontes primárias) aos livros escritos séculos depois. Quando duas fontes primárias não concordam, afirme que o fato aconteceu, sem precisar os detalhes em que discordam. Pergunte também o que o autor queria mostrar, e procure as pessoas que podem ter ficado de fora da história.</p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcPlayAgain\">Jogar de novo</button></p><p class=\"htSrcEndHint\">Clique em <b>Jogar de novo</b> para receber um novo grupo de níveis desta família, ou selecione outra família abaixo.</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Reis de Leão</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigodos</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\">Copán</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\">Sumérios</button></div></div></div><span id=\"htSrcLevelMsg\" style=\"display: none\">Nível %LEVEL% de %TOTAL%</span><span id=\"htSrcQuestionMsg\" style=\"display: none\">Pergunta %QUESTION% de %TOTAL%</span><span id=\"htSrcScoreMsg\" style=\"display: none\">Você respondeu corretamente %SCORE% de %TOTAL% perguntas na primeira tentativa.</span>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusão\n\nA genealogia não é apenas uma lista de nomes: é um estudo cuidadoso de evidências. Os livros de linhagens podem nos ajudar a encontrar pessoas e histórias, mas cada afirmação deve ser comparada com as fontes primárias antes de entrar em uma árvore genealógica. Até uma fonte primária tem um autor com desejos e crenças, então também devemos perguntar por que e para quem o texto foi escrito.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": [
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A morte de Ramiro II</b></p><ul class=\"htSrcFacts\"><li>A crônica de Sampiro, escrita no reino de Leão cerca de meio século depois dos fatos, e os cronistas árabes dizem que Ramiro II abdicou e morreu em <htdate0>.</li><li>Felgueiras Gaio, que escreveu o seu <i>Nobiliário</i> mais de oito séculos depois, diz no título Araujos que Ramiro II morreu em <htdate1>.</li><li>Em outro título da mesma obra (Coelhos), Gaio diz que Ramiro II morreu em <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual é a informação mais confiável?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As crônicas medievais, escritas mais perto da vida do rei.</span><span class=\"htSrcWhy\">Correto! Elas foram escritas muito mais perto dos fatos, e os cronistas cristãos e árabes concordam entre si.</span></li><li><span class=\"htSrcOption\">Gaio, no título Araujos.</span><span class=\"htSrcWhy\">Gaio escreveu mais de oito séculos depois do rei e não apresenta nenhum documento da época para esta data.</span></li><li><span class=\"htSrcOption\">Gaio, no título Coelhos.</span><span class=\"htSrcWhy\">Nenhuma fonte primária apoia esta data, e o próprio Gaio dá outro ano em outro título.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio dá dois anos diferentes para a morte do mesmo rei. É possível uma pessoa morrer duas vezes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Pelo menos uma das datas está errada, então não podemos confiar no autor neste ponto sem documentos.</span><span class=\"htSrcWhy\">Exatamente! Quando um livro se contradiz, devemos procurar fontes primárias.</span></li><li><span class=\"htSrcOption\">Sim, se as duas datas estão escritas no mesmo livro.</span><span class=\"htSrcWhy\">Uma pessoa morre só uma vez. Duas datas no mesmo livro mostram que o autor errou.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "951",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "950",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "988",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A esposa de Afonso IV</b></p><ul class=\"htSrcFacts\"><li>O Códice de Roda, compilado poucas décadas depois da morte de Afonso IV (por volta de <htdate0>), diz que a sua esposa foi Oneca.</li><li>O conde Pedro de Barcelos, em um livro de linhagens escrito cerca de quatro séculos depois, a chama de Urraca.</li><li>Felgueiras Gaio, mais de oito séculos depois, a chama de Urraca, filha de Sancho Abarca.</li><li>As notas de Álvaro Ferreira de Vera a chamam de rainha Sancha, e Bernardo de Brito a chama de Ximena.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual nome devemos escrever em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Oneca, o nome dado pelo Códice de Roda.</span><span class=\"htSrcWhy\">Correto! É a fonte mais próxima da vida de Afonso IV.</span></li><li><span class=\"htSrcOption\">Urraca, porque dois autores o usam.</span><span class=\"htSrcWhy\">O conde Pedro e Gaio escreveram séculos depois, e o autor mais recente pode ter simplesmente copiado o mais antigo.</span></li><li><span class=\"htSrcOption\">Sancha ou Ximena.</span><span class=\"htSrcWhy\">Estes nomes aparecem apenas em livros muito posteriores, sem um documento da época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Quatro livros tardios dão três nomes diferentes. Um nome se torna mais confiável porque mais livros o repetem?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. O que importa é quão perto dos fatos está a fonte, não quantos livros a repetem.</span><span class=\"htSrcWhy\">Certo! Autores posteriores muitas vezes copiam uns aos outros, então a repetição não cria provas.</span></li><li><span class=\"htSrcOption\">Sim, o nome que aparece mais vezes é o verdadeiro.</span><span class=\"htSrcWhy\">Contar livros não é um método: um erro copiado muitas vezes continua sendo um erro.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "933",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>O pai de Ordonho IV</b></p><ul class=\"htSrcFacts\"><li>O Códice de Roda diz que Ordonho, mais tarde chamado \"o Mau\", foi filho de Afonso IV e Oneca.</li><li>O historiador César Álvarez Álvarez também afirma que Afonso IV deixou um único filho, Ordonho IV.</li><li>Felgueiras Gaio, no título Coelhos, faz de Ordonho filho de Ordonho II, ou seja, irmão de Afonso IV em vez de seu filho.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Quem foi o pai de Ordonho IV?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Afonso IV, como diz o Códice de Roda.</span><span class=\"htSrcWhy\">Correto! Uma fonte medieval nomeia os seus pais, e os historiadores modernos concordam com ela.</span></li><li><span class=\"htSrcOption\">Ordonho II, como diz Gaio.</span><span class=\"htSrcWhy\">Gaio não apresenta nenhum documento, e segui-lo transformaria um filho em um irmão.</span></li><li><span class=\"htSrcOption\">Não podemos saber nada sobre os seus pais.</span><span class=\"htSrcWhy\">Podemos sim: uma fonte medieval nomeia os seus pais.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Uma pessoa pode ter dois pais biológicos diferentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Quando duas fontes nomeiam pais diferentes, pelo menos uma está errada, e seguimos a fonte mais próxima dos fatos.</span><span class=\"htSrcWhy\">Exatamente! Apenas uma das versões pode ser verdadeira.</span></li><li><span class=\"htSrcOption\">Sim, se dois livros dizem isso.</span><span class=\"htSrcWhy\">Uma pessoa tem apenas um pai biológico. Dois livros que dizem coisas diferentes mostram que um deles está errado.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A primeira esposa de Ramiro II</b></p><ul class=\"htSrcFacts\"><li>Um documento do mosteiro de Celanova nomeia Adosinda como a primeira esposa de Ramiro II, e os historiadores a nomeiam como mãe de Vermudo e do futuro Ordonho III.</li><li>O conde Pedro de Barcelos a chama de Aldora, e Bernardo de Brito e Felgueiras Gaio a chamam de Aldara ou Urraca.</li><li>Estes livros, escritos séculos depois, contam que a rainha foi levada para Gaia e que, depois de resgatá-la, o rei mandou jogá-la no rio (ou no mar).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual nome os documentos apoiam?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Adosinda, o nome do documento de Celanova.</span><span class=\"htSrcWhy\">Correto! O documento é a evidência mais próxima da rainha.</span></li><li><span class=\"htSrcOption\">Aldara ou Urraca, como dizem os livros de linhagens.</span><span class=\"htSrcWhy\">Estes nomes vêm de livros escritos séculos depois, que também não concordam entre si.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A história da rainha jogada no rio aparece apenas em livros escritos séculos depois, sem nenhum documento da época. Como devemos chamá-la?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Uma lenda, ou uma hipótese sem uma fonte primária confiável.</span><span class=\"htSrcWhy\">Certo! Sem uma fonte primária, a história não pode ser tratada como um fato.</span></li><li><span class=\"htSrcOption\">Um fato provado, porque três autores o contam.</span><span class=\"htSrcWhy\">Brito e Gaio seguem o conde Pedro, então os três relatos são uma única história copiada, não três testemunhas independentes.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>A morte de Ramiro III</b></p><ul class=\"htSrcFacts\"><li>A crônica de Sampiro diz que Ramiro III morreu em Leão no décimo sexto ano do seu reinado, depois da guerra civil contra Vermudo.</li><li>O <i>Chronicon Compostellani</i>, outra crônica medieval, lhe dá quinze anos de reinado.</li><li>Os pesquisadores modernos situam a sua morte em <htdate0> (Medieval Lands) ou em <htdate1> (Margarita Torres Sevilla).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">As duas crônicas são fontes primárias e não concordam. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Ramiro III morreu em Leão depois da guerra civil contra Vermudo, sem precisar o ano exato.</span><span class=\"htSrcWhy\">Correto! As duas fontes confirmam o fato; apenas a sua data é incerta.</span></li><li><span class=\"htSrcOption\">Que morreu no décimo sexto ano do seu reinado, porque Sampiro é mais famoso.</span><span class=\"htSrcWhy\">As duas são fontes primárias medievais. Escolher uma delas sem novas evidências seria adivinhar.</span></li><li><span class=\"htSrcOption\">Nada: o desacordo mostra que o rei nunca existiu.</span><span class=\"htSrcWhy\">As fontes discordam apenas sobre o número de anos. Concordam que Ramiro III reinou e morreu.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Quando duas fontes primárias dão datas diferentes para o mesmo fato, como devemos escrevê-lo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Escrever que o fato aconteceu e apresentar as datas possíveis, citando as duas fontes.</span><span class=\"htSrcWhy\">Exatamente! O leitor pode ver as evidências e a incerteza.</span></li><li><span class=\"htSrcOption\">Escolher a data de que mais gostamos.</span><span class=\"htSrcWhy\">A nossa preferência não é uma evidência. Esconder uma fonte esconde a incerteza do leitor.</span></li><li><span class=\"htSrcOption\">Calcular a média das duas datas.</span><span class=\"htSrcWhy\">Uma média cria uma data que nenhuma fonte dá.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "984",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A morte de Égica</b></p><ul class=\"htSrcFacts\"><li>Segundo o historiador Luis Agustín García Moreno, no fim de <htdate0> Égica e o seu filho Witiza promulgaram, em Córdoba, a última lei datada do reino de Toledo. Égica morreu pouco depois.</li><li>Bernardo de Brito, que escreveu cerca de nove séculos depois, diz que Égica morreu em Toledo em <htdate1>, depois de catorze anos de reinado.</li><li>Felgueiras Gaio, no título Pinheiros, também data a sua morte em <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual é a informação mais confiável?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A lei promulgada pelo próprio Égica, um documento da sua época.</span><span class=\"htSrcWhy\">Correto! Um documento feito em vida do rei mostra que ele ainda estava vivo.</span></li><li><span class=\"htSrcOption\">Brito e Gaio, porque concordam entre si.</span><span class=\"htSrcWhy\">Dois autores tardios que concordam não superam um documento da época; Gaio pode ter simplesmente seguido Brito.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Segundo Brito e Gaio, Égica já estava morto quando esta lei foi promulgada. Um rei morto pode promulgar uma lei?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. O ano dado pelos livros deve estar errado.</span><span class=\"htSrcWhy\">Exatamente! O documento da época corrige os livros posteriores.</span></li><li><span class=\"htSrcOption\">Sim, porque os livros são muito antigos.</span><span class=\"htSrcWhy\">Ser antigo não basta: os livros foram escritos séculos depois de Égica, enquanto a lei foi feita durante a vida dele.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "702",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "701",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "701",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>O fim de Tulga</b></p><ul class=\"htSrcFacts\"><li>A crônica de Fredegário, escrita no mesmo século dos fatos, conta que Chindasvinto mandou tonsurar Tulga como clérigo.</li><li>Outras crônicas antigas também dizem que Tulga foi deposto e tonsurado em <htdate0>.</li><li>Bernardo de Brito, que escreveu quase mil anos depois, diz que Tulga morreu em Toledo depois de dois anos de reinado.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que aconteceu com Tulga?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Foi deposto e tonsurado, o que o tornou incapaz de reinar.</span><span class=\"htSrcWhy\">Correto! É o que dizem as fontes mais próximas dos fatos.</span></li><li><span class=\"htSrcOption\">Morreu em Toledo quando ainda era rei.</span><span class=\"htSrcWhy\">Esta versão vem de um livro escrito quase mil anos depois, contra o testemunho das fontes primárias.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O fim de um reinado significa sempre a morte do rei?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Um rei podia ser deposto, tonsurado ou enviado para um mosteiro e viver anos depois.</span><span class=\"htSrcWhy\">Exatamente! O fim de um reinado e a morte de uma pessoa são fatos diferentes.</span></li><li><span class=\"htSrcOption\">Sim, um reinado só termina com a morte.</span><span class=\"htSrcWhy\">Muitos reis visigodos foram depostos quando ainda estavam vivos, como Tulga e Wamba.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "642",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Os pais de Sisenando</b></p><ul class=\"htSrcFacts\"><li>Fredegário, uma crônica do mesmo século, apresenta Sisenando como um dos nobres godos que se rebelaram contra o rei Suintila com a ajuda do rei franco Dagoberto e o depuseram em <htdate0>.</li><li>Lucas de Tuy, que escreveu cerca de seis séculos depois, chama Sisenando de filho de Suintila. Bernardo de Brito relata esta versão, mas ele mesmo a rejeita.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Sisenando foi filho de Suintila?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não há provas: a fonte primária o apresenta como um nobre que se rebelou contra Suintila, não como seu filho.</span><span class=\"htSrcWhy\">Correto! O parentesco aparece apenas em uma fonte escrita séculos depois.</span></li><li><span class=\"htSrcOption\">Sim, como diz Lucas de Tuy.</span><span class=\"htSrcWhy\">Lucas de Tuy escreveu cerca de seis séculos depois, e até Brito, que relata a sua versão, a rejeita.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Antes de confiar em um texto, o que devemos perguntar primeiro?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Quando e por quem foi escrito, e quão perto o autor estava dos fatos?</span><span class=\"htSrcWhy\">Exatamente! Estas perguntas separam as fontes primárias dos relatos posteriores.</span></li><li><span class=\"htSrcOption\">Quão famoso é o autor.</span><span class=\"htSrcWhy\">Autores famosos também erram. O que importa é a evidência que eles tinham.</span></li><li><span class=\"htSrcOption\">Quantas páginas o livro tem.</span><span class=\"htSrcWhy\">O tamanho de um livro não diz nada sobre a qualidade da sua informação.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "631",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>O pai de Teodofredo</b></p><ul class=\"htSrcFacts\"><li>A crônica de Afonso III, escrita no reino das Astúrias e muito mais perto dos fatos do que os livros posteriores, diz que Teodofredo foi filho do rei Chindasvinto.</li><li>Bernardo de Brito, em algumas passagens do seu livro, chama Teodofredo de filho do rei Recesvinto, e em outras passagens do mesmo livro, de filho de Chindasvinto.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Quem foi o pai de Teodofredo, segundo a fonte mais confiável?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Chindasvinto, como diz a crônica de Afonso III.</span><span class=\"htSrcWhy\">Correto! A crônica medieval é a fonte mais próxima de Teodofredo.</span></li><li><span class=\"htSrcOption\">Recesvinto, como dizem algumas passagens de Brito.</span><span class=\"htSrcWhy\">Brito escreveu séculos depois e se contradiz em outras passagens do mesmo livro.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito dá dois pais diferentes no mesmo livro. Uma pessoa pode ter dois pais?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. O autor se contradiz, então devemos verificar as fontes mais antigas.</span><span class=\"htSrcWhy\">Exatamente! Uma contradição dentro do mesmo livro é um sinal de alerta.</span></li><li><span class=\"htSrcOption\">Sim, se os dois eram reis.</span><span class=\"htSrcWhy\">Ser rei não muda a biologia: uma pessoa tem apenas um pai.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Witiza em duas crônicas</b></p><ul class=\"htSrcFacts\"><li>A Crônica moçárabe de <htdate0>, escrita poucas décadas depois da sua morte, lembra Witiza pela sua generosidade: ele devolveu bens confiscados e queimou documentos de dívidas.</li><li>A crônica de Afonso III, escrita mais tarde nas Astúrias, culpa Witiza pela destruição da Espanha.</li><li>O historiador García Moreno escreve que Witiza morreu no fim de <htdate1> ou no início de <htdate2>, e Rodrigo foi eleito rei em <htdate3>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">As duas crônicas descrevem Witiza de maneiras opostas. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Witiza reinou e que a sua memória foi contada de maneiras diferentes; o seu caráter continua sendo uma questão de interpretação.</span><span class=\"htSrcWhy\">Correto! As duas fontes primárias confirmam o seu reinado; discordam apenas em como o julgam.</span></li><li><span class=\"htSrcOption\">Que foi um rei generoso.</span><span class=\"htSrcWhy\">Esta é a visão de uma fonte primária. Outra fonte primária diz o contrário.</span></li><li><span class=\"htSrcOption\">Que foi um rei mau.</span><span class=\"htSrcWhy\">Esta é a visão de uma fonte primária. Outra fonte primária diz o contrário.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que o historiador dá dois anos possíveis para a morte de Witiza?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque as fontes não permitem uma data precisa: podemos afirmar que Witiza morreu antes da eleição de Rodrigo, sem precisar o ano exato.</span><span class=\"htSrcWhy\">Exatamente! Afirmamos o fato e mantemos a incerteza sobre a sua data.</span></li><li><span class=\"htSrcOption\">Porque Witiza morreu duas vezes.</span><span class=\"htSrcWhy\">Uma pessoa morre só uma vez. Dois anos possíveis mostram incerteza, não duas mortes.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "754",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "709",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A esposa de Fruela II</b></p><ul class=\"htSrcFacts\"><li>Documentos do rei Fruela II, escritos em <htdate0> e <htdate1>, ou seja, durante a vida da rainha, mostram Urraca como rainha.</li><li>Ibn Hazm nomeia Urraca, filha de Abd Allah dos Banu Qasi, como esposa de Fruela II e mãe de Ramiro e Ordonho.</li><li>Felgueiras Gaio, mais de oito séculos depois, não menciona Urraca. Ele chama a esposa de Fruela II de Numilha no título Ribeiros, Nunila Jimena no título Froes e Jimena no título Cunhas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Quem foi a esposa de Fruela II?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, como mostram os documentos da sua própria época e Ibn Hazm.</span><span class=\"htSrcWhy\">Correto! Documentos escritos durante a sua vida são a melhor evidência que temos.</span></li><li><span class=\"htSrcOption\">Numilha, como diz Gaio no título Ribeiros.</span><span class=\"htSrcWhy\">Gaio escreveu mais de oito séculos depois, e nenhum documento da época a chama de Numilha.</span></li><li><span class=\"htSrcOption\">Jimena, como diz Gaio no título Cunhas.</span><span class=\"htSrcWhy\">Esta é outra das versões de Gaio, e não é apoiada por documentos da época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio dá três nomes diferentes em três títulos. Todos podem estar certos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. O mesmo autor dá três versões, e nenhuma é apoiada pelos documentos da época, que a chamam de Urraca.</span><span class=\"htSrcWhy\">Exatamente! Quando um livro dá várias versões, as comparamos com as fontes primárias.</span></li><li><span class=\"htSrcOption\">Sim, ela pode ter usado três nomes.</span><span class=\"htSrcWhy\">Uma pessoa pode ter mais de um nome, mas nenhum destes nomes aparece nos documentos da época.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "924",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "925",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>O pai de Afonso IV</b></p><ul class=\"htSrcFacts\"><li>No título Ribeiros, Felgueiras Gaio diz que Afonso IV foi filho de Fruela II.</li><li>No título Coelhos, o mesmo autor diz que Afonso IV foi filho de Ordonho II.</li><li>A página Reis de Leão, seguindo as crônicas medievais e os historiadores modernos, apresenta Afonso IV como filho de Ordonho II e irmão de Ramiro II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual pai devemos aceitar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ordonho II, porque concorda com as fontes mais próximas dos fatos.</span><span class=\"htSrcWhy\">Correto! Não aceitamos uma afirmação só porque está escrita; a comparamos com as fontes primárias.</span></li><li><span class=\"htSrcOption\">Fruela II, como diz o título Ribeiros.</span><span class=\"htSrcWhy\">Esta versão não é apoiada pelas fontes primárias, e o próprio Gaio diz outra coisa em outro título.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que significa quando um autor dá dois pais diferentes para a mesma pessoa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que o autor não é confiável neste ponto, e cada afirmação deve ser comparada com fontes primárias.</span><span class=\"htSrcWhy\">Exatamente! Um livro que se contradiz não pode ser usado como prova.</span></li><li><span class=\"htSrcOption\">Que a pessoa teve dois pais.</span><span class=\"htSrcWhy\">Uma pessoa tem apenas um pai biológico, então pelo menos uma das versões está errada.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>A morte de Lubb ibn Muhammad</b></p><ul class=\"htSrcFacts\"><li>Al-Udri registra que Lubb ibn Muhammad foi morto em <htdate0> enquanto atacava Saragoça.</li><li>O Códice de Roda registra que \"Lupe\" foi morto pelo rei Sancho em <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">As duas são fontes primárias medievais. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Lubb foi morto em combate, sem precisar o ano exato.</span><span class=\"htSrcWhy\">Correto! As duas fontes confirmam a sua morte violenta; discordam apenas sobre o ano.</span></li><li><span class=\"htSrcOption\">Que morreu no ano dado por al-Udri, porque al-Udri dá mais detalhes.</span><span class=\"htSrcWhy\">Mais detalhes não tornam uma data mais precisa. Sem novas evidências, não podemos escolher entre duas fontes primárias.</span></li><li><span class=\"htSrcOption\">Que morreu duas vezes, uma em cada ano.</span><span class=\"htSrcWhy\">Uma pessoa morre só uma vez. Dois anos mostram que as fontes discordam sobre a data.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos escrever esta morte em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Escrever que ele foi morto e dar os dois anos, citando as duas fontes.</span><span class=\"htSrcWhy\">Exatamente! É assim que mostramos a evidência e a sua incerteza.</span></li><li><span class=\"htSrcOption\">Escrever apenas o ano que preferimos e esconder a outra fonte.</span><span class=\"htSrcWhy\">Esconder uma fonte primária dá ao leitor uma falsa certeza.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "907",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "908",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Fortun ibn Musa depois da sua morte?</b></p><ul class=\"htSrcFacts\"><li>Al-Udri registra que Fortun ibn Musa morreu em Tudela em <htdate0>.</li><li>A Crônica de Albelda, escrita no reino das Astúrias nesses mesmos anos, registra que \"Fortunio Iben Muza\" detinha o castelo de Tudela em <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Um homem pode deter um castelo oito anos depois da sua morte?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ou uma das fontes tem uma data errada, ou elas falam de duas pessoas diferentes com o mesmo nome.</span><span class=\"htSrcWhy\">Correto! Fontes primárias também podem errar, e os nomes se repetem nas famílias.</span></li><li><span class=\"htSrcOption\">Sim, as duas fontes são primárias, então as duas devem estar certas.</span><span class=\"htSrcWhy\">Fontes primárias também podem errar. Quando se contradizem, não podemos aceitar as duas sem questionar.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que podemos afirmar sobre Fortun ibn Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que ele viveu e deteve Tudela; a data exata da sua morte continua incerta.</span><span class=\"htSrcWhy\">Exatamente! Afirmamos o que as fontes compartilham e mantemos a dúvida sobre o resto.</span></li><li><span class=\"htSrcOption\">Que morreu no ano dado por al-Udri, sem nenhuma dúvida.</span><span class=\"htSrcWhy\">Outra fonte primária contradiz esta data, então há dúvida.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "874",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "882",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>A morte de Musa ibn Musa</b></p><ul class=\"htSrcFacts\"><li>Em <htdate0>, Musa ibn Musa morreu em Tudela por causa de ferimentos recebidos em uma luta em Guadalajara.</li><li>Al-Udri registra que Musa lutou em Guadalajara junto com o seu genro Azraq ibn Mantil.</li><li>Ibn al-Qutiyya dá outra versão: Azraq se rebelou contra o sogro e causou os ferimentos que o mataram.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Azraq foi aliado ou inimigo de Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As fontes primárias discordam, então não podemos afirmar.</span><span class=\"htSrcWhy\">Correto! Sem novas evidências, as duas versões continuam possíveis.</span></li><li><span class=\"htSrcOption\">Um aliado, como diz al-Udri.</span><span class=\"htSrcWhy\">Outra fonte primária, Ibn al-Qutiyya, diz o contrário.</span></li><li><span class=\"htSrcOption\">Um inimigo, como diz Ibn al-Qutiyya.</span><span class=\"htSrcWhy\">Outra fonte primária, al-Udri, diz o contrário.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Em que as duas fontes concordam?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Musa ibn Musa foi ferido em uma luta em Guadalajara e morreu por causa desses ferimentos.</span><span class=\"htSrcWhy\">Exatamente! Quando as fontes primárias discordam, afirmamos apenas o que elas têm em comum.</span></li><li><span class=\"htSrcOption\">Em nada, então a morte de Musa é uma lenda.</span><span class=\"htSrcWhy\">As fontes concordam sobre a batalha, os ferimentos e a morte; discordam apenas sobre o papel de Azraq.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "862",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Os pais de Ordonho, o Cego</b></p><ul class=\"htSrcFacts\"><li>O <i>Chronicon Regum Legionensium</i>, uma crônica medieval, afirma que a infanta Cristina, filha de Vermudo II, casou com o infante cego Ordonho, filho do infante Ramiro.</li><li>No título Ribeiros, Felgueiras Gaio faz de Ordonho filho de Ramiro, filho do rei Fruela II, e registra outras opiniões: filho de Ramiro II e da rainha Teresa (Felipe de la Gándara), filho de Ramiro III e da rainha Urraca (José Freire Montarroyo) e filho de Fruela II (outros autores).</li><li>Nos títulos Botos e Vargas, o mesmo autor o chama de filho de Ramiro II e de filho de Fruela II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que podemos dizer sobre o pai de Ordonho, o Cego?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A crônica medieval o chama de filho de um infante Ramiro; as outras versões são hipóteses sem fonte primária.</span><span class=\"htSrcWhy\">Correto! Seguimos a crônica medieval e tratamos as opiniões posteriores como hipóteses.</span></li><li><span class=\"htSrcOption\">Era filho de Ramiro II, porque Gaio diz isso no título Botos.</span><span class=\"htSrcWhy\">Em outros títulos Gaio dá outros pais. Nenhuma fonte primária apoia esta versão.</span></li><li><span class=\"htSrcOption\">Era filho de Ramiro III, como diz Montarroyo.</span><span class=\"htSrcWhy\">Esta é apenas uma das opiniões posteriores registradas por Gaio, sem um documento da época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio enumera cinco pais possíveis tirados de diferentes autores. Esta lista prova algum deles?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Uma lista de opiniões mostra que os autores não sabiam; cada versão continua precisando de uma fonte primária.</span><span class=\"htSrcWhy\">Exatamente! Muitas opiniões sem evidências não somam uma prova.</span></li><li><span class=\"htSrcOption\">Sim, a versão que aparece em mais títulos está provada.</span><span class=\"htSrcWhy\">Repetir uma versão em vários títulos do mesmo livro não cria novas evidências.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A esposa de Ordonho III</b></p><ul class=\"htSrcFacts\"><li>Segundo a historiadora Margarita Torres Sevilla, os documentos mostram que a esposa de Ordonho III foi Urraca Fernández, filha do conde Fernán González, e que ela foi a mãe de Vermudo II.</li><li>No título Castros, Felgueiras Gaio também nomeia Urraca, filha de Fernán González, como esposa de Ordonho III.</li><li>No título Barbosas, o mesmo autor nomeia uma rainha Elvira Omelezinda, da linhagem Barbosa, como esposa de Ordonho III.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual esposa de Ordonho III é apoiada pelos documentos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, filha de Fernán González.</span><span class=\"htSrcWhy\">Correto! Os documentos nomeiam Urraca.</span></li><li><span class=\"htSrcOption\">Elvira Omelezinda, como diz o título Barbosas.</span><span class=\"htSrcWhy\">Nenhum documento da época nomeia esta rainha; ela aparece apenas em um livro de linhagens escrito séculos depois.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio concorda com os documentos em um título e não em outro. Por que aceitamos Urraca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque os documentos a nomeiam, não porque Gaio o faz.</span><span class=\"htSrcWhy\">Exatamente! Um livro posterior só acerta onde as fontes primárias o confirmam.</span></li><li><span class=\"htSrcOption\">Porque o título Castros é mais confiável do que o título Barbosas.</span><span class=\"htSrcWhy\">Os dois títulos vêm do mesmo autor tardio. Apenas os documentos nos permitem decidir.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Vermudo II em duas crônicas</b></p><ul class=\"htSrcFacts\"><li>Vermudo II começou a governar o reino em <htdate0>.</li><li>A crônica de Sampiro o chama de prudente (<i>prudens</i>).</li><li>O <i>Chronicon Regum Legionensium</i> o descreve como \"tolo e tirano em tudo o que fazia\".</li><li>Segundo Margarita Torres Sevilla, os documentos mostram que ele nasceu por volta de <htdate1> ou <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Duas crônicas medievais descrevem o rei de maneiras opostas. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Vermudo II reinou e que os cronistas o julgaram de forma diferente; o seu caráter é uma questão de interpretação.</span><span class=\"htSrcWhy\">Correto! As duas fontes primárias confirmam o seu reinado, mas não a mesma opinião sobre ele.</span></li><li><span class=\"htSrcOption\">Que foi prudente, como diz Sampiro.</span><span class=\"htSrcWhy\">Outra fonte primária diz o contrário, então não podemos afirmar isso.</span></li><li><span class=\"htSrcOption\">Que foi um tirano, como diz a outra crônica.</span><span class=\"htSrcWhy\">Outra fonte primária diz o contrário, então não podemos afirmar isso.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que a historiadora escreve que Vermudo nasceu \"por volta\" de um de dois anos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque os documentos confirmam o seu nascimento, mas não dão a sua data exata.</span><span class=\"htSrcWhy\">Exatamente! Afirmamos o fato e mostramos a incerteza sobre a sua data.</span></li><li><span class=\"htSrcOption\">Porque nasceu duas vezes.</span><span class=\"htSrcWhy\">Uma pessoa nasce só uma vez. Dois anos possíveis mostram incerteza, não dois nascimentos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "952",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "953",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Jimena e o camponês Tello</b></p><ul class=\"htSrcFacts\"><li>Um documento do mosteiro de Sahagún menciona Jimena, filha de Ordonho II.</li><li>Seguindo o livro de linhagens do conde Pedro, Bernardo de Brito conta que Jimena fugiu da corte e casou com um camponês chamado Tello, de quem descenderia a linhagem Meneses. O próprio Brito conta esta história com dúvidas.</li><li>Cristóvão Alão de Morais chama esta tradição de apócrifa, porque o sobrenome Telles vem de Tello Pires, filho de Pedro Bernardes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que a fonte primária nos diz sobre Jimena?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que ela existiu como filha de Ordonho II; a história de Tello não tem fonte primária.</span><span class=\"htSrcWhy\">Correto! O documento confirma a pessoa, não a lenda contada sobre ela.</span></li><li><span class=\"htSrcOption\">Que casou com o camponês Tello.</span><span class=\"htSrcWhy\">Este casamento aparece apenas em livros de linhagens escritos séculos depois.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito conta a história com dúvidas, e Morais a chama de apócrifa. O que devemos concluir?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que nem mesmo os autores de livros de linhagens confiavam nela; é uma hipótese sem uma fonte primária confiável.</span><span class=\"htSrcWhy\">Exatamente! Quando até os livros que contam uma história duvidam dela, devemos ter cuidado.</span></li><li><span class=\"htSrcOption\">Que os Meneses descendem com certeza de Jimena.</span><span class=\"htSrcWhy\">Nenhuma fonte primária mostra esta descendência, e os próprios autores duvidam dela.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A esposa de Recaredo</b></p><ul class=\"htSrcFacts\"><li>Gregório de Tours e Paulo, o Diácono, cronistas daquele período, contam que Recaredo foi prometido às princesas francas Rigundis e Clodosinda, mas estes casamentos não aconteceram.</li><li>Bernardo de Brito afirma que Recaredo casou com Clodosinda, irmã de Ingundis.</li><li>Felgueiras Gaio a chama de Flavia Clodozuinda, filha do rei Sigeberto da Austrásia, e a faz mãe de Suintila.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Recaredo casou com Clodosinda?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não há provas: os cronistas do período dizem que o casamento não aconteceu.</span><span class=\"htSrcWhy\">Correto! Um noivado não é um casamento, e as fontes da época dizem que ele não se completou.</span></li><li><span class=\"htSrcOption\">Sim, como dizem Brito e Gaio.</span><span class=\"htSrcWhy\">Brito e Gaio escreveram cerca de mil anos depois, contra o testemunho dos cronistas do período.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio também faz desta princesa a mãe de Suintila. O que podemos dizer sobre esta afirmação?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">É uma hipótese sem fonte primária, construída sobre um casamento que provavelmente nunca aconteceu.</span><span class=\"htSrcWhy\">Exatamente! Uma afirmação construída sobre outra afirmação não provada é ainda mais fraca.</span></li><li><span class=\"htSrcOption\">Está provada, porque Gaio dá o seu nome completo.</span><span class=\"htSrcWhy\">Um nome detalhado não é uma evidência. Sem uma fonte primária, os detalhes podem ser inventados ou copiados.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Os pais de Leovigildo</b></p><ul class=\"htSrcFacts\"><li>As crônicas do período, como a de João de Biclaro, dizem que Leovigildo era irmão do rei Liuva I, que o instalou como rei da Hispânia Citerior em <htdate0>. Elas não nomeiam os seus pais.</li><li>No título Barbosas, Felgueiras Gaio apresenta uma genealogia tirada de Morales, da <i>Monarchia Lusitana</i>, de Salazar e de outros autores posteriores, na qual Leovigildo é filho do rei Amalarico e de Flavia Docide, filha de Clóvis I.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Quem foram os pais de Leovigildo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não sabemos: as fontes primárias não os nomeiam.</span><span class=\"htSrcWhy\">Correto! Às vezes a resposta honesta é que não sabemos.</span></li><li><span class=\"htSrcOption\">O rei Amalarico e Flavia Docide, como diz Gaio.</span><span class=\"htSrcWhy\">Este parentesco vem apenas de autores posteriores; as crônicas do período não o mencionam.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio construiu a sua genealogia a partir de vários livros posteriores. Uma combinação de livros posteriores se torna uma fonte primária?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Uma fonte primária deve vir da época dos fatos ou de pessoas próximas a eles.</span><span class=\"htSrcWhy\">Exatamente! Juntar textos tardios não os aproxima dos fatos.</span></li><li><span class=\"htSrcOption\">Sim, se forem combinados livros suficientes.</span><span class=\"htSrcWhy\">O número de livros não muda quando eles foram escritos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "569",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Três reis em uma pessoa?</b></p><ul class=\"htSrcFacts\"><li>A crônica de Afonso III diz que Witiza era filho de Égica e Cixilo, e que Égica mandou cegar Teodofredo.</li><li>No título Barbosas, Felgueiras Gaio começa a linhagem com \"Flavio Egica ou Flavio Wetiza, a quem outros chamarão Theodofredo\", ou seja, trata os três como uma única pessoa.</li><li>Na geração seguinte do mesmo título, Gaio faz de Witiza filho de Égica.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Égica, Witiza e Teodofredo eram a mesma pessoa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. A crônica medieval mostra três pessoas diferentes: um pai, o seu filho e um homem cegado pelo pai.</span><span class=\"htSrcWhy\">Correto! A fonte primária separa as três pessoas.</span></li><li><span class=\"htSrcOption\">Sim, como diz Gaio.</span><span class=\"htSrcWhy\">O próprio Gaio faz de Witiza filho de Égica poucas linhas depois, e a crônica mostra três pessoas.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Uma pessoa pode ser o seu próprio filho, ou o homem que mandou cegar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. O autor confundiu pessoas diferentes, então a sua genealogia deve ser comparada com as fontes primárias.</span><span class=\"htSrcWhy\">Exatamente! Fundir pessoas é um dos erros mais comuns das genealogias tardias.</span></li><li><span class=\"htSrcOption\">Sim, se tinham o mesmo título.</span><span class=\"htSrcWhy\">Compartilhar um título não transforma pessoas diferentes na mesma pessoa.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>O retrato de Rodrigo</b></p><ul class=\"htSrcFacts\"><li>Rodrigo foi eleito rei dos visigodos em <htdate0>, e foi derrotado e morto pelo exército de Tariq ibn Ziyad na batalha de Guadalete em <htdate1>.</li><li>O <i>Ajbar Machmua</i>, uma crônica árabe, diz que ele não era de linhagem real, provavelmente para denegri-lo.</li><li>As crônicas muçulmanas contam que Rodrigo abusou da filha de Julián, governador de Ceuta, que então incentivou os muçulmanos a conquistar a península. Medieval Lands observa que estes relatos são romanceados.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">As fontes primárias são sempre neutras?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Os seus autores tinham os seus próprios interesses, então também devemos lê-las de forma crítica.</span><span class=\"htSrcWhy\">Correto! Uma fonte primária pode descrever um inimigo de forma negativa de propósito.</span></li><li><span class=\"htSrcOption\">Sim, tudo o que dizem é verdade.</span><span class=\"htSrcWhy\">As fontes primárias são a melhor evidência que temos, mas os seus autores podiam exagerar ou tomar partido.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que podemos afirmar sobre Rodrigo com mais confiança?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que foi eleito rei e morreu na batalha de Guadalete.</span><span class=\"htSrcWhy\">Exatamente! Estes fatos são confirmados por diferentes fontes; as histórias sobre o seu caráter não.</span></li><li><span class=\"htSrcOption\">Que abusou da filha de Julián.</span><span class=\"htSrcWhy\">Esta história é considerada romanceada, e pode ter sido contada para explicar a conquista.</span></li><li><span class=\"htSrcOption\">Que não era de linhagem real.</span><span class=\"htSrcWhy\">Esta afirmação provavelmente foi feita para denegri-lo, então não é confiável por si só.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "711",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>A morte de Musa ibn Fortun</b></p><ul class=\"htSrcFacts\"><li>Musa ibn Fortun é o primeiro membro dos Banu Qasi registrado por crônicas da sua época. Em <htdate0> ele expulsou um rebelde de Saragoça.</li><li>As fontes não concordam sobre a sua morte, que aconteceu em <htdate1> ou em <htdate2>.</li><li>A historiadora Julia Pavón Benito, seguindo Ibn Idhari, registra que ele foi morto em Saragoça em <htdate3>, mas aconselha cautela, porque estes testemunhos foram escritos algum tempo depois dos fatos.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que podemos afirmar sobre a morte de Musa ibn Fortun?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que morreu depois de expulsar o rebelde de Saragoça, sem precisar o ano exato.</span><span class=\"htSrcWhy\">Correto! A morte é certa; o seu ano não.</span></li><li><span class=\"htSrcOption\">Que morreu no ano mais tardio, porque uma historiadora o prefere.</span><span class=\"htSrcWhy\">A própria historiadora aconselha cautela. Uma preferência não é uma prova.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que a historiadora aconselha cautela com testemunhos escritos algum tempo depois dos fatos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque quanto mais longe um texto está dos fatos, maior é a chance de erros.</span><span class=\"htSrcWhy\">Exatamente! A distância no tempo é uma das primeiras coisas que devemos verificar.</span></li><li><span class=\"htSrcOption\">Porque os textos antigos são sempre falsos.</span><span class=\"htSrcWhy\">Os textos antigos não são sempre falsos; só precisamos saber quão perto estão dos fatos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "788",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "789",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "802",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "802",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>O conde Cássio</b></p><ul class=\"htSrcFacts\"><li>Ibn Hazm, que escreveu cerca de três séculos depois, nomeia Qasi como conde da Marca e menciona os seus cinco filhos.</li><li>Os historiadores modernos o identificam com um conde Cássio, que teria se convertido ao islã durante as campanhas muçulmanas no vale do Ebro entre <htdate0> e <htdate1>.</li><li>Jesús Lorenzo Jiménez observa que nenhum documento ou crônica o menciona diretamente, e levanta a possibilidade de que \"este conde Cássio não é mais do que um personagem mítico\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A existência do conde Cássio está provada?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ele é conhecido apenas por uma genealogia escrita séculos depois; a sua existência é possível, mas não está provada.</span><span class=\"htSrcWhy\">Correto! Sem um documento ou crônica da sua época, ele continua sendo uma hipótese.</span></li><li><span class=\"htSrcOption\">Sim, porque a família leva o seu nome.</span><span class=\"htSrcWhy\">As famílias muitas vezes criaram ancestrais fundadores mais tarde. Um nome de família sozinho não prova que o ancestral existiu.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos apresentar o conde Cássio em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como um possível ancestral, explicando que nenhuma fonte da sua época o menciona.</span><span class=\"htSrcWhy\">Exatamente! O leitor deve saber o que está provado e o que não está.</span></li><li><span class=\"htSrcOption\">Como um ancestral provado, sem nenhuma nota.</span><span class=\"htSrcWhy\">Esconder a dúvida transformaria uma hipótese em uma falsa certeza.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "713",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "714",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Uma filha chamada Aurea?</b></p><ul class=\"htSrcFacts\"><li>O Códice de Roda menciona uma Aurea, possivelmente a esposa de Fortún Garcia, mas não identifica os seus pais.</li><li>Alguns pesquisadores sugeriram recentemente que ela era filha de Lubb ibn Musa.</li><li>Este parentesco se baseia apenas em menções informais em fóruns e grupos de discussão na internet.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Aurea era filha de Lubb ibn Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não está provado: a fonte primária nomeia Aurea, mas não os seus pais.</span><span class=\"htSrcWhy\">Correto! O parentesco é uma hipótese sem evidências.</span></li><li><span class=\"htSrcOption\">Sim, muitas pessoas repetem isso na internet.</span><span class=\"htSrcWhy\">A repetição na internet não é uma evidência, não importa quantas pessoas a repitam.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Um fórum da internet pode ser usado como fonte em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Apenas como pista para procurar documentos, nunca como prova.</span><span class=\"htSrcWhy\">Exatamente! Um fórum pode indicar uma fonte, mas não é uma.</span></li><li><span class=\"htSrcOption\">Sim, se o fórum for popular.</span><span class=\"htSrcWhy\">A popularidade não substitui a evidência.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Um nome em muitas línguas</b></p><ul class=\"htSrcFacts\"><li>As fontes árabes o chamam de Lubb ibn Musa.</li><li>As fontes latinas, como o <i>Chronicon Sebastiani</i> e a crônica de Afonso III, o chamam de Lupus e dizem que ele foi governador de Toledo.</li><li>Em espanhol o seu nome é Lope, e os sites genealógicos portugueses o chamam de Lopo. Recentemente, um autor usou este nome para afirmar uma \"conversão ao judaísmo\" sem apresentar evidências.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Lubb, Lupus, Lope e Lopo são pessoas diferentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. São formas do mesmo nome em línguas diferentes.</span><span class=\"htSrcWhy\">Correto! Os nomes mudam quando são escritos em outras línguas.</span></li><li><span class=\"htSrcOption\">Sim, cada fonte fala de uma pessoa diferente.</span><span class=\"htSrcWhy\">As fontes descrevem o mesmo homem com o mesmo papel; apenas a língua muda.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A forma de um nome sozinha pode provar a religião de uma pessoa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Uma afirmação sobre religião precisa de evidências das fontes, não apenas de um nome.</span><span class=\"htSrcWhy\">Exatamente! Sem evidências, uma afirmação assim é apenas especulação.</span></li><li><span class=\"htSrcOption\">Sim, os nomes sempre mostram a religião.</span><span class=\"htSrcWhy\">O mesmo nome aparece em textos árabes, latinos, espanhóis e portugueses; ele não revela uma conversão.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Quem escreveu sobre os incas?</b></p><ul class=\"htSrcFacts\"><li>Os incas registravam informações com cordas com nós (<i>quipus</i>), mas hoje ninguém consegue lê-las como um texto.</li><li>Pedro Sánchez de Hoz, que acompanhou Pizarro, escreveu o seu relato em <htdate0>, pouco depois de os espanhóis capturarem Atahualpa em Cajamarca em <htdate1>.</li><li>Juan de Betanzos terminou a sua crônica em <htdate2>, e Felipe Guaman Poma de Ayala terminou a dele em <htdate3>.</li><li>Estas crônicas situam Manco Capac, o primeiro rei (<i>Sapa</i>), cerca de três séculos antes da conquista.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual destes autores escreveu mais perto dos fatos que descreve?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Pedro Sánchez de Hoz, que descreveu o que viu durante a conquista.</span><span class=\"htSrcWhy\">Correto! Ele escreveu apenas poucos anos depois dos fatos que presenciou.</span></li><li><span class=\"htSrcOption\">Felipe Guaman Poma de Ayala, porque a sua crônica é a mais detalhada.</span><span class=\"htSrcWhy\">Um texto detalhado não está necessariamente perto dos fatos: Poma de Ayala terminou a sua crônica mais de oitenta anos depois da conquista.</span></li><li><span class=\"htSrcOption\">Juan de Betanzos, porque escreveu sobre os primeiros reis.</span><span class=\"htSrcWhy\">Betanzos escreveu cerca de duas décadas depois da conquista, mas os primeiros reis teriam vivido séculos antes dele.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">As crônicas de Betanzos e de Poma de Ayala podem ser fontes primárias sobre a vida de Manco Capac?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Elas foram escritas cerca de três séculos depois dele, a partir de relatos orais, então para ele são referências posteriores.</span><span class=\"htSrcWhy\">Exatamente! Uma crônica é fonte primária apenas para os fatos próximos da época do seu autor.</span></li><li><span class=\"htSrcOption\">Sim, porque são os textos mais antigos que temos sobre os incas.</span><span class=\"htSrcWhy\">Ser o texto mais antigo que temos não o aproxima dos fatos: cerca de três séculos continuam separando Manco Capac dos cronistas.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1532",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1551",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1615",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Uma crônica, dois tipos de reis</b></p><ul class=\"htSrcFacts\"><li>Juan de Betanzos apresenta um relato muito mais detalhado sobre Viracocha do que sobre os reis anteriores a ele.</li><li>Sobre Lloque Yupanqui, o terceiro rei, Betanzos diz que ele nasceu com dentes e já sabendo andar, e o compara ao lendário Merlin.</li><li>A antropóloga Susan A. Niles classifica a duração dos reinados das primeiras gerações como mitológica.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Para qual rei a crônica de Betanzos é mais útil como evidência?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Viracocha, o rei mais próximo da época do cronista, descrito com muitos detalhes.</span><span class=\"htSrcWhy\">Correto! A memória dos reis recentes ainda estava viva entre as pessoas que informaram o cronista. Por isso o History Tracers usa a crônica como fonte primária a partir de Viracocha.</span></li><li><span class=\"htSrcOption\">Lloque Yupanqui, porque o seu nascimento é descrito em detalhes.</span><span class=\"htSrcWhy\">Um bebê que nasce andando é uma lenda, não um detalhe histórico.</span></li><li><span class=\"htSrcOption\">Ambos igualmente, porque estão no mesmo livro.</span><span class=\"htSrcWhy\">O mesmo livro pode estar perto de alguns fatos e muito longe de outros. Devemos avaliar cada informação.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que Betanzos comparou Lloque Yupanqui a Merlin?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ele explicou uma história andina com uma lenda conhecida pelos leitores europeus, interpretando-a através da sua própria cultura.</span><span class=\"htSrcWhy\">Exatamente! A comparação nos diz mais sobre o autor e os seus leitores do que sobre o rei.</span></li><li><span class=\"htSrcOption\">Porque Merlin realmente visitou os Andes.</span><span class=\"htSrcWhy\">Merlin é uma figura lendária das histórias europeias, e nada o relaciona com os Andes.</span></li><li><span class=\"htSrcOption\">Porque os incas conheciam as histórias sobre Merlin.</span><span class=\"htSrcWhy\">Nada mostra que os incas conhecessem lendas europeias antes da conquista: a comparação foi feita pelo cronista.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Os pais de Jesus?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala, um cronista indígena, escreveu que Sinchi Roca e a sua esposa foram os pais de Jesus Cristo.</li><li>Em outra passagem da mesma crônica, ele apresenta informações que concordam com os Evangelhos.</li><li>O Evangelho de Mateus já era citado por textos cristãos mais de mil anos antes da época em que as crônicas situam Sinchi Roca.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Sinchi Roca poderia ser o pai de Jesus?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Jesus era conhecido mais de mil anos antes de Sinchi Roca, e um filho não pode ser mais velho que os seus pais.</span><span class=\"htSrcWhy\">Correto! As datas tornam esta relação biológica impossível.</span></li><li><span class=\"htSrcOption\">Sim, porque um cronista escreveu isso.</span><span class=\"htSrcWhy\">Uma afirmação escrita não é uma prova: ela deve ser comparada com outras evidências.</span></li><li><span class=\"htSrcOption\">Sim, porque o cronista era indígena e conhecia a história inca.</span><span class=\"htSrcWhy\">Conhecer as tradições do seu povo não torna possível uma afirmação quando as datas mostram o contrário.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que devemos fazer com esta afirmação?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Perguntar o que o autor queria: ele provavelmente tentou relacionar o passado inca com a história cristã conhecida pelos seus leitores, então a passagem é simbólica.</span><span class=\"htSrcWhy\">Exatamente! Uma afirmação impossível na biologia ainda pode revelar os desejos e as crenças do autor. No History Tracers esta relação é apenas uma hipótese seguida de uma reflexão.</span></li><li><span class=\"htSrcOption\">Ignorar toda a crônica de Poma de Ayala por causa desta passagem.</span><span class=\"htSrcWhy\">Uma passagem simbólica não apaga o resto da crônica: cada informação deve ser avaliada.</span></li><li><span class=\"htSrcOption\">Escrever Jesus como filho biológico de Sinchi Roca na árvore genealógica.</span><span class=\"htSrcWhy\">As datas tornam isso impossível. Uma árvore genealógica deve mostrar que se trata da afirmação de um autor, não de uma relação biológica.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Doze reis, doze tribos</b></p><ul class=\"htSrcFacts\"><li>As crônicas apresentam doze gerações de reis (<i>Sapa</i>), de Manco Capac até a época da conquista.</li><li>O Dr. Robert Barker sugere que este número pode estar relacionado com as doze tribos de Israel, e que mais gerações podem ter existido.</li><li>Algumas crônicas mencionam pessoas que não cabem nesta lista, como Quispe Yupanqui, Urcon e Amaro Topa.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que um número simbólico deve nos deixar cuidadosos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Um autor pode organizar uma lista para chegar a um número que tem significado para ele ou para os seus leitores, acrescentando ou escondendo pessoas.</span><span class=\"htSrcWhy\">Correto! Quando uma lista coincide com um número simbólico, devemos perguntar se o número deu forma à lista.</span></li><li><span class=\"htSrcOption\">Porque doze gerações são muito poucas para uma dinastia.</span><span class=\"htSrcWhy\">O problema não é o tamanho do número, mas o seu significado simbólico.</span></li><li><span class=\"htSrcOption\">Não precisamos ser cuidadosos: os números das crônicas são sempre exatos.</span><span class=\"htSrcWhy\">Os cronistas escreviam com as suas próprias crenças e propósitos, e os números também podem ser simbólicos.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como podemos testar se pessoas foram escondidas da lista?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Comparar diferentes crônicas procurando pessoas que ficaram de fora, e usar outras ciências, como a arqueologia e a datação por Carbono-14.</span><span class=\"htSrcWhy\">Exatamente! Este é o caminho seguido pelo Dr. Barker.</span></li><li><span class=\"htSrcOption\">Confiar na crônica com as ilustrações mais bonitas.</span><span class=\"htSrcWhy\">As ilustrações mostram como o autor imaginava o passado; elas não o provam.</span></li><li><span class=\"htSrcOption\">Aceitar a lista porque muitos autores a repetem.</span><span class=\"htSrcWhy\">Uma lista copiada por muitos autores pode continuar sendo a mesma lista organizada.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Amaro Topa, uma geração escondida?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala e vários pesquisadores dizem que Tupak Yupanki foi filho de Pachacuti.</li><li>Bartolomé de las Casas diz que Amaro Topa foi escolhido como sucessor de Pachacuti, e Juan de Santa Cruz Pachacuti Yamqui Salcamaygua concorda com ele.</li><li>Betanzos descreve conquistas na região conhecida hoje como Bolívia que podem ser relacionadas com Amaro Topa, e o Dr. Robert Barker cita outras duas crônicas que o mencionam. Barker defende que Tupak Yupanki foi neto ou bisneto de Pachacuti.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como Amaro Topa deve aparecer em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como uma hipótese entre Pachacuti e Tupak Yupanki, porque várias crônicas o mencionam.</span><span class=\"htSrcWhy\">Correto! É assim que o History Tracers o apresenta: várias crônicas apoiam a sua existência, mas a relação não é certa.</span></li><li><span class=\"htSrcOption\">Ele deve ser removido, porque Poma de Ayala não o coloca entre eles.</span><span class=\"htSrcWhy\">O silêncio de um autor não prova que uma pessoa não existiu.</span></li><li><span class=\"htSrcOption\">Como um rei certo, com datas exatas.</span><span class=\"htSrcWhy\">As crônicas não dão as suas datas, e não devemos inventar certezas.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que uma crônica poderia deixar de fora uma pessoa como Amaro Topa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A história pode ter sido contada pelo ramo da família que manteve o poder, ou ajustada para manter o número de reis.</span><span class=\"htSrcWhy\">Exatamente! Um silêncio pode ser uma escolha dos narradores, não uma prova.</span></li><li><span class=\"htSrcOption\">Porque as pessoas que não reinaram nunca eram mencionadas.</span><span class=\"htSrcWhy\">Os cronistas mencionaram muitas pessoas que não reinaram, como esposas e irmãos.</span></li><li><span class=\"htSrcOption\">Porque os cronistas sabiam que ele nunca existiu.</span><span class=\"htSrcWhy\">Outros cronistas o mencionam como sucessor de Pachacuti, então o silêncio de alguns não pode ser tomado como prova.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Urcon, um rei esquecido?</b></p><ul class=\"htSrcFacts\"><li>Segundo John H. Rowe, Urcon Inca foi o filho escolhido por Viracocha como o seu sucessor.</li><li>Felipe Guaman Poma de Ayala diz que Titu Cusi Yupanki foi o primogênito e o herdeiro legítimo.</li><li>O Dr. Robert Barker sugere que Urcon foi coroado pelo pai, mas abandonou Cuzco quando os chancas se aproximaram. Titu Cusi Yupanki venceu a batalha e, após a morte de Urcon, tornou-se rei (<i>Sapa</i>) com o nome de Pachacuti.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que relatos posteriores poderiam apresentar Titu Cusi Yupanki como o herdeiro legítimo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Os seus descendentes mantiveram o poder e podiam contar a história de forma que o vencedor parecesse legítimo.</span><span class=\"htSrcWhy\">Correto! Quem mantém o poder muitas vezes mantém a memória. Uma afirmação de legitimidade pode ser um desejo dos narradores.</span></li><li><span class=\"htSrcOption\">Porque entre os incas o primogênito sempre se tornava rei.</span><span class=\"htSrcWhy\">As fontes discordam justamente sobre quem foi escolhido, então não podemos aplicar uma regra que elas não confirmam.</span></li><li><span class=\"htSrcOption\">Porque Urcon nunca existiu.</span><span class=\"htSrcWhy\">Rowe e Barker encontraram Urcon nas crônicas. Discordar sobre o seu papel não é o mesmo que negar a sua existência.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que uma árvore genealógica deve registrar sobre Urcon?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Os dois filhos de Viracocha, indicando que Urcon pode ter sido coroado e que as fontes discordam sobre a sucessão.</span><span class=\"htSrcWhy\">Exatamente! Mantemos as versões e mostramos a discordância.</span></li><li><span class=\"htSrcOption\">Apenas Pachacuti, porque ele venceu.</span><span class=\"htSrcWhy\">Remover o perdedor repete o desejo dos vencedores.</span></li><li><span class=\"htSrcOption\">Apenas Urcon, porque Rowe é um historiador moderno.</span><span class=\"htSrcWhy\">Rowe interpreta as crônicas; ele não é uma fonte primária, e outros pesquisadores discordam dele.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Esposa ou mãe?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala menciona Cusi Chimbo como esposa de Inca Roca.</li><li>Outras crônicas e pesquisas recentes a apresentam como esposa de Capac Yupanqui e mãe de Inca Roca.</li><li>Após a morte de Capac Yupanqui, começou uma guerra civil entre as facções das suas esposas, Cusi Chimbo e Cusi Hilpay.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual é a forma mais cuidadosa de registrar Cusi Chimbo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Registrar as duas versões e, quando não está claro qual esposa foi a mãe, usar um cônjuge desconhecido, como faz o History Tracers.</span><span class=\"htSrcWhy\">Correto! Reconhecer a incerteza é melhor do que inventar uma relação certa.</span></li><li><span class=\"htSrcOption\">Seguir Poma de Ayala, porque ele desenhou as rainhas.</span><span class=\"htSrcWhy\">Um desenho feito séculos depois não prova uma relação.</span></li><li><span class=\"htSrcOption\">Escolher a versão de que mais gostamos.</span><span class=\"htSrcWhy\">As nossas preferências não devem decidir a história: as evidências devem.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Estas crônicas são fontes primárias sobre a família de Inca Roca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Todas foram escritas muito depois de Inca Roca, e a sua discordância mostra que a memória deste período era incerta.</span><span class=\"htSrcWhy\">Exatamente! Uma crônica é fonte primária apenas para os fatos próximos do seu autor.</span></li><li><span class=\"htSrcOption\">Sim. Toda crônica é uma fonte primária.</span><span class=\"htSrcWhy\">Chamar-se crônica não basta: devemos medir a distância entre o autor e os fatos.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Retratos de reis</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala ilustrou a sua crônica com desenhos de cada rei (<i>Sapa</i>) e da sua esposa principal (<i>Coya</i>), incluindo os primeiros reis.</li><li>Ele terminou a sua crônica em <htdate0>, séculos depois da época em que situa os primeiros reis.</li><li>Os pesquisadores classificam os reinados das primeiras gerações como mitológicos ou desconhecidos.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Estes desenhos provam que os primeiros reis existiram?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Eles mostram como o autor os imaginava, séculos depois.</span><span class=\"htSrcWhy\">Correto! Ninguém desenhou os primeiros reis durante as suas vidas.</span></li><li><span class=\"htSrcOption\">Sim. Ninguém desenharia uma pessoa que não existiu.</span><span class=\"htSrcWhy\">Os artistas também desenham deuses, lendas e personagens de histórias.</span></li><li><span class=\"htSrcOption\">Sim, porque as suas roupas são andinas.</span><span class=\"htSrcWhy\">As roupas andinas mostram que o autor conhecia a sua própria cultura, não que um rei específico existiu.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Então, o que estes desenhos podem nos ensinar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como as pessoas da época do autor viam o passado inca, e o que o autor queria mostrar aos seus leitores.</span><span class=\"htSrcWhy\">Exatamente! Eles são fontes primárias para a época do autor, não para a época dos reis.</span></li><li><span class=\"htSrcOption\">Nada. Eles devem ser ignorados.</span><span class=\"htSrcWhy\">Eles são valiosos, mas como evidência de outra época.</span></li><li><span class=\"htSrcOption\">O rosto real de cada rei.</span><span class=\"htSrcWhy\">Ninguém retratou os primeiros reis durante as suas vidas, então os rostos são imaginados.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1615",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Quando terminou o governo de Viracocha?</b></p><ul class=\"htSrcFacts\"><li>Cabello Balboa afirmou, sem evidências claras, que Titu Cusi Yupanki derrotou os chancas entre <htdate0> e <htdate1>.</li><li>Em <htdate2>, John H. Rowe propôs <htdate3> como o fim do governo de Viracocha, e este ano se tornou comum nos livros.</li><li>O Dr. Robert Barker usou medições de Carbono-14 de sítios arqueológicos como Farfán, Cerro Azul, Pachacamac e Chancay, e concluiu que a hipótese de Rowe era um \"fato inválido\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Sem datas escritas na época, como podemos testar uma cronologia?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Com evidências físicas, como a datação por Carbono-14 em sítios arqueológicos.</span><span class=\"htSrcWhy\">Correto! As ciências trabalham juntas: a física e a química podem testar o que as crônicas não podem.</span></li><li><span class=\"htSrcOption\">Escolhendo o ano mais repetido nos livros.</span><span class=\"htSrcWhy\">A repetição não cria uma prova.</span></li><li><span class=\"htSrcOption\">Confiando no estudo moderno mais antigo.</span><span class=\"htSrcWhy\">Ser mais antiga não torna uma hipótese correta: novas evidências podem mudá-la.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos escrever o ano proposto por Rowe em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como uma data aproximada e debatida, não como um ano exato.</span><span class=\"htSrcWhy\">Exatamente! O History Tracers escreve \"aproximadamente\" e explica o debate.</span></li><li><span class=\"htSrcOption\">Como um ano exato, porque foi publicado.</span><span class=\"htSrcWhy\">Uma publicação não torna uma hipótese certa.</span></li><li><span class=\"htSrcOption\">Nunca devemos mencioná-lo.</span><span class=\"htSrcWhy\">Podemos mencioná-lo, explicando que é uma hipótese que foi questionada.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1430",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1440",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1945",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1438",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Uma testemunha em Cuzco</b></p><ul class=\"htSrcFacts\"><li>Pedro Sánchez de Hoz acompanhou Pizarro nos primeiros anos da conquista e escreveu o seu relato em <htdate0>.</li><li>Ele descreveu as muralhas de Cuzco e escreveu que os espanhóis que as viam diziam que nem a ponte de Segóvia nem as obras de Hércules ou dos romanos eram tão dignas de serem vistas.</li><li>Ele também apresenta informações sobre Huayna Capac, que já não estava no poder quando os espanhóis chegaram.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Para qual informação Sánchez de Hoz é uma fonte primária?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Para o que ele mesmo viu, como as muralhas de Cuzco. O que escreveu sobre Huayna Capac ele ouviu de outras pessoas.</span><span class=\"htSrcWhy\">Correto! Até uma testemunha depende de outros para o que aconteceu antes da sua chegada.</span></li><li><span class=\"htSrcOption\">Para tudo o que escreveu, incluindo os reis anteriores.</span><span class=\"htSrcWhy\">Ele não viu os reis que governaram antes da sua chegada, então para eles repete o que lhe contaram.</span></li><li><span class=\"htSrcOption\">Para nada, porque era espanhol.</span><span class=\"htSrcWhy\">Ser estrangeiro pode afetar o seu ponto de vista, mas ainda assim ele viu Cuzco com os próprios olhos.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que ele comparou as muralhas com a ponte de Segóvia, Hércules e os romanos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ele escrevia para leitores espanhóis e usou comparações que eles conheciam, então devemos lembrar do seu ponto de vista ao lê-lo.</span><span class=\"htSrcWhy\">Exatamente! Perguntar quem eram os leitores nos ajuda a entender os desejos do autor.</span></li><li><span class=\"htSrcOption\">Porque os incas aprenderam a construir com os romanos.</span><span class=\"htSrcWhy\">As construções incas são obras andinas: a comparação é apenas a forma como o autor as elogiou.</span></li><li><span class=\"htSrcOption\">Porque as muralhas eram cópias da ponte de Segóvia.</span><span class=\"htSrcWhy\">Nada relaciona as muralhas de Cuzco com aquela ponte: a comparação foi escrita para leitores espanhóis.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Dezesseis governantes, dezesseis gerações?</b></p><ul class=\"htSrcFacts\"><li>O Altar Q, construído em <htdate0> por Yax Pasaj Chan Yopaat, mostra dezesseis governantes (<i>ajawob</i>), de K’inich Yax K’uk’ Mo’ até o próprio Yax Pasaj.</li><li>A Estela 9 relaciona Lua Jaguar, o décimo governante, ao seu pai Bahlam Nehn, o sétimo governante.</li><li>Os pesquisadores propõem que o oitavo e o nono governantes também podem ser filhos de Bahlam Nehn, ou seja, irmãos de Lua Jaguar.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O Altar Q mostra dezesseis gerações de uma família?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ele mostra dezesseis governantes em ordem de sucessão, e alguns podem ser irmãos, então há menos gerações.</span><span class=\"htSrcWhy\">Correto! Uma lista de governantes é uma lista de reinados, não uma lista de pais e filhos.</span></li><li><span class=\"htSrcOption\">Sim. Cada governante é filho do governante anterior.</span><span class=\"htSrcWhy\">Nada no altar diz isso, e a Estela 9 mostra que três governantes consecutivos podem ser irmãos.</span></li><li><span class=\"htSrcOption\">Sim, porque são mostradas dezesseis pessoas.</span><span class=\"htSrcWhy\">Contar pessoas não nos diz como elas eram aparentadas.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos desenhar estes governantes em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Colocar os irmãos na mesma geração, como filhos de Bahlam Nehn, e marcar como hipóteses as relações que não estão documentadas.</span><span class=\"htSrcWhy\">Exatamente! É assim que o History Tracers mostra os descendentes de Bahlam Nehn.</span></li><li><span class=\"htSrcOption\">Como uma única linha de dezesseis pais e filhos.</span><span class=\"htSrcWhy\">Isso inventaria relações que nenhuma fonte confirma.</span></li><li><span class=\"htSrcOption\">Remover os governantes cuja relação é desconhecida.</span><span class=\"htSrcWhy\">Não conhecer os pais de um governante não significa que ele não governou.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>O primeiro governante do altar</b></p><ul class=\"htSrcFacts\"><li>O Altar Q começa com K’inich Yax K’uk’ Mo’ e foi construído em <htdate0>, séculos depois da sua morte.</li><li>Os isótopos de esqueletos ligados à linhagem real são típicos de regiões de Belize, Guatemala e do oeste de Honduras, e as evidências sugerem que Yax K’uk’ Mo’ não nasceu em Copán e não foi o fundador da cidade.</li><li>Para legitimar a sua posição, ele se casou com membros da elite local de Copán, e os seus sucessores mostraram grande respeito por ele.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O altar começa a sua lista com K’inich Yax K’uk’ Mo’. Ele foi o fundador de Copán?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. A cidade existia antes dele: o altar começa com a origem da linhagem governante, o começo que o seu autor queria honrar.</span><span class=\"htSrcWhy\">Correto! Um monumento escolhe onde a sua história começa.</span></li><li><span class=\"htSrcOption\">Sim, porque ele é a primeira pessoa do altar.</span><span class=\"htSrcWhy\">Ser o primeiro em uma lista feita séculos depois não torna alguém fundador de uma cidade.</span></li><li><span class=\"htSrcOption\">Sim, porque os seus sucessores o respeitavam.</span><span class=\"htSrcWhy\">O respeito mostra a sua importância para a linhagem, não que ele fundou a cidade.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que governantes posteriores continuariam honrando um homem que veio de fora de Copán?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Estar ligados a ele lhes dava legitimidade, então os monumentos de cada governante o conectavam ao fundador da dinastia.</span><span class=\"htSrcWhy\">Exatamente! O desejo de ser legítimo dá forma ao que um monumento mostra.</span></li><li><span class=\"htSrcOption\">Porque eles não sabiam de onde ele vinha.</span><span class=\"htSrcWhy\">A pergunta não é o que eles sabiam, mas o que queriam mostrar.</span></li><li><span class=\"htSrcOption\">Porque todo governante tinha que ser filho dele.</span><span class=\"htSrcWhy\">O altar não mostra isso, e vários governantes não foram seus filhos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Por que o Altar Q foi construído?</b></p><ul class=\"htSrcFacts\"><li>É impossível determinar com certeza quem foi o pai de Yax Pasaj Chan Yopaat, mas a sua mãe, uma nobre de Palenque, é mencionada no Altar U e na Estela 8.</li><li>Em <htdate0>, Yax Pasaj construiu o Altar Q, no qual se mostrou no fim de uma linha de dezesseis governantes que começava com K’inich Yax K’uk’ Mo’.</li><li>O altar continha uma oferenda de quinze jaguares para invocar a proteção dos seus predecessores.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que Yax Pasaj poderia querer mostrar com este altar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que ele era o herdeiro legítimo do fundador da linhagem, conectado a todos os governantes anteriores, mesmo sem um pai bem conhecido.</span><span class=\"htSrcWhy\">Correto! O altar também é uma mensagem política do seu autor.</span></li><li><span class=\"htSrcOption\">Apenas uma decoração, sem nenhuma mensagem.</span><span class=\"htSrcWhy\">Um altar com os retratos de todos os governantes anteriores e uma oferenda para eles carrega uma mensagem clara.</span></li><li><span class=\"htSrcOption\">Que ele não tinha relação com os governantes anteriores.</span><span class=\"htSrcWhy\">O altar faz o contrário: ele o coloca na mesma linha que eles.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O Altar Q é uma prova de que os dezesseis governantes foram uma família?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ele é uma fonte primária do que Yax Pasaj queria mostrar na sua época; os vínculos familiares precisam de outras evidências.</span><span class=\"htSrcWhy\">Exatamente! Uma fonte primária também mostra os desejos do seu autor.</span></li><li><span class=\"htSrcOption\">Sim. Um rei nunca se enganaria sobre os seus antepassados.</span><span class=\"htSrcWhy\">Um rei pode escolher como apresentar os seus antepassados, principalmente quando a sua própria legitimidade está em jogo.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Reescrever uma derrota</b></p><ul class=\"htSrcFacts\"><li>Em <htdate0>, Waxaklajuun Ubaah K’awiil supervisionou a posse do governante de Quiriguá. Depois, um conflito entre as duas cidades levou à sua execução em <htdate1>.</li><li>K’ahk’ Yipyaj Chan K’awiil concluiu as mudanças na escadaria hieroglífica em <htdate2>.</li><li>Estas mudanças dobraram a extensão do texto e reescreveram o incidente envolvendo Waxaklajuun Ubaah K’awiil.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que um governante posterior reescreveria a história da execução de Waxaklajuun Ubaah K’awiil?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Para apresentar a história da dinastia de forma que protegesse a honra de Copán depois de uma derrota.</span><span class=\"htSrcWhy\">Correto! Os monumentos são feitos por pessoas com desejos, e uma derrota é difícil de mostrar.</span></li><li><span class=\"htSrcOption\">Porque o primeiro texto não tinha erros.</span><span class=\"htSrcWhy\">Se o texto não tivesse nenhum problema para o seu autor, não haveria motivo para reescrevê-lo.</span></li><li><span class=\"htSrcOption\">Porque as escadarias tinham que ser reconstruídas a cada poucos anos.</span><span class=\"htSrcWhy\">As mudanças foram feitas no conteúdo do texto, não apenas nas pedras.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos ler a escadaria hieroglífica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como uma fonte primária da época de K’ahk’ Yipyaj Chan K’awiil, comparada com outras fontes, como monumentos de outras cidades.</span><span class=\"htSrcWhy\">Exatamente! Uma fonte primária pode estar perto dos fatos e ainda assim defender o seu autor.</span></li><li><span class=\"htSrcOption\">Como a verdade final, porque foi esculpida em pedra.</span><span class=\"htSrcWhy\">Esculpir em pedra torna um texto durável, não neutro.</span></li><li><span class=\"htSrcOption\">Devemos ignorá-la, porque foi reescrita.</span><span class=\"htSrcWhy\">Um texto reescrito ainda nos diz muito, especialmente sobre os propósitos de quem o reescreveu.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "724",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "738",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "755",
+               "month": "5",
+               "day": "5"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Um rei sem nome</b></p><ul class=\"htSrcFacts\"><li>O início do reinado do nono governante, em <htdate0>, está registrado na escadaria hieroglífica da Estrutura 10L-26.</li><li>O seu governo terminou em <htdate1>, quando Lua Jaguar subiu ao trono.</li><li>O seu nome não pode ser lido com certeza, por isso o History Tracers o chama de \"Desconhecido\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O nono governante existiu?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sim. Um monumento registra as datas do seu reinado, então aceitamos que ele existiu, mesmo sem saber o seu nome com certeza.</span><span class=\"htSrcWhy\">Correto! A existência e o nome são duas perguntas diferentes.</span></li><li><span class=\"htSrcOption\">Não. Uma pessoa sem nome não pode ser real.</span><span class=\"htSrcWhy\">Muitas pessoas reais são conhecidas apenas pelo que fizeram. As datas do seu reinado são uma evidência da sua existência.</span></li><li><span class=\"htSrcOption\">Não podemos dizer nada sobre ele.</span><span class=\"htSrcWhy\">Podemos sim: sabemos quando ele começou e quando deixou de governar.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual nome devemos escrever para ele em uma árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">\"Desconhecido\", explicando que ele existiu, mas que o seu nome não pode ser afirmado com certeza.</span><span class=\"htSrcWhy\">Exatamente! É melhor mostrar a incerteza do que inventar um nome.</span></li><li><span class=\"htSrcOption\">Um nome inventado por nós, para que a árvore pareça completa.</span><span class=\"htSrcWhy\">Um nome inventado transformaria o nosso desejo de uma árvore completa em um fato falso.</span></li><li><span class=\"htSrcOption\">O nome do seu irmão, porque provavelmente eram irmãos.</span><span class=\"htSrcWhy\">Irmãos são pessoas diferentes, e a relação é apenas uma hipótese.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "551",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "553",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Governantes com pouca informação</b></p><ul class=\"htSrcFacts\"><li>Entre <htdate0> e <htdate1>, as evidências sobre os governantes de Copán são muito escassas, e até a tradução de alguns nomes do altar continua apresentando incertezas.</li><li>O quarto governante, K’altuun Hix, é mencionado na Estela 34 e na Estrutura do Papagaio.</li><li>O quinto governante pode ser mencionado no Monumento 26 de Quiriguá, mas isso não pode ser afirmado com certeza. O sexto governante é mencionado apenas no Altar Q.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual destes governantes é o mais bem documentado?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">K’altuun Hix, mencionado em vários monumentos além do Altar Q.</span><span class=\"htSrcWhy\">Correto! Quanto mais monumentos independentes mencionam uma pessoa, mais podemos dizer sobre ela.</span></li><li><span class=\"htSrcOption\">O sexto governante, porque está no Altar Q.</span><span class=\"htSrcWhy\">O Altar Q foi feito séculos depois, e é o único lugar onde ele aparece.</span></li><li><span class=\"htSrcOption\">O quinto governante, porque aparece em outra cidade.</span><span class=\"htSrcWhy\">A identificação no Monumento 26 de Quiriguá não é certa.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O altar mostra um sexto governante, mas nenhum outro monumento o menciona. O que devemos fazer?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Aceitar que o altar mostra um governante nesta posição, mas tratar o seu nome e os seus detalhes como incertos, porque apenas um monumento feito séculos depois os apoia.</span><span class=\"htSrcWhy\">Exatamente! Mantemos a pessoa na lista e somos honestos sobre o que não sabemos.</span></li><li><span class=\"htSrcOption\">Dar a ele o nome e os feitos de outro governante.</span><span class=\"htSrcWhy\">Isso misturaria duas pessoas e criaria informações falsas.</span></li><li><span class=\"htSrcOption\">Escrever uma biografia completa a partir do retrato do altar.</span><span class=\"htSrcWhy\">Um retrato feito séculos depois não nos diz o que ele fez.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "437",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "524",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Pontos de interrogação no altar</b></p><ul class=\"htSrcFacts\"><li>Nas imagens do Altar Q no History Tracers, as posições do terceiro, quinto, sexto e nono governantes estão marcadas com \"?\" em vez de um nome.</li><li>Waxaklajuun Ubaah K’awiil é conhecido comumente nos livros modernos como 18 Coelho.</li><li>Bahlam Nehn também era conhecido por outros epítetos, como \"Jaguar Deus Sol\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Um \"?\" significa que ninguém ocupou aquela posição?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. O altar mostra um governante ali; aceitamos que uma pessoa ocupou a posição, mas não podemos dizer o seu nome com certeza.</span><span class=\"htSrcWhy\">Correto! O ponto de interrogação se refere ao nome, não à existência da pessoa.</span></li><li><span class=\"htSrcOption\">Sim. As posições com \"?\" estavam vazias.</span><span class=\"htSrcWhy\">O altar mostra uma figura em cada posição. O que não conseguimos ler com certeza é o nome.</span></li><li><span class=\"htSrcOption\">Sim, os autores do altar inventaram estes governantes.</span><span class=\"htSrcWhy\">Não temos evidências disso. Não conhecer um nome é diferente de provar que uma pessoa foi inventada.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Waxaklajuun Ubaah K’awiil e 18 Coelho são dois reis diferentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. São a mesma pessoa: um é o nome maia lido nas inscrições, o outro é um apelido usado nos livros modernos.</span><span class=\"htSrcWhy\">Exatamente! Uma pessoa pode ter vários nomes; nós os registramos e dizemos de onde vem cada um.</span></li><li><span class=\"htSrcOption\">Sim. Dois nomes sempre significam duas pessoas.</span><span class=\"htSrcWhy\">Os reis tinham títulos e epítetos, e os pesquisadores modernos também criaram apelidos.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Um rei sem estelas</b></p><ul class=\"htSrcFacts\"><li>K’ahk’ Joplaj Chan K’awiil governou por um período curto, entre <htdate0> e <htdate1>.</li><li>Nenhuma estela feita durante o seu reinado foi encontrada.</li><li>Ele e o seu filho, K’ahk’ Yipyaj Chan K’awiil, são mencionados perto um do outro na escadaria hieroglífica, e o seu filho o sucedeu.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A ausência de estelas significa que K’ahk’ Joplaj Chan K’awiil não existiu?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Outro monumento da dinastia, a escadaria hieroglífica, o menciona, então aceitamos a sua existência.</span><span class=\"htSrcWhy\">Correto! A ausência de um tipo de evidência não é prova de ausência.</span></li><li><span class=\"htSrcOption\">Sim. Todo rei real fazia estelas.</span><span class=\"htSrcWhy\">Um reinado curto pode deixar poucos monumentos, e outras fontes ainda podem registrar o rei.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como sabemos que K’ahk’ Yipyaj Chan K’awiil era seu filho?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ambos são mencionados perto um do outro na escadaria hieroglífica, um monumento feito pela dinastia pouco tempo depois.</span><span class=\"htSrcWhy\">Exatamente! Por isso a relação é apresentada como uma teoria apoiada por uma fonte.</span></li><li><span class=\"htSrcOption\">Porque ele aparece depois dele no Altar Q.</span><span class=\"htSrcWhy\">A ordem de sucessão sozinha não prova a filiação: no mesmo altar, irmãos se sucedem.</span></li><li><span class=\"htSrcOption\">Porque eles têm nomes parecidos.</span><span class=\"htSrcWhy\">Nomes parecidos podem sugerir um vínculo, mas não são evidência de filiação.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "738",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "749",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Butz’ Chan: um rei sem pais conhecidos</b></p><ul class=\"htSrcFacts\"><li>As estelas que sobreviveram mostram que Butz’ Chan governou Copán entre <htdate0> e <htdate1>.</li><li>No Altar Q, Butz’ Chan aparece logo depois de Lua Jaguar.</li><li>A ascendência de Lua Jaguar é explícita, mas nenhuma fonte o liga aos governantes seguintes, e Butz’ Chan não pode ser associado definitivamente aos seus antepassados ou descendentes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Devemos fazer de Butz’ Chan um filho de Lua Jaguar porque ele aparece depois dele no altar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Sucessão não é filiação, então Butz’ Chan começa um novo bloco na árvore genealógica.</span><span class=\"htSrcWhy\">Correto! Por isso o History Tracers divide a linhagem neste ponto.</span></li><li><span class=\"htSrcOption\">Sim. Um sucessor é sempre um filho.</span><span class=\"htSrcWhy\">No mesmo altar, irmãos se sucedem; um sucessor pode ser um irmão, um primo ou outra pessoa.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Podemos dizer que Butz’ Chan existiu?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sim. Estelas feitas durante o seu reinado o registram; o que não sabemos é quem foram os seus pais e filhos.</span><span class=\"htSrcWhy\">Exatamente! Aceitamos a pessoa e deixamos as relações em aberto.</span></li><li><span class=\"htSrcOption\">Não. Sem pais, uma pessoa não pode ser situada na história.</span><span class=\"htSrcWhy\">Muitas pessoas da história são conhecidas sem os seus pais. As suas estelas são evidência da sua existência.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "578",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "628",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Reis antes do dilúvio</b></p><ul class=\"htSrcFacts\"><li>O prisma Weld-Blundell lista oito reis que tiveram a realeza antes do dilúvio, em Eridu, Bad-tibira, Larag, Zimbir (Sippar) e Curuppag.</li><li>Segundo a lista, Alulim governou por 28.800 anos e Alaljar por 36.000 anos.</li><li>Nenhuma evidência destes reis foi encontrada além do prisma.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Podemos aceitar Alulim como uma pessoa real?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Apenas um texto o menciona e o seu reinado é impossível para um ser humano, então ele é tratado como uma figura mitológica.</span><span class=\"htSrcWhy\">Correto! Por isso o History Tracers não marca estes reis como pessoas reais.</span></li><li><span class=\"htSrcOption\">Sim. O prisma é muito antigo, então tudo o que ele diz é verdade.</span><span class=\"htSrcWhy\">Um texto antigo pode misturar história e crença; ser antigo não confirma o que ele diz.</span></li><li><span class=\"htSrcOption\">Sim, porque a lista dá o número exato de anos.</span><span class=\"htSrcWhy\">Um número preciso não torna um reinado possível: ninguém governa por 28.800 anos.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que o prisma mostra, então?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que os seus autores acreditavam nestes reis e colocaram esta tradição por escrito.</span><span class=\"htSrcWhy\">Exatamente! O texto é uma fonte primária para as crenças dos seus autores, não para a vida dos reis.</span></li><li><span class=\"htSrcOption\">Que oito reis governaram antes de um dilúvio que cobriu o mundo inteiro.</span><span class=\"htSrcWhy\">A série Textos com Ciências conclui que não houve dilúvios globais; os autores descreviam o mundo que conheciam.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Duas leituras do mesmo reinado</b></p><ul class=\"htSrcFacts\"><li>A <i>Lista dos Reis Sumérios</i> sobreviveu em mais de um manuscrito.</li><li>Para Kullassina-bel, rei de Kish, uma leitura dá 960 anos e outra dá 900 anos, escrito como 960/900.</li><li>Um ponto de interrogação (?) marca as leituras danificadas ou incertas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Os manuscritos dão números diferentes. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que a lista inclui Kullassina-bel entre os reis de Kish, sem escolher um dos números.</span><span class=\"htSrcWhy\">Correto! Quando as fontes discordam, afirmamos o que elas compartilham e deixamos o detalhe em aberto.</span></li><li><span class=\"htSrcOption\">Que ele governou exatamente 960 anos, o número maior.</span><span class=\"htSrcWhy\">Nada torna o número maior mais confiável do que o menor.</span></li><li><span class=\"htSrcOption\">Que ele governou 930 anos, a média das duas leituras.</span><span class=\"htSrcWhy\">Uma média de duas leituras não está escrita em nenhum manuscrito.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Algum dos números ajuda a provar que Kullassina-bel existiu?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ambos são reinados impossíveis para um ser humano, e nada mais foi encontrado sobre ele.</span><span class=\"htSrcWhy\">Exatamente! Escolher entre duas leituras não cria evidência de existência.</span></li><li><span class=\"htSrcOption\">Sim. O número menor é mais realista.</span><span class=\"htSrcWhy\">Um reinado de 900 anos continua impossível para um ser humano.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Enmebaragesi: o vaso e a lista</b></p><ul class=\"htSrcFacts\"><li>A inscrição de um vaso diz “me-bara2-si lugal kisz”: (En)mebaragesi, rei de Kish.</li><li>A <i>Lista dos Reis Sumérios</i>, escrita muito depois, diz que Enmebaragesi governou por 900 anos e conquistou Elam.</li><li>Ele é o primeiro rei de Kish cuja existência foi confirmada por evidência arqueológica.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que o vaso confirma?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Enmebaragesi existiu e foi chamado rei de Kish.</span><span class=\"htSrcWhy\">Correto! A inscrição é uma fonte primária para a sua existência e o seu título.</span></li><li><span class=\"htSrcOption\">Que ele governou por 900 anos.</span><span class=\"htSrcWhy\">O vaso não diz nada sobre a duração do seu reinado.</span></li><li><span class=\"htSrcOption\">Que tudo o que a lista diz sobre Kish é verdade.</span><span class=\"htSrcWhy\">O vaso confirma um rei; ele não confirma os outros reis da lista.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como ele existiu, devemos aceitar o seu reinado de 900 anos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Provar que uma pessoa existiu não prova o que um texto posterior diz sobre ela.</span><span class=\"htSrcWhy\">Exatamente! Aceitamos a pessoa e rejeitamos o reinado impossível.</span></li><li><span class=\"htSrcOption\">Sim, porque a lista acertou sobre a sua existência.</span><span class=\"htSrcWhy\">Um texto pode acertar um nome e errar nos detalhes.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Aga, filho de Enmebaragesi</b></p><ul class=\"htSrcFacts\"><li>A <i>Lista dos Reis Sumérios</i> diz que Aga, filho de Enmebaragesi, governou por 625 anos.</li><li>O poema <i>Gilgamesh e Aga</i> narra um encontro entre Aga e Gilgamesh, rei de Uruk.</li><li>Diferentemente do seu pai, Aga não tem nenhuma inscrição da sua época que o confirme.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Aga está confirmado como pessoa real, como o seu pai?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ele só aparece em textos posteriores, uma lista e um poema, sem evidência da sua época.</span><span class=\"htSrcWhy\">Correto! Por isso o History Tracers não o marca como uma pessoa confirmada.</span></li><li><span class=\"htSrcOption\">Sim. Ser filho de um rei real prova que ele existiu.</span><span class=\"htSrcWhy\">A relação vem da mesma lista; uma afirmação não pode confirmar a si mesma.</span></li><li><span class=\"htSrcOption\">Sim. Dois textos diferentes o mencionam.</span><span class=\"htSrcWhy\">Uma lista posterior e um poema literário não são evidência da sua época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos registrar a relação entre Enmebaragesi e Aga?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como uma relação afirmada pela <i>Lista dos Reis Sumérios</i>, mostrando esta fonte, enquanto o próprio Aga continua sem confirmação.</span><span class=\"htSrcWhy\">Exatamente! Registramos o que a fonte diz e mostramos o quanto ela é confiável.</span></li><li><span class=\"htSrcOption\">Removê-la, porque não se pode confiar na lista.</span><span class=\"htSrcWhy\">Uma relação não confirmada ainda pode ser registrada, desde que a sua fonte e a sua incerteza sejam mostradas.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Enmerkar: filho ou neto de Utu?</b></p><ul class=\"htSrcFacts\"><li>A <i>Lista dos Reis Sumérios</i> nomeia Mec-ki-aj-gacer, filho de Utu, como o primeiro rei de Eanna (Uruk), e Enmerkar como seu filho.</li><li>As epopeias <i>Enmerkar e o senhor de Aratta</i> e <i>Lugalbanda</i> descrevem Enmerkar como filho, não neto, de Utu.</li><li>Segundo a lista, Enmerkar governou por 420 anos.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Os textos antigos discordam. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que a tradição liga Enmerkar à linhagem de Utu, enquanto a relação exata fica em aberto.</span><span class=\"htSrcWhy\">Correto! Os dois textos concordam na linhagem e só discordam no número de gerações.</span></li><li><span class=\"htSrcOption\">Que as epopeias estão certas, porque contam mais sobre ele.</span><span class=\"htSrcWhy\">Uma história mais longa não é uma história mais confiável.</span></li><li><span class=\"htSrcOption\">Que Enmerkar nunca existiu, porque os textos discordam.</span><span class=\"htSrcWhy\">Uma discordância sobre um detalhe não apaga, por si só, uma pessoa da tradição.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como o History Tracers desenha esta relação?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Segue a lista, com Enmerkar como filho de Mec-ki-aj-gacer, marca a ligação como hipótese e menciona a versão das epopeias.</span><span class=\"htSrcWhy\">Exatamente! O leitor vê a escolha que foi feita e a outra versão.</span></li><li><span class=\"htSrcOption\">Mostra a lista como uma certeza e esconde as epopeias.</span><span class=\"htSrcWhy\">Esconder uma fonte que discorda faria a árvore parecer mais certa do que ela é.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Gilgamesh: o rei e a epopeia</b></p><ul class=\"htSrcFacts\"><li>A <i>Epopeia de Gilgamesh</i> o apresenta como metade humano e metade divino, e como descendente de Lugalbanda.</li><li>A epopeia como a conhecemos hoje é uma compilação de textos mais antigos, como <i>Gilgamesh e Aga</i>.</li><li>Inscrições nas muralhas de Uruk atribuídas a Gilgamesh sugerem que ele pode ter existido.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A epopeia prova as aventuras de Gilgamesh?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. A epopeia não oferece descrições verificáveis dos acontecimentos; a evidência do rei são as inscrições atribuídas a ele.</span><span class=\"htSrcWhy\">Correto! Separamos o herói literário do rei que pode ter governado Uruk.</span></li><li><span class=\"htSrcOption\">Sim. Um texto tão famoso deve descrever acontecimentos reais.</span><span class=\"htSrcWhy\">A fama não transforma um texto literário em evidência.</span></li><li><span class=\"htSrcOption\">Sim, porque foi escrito pelo próprio Gilgamesh.</span><span class=\"htSrcWhy\">A epopeia é uma compilação de textos mais antigos feita por autores posteriores.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Devemos desenhar Lugalbanda como pai de Gilgamesh com certeza?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. A epopeia menciona a ligação apenas indiretamente, e a <i>Lista dos Reis Sumérios</i> descreve o seu pai como um fantasma, então a ligação é uma hipótese.</span><span class=\"htSrcWhy\">Exatamente! É assim que o History Tracers mostra esta relação.</span></li><li><span class=\"htSrcOption\">Sim. A epopeia é clara sobre isso.</span><span class=\"htSrcWhy\">A epopeia só o menciona indiretamente, e a lista dá outra versão.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Meskalamdug: um rei ausente da lista</b></p><ul class=\"htSrcFacts\"><li>Meskalamdug não é mencionado na <i>Lista dos Reis Sumérios</i>, que Julian Reade descreve como uma lista de reis em que “não podemos confiar”.</li><li>Objetos do seu túmulo e um selo cilíndrico o identificam como <i>lugal</i> (rei); Reade situa os sepultamentos destes reis entre <htdate0> e <htdate1>.</li><li>Reade sugere que Meskalamdug pode ter sido o avô, e não o pai, de Mesannepada.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Devemos excluir Meskalamdug porque a lista não o menciona?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Objetos feitos na sua época, do seu túmulo e o seu selo, confirmam que ele existiu e foi rei.</span><span class=\"htSrcWhy\">Correto! A evidência da sua própria época pesa mais do que um silêncio numa lista posterior.</span></li><li><span class=\"htSrcOption\">Sim. Se ele fosse importante, a lista o mencionaria.</span><span class=\"htSrcWhy\">Listas deixam pessoas de fora; esta também omite Aannepada, que é confirmado por uma tábua.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos desenhar a ligação entre Meskalamdug e Mesannepada?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como hipótese: ele pode ter sido o pai ou, mais provavelmente, o avô.</span><span class=\"htSrcWhy\">Exatamente! Os dois homens são reais, mas a relação entre eles não está confirmada.</span></li><li><span class=\"htSrcOption\">Como pai e filho, porque os dois são reis de Ur.</span><span class=\"htSrcWhy\">Governar a mesma cidade não faz de duas pessoas pai e filho.</span></li><li><span class=\"htSrcOption\">Não devemos ligá-los de forma alguma.</span><span class=\"htSrcWhy\">Um pesquisador propõe uma relação; podemos registrá-la, desde que a marquemos como hipótese.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2390",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Aannepada e Meskiagunna</b></p><ul class=\"htSrcFacts\"><li>Uma tábua encontrada em Tell Al-'Ubaid, datada de cerca de <htdate0>, diz: “A'annepada, rei de Ur, filho de Mesannepada, rei de Ur, construiu o templo de Ninhursag”.</li><li>A <i>Lista dos Reis Sumérios</i> não menciona Aannepada; ela nomeia Meskiagunna como rei da Primeira Dinastia de Ur.</li><li>Nenhum registro contemporâneo de Meskiagunna foi encontrado, e a lista provavelmente foi compilada a partir de tradições orais.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual filho de Mesannepada é confirmado por uma fonte da sua época?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Aannepada, nomeado na tábua de Tell Al-'Ubaid.</span><span class=\"htSrcWhy\">Correto! A tábua é uma fonte primária que nomeia ele e o seu pai.</span></li><li><span class=\"htSrcOption\">Meskiagunna, nomeado na lista.</span><span class=\"htSrcWhy\">A lista foi escrita muito depois, e nenhum registro da sua época menciona Meskiagunna.</span></li><li><span class=\"htSrcOption\">Nenhum dos dois.</span><span class=\"htSrcWhy\">A tábua de Tell Al-'Ubaid confirma Aannepada.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que devemos fazer com Meskiagunna?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Mantê-lo como uma pessoa conhecida apenas pela lista: ele pode ter existido, ou pode ser uma confusão com Aannepada.</span><span class=\"htSrcWhy\">Exatamente! Sem evidência, a pergunta fica em aberto, e mostramos as duas possibilidades.</span></li><li><span class=\"htSrcOption\">Marcá-lo como um rei real, como o seu irmão.</span><span class=\"htSrcWhy\">Apenas Aannepada tem uma fonte da sua época; Meskiagunna não.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2500",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Mesannepada, “rei de Kish”</b></p><ul class=\"htSrcFacts\"><li>Artefatos do cemitério real e a tábua de Tell Al-'Ubaid confirmam que Mesannepada existiu.</li><li>Embora fosse rei de Ur, Mesannepada usou o título “Rei de Kish”, provavelmente a cidade dominante da sua época.</li><li>Um cilindro nomeia a sua esposa <i>Ninbanda</i>; Glenn Magid observa que <i>Nin</i>+<i>Banda</i> pode significar “jovem senhora/rainha”, e outro texto nomeia <i>NU.GIG</i> como sua esposa.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O título “Rei de Kish” mostra que Mesannepada pertencia a uma família de Kish?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Ele era rei de Ur; o título provavelmente expressava o prestígio de Kish, não a sua origem.</span><span class=\"htSrcWhy\">Correto! Um título pode mostrar o que um rei queria reivindicar, não de onde vinha a sua família.</span></li><li><span class=\"htSrcOption\">Sim. Um rei sempre toma o nome da cidade dos seus antepassados.</span><span class=\"htSrcWhy\">Nada nas fontes liga Mesannepada aos reis de Kish.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Podemos ter certeza de que “Ninbanda” era o nome da sua esposa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Pode ser um título; ela pode ser a mesma pessoa que <i>NU.GIG</i>, ou podem ser duas mulheres diferentes.</span><span class=\"htSrcWhy\">Exatamente! Registramos o nome que a fonte dá e explicamos as outras possibilidades.</span></li><li><span class=\"htSrcOption\">Sim. Toda palavra escrita num cilindro é um nome próprio.</span><span class=\"htSrcWhy\">Os cilindros também registram títulos; a esposa de Meskalamdug também é conhecida apenas por este título.</span></li><li><span class=\"htSrcOption\">Não, então ela deve ser removida da árvore.</span><span class=\"htSrcWhy\">Não saber o seu nome exato não significa que ela não existiu.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Três reis de Awan sem nome</b></p><ul class=\"htSrcFacts\"><li>A <i>Lista dos Reis Sumérios</i> diz que três reis governaram em Awan, por um total de 356 anos.</li><li>Apenas o nome do terceiro rei foi parcialmente preservado: Ku-ul-..., que governou por 36 anos.</li><li>Uma segunda lista, encontrada em Susa, nomeia doze reis de Awan, e não se conhece nenhuma conexão entre as duas listas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como devemos registrar os dois primeiros reis?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como “Desconhecido”, indicando apenas a sua posição na lista.</span><span class=\"htSrcWhy\">Correto! Registramos o que a fonte diz e nada mais.</span></li><li><span class=\"htSrcOption\">Com os nomes dos primeiros reis da lista de Susa.</span><span class=\"htSrcWhy\">Não se conhece nenhuma conexão entre as duas listas, então isso inventaria uma identificação.</span></li><li><span class=\"htSrcOption\">Não devemos registrá-los de forma alguma.</span><span class=\"htSrcWhy\">A lista os menciona; podemos registrá-los mostrando o pouco que sabemos.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Os três reis de Awan desta lista são parentes entre si?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não sabemos. A lista não dá nenhuma relação entre eles.</span><span class=\"htSrcWhy\">Exatamente! Sem uma relação declarada, cada rei fica sem pais na árvore.</span></li><li><span class=\"htSrcOption\">Sim. Reis da mesma cidade são sempre uma família.</span><span class=\"htSrcWhy\">Governar a mesma cidade não torna as pessoas parentes.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Os doze reis de Awan</b></p><ul class=\"htSrcFacts\"><li>A lista de doze reis de Awan encontrada em Susa provavelmente foi escrita entre <htdate0> e <htdate1>.</li><li>Os sete primeiros reis, de Peli a Kikku-siwe-tempt, não são mencionados em nenhuma outra fonte conhecida.</li><li>Uma inscrição datada de <htdate2> menciona “Luh-ishshan”, o oitavo rei, como vassalo de Sargão de Acádia.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Podemos aceitar Luhishshan como uma pessoa real?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sim. Uma inscrição da sua própria época o menciona, independentemente da lista.</span><span class=\"htSrcWhy\">Correto! Ele é o primeiro rei desta lista cuja existência pode ser confirmada.</span></li><li><span class=\"htSrcOption\">Não. Ninguém numa lista escrita tão tarde pode ser real.</span><span class=\"htSrcWhy\">Uma lista tardia pode conter pessoas reais; o que importa é a evidência independente.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">E os sete primeiros reis da lista?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Eles não podem ser considerados históricos, porque só aparecem nesta lista.</span><span class=\"htSrcWhy\">Exatamente! Confirmar um rei não confirma os outros.</span></li><li><span class=\"htSrcOption\">Eles são reais, porque o oitavo rei é real.</span><span class=\"htSrcWhy\">Cada pessoa precisa da sua própria evidência.</span></li><li><span class=\"htSrcOption\">Eles eram os pais e avós de Luhishshan.</span><span class=\"htSrcWhy\">A lista não dá nenhuma relação entre estes reis e Luhishshan.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-1800",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-1600",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2325",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Kutik-Inshushinak ou Puzur-Inshushinak?</b></p><ul class=\"htSrcFacts\"><li>O último rei da lista de doze reis de Awan, Kutik-Inshushinak, é identificado em algumas fontes com Puzur-Inshushinak.</li><li>Puzur-Inshushinak está documentado em pelo menos doze inscrições, primeiro como governador e depois como rei (<i>lugal</i>).</li><li>O rei anterior, Hita, pode ser mencionado num tratado de <htdate0>, enquanto Puzur-Inshushinak viveu por volta de <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual fonte nos diz de forma mais confiável quem foi Puzur-Inshushinak?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As suas próprias inscrições, feitas durante a sua vida.</span><span class=\"htSrcWhy\">Correto! Elas são fontes primárias, e também mostram como os seus títulos mudaram.</span></li><li><span class=\"htSrcOption\">A lista de doze reis, porque mostra os seus antepassados.</span><span class=\"htSrcWhy\">A lista foi escrita depois e não afirma que os reis anteriores eram seus antepassados.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Devemos desenhar Puzur-Inshushinak como descendente de Hita?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Cerca de 180 anos os separam, e Potts sugere que ele pode não pertencer à linhagem real de Awan, ou que a lista pode ser fictícia.</span><span class=\"htSrcWhy\">Exatamente! Estar em seguida numa lista não faz de alguém um descendente.</span></li><li><span class=\"htSrcOption\">Sim. A lista o coloca logo depois de Hita.</span><span class=\"htSrcWhy\">Uma ordem de sucessão não é uma declaração de filiação.</span></li><li><span class=\"htSrcOption\">Sim. Os dois têm nomes terminados em -Inshushinak.</span><span class=\"htSrcWhy\">O nome de Hita não termina em -Inshushinak, e uma parte comum de um nome não prova uma relação.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2100",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Um rei cujo nome não é compreendido</b></p><ul class=\"htSrcFacts\"><li>No segundo grupo de reis de Kish, o nome do último rei não foi totalmente compreendido; os pesquisadores propõem “Ibbi-Ea” ou “Enbi-Ištar”.</li><li>A <i>Lista dos Reis Sumérios</i> diz que ele governou por 290 anos.</li><li>Segundo a lista, os 8 reis deste grupo governaram por 3.195 anos, cerca de 399 anos por rei.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Devemos escolher um dos nomes propostos para este rei?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Enquanto o nome não for compreendido, o registramos como “Desconhecido” e mencionamos as propostas.</span><span class=\"htSrcWhy\">Correto! É assim que o History Tracers o apresenta.</span></li><li><span class=\"htSrcOption\">Sim, a proposta mais recente.</span><span class=\"htSrcWhy\">Ser recente não torna uma leitura certa.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A média de 399 anos é muito menor do que a média do primeiro grupo de Kish. Isso torna estes reis reais?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. A média continua muito maior do que a vida humana, e nenhum destes reis foi confirmado.</span><span class=\"htSrcWhy\">Exatamente! Um número impossível menor continua impossível.</span></li><li><span class=\"htSrcOption\">Sim. A lista ficou mais realista, então ficou verdadeira.</span><span class=\"htSrcWhy\">Números menores não são evidência; apenas fontes da sua época poderiam confirmar estes reis.</span></li><li><span class=\"htSrcOption\">Sim, para os reis com reinados abaixo da média.</span><span class=\"htSrcWhy\">Mesmo o reinado mais curto deste grupo, 81 anos de Dadasig, não tem evidência além da lista.</span></li></ul></div></div>",
+         "date_time": null
+      }
+   ],
+   "date_time": null
+}

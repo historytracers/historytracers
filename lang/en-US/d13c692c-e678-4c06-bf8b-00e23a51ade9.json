@@ -1,0 +1,1005 @@
+{
+   "title": "Playing with Sources",
+   "header": "Playing with Sources",
+   "sources": [
+      "d13c692c-e678-4c06-bf8b-00e23a51ade9"
+   ],
+   "scripts": [
+      "d13c692c-e678-4c06-bf8b-00e23a51ade9"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/d13c692c-e678-4c06-bf8b-00e23a51ade9_en-US.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/1hsKwCArRUzzT2fMMTY8U7?si=pLTtTistTuywSdUvHreD0g",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "historical_game"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1797470464"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><span id=\"htZoomImageMsg\"></span></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Prerequisites\n\nThis game uses the genealogical trees of History Tracers. Before playing, we recommend reading:\n\n- **Sources**: the difference between primary sources and other references (<htcite0>)\n- **Kings of Leon**: the family used in the first set of levels (<htcite1>)\n- **Visigoths**: the family used in the second set of levels (<htcite2>)\n- **Banu Qasi**: the family used in the third set of levels (<htcite3>)\n- **Incas (*Tawantinsuyu*)**: the family used in the fourth set of levels (<htcite4>)\n- **Indigenous (Copan)**: the family used in the fifth set of levels (<htcite5>)\n- **Sumerians - The Mythological Kings**: the kings before the flood, in the sixth set of levels (<htcite6>)\n- **Sumerians - Dynasties of Kish**: Enmebaragesi, the first king of Kish confirmed by an inscription, in the sixth set of levels (<htcite7>)\n- **Sumerians - Kings of Uruk**: Enmerkar, Lugalbanda and Gilgamesh, in the sixth set of levels (<htcite8>)\n- **Sumerians - First Ur Dynasty**: kings confirmed by objects and tablets, and kings known only from the list, in the sixth set of levels (<htcite9>)\n- **Elamites – Dynasty of Awan**: the two lists of the kings of Awan, in the sixth set of levels (<htcite10>)\n- **Sumerians – Dynasties of Kish (Part II)**: kings known only from the list, and the averages of their reigns, in the sixth set of levels (<htcite11>)",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "0d449896-8388-4a24-8885-11e20a687d88",
+                     "text": "History Tracers Team",
+                     "page": "Sources",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "74c5d8b0-9a31-47e2-bb4f-c3c6d85318ed",
+                     "text": "History Tracers Team",
+                     "page": "Kings of Leon",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "8389be3c-29ce-4d64-8577-7ed6d3f09a2b",
+                     "text": "History Tracers Team",
+                     "page": "Visigoths",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "14fbd9a7-f358-4824-b16d-6ce5090b68f6",
+                     "text": "History Tracers Team",
+                     "page": "Banu Qasi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2023",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "922ae4e4-8a1a-40ed-9fa3-ca7d541a05e1",
+                     "text": "History Tracers Team",
+                     "page": "Incas (Tawantinsuyu)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "40720958-0917-420e-8504-8c73be6da1bd",
+                     "text": "History Tracers Team",
+                     "page": "Indigenous (Copan)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "55e5065b-f9c7-4a51-a1bd-bf2df0f1fb2a",
+                     "text": "History Tracers Team",
+                     "page": "Sumerians - The Mythological Kings",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "360c94d8-f1aa-4607-94a7-2773a57c08e8",
+                     "text": "History Tracers Team",
+                     "page": "Sumerians - Dynasties of Kish",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "588efb78-d411-4179-bbb4-3a45b7c5212b",
+                     "text": "History Tracers Team",
+                     "page": "Sumerians - Kings of Uruk",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2024",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "dea51388-86f3-4f89-ace6-b0e2ad59f7c3",
+                     "text": "History Tracers Team",
+                     "page": "Sumerians - First Ur Dynasty",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "476957d7-8570-459f-860d-5bd6fd148a86",
+                     "text": "History Tracers Team",
+                     "page": "Elamites – Dynasty of Awan",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "1462a3f9-7f4a-4de0-991b-a766108f6172",
+                     "text": "History Tracers Team",
+                     "page": "Sumerians – Dynasties of Kish (Part II)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2025",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_introduction",
+         "text": [
+            {
+               "text": "### Introduction\n\nWhen we study a family, we find information in many places. Some texts were written during the life of the people they describe, or shortly afterwards: charters, laws and chronicles. These are **primary sources**. Other texts, such as nobiliaries and lineage books, were written hundreds or even thousands of years later, often without showing the documents they used.\n\nWhen these texts disagree, we prefer the primary sources. And when two primary sources disagree with each other, we can affirm that the event happened, but not its exact details, such as the date.\n\nThe fourth set of levels studies the Incas (*Tawantinsuyu*). The Incas did not leave texts written with an alphabet, so almost everything we read about their kings was written by Spanish and indigenous chroniclers after the conquest. A chronicle can be a primary source for the time of its author and, at the same time, a late reference for kings who would have lived centuries earlier. We must also ask what each author wanted: to explain the past with the beliefs of his readers, to defend the family that kept the power, or to reach a number with a symbolic meaning. To keep such a list, some people can disappear from the story.\n\nThe fifth set of levels studies the rulers (*ajawob*) of Copán. Unlike the Incas, the Maya carved texts on monuments during the lives of their rulers. Even so, Altar Q, which shows sixteen rulers, was built centuries after the first of them: it shows sixteen reigns, not sixteen generations, and some of these rulers may have been brothers. In these levels, you will also see that we can accept that a person existed even when we cannot say his name for sure.\n\nThe sixth set of levels studies the Sumerians and the Elamites of Awan, grouping all the families of Chapter 9 of the Families page. Most of the people in these families are known only from the *Sumerian King List*, a text written long after the kings it describes, with reigns impossible for human beings. Only a few kings are confirmed by sources from their own time, such as inscriptions, seals and tablets. In these levels, you will compare these sources with the list and decide when a person, a relationship or a detail can be accepted.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection: About old books</b><br />If a book was written five hundred years ago about a person who lived a thousand years ago, is it closer to that person or to us?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection: About the wishes of an author</b><br />When you tell the story of your own family, do you choose what to tell and what to leave out? Why?</div></div></center>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### Game\n\nNow it is your turn to evaluate the sources.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<p><b>Goal:</b> Read what different sources say about a family and decide which information is the most reliable.</p><p><b>Rules:</b> First, choose a family. Each family has at least nine levels, and every game draws five of them at random, so you can play again and find new levels. Each level has two questions. Click the answer that you consider correct. A message explains every answer. When you answer correctly, click <b>Next</b> to continue.</p><div class=\"htSrcGame\" id=\"htSrcGame\"><div class=\"htSrcFamilies\" id=\"htSrcFamilies\"><p>Choose the family you want to study:</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Kings of Leon</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigoths</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\">Copan</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\">Sumerians</button></div></div><div class=\"htSrcBoard\" id=\"htSrcBoard\" style=\"display: none;\"><p class=\"htSrcProgress\" id=\"htSrcProgress\"></p><div class=\"htSrcCard\"><p class=\"htSrcCardTitle\" id=\"htSrcLevelTitle\"></p><p><b>What the sources say:</b></p><ul class=\"htSrcFactList\" id=\"htSrcFacts\"></ul></div><p class=\"htSrcQuestionText\" id=\"htSrcQuestion\"></p><div class=\"htSrcAnswers\" id=\"htSrcAnswers\"></div><p class=\"htSrcFeedback\" id=\"htSrcFeedback\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\" style=\"display: none;\"></p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcNext\" style=\"display: none;\">Next</button></p></div><div class=\"htSrcEnd\" id=\"htSrcEnd\" style=\"display: none;\"><p class=\"orderCongrats\"><i class=\"fa-solid fa-medal htSrcMedal\"></i></p><p class=\"orderCongrats htSrcCongrats\">Congratulations! You finished all levels for this family.</p><p class=\"orderCongrats\" id=\"htSrcScore\"></p><p>Remember: prefer documents written during the life of the people (primary sources) to books written centuries later. When two primary sources disagree, affirm that the event happened, without fixing the details on which they disagree. Also ask what the author wanted to show, and look for the people who may have been left out of the story.</p><p class=\"htSrcControls\"><button type=\"button\" class=\"orderGameBtn\" id=\"htSrcPlayAgain\">Play again</button></p><p class=\"htSrcEndHint\">Click <b>Play again</b> to receive a new set of levels for this family, or select another family below.</p><div class=\"htSrcFamilyButtons\"><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\">Kings of Leon</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\">Visigoths</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\">Banu Qasi</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\">Incas</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\">Copan</button><button type=\"button\" class=\"orderGameBtn htSrcFamilyBtn\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\">Sumerians</button></div></div></div><span id=\"htSrcLevelMsg\" style=\"display: none\">Level %LEVEL% of %TOTAL%</span><span id=\"htSrcQuestionMsg\" style=\"display: none\">Question %QUESTION% of %TOTAL%</span><span id=\"htSrcScoreMsg\" style=\"display: none\">You answered %SCORE% of %TOTAL% questions correctly on the first try.</span>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_conclusion",
+         "text": [
+            {
+               "text": "### Conclusion\n\nGenealogy is not only a list of names: it is a careful study of evidence. Lineage books can help us to find people and stories, but every claim must be compared with the primary sources before it enters a family tree. Even a primary source has an author with wishes and beliefs, so we must also ask why the text was written and for whom.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": [
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The death of Ramiro II</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Sampiro, written in the kingdom of León about half a century after the events, and the Arab chroniclers say that Ramiro II abdicated and died in <htdate0>.</li><li>Felgueiras Gaio, who wrote his <i>Nobiliário</i> more than eight centuries later, says in the title Araujos that Ramiro II died in <htdate1>.</li><li>In another title of the same work (Coelhos), Gaio says that Ramiro II died in <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which information is the most reliable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The medieval chronicles, written closest to the life of the king.</span><span class=\"htSrcWhy\">Correct! They were written much closer to the events, and Christian and Arab chroniclers agree with each other.</span></li><li><span class=\"htSrcOption\">Gaio, in the title Araujos.</span><span class=\"htSrcWhy\">Gaio wrote more than eight centuries after the king and does not show any document of the time for this date.</span></li><li><span class=\"htSrcOption\">Gaio, in the title Coelhos.</span><span class=\"htSrcWhy\">No primary source supports this date, and Gaio himself gives a different year in another title.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio gives two different years for the death of the same king. Is it possible for a person to die twice?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. At least one of the dates is wrong, so we cannot trust the author on this point without documents.</span><span class=\"htSrcWhy\">Exactly! When a book contradicts itself, we must look for primary sources.</span></li><li><span class=\"htSrcOption\">Yes, if both dates are written in the same book.</span><span class=\"htSrcWhy\">A person dies only once. Two dates in the same book show that the author made a mistake.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "951",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "950",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "988",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The wife of Alfonso IV</b></p><ul class=\"htSrcFacts\"><li>The Codex of Roda, compiled a few decades after the death of Alfonso IV (around <htdate0>), says that his wife was Oneca.</li><li>Count Pedro de Barcelos, in a lineage book written about four centuries later, calls her Urraca.</li><li>Felgueiras Gaio, more than eight centuries later, calls her Urraca, daughter of Sancho Abarca.</li><li>The notes of Álvaro Ferreira de Vera call her Queen Sancha, and Bernardo de Brito calls her Ximena.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which name should we write in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Oneca, the name given by the Codex of Roda.</span><span class=\"htSrcWhy\">Correct! It is the source closest to the life of Alfonso IV.</span></li><li><span class=\"htSrcOption\">Urraca, because two authors use it.</span><span class=\"htSrcWhy\">Count Pedro and Gaio wrote centuries later, and the later author may simply have copied the earlier one.</span></li><li><span class=\"htSrcOption\">Sancha or Ximena.</span><span class=\"htSrcWhy\">These names appear only in much later books, without a document of the time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Four late books give three different names. Does a name become more reliable because more books repeat it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. What matters is how close the source is to the events, not how many books repeat it.</span><span class=\"htSrcWhy\">Right! Later authors often copy each other, so repetition does not create proof.</span></li><li><span class=\"htSrcOption\">Yes, the name that appears most often is the true one.</span><span class=\"htSrcWhy\">Counting books is not a method: a mistake copied many times is still a mistake.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "933",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The father of Ordoño IV</b></p><ul class=\"htSrcFacts\"><li>The Codex of Roda says that Ordoño, later called \"the Bad\", was a son of Alfonso IV and Oneca.</li><li>The historian César Álvarez Álvarez also states that Alfonso IV left a single son, Ordoño IV.</li><li>Felgueiras Gaio, in the title Coelhos, makes Ordoño a son of Ordoño II, that is, a brother of Alfonso IV instead of his son.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who was the father of Ordoño IV?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Alfonso IV, as the Codex of Roda says.</span><span class=\"htSrcWhy\">Correct! A medieval source names his parents, and modern historians agree with it.</span></li><li><span class=\"htSrcOption\">Ordoño II, as Gaio says.</span><span class=\"htSrcWhy\">Gaio does not show any document, and following him would turn a son into a brother.</span></li><li><span class=\"htSrcOption\">We cannot know anything about his parents.</span><span class=\"htSrcWhy\">We can: a medieval source names his parents.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can a person have two different biological fathers?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. When two sources name different fathers, at least one is wrong, and we follow the source closest to the events.</span><span class=\"htSrcWhy\">Exactly! Only one of the versions can be true.</span></li><li><span class=\"htSrcOption\">Yes, if two books say so.</span><span class=\"htSrcWhy\">A person has only one biological father. Two books saying different things show that one of them is wrong.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The first wife of Ramiro II</b></p><ul class=\"htSrcFacts\"><li>A document from the monastery of Celanova names Adosinda as the first wife of Ramiro II, and the historians name her as the mother of Vermudo and of the future Ordoño III.</li><li>Count Pedro de Barcelos calls her Aldora, and Bernardo de Brito and Felgueiras Gaio call her Aldara or Urraca.</li><li>These books, written centuries later, tell that the queen was carried off to Gaia and that, after rescuing her, the king had her thrown into the river (or into the sea).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which name do the documents support?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Adosinda, the name in the document of Celanova.</span><span class=\"htSrcWhy\">Correct! The document is the evidence closest to the queen.</span></li><li><span class=\"htSrcOption\">Aldara or Urraca, as the lineage books say.</span><span class=\"htSrcWhy\">These names come from books written centuries later, which also disagree with each other.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The story of the queen thrown into the river is told only in books written centuries later, without any document of the time. What should we call it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A legend, or a hypothesis without a reliable primary source.</span><span class=\"htSrcWhy\">Right! Without a primary source, the story cannot be treated as a fact.</span></li><li><span class=\"htSrcOption\">A proven fact, because three authors tell it.</span><span class=\"htSrcWhy\">Brito and Gaio follow Count Pedro, so the three accounts are one story copied, not three independent witnesses.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The death of Ramiro III</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Sampiro says that Ramiro III died in León in the sixteenth year of his reign, after the civil war against Vermudo.</li><li>The <i>Chronicon Compostellani</i>, another medieval chronicle, gives him fifteen years of reign.</li><li>Modern researchers place his death in <htdate0> (Medieval Lands) or in <htdate1> (Margarita Torres Sevilla).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Both chronicles are primary sources, and they disagree. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Ramiro III died in León after the civil war against Vermudo, without fixing the exact year.</span><span class=\"htSrcWhy\">Correct! Both sources confirm the event; only its date is uncertain.</span></li><li><span class=\"htSrcOption\">That he died in the sixteenth year of his reign, because Sampiro is more famous.</span><span class=\"htSrcWhy\">Both are medieval primary sources. Choosing one of them without new evidence would be a guess.</span></li><li><span class=\"htSrcOption\">Nothing: the disagreement shows that the king never existed.</span><span class=\"htSrcWhy\">The sources disagree only about the number of years. They agree that Ramiro III reigned and died.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">When two primary sources give different dates for the same event, how should we write it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Write that the event happened and present the possible dates, citing both sources.</span><span class=\"htSrcWhy\">Exactly! The reader can see the evidence and the uncertainty.</span></li><li><span class=\"htSrcOption\">Choose the date we like more.</span><span class=\"htSrcWhy\">Our preference is not evidence. Hiding one source hides the uncertainty from the reader.</span></li><li><span class=\"htSrcOption\">Calculate the average of the two dates.</span><span class=\"htSrcWhy\">An average creates a date that no source gives.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "984",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The death of Egica</b></p><ul class=\"htSrcFacts\"><li>According to the historian Luis Agustín García Moreno, at the end of <htdate0> Egica and his son Witiza issued, in Córdoba, the last dated law of the kingdom of Toledo. Egica died shortly afterwards.</li><li>Bernardo de Brito, writing about nine centuries later, says that Egica died in Toledo in <htdate1>, after fourteen years of reign.</li><li>Felgueiras Gaio, in the title Pinheiros, also dates his death to <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which information is the most reliable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The law issued by Egica himself, a document of his own time.</span><span class=\"htSrcWhy\">Correct! A document made during the life of the king shows that he was still alive.</span></li><li><span class=\"htSrcOption\">Brito and Gaio, because they agree with each other.</span><span class=\"htSrcWhy\">Two late authors who agree do not outweigh a document of the time; Gaio may simply have followed Brito.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">According to Brito and Gaio, Egica was already dead when this law was issued. Can a dead king issue a law?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The year given by the books must be wrong.</span><span class=\"htSrcWhy\">Exactly! The document of the time corrects the later books.</span></li><li><span class=\"htSrcOption\">Yes, because the books are very old.</span><span class=\"htSrcWhy\">Being old is not enough: the books were written centuries after Egica, while the law was made in his lifetime.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "702",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "701",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "701",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The end of Tulga</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Fredegar, written in the same century as the events, reports that Chindasvinto had Tulga tonsured as a cleric.</li><li>Other early chronicles also say that Tulga was deposed and tonsured in <htdate0>.</li><li>Bernardo de Brito, writing almost a thousand years later, says that Tulga died in Toledo after two years of reign.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What happened to Tulga?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">He was deposed and tonsured, which made him unfit to reign.</span><span class=\"htSrcWhy\">Correct! This is what the sources closest to the events say.</span></li><li><span class=\"htSrcOption\">He died in Toledo while he was still king.</span><span class=\"htSrcWhy\">This version comes from a book written almost a thousand years later, against the testimony of the primary sources.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does the end of a reign always mean the death of the king?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. A king could be deposed, tonsured or sent to a monastery and live for years afterwards.</span><span class=\"htSrcWhy\">Exactly! The end of a reign and the death of a person are different events.</span></li><li><span class=\"htSrcOption\">Yes, a reign ends only with death.</span><span class=\"htSrcWhy\">Many Visigothic kings were deposed while they were still alive, like Tulga and Wamba.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "642",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The parents of Sisenando</b></p><ul class=\"htSrcFacts\"><li>Fredegar, a chronicle of the same century, presents Sisenando as one of the Gothic nobles who rebelled against King Suíntila with the help of the Frankish king Dagobert and deposed him in <htdate0>.</li><li>Lucas de Tuy, writing about six centuries later, calls Sisenando a son of Suíntila. Bernardo de Brito reports this version, but he himself rejects it.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Was Sisenando a son of Suíntila?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">There is no proof: the primary source presents him as a noble who rebelled against Suíntila, not as his son.</span><span class=\"htSrcWhy\">Correct! The relationship appears only in a source written centuries later.</span></li><li><span class=\"htSrcOption\">Yes, as Lucas de Tuy says.</span><span class=\"htSrcWhy\">Lucas de Tuy wrote about six centuries later, and even Brito, who reports his version, rejects it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Before trusting a text, what should we ask first?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">When and by whom was it written, and how close was the author to the events?</span><span class=\"htSrcWhy\">Exactly! These questions separate primary sources from later accounts.</span></li><li><span class=\"htSrcOption\">How famous the author is.</span><span class=\"htSrcWhy\">Famous authors also make mistakes. What matters is the evidence they had.</span></li><li><span class=\"htSrcOption\">How many pages the book has.</span><span class=\"htSrcWhy\">The size of a book says nothing about the quality of its information.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "631",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The father of Theodofredo</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Alfonso III, written in the kingdom of Asturias and much closer to the events than the later books, says that Theodofredo was a son of King Chindasvinto.</li><li>Bernardo de Brito, in some passages of his book, calls Theodofredo a son of King Recesvinto, and in other passages of the same book, a son of Chindasvinto.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who was the father of Theodofredo, according to the most reliable source?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Chindasvinto, as the chronicle of Alfonso III says.</span><span class=\"htSrcWhy\">Correct! The medieval chronicle is the source closest to Theodofredo.</span></li><li><span class=\"htSrcOption\">Recesvinto, as some passages of Brito say.</span><span class=\"htSrcWhy\">Brito wrote centuries later and contradicts himself in other passages of the same book.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito gives two different fathers in the same book. Can a person have two fathers?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The author contradicts himself, so we must check the oldest sources.</span><span class=\"htSrcWhy\">Exactly! A contradiction inside the same book is a warning sign.</span></li><li><span class=\"htSrcOption\">Yes, if both of them were kings.</span><span class=\"htSrcWhy\">Being a king does not change biology: a person has only one father.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Witiza in two chronicles</b></p><ul class=\"htSrcFacts\"><li>The Mozarabic Chronicle of <htdate0>, written a few decades after his death, remembers Witiza for his generosity: he returned confiscated property and burned debt documents.</li><li>The chronicle of Alfonso III, written later in Asturias, blames Witiza for the destruction of Spain.</li><li>The historian García Moreno writes that Witiza died at the end of <htdate1> or at the very beginning of <htdate2>, and Rodrigo was elected king in <htdate3>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The two chronicles describe Witiza in opposite ways. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Witiza reigned and that his memory was told in different ways; his character remains a matter of interpretation.</span><span class=\"htSrcWhy\">Correct! Both primary sources confirm his reign; they disagree only in how they judge him.</span></li><li><span class=\"htSrcOption\">That he was a generous king.</span><span class=\"htSrcWhy\">This is the view of one primary source. Another primary source says the opposite.</span></li><li><span class=\"htSrcOption\">That he was an evil king.</span><span class=\"htSrcWhy\">This is the view of one primary source. Another primary source says the opposite.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why does the historian give two possible years for the death of Witiza?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because the sources do not allow a precise date: we can affirm that Witiza died before Rodrigo was elected, without fixing the exact year.</span><span class=\"htSrcWhy\">Exactly! We affirm the event and keep the uncertainty about its date.</span></li><li><span class=\"htSrcOption\">Because Witiza died twice.</span><span class=\"htSrcWhy\">A person dies only once. Two possible years show uncertainty, not two deaths.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "754",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "709",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The wife of Fruela II</b></p><ul class=\"htSrcFacts\"><li>Charters of King Fruela II, written in <htdate0> and <htdate1>, that is, during the life of the queen, show Urraca as queen.</li><li>Ibn Hazm names Urraca, daughter of Abd Allah of the Banu Qasi, as the wife of Fruela II and the mother of Ramiro and Ordoño.</li><li>Felgueiras Gaio, more than eight centuries later, does not mention Urraca. He calls the wife of Fruela II Numilha in the title Ribeiros, Nunila Jimena in the title Froes and Jimena in the title Cunhas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who was the wife of Fruela II?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, as the charters of her own time and Ibn Hazm show.</span><span class=\"htSrcWhy\">Correct! Documents written during her life are the best evidence we have.</span></li><li><span class=\"htSrcOption\">Numilha, as Gaio says in the title Ribeiros.</span><span class=\"htSrcWhy\">Gaio wrote more than eight centuries later, and no document of the time names her Numilha.</span></li><li><span class=\"htSrcOption\">Jimena, as Gaio says in the title Cunhas.</span><span class=\"htSrcWhy\">This is another of the versions of Gaio, and it is not supported by documents of the time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio gives three different names in three titles. Can all of them be right?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The same author gives three versions, and none of them is supported by the documents of the time, which call her Urraca.</span><span class=\"htSrcWhy\">Exactly! When a book gives several versions, we check them against the primary sources.</span></li><li><span class=\"htSrcOption\">Yes, she could have used three names.</span><span class=\"htSrcWhy\">A person can have more than one name, but none of these names appears in the documents of the time.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "924",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "925",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The father of Alfonso IV</b></p><ul class=\"htSrcFacts\"><li>In the title Ribeiros, Felgueiras Gaio says that Alfonso IV was a son of Fruela II.</li><li>In the title Coelhos, the same author says that Alfonso IV was a son of Ordoño II.</li><li>The page Kings of León, following the medieval chronicles and modern historians, presents Alfonso IV as a son of Ordoño II and a brother of Ramiro II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which father should we accept?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ordoño II, because this agrees with the sources closest to the events.</span><span class=\"htSrcWhy\">Correct! We do not accept a claim just because it is written; we check it against the primary sources.</span></li><li><span class=\"htSrcOption\">Fruela II, as the title Ribeiros says.</span><span class=\"htSrcWhy\">This version is not supported by the primary sources, and Gaio himself says something else in another title.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does it mean when one author gives two different fathers for the same person?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the author is not reliable on this point, and each claim must be checked against primary sources.</span><span class=\"htSrcWhy\">Exactly! A book that contradicts itself cannot be used as proof.</span></li><li><span class=\"htSrcOption\">That the person had two fathers.</span><span class=\"htSrcWhy\">A person has only one biological father, so at least one of the versions is wrong.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The death of Lubb ibn Muhammad</b></p><ul class=\"htSrcFacts\"><li>Al-Udri records that Lubb ibn Muhammad was killed in <htdate0> while attacking Zaragoza.</li><li>The Codex of Roda records that \"Lupe\" was killed by King Sancho in <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Both are medieval primary sources. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Lubb was killed in combat, without fixing the exact year.</span><span class=\"htSrcWhy\">Correct! Both sources confirm his violent death; they disagree only about the year.</span></li><li><span class=\"htSrcOption\">That he died in the year given by al-Udri, because al-Udri gives more details.</span><span class=\"htSrcWhy\">More details do not make a date more precise. Without new evidence, we cannot choose between two primary sources.</span></li><li><span class=\"htSrcOption\">That he died twice, once in each year.</span><span class=\"htSrcWhy\">A person dies only once. Two years show that the sources disagree about the date.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we write this death in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Write that he was killed and give both years, citing both sources.</span><span class=\"htSrcWhy\">Exactly! This is how we show the evidence and its uncertainty.</span></li><li><span class=\"htSrcOption\">Write only the year we prefer and hide the other source.</span><span class=\"htSrcWhy\">Hiding a primary source gives the reader a false certainty.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "907",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "908",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Fortun ibn Musa after his death?</b></p><ul class=\"htSrcFacts\"><li>Al-Udri records that Fortun ibn Musa died in Tudela in <htdate0>.</li><li>The Chronicle of Albelda, written in the kingdom of Asturias in those same years, records that \"Fortunio Iben Muza\" held the castle of Tudela in <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can a man hold a castle eight years after his death?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Either one of the sources has a wrong date, or they speak about two different people with the same name.</span><span class=\"htSrcWhy\">Correct! Primary sources can also make mistakes, and names repeat in families.</span></li><li><span class=\"htSrcOption\">Yes, both sources are primary, so both must be right.</span><span class=\"htSrcWhy\">Primary sources can also make mistakes. When they contradict each other, we cannot accept both without questions.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we affirm about Fortun ibn Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That he lived and held Tudela; the exact date of his death remains uncertain.</span><span class=\"htSrcWhy\">Exactly! We affirm what the sources share and keep the doubt about the rest.</span></li><li><span class=\"htSrcOption\">That he died in the year given by al-Udri, without any doubt.</span><span class=\"htSrcWhy\">Another primary source contradicts this date, so there is doubt.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "874",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "882",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The death of Musa ibn Musa</b></p><ul class=\"htSrcFacts\"><li>In <htdate0>, Musa ibn Musa died in Tudela from wounds received in a fight at Guadalajara.</li><li>Al-Udri records that Musa fought at Guadalajara together with his son-in-law Azraq ibn Mantil.</li><li>Ibn al-Qutiyya gives a different version: Azraq rebelled against his father-in-law and caused the wounds that killed him.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Was Azraq an ally or an enemy of Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The primary sources disagree, so we cannot affirm it.</span><span class=\"htSrcWhy\">Correct! Without new evidence, both versions remain possible.</span></li><li><span class=\"htSrcOption\">An ally, as al-Udri says.</span><span class=\"htSrcWhy\">Another primary source, Ibn al-Qutiyya, says the opposite.</span></li><li><span class=\"htSrcOption\">An enemy, as Ibn al-Qutiyya says.</span><span class=\"htSrcWhy\">Another primary source, al-Udri, says the opposite.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What do the two sources agree on?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Musa ibn Musa was wounded in a fight at Guadalajara and died of these wounds.</span><span class=\"htSrcWhy\">Exactly! When primary sources disagree, we affirm only what they have in common.</span></li><li><span class=\"htSrcOption\">On nothing, so the death of Musa is a legend.</span><span class=\"htSrcWhy\">The sources agree on the battle, the wounds and the death; they disagree only about the role of Azraq.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "862",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The parents of Ordoño the Blind</b></p><ul class=\"htSrcFacts\"><li>The <i>Chronicon Regum Legionensium</i>, a medieval chronicle, states that the Infanta Cristina, daughter of Vermudo II, married the blind Infante Ordoño, son of the Infante Ramiro.</li><li>In the title Ribeiros, Felgueiras Gaio makes Ordoño a son of Ramiro, son of King Fruela II, and records other opinions: a son of Ramiro II and Queen Teresa (Felipe de la Gándara), a son of Ramiro III and Queen Urraca (José Freire Montarroyo) and a son of Fruela II (other authors).</li><li>In the titles Botos and Vargas, the same author calls him a son of Ramiro II and a son of Fruela II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we say about the father of Ordoño the Blind?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The medieval chronicle calls him a son of an Infante Ramiro; the other versions are hypotheses without a primary source.</span><span class=\"htSrcWhy\">Correct! We follow the medieval chronicle and treat the later opinions as hypotheses.</span></li><li><span class=\"htSrcOption\">He was a son of Ramiro II, because Gaio says so in the title Botos.</span><span class=\"htSrcWhy\">In other titles Gaio gives other fathers. No primary source supports this version.</span></li><li><span class=\"htSrcOption\">He was a son of Ramiro III, as Montarroyo says.</span><span class=\"htSrcWhy\">This is only one of the later opinions recorded by Gaio, without a document of the time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio lists five possible fathers taken from different authors. Does this list prove any of them?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. A list of opinions shows that the authors did not know; each version still needs a primary source.</span><span class=\"htSrcWhy\">Exactly! Many opinions without evidence do not add up to proof.</span></li><li><span class=\"htSrcOption\">Yes, the version that appears in more titles is proved.</span><span class=\"htSrcWhy\">Repeating a version in several titles of the same book does not create new evidence.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The wife of Ordoño III</b></p><ul class=\"htSrcFacts\"><li>According to the historian Margarita Torres Sevilla, the documents show that the wife of Ordoño III was Urraca Fernández, daughter of Count Fernán González, and that she was the mother of Vermudo II.</li><li>In the title Castros, Felgueiras Gaio also names Urraca, daughter of Fernán González, as the wife of Ordoño III.</li><li>In the title Barbosas, the same author names a queen Elvira Omelezinda, of the Barbosa lineage, as the wife of Ordoño III.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which wife of Ordoño III is supported by the documents?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, daughter of Fernán González.</span><span class=\"htSrcWhy\">Correct! The documents name Urraca.</span></li><li><span class=\"htSrcOption\">Elvira Omelezinda, as the title Barbosas says.</span><span class=\"htSrcWhy\">No document of the time names this queen; she appears only in a lineage book written centuries later.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio agrees with the documents in one title and not in another. Why do we accept Urraca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because the documents name her, not because Gaio does.</span><span class=\"htSrcWhy\">Exactly! A later book is right only where the primary sources confirm it.</span></li><li><span class=\"htSrcOption\">Because the title Castros is more reliable than the title Barbosas.</span><span class=\"htSrcWhy\">Both titles come from the same late author. Only the documents allow us to decide.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Vermudo II in two chronicles</b></p><ul class=\"htSrcFacts\"><li>Vermudo II began to rule the kingdom in <htdate0>.</li><li>The chronicle of Sampiro calls him prudent (<i>prudens</i>).</li><li>The <i>Chronicon Regum Legionensium</i> describes him as \"foolish and a tyrant in everything he did\".</li><li>According to Margarita Torres Sevilla, the documents show that he was born around <htdate1> or <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Two medieval chronicles describe the king in opposite ways. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Vermudo II reigned and that the chroniclers judged him differently; his character is a matter of interpretation.</span><span class=\"htSrcWhy\">Correct! Both primary sources confirm his reign, but not the same opinion about him.</span></li><li><span class=\"htSrcOption\">That he was prudent, as Sampiro says.</span><span class=\"htSrcWhy\">Another primary source says the opposite, so we cannot affirm it.</span></li><li><span class=\"htSrcOption\">That he was a tyrant, as the other chronicle says.</span><span class=\"htSrcWhy\">Another primary source says the opposite, so we cannot affirm it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why does the historian write that Vermudo was born \"around\" one of two years?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because the documents confirm his birth but do not give its exact date.</span><span class=\"htSrcWhy\">Exactly! We affirm the event and show the uncertainty about its date.</span></li><li><span class=\"htSrcOption\">Because he was born twice.</span><span class=\"htSrcWhy\">A person is born only once. Two possible years show uncertainty, not two births.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "952",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "953",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Jimena and the peasant Tello</b></p><ul class=\"htSrcFacts\"><li>A document from the monastery of Sahagún mentions Jimena, daughter of Ordoño II.</li><li>Following the lineage book of Count Pedro, Bernardo de Brito tells that Jimena fled the court and married a peasant called Tello, from whom the Meneses lineage would descend. Brito himself tells this story with doubts.</li><li>Cristóvão Alão de Morais calls this tradition apocryphal, because the surname Telles comes from Tello Pires, son of Pedro Bernardes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does the primary source tell us about Jimena?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That she existed as a daughter of Ordoño II; the story of Tello has no primary source.</span><span class=\"htSrcWhy\">Correct! The document confirms the person, not the legend told about her.</span></li><li><span class=\"htSrcOption\">That she married the peasant Tello.</span><span class=\"htSrcWhy\">This marriage appears only in lineage books written centuries later.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito tells the story with doubts, and Morais calls it apocryphal. What should we conclude?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That even the authors of lineage books did not trust it; it is a hypothesis without a reliable primary source.</span><span class=\"htSrcWhy\">Exactly! When even the books that tell a story doubt it, we must be careful.</span></li><li><span class=\"htSrcOption\">That the Meneses certainly descend from Jimena.</span><span class=\"htSrcWhy\">No primary source shows this descent, and the authors themselves doubt it.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The wife of Recaredo</b></p><ul class=\"htSrcFacts\"><li>Gregory of Tours and Paul the Deacon, chroniclers of that period, report that Recaredo was betrothed to the Frankish princesses Rigundis and Chlodesindis, but these marriages did not take place.</li><li>Bernardo de Brito states that Recaredo married Chlodesindis, sister of Ingundis.</li><li>Felgueiras Gaio calls her Flavia Clodozuinda, daughter of King Sigeberto of Austrasia, and makes her the mother of Suíntila.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Did Recaredo marry Chlodesindis?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No proof: the chroniclers of the period say that the marriage did not take place.</span><span class=\"htSrcWhy\">Correct! A betrothal is not a marriage, and the sources of the time say it was not completed.</span></li><li><span class=\"htSrcOption\">Yes, as Brito and Gaio say.</span><span class=\"htSrcWhy\">Brito and Gaio wrote about a thousand years later, against the testimony of the chroniclers of the period.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio also makes this princess the mother of Suíntila. What can we say about this claim?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">It is a hypothesis without a primary source, built on a marriage that probably never happened.</span><span class=\"htSrcWhy\">Exactly! A claim built on another unproved claim is even weaker.</span></li><li><span class=\"htSrcOption\">It is proved, because Gaio gives her full name.</span><span class=\"htSrcWhy\">A detailed name is not evidence. Without a primary source, details can be invented or copied.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The parents of Leovigildo</b></p><ul class=\"htSrcFacts\"><li>The chronicles of the period, such as that of John of Biclaro, say that Leovigildo was a brother of King Liuva I, who installed him as king of Hispania Citerior in <htdate0>. They do not name his parents.</li><li>In the title Barbosas, Felgueiras Gaio presents a genealogy taken from Morales, the <i>Monarchia Lusitana</i>, Salazar and other later authors, in which Leovigildo is a son of King Amalarico and Flavia Docide, daughter of Clovis I.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who were the parents of Leovigildo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">We do not know: the primary sources do not name them.</span><span class=\"htSrcWhy\">Correct! Sometimes the honest answer is that we do not know.</span></li><li><span class=\"htSrcOption\">King Amalarico and Flavia Docide, as Gaio says.</span><span class=\"htSrcWhy\">This parentage comes only from later authors; the chronicles of the period do not mention it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio built his genealogy from several later books. Does a combination of later books become a primary source?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. A primary source must come from the time of the events or from people close to them.</span><span class=\"htSrcWhy\">Exactly! Joining late texts does not bring them closer to the events.</span></li><li><span class=\"htSrcOption\">Yes, if enough books are combined.</span><span class=\"htSrcWhy\">The number of books does not change when they were written.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "569",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Three kings in one person?</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Alfonso III says that Witiza was the son of Egica and Cixilo, and that Egica ordered Theodofredo to be blinded.</li><li>In the title Barbosas, Felgueiras Gaio begins the lineage with \"Flavio Egica or Flavio Wetiza, whom others will call Theodofredo\", that is, he treats the three as one person.</li><li>In the next generation of the same title, Gaio makes Witiza a son of Egica.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Were Egica, Witiza and Theodofredo the same person?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The medieval chronicle shows three different people: a father, his son and a man blinded by the father.</span><span class=\"htSrcWhy\">Correct! The primary source separates the three people.</span></li><li><span class=\"htSrcOption\">Yes, as Gaio says.</span><span class=\"htSrcWhy\">Gaio himself makes Witiza a son of Egica a few lines later, and the chronicle shows three people.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can a person be his own son, or the man he ordered to be blinded?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The author confused different people, so his genealogy must be checked against the primary sources.</span><span class=\"htSrcWhy\">Exactly! Merging people is one of the most common mistakes in late genealogies.</span></li><li><span class=\"htSrcOption\">Yes, if they had the same title.</span><span class=\"htSrcWhy\">Sharing a title does not make different people the same person.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3c463a57-284b-4f4a-a52e-033124b389d0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The portrait of Rodrigo</b></p><ul class=\"htSrcFacts\"><li>Rodrigo was elected king of the Visigoths in <htdate0>, and he was defeated and killed by the army of Tariq ibn Ziyad at the battle of Guadalete in <htdate1>.</li><li>The <i>Ajbar Machmua</i>, an Arab chronicle, says that he was not of royal lineage, probably to denigrate him.</li><li>Muslim chronicles tell that Rodrigo abused the daughter of Julián, governor of Ceuta, who then encouraged the Muslims to conquer the peninsula. Medieval Lands notes that these accounts are romanticised.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are primary sources always neutral?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Their authors had their own interests, so we must also read them critically.</span><span class=\"htSrcWhy\">Correct! A primary source can describe an enemy in a negative way on purpose.</span></li><li><span class=\"htSrcOption\">Yes, everything they say is true.</span><span class=\"htSrcWhy\">Primary sources are the best evidence we have, but their authors could exaggerate or take sides.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we affirm about Rodrigo with the most confidence?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That he was elected king and died at the battle of Guadalete.</span><span class=\"htSrcWhy\">Exactly! These events are confirmed by different sources; the stories about his character are not.</span></li><li><span class=\"htSrcOption\">That he abused the daughter of Julián.</span><span class=\"htSrcWhy\">This story is considered romanticised, and it may have been told to explain the conquest.</span></li><li><span class=\"htSrcOption\">That he was not of royal lineage.</span><span class=\"htSrcWhy\">This statement was probably made to denigrate him, so it is not reliable on its own.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "710",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "711",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The death of Musa ibn Fortun</b></p><ul class=\"htSrcFacts\"><li>Musa ibn Fortun is the first member of the Banu Qasi recorded by chronicles of his time. In <htdate0> he expelled a rebel from Zaragoza.</li><li>The sources do not agree on his death, which occurred either in <htdate1> or in <htdate2>.</li><li>The historian Julia Pavón Benito, following Ibn Idhari, records that he was killed in Zaragoza in <htdate3>, but advises caution, because these testimonies were written somewhat later than the events.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we affirm about the death of Musa ibn Fortun?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That he died after expelling the rebel from Zaragoza, without fixing the exact year.</span><span class=\"htSrcWhy\">Correct! The death is certain; its year is not.</span></li><li><span class=\"htSrcOption\">That he died in the later year, because a historian prefers it.</span><span class=\"htSrcWhy\">The historian herself advises caution. A preference is not proof.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why does the historian advise caution with testimonies written somewhat later than the events?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because the further a text is from the events, the greater the chance of errors.</span><span class=\"htSrcWhy\">Exactly! Distance in time is one of the first things we must check.</span></li><li><span class=\"htSrcOption\">Because old texts are always false.</span><span class=\"htSrcWhy\">Old texts are not always false; we only need to know how close they are to the events.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "788",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "789",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "802",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "802",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Count Cassius</b></p><ul class=\"htSrcFacts\"><li>Ibn Hazm, who wrote about three centuries later, names Qasi as the Count of the March and mentions his five children.</li><li>Modern historians identify him with a Count Cassius, who would have converted to Islam during the Muslim campaigns in the Ebro valley between <htdate0> and <htdate1>.</li><li>Jesús Lorenzo Jiménez notes that no documents or chronicles mention him directly, and raises the possibility that \"this Count Cassius is nothing but a mythical character\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Is the existence of Count Cassius proved?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. He is known only from a genealogy written centuries later; his existence is possible, but not proved.</span><span class=\"htSrcWhy\">Correct! Without a document or chronicle of his time, he remains a hypothesis.</span></li><li><span class=\"htSrcOption\">Yes, because the family was named after him.</span><span class=\"htSrcWhy\">Families often created founding ancestors later. A family name alone does not prove that the ancestor existed.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we present Count Cassius in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a possible ancestor, explaining that no source of his time mentions him.</span><span class=\"htSrcWhy\">Exactly! The reader must know what is proved and what is not.</span></li><li><span class=\"htSrcOption\">As a proved ancestor, without any note.</span><span class=\"htSrcWhy\">Hiding the doubt would turn a hypothesis into a false certainty.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "713",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "714",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>A daughter called Aurea?</b></p><ul class=\"htSrcFacts\"><li>The Codex of Roda mentions an Aurea, possibly the wife of Fortún Garcia, but it does not identify her parents.</li><li>Some researchers have recently suggested that she was a daughter of Lubb ibn Musa.</li><li>This relationship is based only on informal mentions in online forums and discussion groups.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Was Aurea a daughter of Lubb ibn Musa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">This is not proved: the primary source names Aurea, but not her parents.</span><span class=\"htSrcWhy\">Correct! The relationship is a hypothesis without evidence.</span></li><li><span class=\"htSrcOption\">Yes, many people repeat it on the internet.</span><span class=\"htSrcWhy\">Repetition on the internet is not evidence, no matter how many people repeat it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can an online forum be used as a source in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Only as a hint to search for documents, never as proof.</span><span class=\"htSrcWhy\">Exactly! A forum can point to a source, but it is not one.</span></li><li><span class=\"htSrcOption\">Yes, if the forum is popular.</span><span class=\"htSrcWhy\">Popularity does not replace evidence.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"9cd69f67-2f4e-43f2-a5b9-355ea760dc8e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>One name in many languages</b></p><ul class=\"htSrcFacts\"><li>Arab sources call him Lubb ibn Musa.</li><li>Latin sources, such as the <i>Chronicon Sebastiani</i> and the chronicle of Alfonso III, call him Lupus and say that he was the governor of Toledo.</li><li>In Spanish his name is Lope, and Portuguese genealogical sites call him Lopo. Recently, an author used this name to claim a \"conversion to Judaism\" without providing evidence.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are Lubb, Lupus, Lope and Lopo different people?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They are forms of the same name in different languages.</span><span class=\"htSrcWhy\">Correct! Names change when they are written in other languages.</span></li><li><span class=\"htSrcOption\">Yes, each source speaks about a different person.</span><span class=\"htSrcWhy\">The sources describe the same man with the same role; only the language changes.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can the form of a name alone prove the religion of a person?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. A claim about religion needs evidence from the sources, not only a name.</span><span class=\"htSrcWhy\">Exactly! Without evidence, such a claim is only speculation.</span></li><li><span class=\"htSrcOption\">Yes, names always show religion.</span><span class=\"htSrcWhy\">The same name appears in Arabic, Latin, Spanish and Portuguese texts; it does not reveal a conversion.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Who wrote about the Incas?</b></p><ul class=\"htSrcFacts\"><li>The Incas recorded information with knotted cords (<i>quipus</i>), but today nobody can read them as a text.</li><li>Pedro Sánchez de Hoz, who accompanied Pizarro, wrote his report in <htdate0>, shortly after the Spaniards captured Atahualpa in Cajamarca in <htdate1>.</li><li>Juan de Betanzos finished his chronicle in <htdate2>, and Felipe Guaman Poma de Ayala finished his in <htdate3>.</li><li>These chronicles place Manco Capac, the first king (<i>Sapa</i>), about three centuries before the conquest.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which of these authors wrote closest to the events he describes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Pedro Sánchez de Hoz, who described what he saw during the conquest.</span><span class=\"htSrcWhy\">Correct! He wrote only a few years after the events that he witnessed.</span></li><li><span class=\"htSrcOption\">Felipe Guaman Poma de Ayala, because his chronicle is the most detailed.</span><span class=\"htSrcWhy\">A detailed text is not necessarily close to the events: Poma de Ayala finished his chronicle more than eighty years after the conquest.</span></li><li><span class=\"htSrcOption\">Juan de Betanzos, because he wrote about the first kings.</span><span class=\"htSrcWhy\">Betanzos wrote about two decades after the conquest, but the first kings would have lived centuries before him.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can the chronicles of Betanzos and Poma de Ayala be primary sources for the life of Manco Capac?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They were written about three centuries after him, from stories told orally, so for him they are later references.</span><span class=\"htSrcWhy\">Exactly! A chronicle is a primary source only for events close to the time of its author.</span></li><li><span class=\"htSrcOption\">Yes, because they are the oldest texts about the Incas that we have.</span><span class=\"htSrcWhy\">Being the oldest text we have does not make it close to the events: about three centuries still separate Manco Capac from the chroniclers.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1532",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1551",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1615",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>One chronicle, two kinds of kings</b></p><ul class=\"htSrcFacts\"><li>Juan de Betanzos gives a much more detailed report on Viracocha than on the kings before him.</li><li>About Lloque Yupanqui, the third king, Betanzos says that he was born with teeth and already able to walk, and compares him to the legendary Merlin.</li><li>The anthropologist Susan A. Niles classifies the length of the reigns of the first generations as mythological.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">For which king is the chronicle of Betanzos most useful as evidence?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Viracocha, the king closest to the time of the chronicler, described with many details.</span><span class=\"htSrcWhy\">Correct! The memory of recent kings was still alive among the people who informed the chronicler. This is why History Tracers uses the chronicle as a primary source from Viracocha onward.</span></li><li><span class=\"htSrcOption\">Lloque Yupanqui, because his birth is described in detail.</span><span class=\"htSrcWhy\">A baby born walking is a legend, not a historical detail.</span></li><li><span class=\"htSrcOption\">Both equally, because they are in the same book.</span><span class=\"htSrcWhy\">The same book can be close to some events and very far from others. We must evaluate each piece of information.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why did Betanzos compare Lloque Yupanqui to Merlin?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">He explained an Andean story with a legend known by European readers, interpreting it through his own culture.</span><span class=\"htSrcWhy\">Exactly! The comparison tells us more about the author and his readers than about the king.</span></li><li><span class=\"htSrcOption\">Because Merlin really visited the Andes.</span><span class=\"htSrcWhy\">Merlin is a legendary figure of European stories, and nothing connects him with the Andes.</span></li><li><span class=\"htSrcOption\">Because the Incas knew the stories about Merlin.</span><span class=\"htSrcWhy\">Nothing shows that the Incas knew European legends before the conquest: the comparison was made by the chronicler.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>The parents of Jesus?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala, an indigenous chronicler, wrote that Sinchi Roca and his wife were the parents of Jesus Christ.</li><li>In another passage of the same chronicle, he gives information that agrees with the Gospels.</li><li>The Gospel of Matthew was already cited by Christian texts more than a thousand years before the time in which the chronicles place Sinchi Roca.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Could Sinchi Roca be the father of Jesus?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Jesus was known more than a thousand years before Sinchi Roca, and a child cannot be older than his parents.</span><span class=\"htSrcWhy\">Correct! The dates make this biological relationship impossible.</span></li><li><span class=\"htSrcOption\">Yes, because a chronicler wrote it.</span><span class=\"htSrcWhy\">A written claim is not proof: it must be compared with other evidence.</span></li><li><span class=\"htSrcOption\">Yes, because the chronicler was indigenous and knew the Inca history.</span><span class=\"htSrcWhy\">Knowing the traditions of his people does not make a claim possible when the dates show the contrary.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should we do with this claim?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ask what the author wanted: he probably tried to connect the Inca past with the Christian history known by his readers, so the passage is symbolic.</span><span class=\"htSrcWhy\">Exactly! A claim that is impossible in biology can still reveal the wishes and beliefs of the author. On History Tracers this relationship is only a hypothesis followed by a reflection.</span></li><li><span class=\"htSrcOption\">Ignore the whole chronicle of Poma de Ayala, because of this passage.</span><span class=\"htSrcWhy\">One symbolic passage does not erase the rest of the chronicle: each piece of information must be evaluated.</span></li><li><span class=\"htSrcOption\">Write Jesus as the biological son of Sinchi Roca in the family tree.</span><span class=\"htSrcWhy\">The dates make it impossible. A family tree must show that this is the claim of an author, not a biological relationship.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Twelve kings, twelve tribes</b></p><ul class=\"htSrcFacts\"><li>The chronicles present twelve generations of kings (<i>Sapa</i>), from Manco Capac to the time of the conquest.</li><li>Dr. Robert Barker suggests that this number may be connected with the twelve tribes of Israel, and that more generations may have existed.</li><li>Some chronicles mention people who do not fit in this list, such as Quispe Yupanqui, Urcon and Amaro Topa.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why should a symbolic number make us careful?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">An author may arrange a list to reach a number that has meaning for him or for his readers, adding or hiding people.</span><span class=\"htSrcWhy\">Correct! When a list matches a symbolic number, we must ask whether the number shaped the list.</span></li><li><span class=\"htSrcOption\">Because twelve generations are too few for a dynasty.</span><span class=\"htSrcWhy\">The problem is not the size of the number, but its symbolic meaning.</span></li><li><span class=\"htSrcOption\">We do not need to be careful: numbers in chronicles are always exact.</span><span class=\"htSrcWhy\">Chroniclers wrote with their own beliefs and purposes, and numbers can be symbolic too.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How can we test whether people were hidden from the list?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Compare different chronicles looking for people who were left out, and use other sciences, such as archaeology and Carbon-14 dating.</span><span class=\"htSrcWhy\">Exactly! This is the path followed by Dr. Barker.</span></li><li><span class=\"htSrcOption\">Trust the chronicle with the most beautiful illustrations.</span><span class=\"htSrcWhy\">Illustrations show how the author imagined the past; they do not prove it.</span></li><li><span class=\"htSrcOption\">Accept the list because many authors repeat it.</span><span class=\"htSrcWhy\">A list copied by many authors can still be the same arranged list.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Amaro Topa, a hidden generation?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala and several researchers say that Tupak Yupanki was a son of Pachacuti.</li><li>Bartolomé de las Casas says that Amaro Topa was chosen as the successor of Pachacuti, and Juan de Santa Cruz Pachacuti Yamqui Salcamaygua agrees with him.</li><li>Betanzos describes conquests in the region known today as Bolivia that can be linked to Amaro Topa, and Dr. Robert Barker cites two other chronicles that mention him. Barker argues that Tupak Yupanki was a grandson or great-grandson of Pachacuti.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should Amaro Topa appear in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a hypothesis between Pachacuti and Tupak Yupanki, because several chronicles mention him.</span><span class=\"htSrcWhy\">Correct! This is how History Tracers presents him: several chronicles support his existence, but the relationship is not certain.</span></li><li><span class=\"htSrcOption\">He must be removed, because Poma de Ayala does not place him between them.</span><span class=\"htSrcWhy\">The silence of one author does not prove that a person did not exist.</span></li><li><span class=\"htSrcOption\">As a certain king, with exact dates.</span><span class=\"htSrcWhy\">The chronicles do not give his dates, and we must not invent certainty.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why could a chronicle leave out a person like Amaro Topa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The story may have been told by the branch of the family that kept the power, or adjusted to keep the number of kings.</span><span class=\"htSrcWhy\">Exactly! A silence can be a choice of the narrators, not a proof.</span></li><li><span class=\"htSrcOption\">Because people who did not rule were never mentioned.</span><span class=\"htSrcWhy\">The chroniclers mentioned many people who did not rule, such as wives and brothers.</span></li><li><span class=\"htSrcOption\">Because the chroniclers knew that he never existed.</span><span class=\"htSrcWhy\">Other chroniclers mention him as a successor of Pachacuti, so the silence of some of them cannot be taken as proof.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Urcon, a forgotten king?</b></p><ul class=\"htSrcFacts\"><li>According to John H. Rowe, Urcon Inca was the son chosen by Viracocha as his successor.</li><li>Felipe Guaman Poma de Ayala says that Titu Cusi Yupanki was the firstborn and rightful heir.</li><li>Dr. Robert Barker suggests that Urcon was crowned by his father, but abandoned Cuzco when the Chancas approached. Titu Cusi Yupanki won the battle and, after the death of Urcon, became king (<i>Sapa</i>) with the name Pachacuti.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why could later accounts present Titu Cusi Yupanki as the rightful heir?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">His descendants kept the power and could tell the story in a way that made the winner legitimate.</span><span class=\"htSrcWhy\">Correct! Those who keep the power often keep the memory. A claim of legitimacy can be a wish of the narrators.</span></li><li><span class=\"htSrcOption\">Because among the Incas the firstborn always became king.</span><span class=\"htSrcWhy\">The sources disagree exactly about who was chosen, so we cannot apply a rule that they do not confirm.</span></li><li><span class=\"htSrcOption\">Because Urcon never existed.</span><span class=\"htSrcWhy\">Rowe and Barker found Urcon in the chronicles. Disagreeing about his role is not the same as denying his existence.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should a family tree record about Urcon?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Both sons of Viracocha, noting that Urcon may have been crowned and that the sources disagree about the succession.</span><span class=\"htSrcWhy\">Exactly! We keep the versions and show the disagreement.</span></li><li><span class=\"htSrcOption\">Only Pachacuti, because he won.</span><span class=\"htSrcWhy\">Removing the loser repeats the wish of the winners.</span></li><li><span class=\"htSrcOption\">Only Urcon, because Rowe is a modern historian.</span><span class=\"htSrcWhy\">Rowe interprets the chronicles; he is not a primary source, and other researchers disagree with him.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Wife or mother?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala mentions Cusi Chimbo as the wife of Inca Roca.</li><li>Other chronicles and recent research present her as a wife of Capac Yupanqui and the mother of Inca Roca.</li><li>After the death of Capac Yupanqui, a civil war started between the factions of his wives, Cusi Chimbo and Cusi Hilpay.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What is the most careful way to record Cusi Chimbo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Record both versions and, when it is not clear which wife was the mother, use an unknown spouse, as History Tracers does.</span><span class=\"htSrcWhy\">Correct! Recognizing the uncertainty is better than inventing a certain relationship.</span></li><li><span class=\"htSrcOption\">Follow Poma de Ayala, because he drew the queens.</span><span class=\"htSrcWhy\">A drawing made centuries later does not prove a relationship.</span></li><li><span class=\"htSrcOption\">Choose the version that we like most.</span><span class=\"htSrcWhy\">Our preferences must not decide history: the evidence must.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are these chronicles primary sources for the family of Inca Roca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. All of them were written long after Inca Roca, and their disagreement shows that the memory of this period was uncertain.</span><span class=\"htSrcWhy\">Exactly! A chronicle is a primary source only for events close to its author.</span></li><li><span class=\"htSrcOption\">Yes. Every chronicle is a primary source.</span><span class=\"htSrcWhy\">Being called a chronicle is not enough: we must measure the distance between the author and the events.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Portraits of kings</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala illustrated his chronicle with drawings of every king (<i>Sapa</i>) and his main wife (<i>Coya</i>), including the first kings.</li><li>He finished his chronicle in <htdate0>, centuries after the time in which he places the first kings.</li><li>Researchers classify the reigns of the first generations as mythological or unknown.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Do these drawings prove that the first kings existed?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They show how the author imagined them, centuries later.</span><span class=\"htSrcWhy\">Correct! Nobody drew the first kings during their lives.</span></li><li><span class=\"htSrcOption\">Yes. Nobody would draw a person who did not exist.</span><span class=\"htSrcWhy\">Artists also draw gods, legends and characters of stories.</span></li><li><span class=\"htSrcOption\">Yes, because their clothes are Andean.</span><span class=\"htSrcWhy\">Andean clothes show that the author knew his own culture, not that a specific king existed.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Then, what can these drawings teach us?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">How people in the time of the author saw the Inca past, and what the author wanted to show to his readers.</span><span class=\"htSrcWhy\">Exactly! They are primary sources for the time of the author, not for the time of the kings.</span></li><li><span class=\"htSrcOption\">Nothing. They must be ignored.</span><span class=\"htSrcWhy\">They are valuable, but as evidence of another time.</span></li><li><span class=\"htSrcOption\">The real face of each king.</span><span class=\"htSrcWhy\">Nobody portrayed the first kings during their lives, so the faces are imagined.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1615",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>When did the rule of Viracocha end?</b></p><ul class=\"htSrcFacts\"><li>Cabello Balboa stated, without clear evidence, that Titu Cusi Yupanki defeated the Chancas between <htdate0> and <htdate1>.</li><li>In <htdate2>, John H. Rowe proposed <htdate3> as the end of the rule of Viracocha, and this year became common in books.</li><li>Dr. Robert Barker used Carbon-14 measurements from archaeological sites such as Farfán, Cerro Azul, Pachacamac and Chancay, and concluded that the hypothesis of Rowe was an \"invalid fact\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Without written dates from the time, how can we test a chronology?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">With physical evidence, such as Carbon-14 dating at archaeological sites.</span><span class=\"htSrcWhy\">Correct! Sciences work together: physics and chemistry can test what the chronicles cannot.</span></li><li><span class=\"htSrcOption\">By choosing the year repeated most often in books.</span><span class=\"htSrcWhy\">Repetition does not create proof.</span></li><li><span class=\"htSrcOption\">By trusting the oldest modern study.</span><span class=\"htSrcWhy\">Being older does not make a hypothesis right: new evidence can change it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we write the year proposed by Rowe in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As an approximate and debated date, not as an exact year.</span><span class=\"htSrcWhy\">Exactly! History Tracers writes \"approximately\" and explains the debate.</span></li><li><span class=\"htSrcOption\">As an exact year, because it was published.</span><span class=\"htSrcWhy\">A publication does not make a hypothesis certain.</span></li><li><span class=\"htSrcOption\">We must never mention it.</span><span class=\"htSrcWhy\">We can mention it, explaining that it is a hypothesis that has been questioned.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1430",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1440",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1945",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1438",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>An eyewitness in Cuzco</b></p><ul class=\"htSrcFacts\"><li>Pedro Sánchez de Hoz accompanied Pizarro in the first years of the conquest and wrote his report in <htdate0>.</li><li>He described the walls of Cuzco and wrote that the Spaniards who saw them said that neither the bridge of Segovia nor the works of Hercules or of the Romans were as impressive.</li><li>He also gives information about Huayna Capac, who was no longer in power when the Spaniards arrived.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">For which information is Sánchez de Hoz a primary source?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">For what he saw himself, such as the walls of Cuzco. What he wrote about Huayna Capac he heard from other people.</span><span class=\"htSrcWhy\">Correct! Even an eyewitness depends on others for what happened before he arrived.</span></li><li><span class=\"htSrcOption\">For everything he wrote, including the earlier kings.</span><span class=\"htSrcWhy\">He did not see the kings who ruled before his arrival, so for them he repeats what he was told.</span></li><li><span class=\"htSrcOption\">For nothing, because he was a Spaniard.</span><span class=\"htSrcWhy\">Being a foreigner can affect his point of view, but he still saw Cuzco with his own eyes.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why did he compare the walls with the bridge of Segovia, Hercules and the Romans?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">He wrote for Spanish readers and used comparisons that they knew, so we must remember his point of view when we read him.</span><span class=\"htSrcWhy\">Exactly! Asking who the readers were helps us to understand the wishes of the author.</span></li><li><span class=\"htSrcOption\">Because the Incas learned to build with the Romans.</span><span class=\"htSrcWhy\">The Inca constructions are Andean works: the comparison is only the way the author praised them.</span></li><li><span class=\"htSrcOption\">Because the walls were copies of the bridge of Segovia.</span><span class=\"htSrcWhy\">Nothing connects the walls of Cuzco with that bridge: the comparison was written for Spanish readers.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Sixteen rulers, sixteen generations?</b></p><ul class=\"htSrcFacts\"><li>Altar Q, built in <htdate0> by Yax Pasaj Chan Yopaat, shows sixteen rulers (<i>ajawob</i>), from K’inich Yax K’uk’ Mo’ to Yax Pasaj himself.</li><li>Stela 9 links Moon Jaguar, the tenth ruler, to his father Bahlam Nehn, the seventh ruler.</li><li>Researchers propose that the eighth and the ninth rulers may also be sons of Bahlam Nehn, that is, brothers of Moon Jaguar.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does Altar Q show sixteen generations of one family?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. It shows sixteen rulers in order of succession, and some of them may be brothers, so there are fewer generations.</span><span class=\"htSrcWhy\">Correct! A list of rulers is a list of reigns, not a list of fathers and sons.</span></li><li><span class=\"htSrcOption\">Yes. Each ruler is the son of the ruler before him.</span><span class=\"htSrcWhy\">Nothing on the altar says this, and Stela 9 shows that three consecutive rulers may be brothers.</span></li><li><span class=\"htSrcOption\">Yes, because sixteen people are shown.</span><span class=\"htSrcWhy\">Counting people does not tell us how they were related.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we draw these rulers in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Place the brothers in the same generation, as children of Bahlam Nehn, and mark as hypotheses the relationships that are not documented.</span><span class=\"htSrcWhy\">Exactly! This is how History Tracers shows the descendants of Bahlam Nehn.</span></li><li><span class=\"htSrcOption\">As a single line of sixteen fathers and sons.</span><span class=\"htSrcWhy\">This would invent relationships that no source confirms.</span></li><li><span class=\"htSrcOption\">Remove the rulers whose relationship is unknown.</span><span class=\"htSrcWhy\">Not knowing the parents of a ruler does not mean that he did not rule.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>The first ruler on the altar</b></p><ul class=\"htSrcFacts\"><li>Altar Q begins with K’inich Yax K’uk’ Mo’ and was built in <htdate0>, centuries after his death.</li><li>The isotopes of skeletons linked to the royal lineage are typical of regions in Belize, Guatemala and western Honduras, and the evidence suggests that Yax K’uk’ Mo’ was not born in Copán and was not the founder of the city.</li><li>To legitimize his position, he married into the local elite of Copán, and his successors showed great respect for him.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The altar starts its list with K’inich Yax K’uk’ Mo’. Was he the founder of Copán?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The city existed before him: the altar starts with the origin of the ruling lineage, the beginning that its author wanted to honour.</span><span class=\"htSrcWhy\">Correct! A monument chooses where its story begins.</span></li><li><span class=\"htSrcOption\">Yes, because he is the first person on the altar.</span><span class=\"htSrcWhy\">Being first on a list made centuries later does not make someone the founder of a city.</span></li><li><span class=\"htSrcOption\">Yes, because his successors respected him.</span><span class=\"htSrcWhy\">Respect shows his importance for the lineage, not that he founded the city.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why would later rulers keep honouring a man who came from outside Copán?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Being linked to him gave them legitimacy, so the monuments of each ruler connected him to the founder of the dynasty.</span><span class=\"htSrcWhy\">Exactly! The wish to be legitimate shapes what a monument shows.</span></li><li><span class=\"htSrcOption\">Because they did not know where he came from.</span><span class=\"htSrcWhy\">The question is not what they knew, but what they wanted to show.</span></li><li><span class=\"htSrcOption\">Because every ruler had to be his son.</span><span class=\"htSrcWhy\">The altar does not show that, and several rulers were not his sons.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Why was Altar Q built?</b></p><ul class=\"htSrcFacts\"><li>It is impossible to determine with certainty who the father of Yax Pasaj Chan Yopaat was, but his mother, a noblewoman from Palenque, is mentioned on Altar U and Stela 8.</li><li>In <htdate0>, Yax Pasaj built Altar Q, showing himself at the end of a line of sixteen rulers that began with K’inich Yax K’uk’ Mo’.</li><li>The altar contained an offering of fifteen jaguars to invoke the protection of his predecessors.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What could Yax Pasaj want to show with this altar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That he was the legitimate heir of the founder of the lineage, connected to all the previous rulers, even without a well-known father.</span><span class=\"htSrcWhy\">Correct! The altar is also a political message from its author.</span></li><li><span class=\"htSrcOption\">Only a decoration, without any message.</span><span class=\"htSrcWhy\">An altar with the portraits of all the previous rulers and an offering to them carries a clear message.</span></li><li><span class=\"htSrcOption\">That he was not related to the previous rulers.</span><span class=\"htSrcWhy\">The altar does the opposite: it places him in the same line as them.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Is Altar Q proof that the sixteen rulers were one family?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. It is a primary source for what Yax Pasaj wanted to show in his time; the family links need other evidence.</span><span class=\"htSrcWhy\">Exactly! A primary source shows the wishes of its author, too.</span></li><li><span class=\"htSrcOption\">Yes. A king would never make a mistake about his ancestors.</span><span class=\"htSrcWhy\">A king may choose how to present his ancestors, especially when his own legitimacy is at stake.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "776",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Rewriting a defeat</b></p><ul class=\"htSrcFacts\"><li>In <htdate0>, Waxaklajuun Ubaah K’awiil supervised the accession of the ruler of Quiriguá. Later, a conflict between the two cities led to his execution in <htdate1>.</li><li>K’ahk’ Yipyaj Chan K’awiil completed the changes to the hieroglyphic stairway on <htdate2>.</li><li>These changes doubled the length of the text and rewrote the incident involving Waxaklajuun Ubaah K’awiil.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why would a later ruler rewrite the story of the execution of Waxaklajuun Ubaah K’awiil?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">To present the history of the dynasty in a way that protected the honour of Copán after a defeat.</span><span class=\"htSrcWhy\">Correct! Monuments are made by people with wishes, and a defeat is hard to show.</span></li><li><span class=\"htSrcOption\">Because the first text had no mistakes.</span><span class=\"htSrcWhy\">If the text had no problem for its author, there would be no reason to rewrite it.</span></li><li><span class=\"htSrcOption\">Because stairways had to be rebuilt every few years.</span><span class=\"htSrcWhy\">The changes were made to the content of the text, not only to the stones.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we read the hieroglyphic stairway?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a primary source for the time of K’ahk’ Yipyaj Chan K’awiil, compared with other sources, such as monuments from other cities.</span><span class=\"htSrcWhy\">Exactly! A primary source can be close to the events and still defend its author.</span></li><li><span class=\"htSrcOption\">As the final truth, because it was carved in stone.</span><span class=\"htSrcWhy\">Carving in stone makes a text durable, not neutral.</span></li><li><span class=\"htSrcOption\">We must ignore it, because it was rewritten.</span><span class=\"htSrcWhy\">A rewritten text still tells us a lot, especially about the purposes of the people who rewrote it.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "724",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "738",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "755",
+               "month": "5",
+               "day": "5"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>A king without a name</b></p><ul class=\"htSrcFacts\"><li>The beginning of the reign of the ninth ruler, in <htdate0>, is recorded on the hieroglyphic stairway of Structure 10L-26.</li><li>His rule ended in <htdate1>, when Moon Jaguar ascended to the throne.</li><li>His name cannot be read with certainty, so History Tracers calls him \"Unknown\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Did the ninth ruler exist?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. A monument records the dates of his reign, so we accept that he existed, even without knowing his name for sure.</span><span class=\"htSrcWhy\">Correct! Existence and name are two different questions.</span></li><li><span class=\"htSrcOption\">No. A person without a name cannot be real.</span><span class=\"htSrcWhy\">Many real people are known only by what they did. The dates of his reign are evidence of his existence.</span></li><li><span class=\"htSrcOption\">We cannot say anything about him.</span><span class=\"htSrcWhy\">We can: we know when he started and stopped ruling.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which name should we write for him in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">\"Unknown\", explaining that he existed but that his name cannot be stated with certainty.</span><span class=\"htSrcWhy\">Exactly! It is better to show the uncertainty than to invent a name.</span></li><li><span class=\"htSrcOption\">A name invented by us, so the tree looks complete.</span><span class=\"htSrcWhy\">An invented name would turn our wish for a complete tree into a false fact.</span></li><li><span class=\"htSrcOption\">The name of his brother, because they were probably brothers.</span><span class=\"htSrcWhy\">Brothers are different people, and the relationship is only a hypothesis.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "551",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "553",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Rulers with little information</b></p><ul class=\"htSrcFacts\"><li>Between <htdate0> and <htdate1>, the evidence about the rulers of Copán is very scarce, and even the translation of some names from the altar continues to present uncertainties.</li><li>The fourth ruler, K’altuun Hix, is mentioned on Stela 34 and in the Papagayo Structure.</li><li>The fifth ruler may be mentioned on Quiriguá Monument 26, but this cannot be stated with certainty. The sixth ruler is mentioned only on Altar Q.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which of these rulers is the best documented?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">K’altuun Hix, mentioned on several monuments besides Altar Q.</span><span class=\"htSrcWhy\">Correct! The more independent monuments mention a person, the more we can say about him.</span></li><li><span class=\"htSrcOption\">The sixth ruler, because he is on Altar Q.</span><span class=\"htSrcWhy\">Altar Q was made centuries later, and it is the only place where he appears.</span></li><li><span class=\"htSrcOption\">The fifth ruler, because he appears in another city.</span><span class=\"htSrcWhy\">The identification on Quiriguá Monument 26 is not certain.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The altar shows a sixth ruler, but no other monument mentions him. What should we do?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Accept that the altar shows a ruler in this position, but treat his name and details as uncertain, because only a monument made centuries later supports them.</span><span class=\"htSrcWhy\">Exactly! We keep the person in the list and we are honest about what we do not know.</span></li><li><span class=\"htSrcOption\">Give him the name and the deeds of another ruler.</span><span class=\"htSrcWhy\">This would mix two people and create false information.</span></li><li><span class=\"htSrcOption\">Write a full biography based on the portrait on the altar.</span><span class=\"htSrcWhy\">A portrait made centuries later does not tell us what he did.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "437",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "524",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Question marks on the altar</b></p><ul class=\"htSrcFacts\"><li>In the images of Altar Q on History Tracers, the positions of the third, fifth, sixth and ninth rulers are marked with \"?\" instead of a name.</li><li>Waxaklajuun Ubaah K’awiil is commonly known in modern books as 18 Rabbit.</li><li>Bahlam Nehn was also known by other epithets, including \"Jaguar Sun God\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does a \"?\" mean that nobody occupied that position?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The altar shows a ruler there; we accept that a person occupied the position, but we cannot say his name for sure.</span><span class=\"htSrcWhy\">Correct! The question mark is about the name, not about the existence of the person.</span></li><li><span class=\"htSrcOption\">Yes. The positions with \"?\" were empty.</span><span class=\"htSrcWhy\">The altar shows a figure in every position. What we cannot read with certainty is the name.</span></li><li><span class=\"htSrcOption\">Yes, the authors of the altar invented these rulers.</span><span class=\"htSrcWhy\">We have no evidence for this. Not knowing a name is different from proving that a person was invented.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are Waxaklajuun Ubaah K’awiil and 18 Rabbit two different kings?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They are the same person: one is the Maya name read in the inscriptions, the other is a nickname used in modern books.</span><span class=\"htSrcWhy\">Exactly! One person can have several names; we record them and say where each one comes from.</span></li><li><span class=\"htSrcOption\">Yes. Two names always mean two people.</span><span class=\"htSrcWhy\">Kings had titles and epithets, and modern researchers also created nicknames.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>A king without stelae</b></p><ul class=\"htSrcFacts\"><li>K’ahk’ Joplaj Chan K’awiil ruled for a short period, between <htdate0> and <htdate1>.</li><li>No stela made during his reign has been found.</li><li>He and his son, K’ahk’ Yipyaj Chan K’awiil, are mentioned close to each other on the hieroglyphic stairway, and his son succeeded him.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does the absence of stelae mean that K’ahk’ Joplaj Chan K’awiil did not exist?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Another monument of the dynasty, the hieroglyphic stairway, mentions him, so we accept his existence.</span><span class=\"htSrcWhy\">Correct! The absence of one kind of evidence is not proof of absence.</span></li><li><span class=\"htSrcOption\">Yes. Every real king made stelae.</span><span class=\"htSrcWhy\">A short reign may leave few monuments, and other sources can still record the king.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How do we know that K’ahk’ Yipyaj Chan K’awiil was his son?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Both are mentioned close to each other on the hieroglyphic stairway, a monument made by the dynasty shortly afterwards.</span><span class=\"htSrcWhy\">Exactly! This is why the relationship is presented as a theory supported by a source.</span></li><li><span class=\"htSrcOption\">Because he appears after him on Altar Q.</span><span class=\"htSrcWhy\">The order of succession alone does not prove filiation: on the same altar, brothers follow each other.</span></li><li><span class=\"htSrcOption\">Because they have similar names.</span><span class=\"htSrcWhy\">Similar names may suggest a link, but they are not evidence of filiation.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "738",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "749",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"df59310b-f67f-4c62-a41f-8e532dc90d1c\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Butz’ Chan: a king without known parents</b></p><ul class=\"htSrcFacts\"><li>Stelae that have survived show that Butz’ Chan ruled Copán between <htdate0> and <htdate1>.</li><li>On Altar Q, Butz’ Chan comes right after Moon Jaguar.</li><li>The ancestry of Moon Jaguar is explicit, but no source links him to the following rulers, and Butz’ Chan cannot be associated definitively with his ancestors or descendants.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we make Butz’ Chan a son of Moon Jaguar because he comes after him on the altar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Succession is not filiation, so Butz’ Chan starts a new block in the family tree.</span><span class=\"htSrcWhy\">Correct! This is why History Tracers divides the lineage at this point.</span></li><li><span class=\"htSrcOption\">Yes. A successor is always a son.</span><span class=\"htSrcWhy\">On the same altar, brothers succeed each other; a successor can be a brother, a cousin or someone else.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we say that Butz’ Chan existed?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. Stelae made during his reign record him; what we do not know are his parents and children.</span><span class=\"htSrcWhy\">Exactly! We accept the person and leave the relationships open.</span></li><li><span class=\"htSrcOption\">No. Without parents, a person cannot be placed in history.</span><span class=\"htSrcWhy\">Many people in history are known without their parents. His stelae are evidence of his existence.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "578",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "628",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Kings before the flood</b></p><ul class=\"htSrcFacts\"><li>The Weld-Blundell prism lists eight kings who held the kingship before the flood, in Eridu, Bad-tibira, Larag, Zimbir (Sippar) and Curuppag.</li><li>According to the list, Alulim ruled for 28,800 years and Alaljar for 36,000 years.</li><li>No evidence other than the prism has been found for these kings.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we accept Alulim as a real person?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Only one text mentions him, and his reign is impossible for a human being, so he is treated as a mythological figure.</span><span class=\"htSrcWhy\">Correct! This is why History Tracers does not mark these kings as real people.</span></li><li><span class=\"htSrcOption\">Yes. The prism is very old, so everything it says is true.</span><span class=\"htSrcWhy\">An old text can mix history and belief; being old does not confirm what it says.</span></li><li><span class=\"htSrcOption\">Yes, because the list gives the exact number of years.</span><span class=\"htSrcWhy\">A precise number does not make a reign possible: nobody rules for 28,800 years.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does the prism show, then?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That its authors believed in these kings and wrote this tradition down.</span><span class=\"htSrcWhy\">Exactly! The text is a primary source for the beliefs of its authors, not for the lives of the kings.</span></li><li><span class=\"htSrcOption\">That eight kings ruled before a flood that covered the whole world.</span><span class=\"htSrcWhy\">The series Texts with Sciences concludes that there were no global floods; the authors described the world they knew.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Two readings of the same reign</b></p><ul class=\"htSrcFacts\"><li>The <i>Sumerian King List</i> survives in more than one manuscript.</li><li>For Kullassina-bel, king of Kish, one reading gives 960 years and another gives 900 years, written as 960/900.</li><li>A question mark (?) marks readings that are damaged or uncertain.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The manuscripts give different numbers. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the list includes Kullassina-bel among the kings of Kish, without choosing one of the numbers.</span><span class=\"htSrcWhy\">Correct! When the sources disagree, we affirm what they share and leave the detail open.</span></li><li><span class=\"htSrcOption\">That he ruled for exactly 960 years, the larger number.</span><span class=\"htSrcWhy\">Nothing makes the larger number more reliable than the smaller one.</span></li><li><span class=\"htSrcOption\">That he ruled for 930 years, the average of the two readings.</span><span class=\"htSrcWhy\">An average of two readings is not written in any manuscript.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does either number help to prove that Kullassina-bel existed?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Both are reigns impossible for a human being, and nothing else has been found about him.</span><span class=\"htSrcWhy\">Exactly! Choosing between two readings does not create evidence of existence.</span></li><li><span class=\"htSrcOption\">Yes. The smaller number is more realistic.</span><span class=\"htSrcWhy\">A reign of 900 years is still impossible for a human being.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Enmebaragesi: the vase and the list</b></p><ul class=\"htSrcFacts\"><li>A vase inscription reads “me-bara2-si lugal kisz”: (En)mebaragesi, king of Kish.</li><li>The <i>Sumerian King List</i>, written much later, says that Enmebaragesi ruled for 900 years and conquered Elam.</li><li>He is the first king of Kish whose existence has been confirmed by archaeological evidence.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does the vase confirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Enmebaragesi existed and was called king of Kish.</span><span class=\"htSrcWhy\">Correct! The inscription is a primary source for his existence and his title.</span></li><li><span class=\"htSrcOption\">That he ruled for 900 years.</span><span class=\"htSrcWhy\">The vase says nothing about the length of his reign.</span></li><li><span class=\"htSrcOption\">That everything the list says about Kish is true.</span><span class=\"htSrcWhy\">The vase confirms one king; it does not confirm the other kings of the list.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Since he existed, should we accept his reign of 900 years?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Proving that a person existed does not prove what a later text says about him.</span><span class=\"htSrcWhy\">Exactly! We accept the person and reject the impossible reign.</span></li><li><span class=\"htSrcOption\">Yes, because the list was right about his existence.</span><span class=\"htSrcWhy\">A text can be right about a name and wrong about the details.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Aga, son of Enmebaragesi</b></p><ul class=\"htSrcFacts\"><li>The <i>Sumerian King List</i> says that Aga, son of Enmebaragesi, ruled for 625 years.</li><li>The poem <i>Gilgamesh and Aga</i> tells of a meeting between Aga and Gilgamesh, king of Uruk.</li><li>Unlike his father, Aga has no inscription from his time confirming him.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Is Aga confirmed as a real person, like his father?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. He appears only in later texts, a list and a poem, without evidence from his time.</span><span class=\"htSrcWhy\">Correct! This is why History Tracers does not mark him as a confirmed person.</span></li><li><span class=\"htSrcOption\">Yes. Being the son of a real king proves that he existed.</span><span class=\"htSrcWhy\">The relationship comes from the same list; a claim cannot confirm itself.</span></li><li><span class=\"htSrcOption\">Yes. Two different texts mention him.</span><span class=\"htSrcWhy\">A later list and a literary poem are not evidence from his lifetime.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we record the relationship between Enmebaragesi and Aga?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a relationship stated by the <i>Sumerian King List</i>, showing this source, while Aga himself remains unconfirmed.</span><span class=\"htSrcWhy\">Exactly! We record what the source says and show how reliable it is.</span></li><li><span class=\"htSrcOption\">Remove it, because the list cannot be trusted.</span><span class=\"htSrcWhy\">An unconfirmed relationship can still be recorded, as long as its source and its uncertainty are shown.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Enmerkar: son or grandson of Utu?</b></p><ul class=\"htSrcFacts\"><li>The <i>Sumerian King List</i> names Mec-ki-aj-gacer, son of Utu, as the first king of Eanna (Uruk), and Enmerkar as his son.</li><li>The epics <i>Enmerkar and the Lord of Aratta</i> and <i>Lugalbanda</i> describe Enmerkar as the son, not the grandson, of Utu.</li><li>According to the list, Enmerkar ruled for 420 years.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The ancient texts disagree. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the tradition links Enmerkar to the lineage of Utu, while the exact relationship stays open.</span><span class=\"htSrcWhy\">Correct! Both texts agree on the lineage and disagree only on the number of generations.</span></li><li><span class=\"htSrcOption\">That the epics are right, because they tell more about him.</span><span class=\"htSrcWhy\">A longer story is not a more reliable one.</span></li><li><span class=\"htSrcOption\">That Enmerkar never existed, because the texts disagree.</span><span class=\"htSrcWhy\">A disagreement about a detail does not by itself erase a person from the tradition.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How does History Tracers draw this relationship?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">It follows the list, with Enmerkar as son of Mec-ki-aj-gacer, marks the link as a hypothesis and mentions the version of the epics.</span><span class=\"htSrcWhy\">Exactly! The reader sees the choice that was made and the other version.</span></li><li><span class=\"htSrcOption\">It shows the list as a certainty and hides the epics.</span><span class=\"htSrcWhy\">Hiding a source that disagrees would make the tree look more certain than it is.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Gilgamesh: the king and the epic</b></p><ul class=\"htSrcFacts\"><li>The <i>Epic of Gilgamesh</i> presents him as half human and half divine, and as a descendant of Lugalbanda.</li><li>The epic as we know it today is a compilation of older texts, such as <i>Gilgamesh and Aga</i>.</li><li>Inscriptions on the walls of Uruk attributed to Gilgamesh suggest that he may have existed.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does the epic prove the adventures of Gilgamesh?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The epic does not offer verifiable descriptions of events; the evidence for the king is the inscriptions attributed to him.</span><span class=\"htSrcWhy\">Correct! We separate the literary hero from the king who may have ruled Uruk.</span></li><li><span class=\"htSrcOption\">Yes. A text so famous must describe real events.</span><span class=\"htSrcWhy\">Fame does not turn a literary text into evidence.</span></li><li><span class=\"htSrcOption\">Yes, because it was written by Gilgamesh himself.</span><span class=\"htSrcWhy\">The epic is a compilation of older texts made by later authors.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we draw Lugalbanda as the father of Gilgamesh with certainty?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The epic mentions the link only indirectly, and the <i>Sumerian King List</i> describes his father as a phantom, so the link is a hypothesis.</span><span class=\"htSrcWhy\">Exactly! This is how History Tracers shows this relationship.</span></li><li><span class=\"htSrcOption\">Yes. The epic is clear about it.</span><span class=\"htSrcWhy\">The epic only mentions it indirectly, and the list gives another version.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Meskalamdug: a king missing from the list</b></p><ul class=\"htSrcFacts\"><li>Meskalamdug is not mentioned in the <i>Sumerian King List</i>, which Julian Reade describes as a list of kings “we cannot trust”.</li><li>Objects from his tomb and a cylinder seal identify him as <i>lugal</i> (king); Reade places the burials of these kings between <htdate0> and <htdate1>.</li><li>Reade suggests that Meskalamdug may have been the grandfather, rather than the father, of Mesannepada.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we exclude Meskalamdug because the list does not mention him?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Objects made in his time, from his tomb and his seal, confirm that he existed and was king.</span><span class=\"htSrcWhy\">Correct! Evidence from his own time weighs more than a silence in a later list.</span></li><li><span class=\"htSrcOption\">Yes. If he were important, the list would mention him.</span><span class=\"htSrcWhy\">Lists leave people out; this one also omits Aannepada, who is confirmed by a tablet.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we draw the link between Meskalamdug and Mesannepada?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a hypothesis: he may have been the father or, more likely, the grandfather.</span><span class=\"htSrcWhy\">Exactly! Both men are real, but the relationship between them is not confirmed.</span></li><li><span class=\"htSrcOption\">As father and son, because they are both kings of Ur.</span><span class=\"htSrcWhy\">Ruling the same city does not make two people father and son.</span></li><li><span class=\"htSrcOption\">We should not link them at all.</span><span class=\"htSrcWhy\">A researcher proposes a relationship; we can record it, as long as we mark it as a hypothesis.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2390",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Aannepada and Meskiagunna</b></p><ul class=\"htSrcFacts\"><li>A tablet found at Tell Al-'Ubaid, dated around <htdate0>, says: “A'annepada, king of Ur, son of Mesannepada, king of Ur, built the Ninhursag temple”.</li><li>The <i>Sumerian King List</i> does not mention Aannepada; it names Meskiagunna as a king of the First Dynasty of Ur.</li><li>No contemporary record of Meskiagunna has been found, and the list was probably compiled from oral traditions.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which son of Mesannepada is confirmed by a source from his time?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Aannepada, named in the tablet of Tell Al-'Ubaid.</span><span class=\"htSrcWhy\">Correct! The tablet is a primary source that names him and his father.</span></li><li><span class=\"htSrcOption\">Meskiagunna, named in the list.</span><span class=\"htSrcWhy\">The list was written much later, and no record from his time mentions Meskiagunna.</span></li><li><span class=\"htSrcOption\">Neither of them.</span><span class=\"htSrcWhy\">The tablet of Tell Al-'Ubaid confirms Aannepada.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should we do with Meskiagunna?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Keep him as a person known only from the list: he may have existed, or he may be a confusion with Aannepada.</span><span class=\"htSrcWhy\">Exactly! Without evidence, the question stays open, and we show both possibilities.</span></li><li><span class=\"htSrcOption\">Mark him as a real king, like his brother.</span><span class=\"htSrcWhy\">Only Aannepada has a source from his time; Meskiagunna does not.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2500",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Mesannepada, “king of Kish”</b></p><ul class=\"htSrcFacts\"><li>Artifacts from the royal cemetery and the tablet of Tell Al-'Ubaid confirm that Mesannepada existed.</li><li>Although he was king of Ur, Mesannepada used the title “King of Kish”, probably the dominant city of his time.</li><li>A cylinder names his wife <i>Ninbanda</i>; Glenn Magid notes that <i>Nin</i>+<i>Banda</i> may mean “young lady/queen”, and another text names <i>NU.GIG</i> as his wife.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does the title “King of Kish” show that Mesannepada belonged to a family from Kish?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. He was king of Ur; the title probably expressed the prestige of Kish, not his origin.</span><span class=\"htSrcWhy\">Correct! A title can show what a king wanted to claim, not where his family came from.</span></li><li><span class=\"htSrcOption\">Yes. A king always takes the name of the city of his ancestors.</span><span class=\"htSrcWhy\">Nothing in the sources links Mesannepada to the kings of Kish.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we be sure that “Ninbanda” was the name of his wife?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. It may be a title; she may be the same person as <i>NU.GIG</i>, or they may be two different women.</span><span class=\"htSrcWhy\">Exactly! We record the name that the source gives and explain the other possibilities.</span></li><li><span class=\"htSrcOption\">Yes. Every word written on a cylinder is a personal name.</span><span class=\"htSrcWhy\">Cylinders also record titles; Meskalamdug's wife is also known only by this title.</span></li><li><span class=\"htSrcOption\">No, so she must be removed from the tree.</span><span class=\"htSrcWhy\">Not knowing her exact name does not mean that she did not exist.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Three kings of Awan without names</b></p><ul class=\"htSrcFacts\"><li>The <i>Sumerian King List</i> says that three kings ruled in Awan, for a total of 356 years.</li><li>Only the name of the third king is partially preserved: Ku-ul-..., who ruled for 36 years.</li><li>A second list, found in Susa, names twelve kings of Awan, and there is no known connection between the two lists.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we record the first two kings?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As “Unknown”, stating only their position in the list.</span><span class=\"htSrcWhy\">Correct! We register what the source says and nothing more.</span></li><li><span class=\"htSrcOption\">With the names of the first kings of the Susa list.</span><span class=\"htSrcWhy\">No known connection exists between the two lists, so this would invent an identification.</span></li><li><span class=\"htSrcOption\">We should not record them at all.</span><span class=\"htSrcWhy\">The list mentions them; we can record them while showing how little we know.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are the three kings of Awan in this list related to each other?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">We do not know. The list gives no relationship between them.</span><span class=\"htSrcWhy\">Exactly! Without a stated relationship, each king stays without parents in the tree.</span></li><li><span class=\"htSrcOption\">Yes. Kings of the same city are always one family.</span><span class=\"htSrcWhy\">Ruling the same city does not make people relatives.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The twelve kings of Awan</b></p><ul class=\"htSrcFacts\"><li>The list of twelve kings of Awan found in Susa was probably written between <htdate0> and <htdate1>.</li><li>The first seven kings, from Peli to Kikku-siwe-tempt, are not mentioned in any other known source.</li><li>An inscription dated to <htdate2> mentions “Luh-ishshan”, the eighth king, as a vassal of Sargon of Akkad.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we accept Luhishshan as a real person?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. An inscription from his own time mentions him, independently of the list.</span><span class=\"htSrcWhy\">Correct! He is the first king of this list whose existence can be confirmed.</span></li><li><span class=\"htSrcOption\">No. Nobody in a list written so late can be real.</span><span class=\"htSrcWhy\">A late list can contain real people; what matters is the independent evidence.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">And the first seven kings of the list?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">They cannot be considered historical, because they appear only in this list.</span><span class=\"htSrcWhy\">Exactly! Confirming one king does not confirm the others.</span></li><li><span class=\"htSrcOption\">They are real, because the eighth king is real.</span><span class=\"htSrcWhy\">Each person needs evidence of their own.</span></li><li><span class=\"htSrcOption\">They were the fathers and grandfathers of Luhishshan.</span><span class=\"htSrcWhy\">The list gives no relationship between these kings and Luhishshan.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-1800",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-1600",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2325",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Kutik-Inshushinak or Puzur-Inshushinak?</b></p><ul class=\"htSrcFacts\"><li>The last king of the list of twelve kings of Awan, Kutik-Inshushinak, is identified in some sources with Puzur-Inshushinak.</li><li>Puzur-Inshushinak is documented in at least twelve inscriptions, first as governor and later as king (<i>lugal</i>).</li><li>The previous king, Hita, may be mentioned in a treaty of <htdate0>, while Puzur-Inshushinak lived around <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which source tells us most reliably who Puzur-Inshushinak was?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">His own inscriptions, made during his life.</span><span class=\"htSrcWhy\">Correct! They are primary sources, and they also show how his titles changed.</span></li><li><span class=\"htSrcOption\">The list of twelve kings, because it shows his ancestors.</span><span class=\"htSrcWhy\">The list was written later and does not state that the earlier kings were his ancestors.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we draw Puzur-Inshushinak as a descendant of Hita?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. About 180 years separate them, and Potts suggests that he may not belong to the royal lineage of Awan, or that the list may be fictitious.</span><span class=\"htSrcWhy\">Exactly! Being next in a list does not make someone a descendant.</span></li><li><span class=\"htSrcOption\">Yes. The list puts him right after Hita.</span><span class=\"htSrcWhy\">An order of succession is not a statement of filiation.</span></li><li><span class=\"htSrcOption\">Yes. Both have names ending in -Inshushinak.</span><span class=\"htSrcWhy\">Hita's name does not end in -Inshushinak, and a shared part of a name does not prove a relationship.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2100",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"376a5f3c-c598-40ee-95ad-5db9046ab8e2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>A king whose name is not understood</b></p><ul class=\"htSrcFacts\"><li>In the second group of kings of Kish, the name of the last king has not been fully understood; researchers propose “Ibbi-Ea” or “Enbi-Ištar”.</li><li>The <i>Sumerian King List</i> says that he ruled for 290 years.</li><li>According to the list, the 8 kings of this group ruled for 3,195 years, about 399 years per king.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we choose one of the proposed names for this king?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. While the name is not understood, we register him as “Unknown” and mention the proposals.</span><span class=\"htSrcWhy\">Correct! This is how History Tracers presents him.</span></li><li><span class=\"htSrcOption\">Yes, the most recent proposal.</span><span class=\"htSrcWhy\">Being recent does not make a reading certain.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The average of 399 years is much lower than the average of the first group of Kish. Does it make these kings real?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The average is still much greater than a human lifespan, and none of these kings has been confirmed.</span><span class=\"htSrcWhy\">Exactly! A smaller impossible number is still impossible.</span></li><li><span class=\"htSrcOption\">Yes. The list became more realistic, so it became true.</span><span class=\"htSrcWhy\">Lower numbers are not evidence; only sources from their time could confirm these kings.</span></li><li><span class=\"htSrcOption\">Yes, for the kings with reigns below the average.</span><span class=\"htSrcWhy\">Even the shortest reign of this group, 81 years for Dadasig, has no evidence beyond the list.</span></li></ul></div></div>",
+         "date_time": null
+      }
+   ],
+   "date_time": null
+}

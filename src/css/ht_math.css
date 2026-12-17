@@ -6929,3 +6929,137 @@ p.desc svg {
     overflow-wrap: break-word;
   }
 }
+
+/* Playing with Sources (d13c692c): choose a family, read what the sources
+   say and pick the most reliable answer. Buttons reuse .orderGameBtn and the
+   correct answer reuses .orderGameBtnMatched. */
+.htSrcGame {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.htSrcFamilyButtons,
+.htSrcAnswers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  justify-content: center;
+}
+
+.htSrcAnswers {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.htSrcAnswerBtn {
+  text-align: left;
+  font-weight: normal;
+  overflow-wrap: break-word;
+}
+
+.htSrcAnswerBtn:disabled {
+  cursor: default;
+}
+
+.htSrcAnswerWrong {
+  background: #f8d7da;
+  border-color: #842029;
+  color: #842029;
+}
+
+.htSrcProgress {
+  text-align: center;
+  font-weight: bold;
+}
+
+.htSrcCard {
+  border: 2px solid #5a3f2c;
+  border-radius: 16px;
+  background: #fff8e7;
+  color: #2e241f;
+  padding: 0.6em 1em;
+  margin: 0.5em 0 1em;
+}
+
+.htSrcCardTitle {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.htSrcQuestionText {
+  font-weight: bold;
+}
+
+.htSrcFeedback {
+  font-weight: bold;
+  margin: 0.8em 0;
+  padding: 0.5em 0.8em;
+  border-radius: 8px;
+}
+
+.htSrcFeedbackRight {
+  background: #d4edda;
+  color: #155724;
+}
+
+.htSrcFeedbackWrong {
+  background: #fff3cd;
+  color: #7a4a00;
+}
+
+.htSrcControls {
+  text-align: center;
+}
+
+.htSrcMedal {
+  font-size: 6em;
+  color: gold;
+}
+
+.htSrcCongrats {
+  font-size: 1.2em;
+}
+
+.htSrcEndHint {
+  text-align: center;
+}
+
+.design-dark .htSrcCard {
+  background: #37474f;
+  color: #eceff1;
+  border-color: #90a4ae;
+}
+
+.design-dark .htSrcAnswerWrong {
+  background: #5c1f24;
+  border-color: #ef9a9a;
+  color: #ffebee;
+}
+
+.design-dark .htSrcFeedbackRight {
+  background: #1b5e20;
+  color: #e8f5e9;
+}
+
+.design-dark .htSrcFeedbackWrong {
+  background: #5d4037;
+  color: #ffe0b2;
+}
+
+@media screen and (max-width: 600px) {
+  .htSrcFamilyButtons .orderGameBtn {
+    flex: 1 1 8em;
+    min-width: 0;
+  }
+
+  .htSrcAnswerBtn {
+    min-width: 0;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .htSrcCard {
+    padding: 0.5em 0.6em;
+  }
+}
