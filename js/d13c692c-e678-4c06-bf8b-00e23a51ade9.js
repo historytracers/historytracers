@@ -202,6 +202,16 @@ function htSrcShowStep() {
         answers.append(btn);
     }
     htSrcFirstTryd13c692c = true;
+    // The button that brought the reader here (a family, Play again or Next)
+    // is hidden now, so hand keyboard focus to the new question.
+    htSrcFocus("#htSrcQuestion");
+}
+
+// Moves keyboard focus to an element that is not focusable by default, so
+// keyboard and screen-reader users keep their place when the button they used
+// disappears.
+function htSrcFocus(id) {
+    $(id).attr("tabindex", "-1").trigger("focus");
 }
 
 function htSrcCheckAnswer(btn) {
@@ -210,7 +220,9 @@ function htSrcCheckAnswer(btn) {
     var option = parseInt(btn.attr("data-option"), 10);
     var feedback = $("#htSrcFeedback");
 
-    feedback.html(step.options[option].why).show();
+    // #htSrcFeedback is a status region: show it before changing its text, so
+    // screen readers announce the explanation.
+    feedback.show().html(step.options[option].why);
     if (option == step.answer) {
         if (htSrcFirstTryd13c692c) {
             htSrcScored13c692c++;
@@ -238,6 +250,7 @@ function htSrcNext() {
         $("#htSrcBoard").hide();
         $("#htSrcScore").text(htSrcMessage("#htSrcScoreMsg", {"SCORE": htSrcScored13c692c, "TOTAL": htSrcTotald13c692c}));
         $("#htSrcEnd").show();
+        htSrcFocus("#htSrcEnd .htSrcCongrats");
         return;
     }
     htSrcShowStep();

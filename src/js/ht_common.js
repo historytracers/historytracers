@@ -4076,7 +4076,11 @@ function htFillWebPage(page, data)
     }
     // Only the main file of a page has a title; shared files loaded with it
     // (e.g. the genealogy prerequisites) must not replace its description.
-    if (isContentPage && data?.title?.length) {
+    // Legacy pages without a type (e.g. families, under_construction) are
+    // recognized because they are the page on screen; background loads with a
+    // title (the menu file "index") and source files never are.
+    const isDisplayedPage = isContentPage || (page !== "" && page === htCurrentPage);
+    if (isDisplayedPage && data?.title?.length) {
         htUpdateMetaDescription(data);
     }
 
