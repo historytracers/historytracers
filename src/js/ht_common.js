@@ -3610,6 +3610,19 @@ function htUpdateCanonical() {
 // the homepage.
 var htHomepageDescription = null;
 
+// Plain text without HTML tags. Tags are removed until the text no longer
+// changes, because a single pass can rebuild a tag from its pieces (e.g.
+// "<scr<b>ipt>"), and any remaining "<" or ">" is dropped, so the result never
+// contains markup.
+function htStripTags(text, replacement) {
+    var previous;
+    do {
+        previous = text;
+        text = text.replace(/<[^>]*>/g, replacement);
+    } while (text !== previous);
+    return text.replace(/[<>]/g, "");
+}
+
 // Plain text of the first paragraph of real prose in a content JSON, used as
 // the page description. Paragraphs with dates (<htdateN>) are skipped because
 // the date depends on the calendar chosen by the reader.
@@ -3658,8 +3671,8 @@ function htFirstParagraph(data) {
             }
             text = text.replace(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/gi, " ")
                        .replace(/\(\s*<htcite\d+>[^)]*\)/g, "")
-                       .replace(/<htcite\d+>/g, "")
-                       .replace(/<[^>]*>/g, " ")
+                       .replace(/<htcite\d+>/g, "");
+            text = htStripTags(text, " ")
                        .replace(/[*_`]/g, "")
                        .replace(/\s+/g, " ")
                        .replace(/\s+([.,;:)])/g, "$1")
@@ -3690,7 +3703,7 @@ function htUpdateMetaDescription(data) {
     }
 
     var desc = htFirstParagraph(data);
-    var title = (typeof data.title === "string") ? data.title.replace(/<[^>]*>/g, "").trim() : "";
+    var title = (typeof data.title === "string") ? htStripTags(data.title, "").trim() : "";
     if (title.length > 0) {
         desc = (desc.length > 0) ? title + ": " + desc : title + " - History Tracers";
     }
