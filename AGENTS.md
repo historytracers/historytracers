@@ -163,6 +163,28 @@ Class content (`lang/XX-YY/<class-uuid>.json`) has a smartphone counterpart in `
   - Group-list exception (index files, `value_type` `group-list`/`mixed-group-list`): `htFillGroupList` in `src/js/ht_common.js` replaces the markers in each item's `value[].name` using the `date_time` array of the **enclosing group** (`content[].date_time`), shared by all items of that group, not an array on the item. Number the markers of all item names in the group against that array. `value[].desc` is not substituted, so never write `<htdateN>` in it; rephrase the description without the date, or move the date to the item's `name`.
   - Verify before finishing: no 3–4 digit year remains in the text outside `<i>` quotes and `<htciteN>`/`<htdateN>` tags, and `sorted(int(n) for n in re.findall(r'<htdate(\d+)>', text)) == list(range(len(date_time or [])))`. Treat `date_time: null` as an empty list, so a text without markers passes and a text with markers but no array fails; comparing sorted lists (not sets) also rejects a marker used twice, while two distinct markers may still hold the same date value.
 
+## Genealogy research: map every person in the sources first
+
+Before building a family tree or writing the history of any person (`type: "genealogy"` / `"family_tree"`), map every person mentioned in the sources, both primary sources and references. The same workflow is explained to readers in the "Artificial Intelligence" section of `lang/<lang>/genealogical_faq.json`; keep the two consistent.
+
+1. **Transcribe the sources** (OCR text of each volume or article) and build one SQLite index per collection, e.g. one for the *Inventários e Testamentos*, one for the ASBRAP articles, one per nobiliary book (Pedro Taques, Silva Leme, etc.). Each index should have at least:
+   - `people` (normalized name and a `name_key` that merges spelling variants) and `name_variants`;
+   - `mentions` (person, raw name, volume/article, printed page, `page_exact`, line in the text file);
+   - `relationships` (person, relation such as child/spouse/heir/son-in-law, related person, the `snippet` where it is stated, page and line);
+   - `pages` (printed page → first line of the text file), plus collection-specific tables (e.g. `documents` for each inventory/will with its principal, `entries` for the numbered entries of a nobiliary book) and an `about` table describing the method and its limits.
+2. **Use the indexes to plan the work before editing the JSON**:
+   - for every person already in the file, list all their mentions in every collection, and look for documents (inventories, wills) whose principal is that person, a spouse or a child: their heir lists name children and grandchildren who must be added (see rule 8 of the genealogy section below);
+   - group mentions by article/volume to find the sources that discuss the family but are not cited yet;
+   - separate homonyms (the same name in different generations or places) by dates, spouses and parents before linking anyone;
+   - compare the versions of each source (children counts, names, dates, parents) to find the contradictions for the "Contradictions" boxes.
+3. **The index is only a pointer, never the evidence.** It is built heuristically: names can be merged or split wrongly, OCR misreads letters and entry codes, and page numbers can be interpolated (several pages off when printed page markers are sparse). Always read the line in the original text, find the nearest printed page marker (`— N —`, running headers) and quote the document itself before citing it; prefer a short page range when the page is still uncertain.
+4. **Weigh the sources by reliability**:
+   - primary sources (inventories, wills, council minutes, parish and Inquisition records, notarial deeds) establish the relationships;
+   - researchers who worked on primary sources (e.g. ASBRAP articles, Américo de Moura) are references: use their conclusions, add the primary documents they cite when they are available, and use the errors they point out in older books for "Contradictions" boxes;
+   - nobiliary books that state relationships without documents (e.g. Pedro Taques, Silva Leme) are hypotheses: record them only as versions, in the narrative and in "Contradictions" boxes, never as facts. They can still lead to real documents (e.g. a list of natural children "from the inventory"), so check the document they mention.
+5. **Register every new source** in `lang/sources/history_tracers.db` before using it (see "Source evaluation" and step 6 of "Adding new content"): one `sources` row whose citation year matches `src_publish_date` (checked by `-checksources`), and one `citation` row per file with the `cit_type` used in the JSON. Use the same citation pattern as the existing rows of the same collection (e.g. `Author (Year). Title. São Paulo, <i>ASBRAP, nº N, first-last</i>`).
+6. Only then write the people, marriages, children and their histories, following the rules below, and finish with the usual checks (`-globalangtest`, `-checksources`, `-gedcom`, marker validation and the render test for new boxes).
+
 ## Genealogy files: one family block per continuing lineage
 
 Genealogy content (`lang/<lang>/<uuid>.json` with `type: "genealogy"`) must never put a long list of people in a single entry of `families[]` (one family `id`). Each entry of `families[]` is rendered as its own page, so a single block produces one very long text. When people have children whose lineage continues, split them into separate families (reference: `9cd69f67-2f4e-43f2-a5b9-355ea760dc8e`, Banu Qasi):
