@@ -14,7 +14,7 @@
          "spotify": false
       },
       {
-         "url": "https://spotifycreators-web.app.link/e/oZB7IFc1vVb",
+         "url": "https://open.spotify.com/episode/0DO6LV2MkC5iBoYoNyAyk0?si=4IpTtDe9QnCyedi6fsKybA",
          "external": true,
          "spotify": true
       }
@@ -27,10 +27,12 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765764"
+      "1797705846"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -39,7 +41,7 @@
          "id": "SECTION_prerequisites",
          "text": [
             {
-               "text": "### Prerequisites\n\nThis text continues the analysis presented in the previous texts about text grouping; therefore, it is recommended to read them beforehand. Additionally, we will use concepts of counting and scales introduced in the first chapters of the section \"First Steps\"",
+               "text": "### Prerequisites\n\n- **Fractionating Texts**: how texts are grouped into chapters, texts, paragraphs, and words; read it before this text (<htcite0>)\n- **First steps (Volume 1)**: the counting and scales ideas from its first two chapters (<htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -70,7 +72,7 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
-               "PostMention": "."
+               "PostMention": ""
             }
          ]
       },
@@ -78,7 +80,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "In the previous text, we worked with the organization of texts into groups such as Chapters (C), Texts (T), Paragraphs (P), and Words (W). In other words, we studied the texts starting from the larger groups and moving to the smaller ones, with the goal of clarifying the relationships among them. In this text, we will explore two new groups: Syllables (S) and the Alphabet (A), but this time in reverse order, from the smallest to the largest",
+               "text": "### Introduction\n\nIn the previous text, we organized texts into groups: Chapters (C), Texts (T), Paragraphs (P), and Words (W). In other words, we studied texts from the biggest groups down to the smallest ones, to see how they relate to each other. In this text, we will explore two new groups: Syllables (S) and the Alphabet (A). This time we go in reverse order, from the smallest to the largest",
                "source": [
                   {
                      "type": 1,
@@ -114,7 +116,7 @@
          "id": "SECTION_alphabet",
          "text": [
             {
-               "text": "### Alphabet\n\n#### Origin\n\nThe invention of the alphabet is widely attributed to the Phoenicians, who transmitted it to other cultures. However, some research also suggests its origin may lie in Egypt",
+               "text": "### Alphabet\n\n#### Origin\n\nMost people credit the Phoenicians with inventing the alphabet, and they shared it with other cultures. However, some studies suggest that it may have begun in Egypt",
                "source": [
                   {
                      "type": 1,
@@ -160,7 +162,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### The Letters\n\nIn this project, we will initially focus on the Latin alphabet. However, the concepts presented here can also be applied to other alphabets.\n\nThe Latin alphabet consists of letters grouped into two well-defined subgroups: **consonants** and **vowels**, as shown below",
+               "text": "#### The Letters\n\nIn this project, we will start with the Latin alphabet. Still, the ideas presented here also work for other alphabets.\n\nThe Latin alphabet has letters in two clear groups: **consonants** and **vowels**, as shown below",
                "source": [
                   {
                      "type": 1,
@@ -206,7 +208,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<ul class=\"citation\"></li><li><b>Consonants = </b> {b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z}</li><li><b>Vowels</b>= {a, e, i, o, u}</ul></p>",
+               "text": "<ul class=\"citation\"></li><li><b>Consonants</b> = {b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z}</li><li><b>Vowels</b> = {a, e, i, o, u}</ul></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -215,7 +217,7 @@
                "PostMention": ""
             },
             {
-               "text": "These two subgroups are named based on how their respective sounds are produced. **Vowels** are pronounced without significant obstruction of airflow, whereas **consonants** involve some degree of airflow blockage. Additionally, consonants are often described as \"sounding together\" with vowels to create consonance",
+               "text": "These two groups get their names from how their sounds are made. **Vowels** are pronounced with the air flowing freely, while **consonants** are made when the air is partly blocked. Also, consonants are said to \"sound together\" with vowels, which is where the word \"consonance\" comes from",
                "source": [
                   {
                      "type": 0,
@@ -249,7 +251,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p>By combining elements from these two subgroups, we can better understand the formation of words. This topic will be explored in the next section.</p>",
+               "text": "<p>By mixing elements from these two groups, we can better understand how words are formed. We will explore this in the next section.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -263,7 +265,7 @@
          "id": "SECTION_combination",
          "text": [
             {
-               "text": "### Creating Phonemes\n\n#### The Limits\n\nWhen we group letters of the alphabet, we form syllables, which are phonetic units characterized by a single sound. These syllables can be combined to form words, which are sets of letters that carry specific meanings (<htcite0>; <htcite1>).\n\nThe definition of a word leads us to an important reflection:",
+               "text": "### Creating Phonemes\n\n#### The Limits\n\nWhen we put letters of the alphabet together, we form syllables: units of sound that we say as one single sound. Syllables can be combined into words, which are groups of letters that carry a meaning (<htcite0>; <htcite1>).\n\nThe definition of a word leads us to an important question:",
                "source": [
                   {
                      "type": 0,
@@ -297,7 +299,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\">?</div><div class=\"first_steps_reflection\"><b>On Limits</b><br /><br />If meaning were not a requirement, what would prevent someone from endlessly stringing letters together?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection: On Limits</b><br /><br />If words did not need to have a meaning, what would stop someone from putting letters together forever?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -306,7 +308,7 @@
                "PostMention": ""
             },
             {
-               "text": "The answer is that, aside from meaning, there would be no other limitation. This reveals a fundamental difference between numbers and words: while numbers can be concatenated infinitely while retaining their meaning, words, by definition, form a closed system (<htcite0>).\n\n#### Syllables\n\nThe definition of a syllable requires it to be spoken as a single, unified sound. To delve deeper into this concept, let’s analyze the group of syllables formed by combining the consonant ‘b’ with vowels:",
+               "text": "The answer is that, without meaning, there would be no limit at all. This shows a big difference between numbers and words: numbers can be joined together forever without losing their meaning, but words, by definition, form a closed set (<htcite0>).\n\n#### Syllables\n\nA syllable must be spoken as one single sound. To understand this better, let’s look at the group of syllables we get when we combine the consonant ‘b’ with the vowels:",
                "source": [
                   {
                      "type": 1,
@@ -346,7 +348,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\">?</div><div class=\"first_steps_reflection\"><b>Total</b><br /><br />Why does combining the consonant 'b' with vowels produce exactly five syllables?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection: Total</b><br /><br />Why does combining the consonant 'b' with vowels produce exactly five syllables?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -355,7 +357,7 @@
                "PostMention": ""
             },
             {
-               "text": "While the answer may seem obvious, the details of this connection are fundamental to understanding words.\n\n#### A Combinatorial Analysis\n\nWe can combine a consonant with each vowel independently because their written forms are not mutually exclusive. This principle allows for all possible combinations. Mathematically, this is described by the Product Rule, which determines the total number of possible combinations (T)",
+               "text": "The answer may look obvious, but these details are key to understanding words.\n\n#### A Combinatorial Analysis\n\nWe can combine a consonant with each vowel separately because one letter does not get in the way of the others. This rule allows every possible combination. In math, this is the *Product Rule*, which gives the total number of possible combinations (T)",
                "source": [
                   {
                      "type": 1,
@@ -377,7 +379,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>T</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 consoant</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>5 vowels</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1 x 5</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>5</mi></math></p><p class=\"desc\"><b>Figure 2</b>: Total combinations of one consonant and five vowels.</p>",
+               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>T</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 consonant</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>5 vowels</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1 x 5</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>5</mi></math></p><p class=\"desc\"><b>Figure 2</b>: Total combinations between one consonant and the five vowels.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -386,7 +388,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### The Nature of the Alphabet and Axioms\n\nThe letters of the alphabet are constant in their representation and sound. This consistency allows us to freely associate them. For instance, by combining the consonant 'b' with vowels, we use the associative axiom to form the group **SyllableB**",
+               "text": "#### The Nature of the Alphabet and Axioms\n\nThe letters of the alphabet always keep the same form and sound. Because they are so steady, we can combine them freely. For example, by joining the consonant 'b' with the vowels, we use the associative axiom to form the group **SyllableB**",
                "source": [
                   {
                      "type": 1,
@@ -417,7 +419,7 @@
                "PostMention": ""
             },
             {
-               "text": "Formula 3 reflects the same group described in Formula 1, which leads us to a reflection:",
+               "text": "Figure 3 shows the same group as Figure 1, which leads us to a question",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -426,7 +428,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Did You Know?</b><br /><br />When we memorize concepts without fully understanding them, many details can go unnoticed. The definitions of syllables, vowels, and consonants are deeply intertwined with the biology and physics of speech. These connections are directly reflected in the alphabet.<br /><br />Before reading this, were these connections clear to you?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexion: Did You Know?</b><br /><br />When we memorize ideas without really understanding them, we can miss many details. The definitions of syllables, vowels, and consonants are deeply connected to the biology and physics of how we speak. You can see these connections in the alphabet.<br /><br />Before reading this text, were these connections clear to you?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -435,7 +437,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Understanding \"A Single Sound\"\n\nNow, let’s move to a practical question: is it contradictory to talk about \"a single sound\" formed by two letters? Let’s explore this idea.",
+               "text": "#### Understanding \"A Single Sound\"\n\nNow for a practical question: is it strange to speak of \"a single sound\" made of two letters? Let’s find out:",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -453,7 +455,7 @@
                "PostMention": ""
             },
             {
-               "text": "The sound of the syllable differs from the sounds of the individual letters. To represent both sounds as a unified whole, we use an analogy with rational numbers (fractions)",
+               "text": "The syllable sounds different from the letters on their own. To show how the two sounds become one, we use an analogy with rational numbers (fractions)",
                "source": [
                   {
                      "type": 1,
@@ -484,7 +486,7 @@
                "PostMention": ""
             },
             {
-               "text": "For example, in the syllable ‘ba,’ which consists of two letters, we apply the algebraic rule of addition",
+               "text": "For example, the syllable ‘ba’ has two letters, so we apply the algebraic rule of addition",
                "source": [
                   {
                      "type": 1,
@@ -506,7 +508,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>ba</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1 + 1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>2</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1</mi></math></p><p class=\"desc\"><b>Figure 5</b>: Unification of the sounds in a syllable.</p>",
+               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>ba</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1 + 1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>2</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1</mi></math></p><p class=\"desc\"><b>Figure 5</b>: How the sounds in a syllable join into one.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -515,7 +517,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Bringing It All Together\n\nBefore advancing to the concept of words, let’s review the key points presented:\n\n1. The alphabet can theoretically be used as a numerical system, without restrictions on letter combinations.\n2. However, the definitions of syllables and words introduce limitations, requiring meaning and structure.\n3. Syllables can be analyzed algebraically (as constant entities) and combinatorially (to calculate possible groups).\n4. The sounds of syllables originate from the sounds of letters and can be modeled using fractions.\n\nWith these foundations established, we’re ready to delve into the concept of words.",
+               "text": "#### Bringing It All Together\n\nBefore we move on to words, let’s review the main points:\n\n1. In theory, we could use the alphabet as a number system, with no limits on combining letters.\n2. But the definitions of syllables and words bring limits: letters need meaning and a fixed structure.\n3. We can study syllables with algebra (as fixed objects) and with combinatorics (to count the possible combinations).\n4. The sounds of syllables come from the sounds of letters, and we can model them with fractions.\n\nWith these ideas in place, we are ready to explore the concept of words.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -529,7 +531,7 @@
          "id": "SECTION_words",
          "text": [
             {
-               "text": "### Creating Words\n\nThe process of creating words is a generalization of forming syllables since words are composed of one or more syllables. However, there is an important nuance that needs to be highlighted.\n\n#### Combinatorial Analysis\n\nWhen constructing words from different syllables, the order in which the syllables are arranged can completely change the meaning of the word. For example, the words \"passover\" and \"overpass\" contain the same syllables but in a different sequence, resulting in distinct meanings.\n\nFor this reason, when dealing with words formed from different syllables, combinations are calculated using the *Sum Rule*",
+               "text": "### Creating Words\n\nMaking words is like making syllables, but bigger: words are made of one or more syllables. Still, there is one important detail to notice.\n\n#### Combinatorial Analysis\n\nWhen we build words from different syllables, the order of the syllables can change the word’s meaning completely. For example, the words \"setup\" and \"upset\" have the same syllables in a different order, so they mean different things.\n\nFor this reason, to count words made of different syllables, we use the *Sum Rule*",
                "source": [
                   {
                      "type": 1,
@@ -551,7 +553,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>T</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 syllable</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 syllable</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 syllable</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>3 syllables</mi></math></p><p class=\"desc\"><b>Figure 6</b>: Total combinations among three syllables.</p>",
+               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>T</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 syllable</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 syllable</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>2 syllables</mi></math></p><p class=\"desc\"><b>Figure 6</b>: Total combinations between two distinct syllables.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -565,7 +567,7 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusion\n\nIn this text, we have explored the relationship between biology, physics, and the formation of syllables and words. Additionally, we emphasized the application of mathematical axioms and theorems in writing systems.\n\nWhile there is much more to uncover about text formation, we will pause here, acknowledging that knowledge is best absorbed gradually and in stages.",
+               "text": "### Conclusion\n\nIn this text, we saw how biology and physics are connected to the way syllables and words are formed. We also used mathematical axioms and theorems to describe writing systems.\n\nThere is much more to discover about how texts are formed, but we will stop here. We know that it is best to learn little by little, step by step.",
                "source": null,
                "date_time": null,
                "isTable": false,
