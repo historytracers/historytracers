@@ -14,7 +14,7 @@
          "spotify": false
       },
       {
-         "url": "https://spotifycreators-web.app.link/e/GCwAuss1vVb",
+         "url": "https://open.spotify.com/episode/5pxuND7Pk0ts0O57ZhyhdX?si=nZX5yZFXQVeT9Kq4jKhzGQ",
          "external": true,
          "spotify": true
       }
@@ -27,10 +27,12 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1782765776"
+      "1797705914"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -39,7 +41,7 @@
          "id": "SECTION_prerequisites",
          "text": [
             {
-               "text": "### Pré-requisitos\n\nEste texto dá continuidade ao anterior sobre o agrupamento de textos, sendo recomendada a leitura do texto anterior antes deste. Além disso, utilizaremos conceitos de contagem e escalas abordados nos dois primeiros capítulos da seção \"Primeiros Passos\"",
+               "text": "### Pré-requisitos\n\n- **Fracionando Textos**: como os textos são agrupados em capítulos, textos, parágrafos e palavras; leia-o antes deste texto (<htcite0>)\n- **Primeiros passos (Volume 1)**: as ideias de contagem e escalas dos seus dois primeiros capítulos (<htcite1>).",
                "source": [
                   {
                      "type": 1,
@@ -70,7 +72,7 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
-               "PostMention": "."
+               "PostMention": ""
             }
          ]
       },
@@ -78,7 +80,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "No texto anterior, trabalhamos com a organização dos textos em grupos como Capítulos (C), Textos (T), Parágrafos (P) e Palavras (W). Ou seja, estudamos os textos partindo dos grupos maiores para os menores, com o objetivo de explicitar a relação entre eles. Neste texto, exploraremos dois novos grupos: as sílabas (S) e o alfabeto (A), porém, desta vez, na ordem inversa, do menor para o maior",
+               "text": "### Introdução\n\nNo texto anterior, organizamos os textos em grupos: Capítulos (C), Textos (T), Parágrafos (P) e Palavras (W). Ou seja, estudamos os textos dos grupos maiores para os menores, para ver como eles se relacionam. Neste texto, exploraremos dois grupos novos: as sílabas (S) e o alfabeto (A). Desta vez, vamos na ordem inversa, do menor para o maior",
                "source": [
                   {
                      "type": 1,
@@ -114,7 +116,7 @@
          "id": "SECTION_alphabet",
          "text": [
             {
-               "text": "### Alfabeto\n\n#### Origem\n\nA invenção do alfabeto é amplamente atribuída aos fenícios, que o transmitiram a outras culturas. No entanto, há estudos que sugerem seu surgimento no Egito",
+               "text": "### Alfabeto\n\n#### Origem\n\nA invenção do alfabeto é atribuída principalmente aos fenícios, que o compartilharam com outras culturas. No entanto, há estudos que sugerem que ele pode ter começado no Egito",
                "source": [
                   {
                      "type": 1,
@@ -160,7 +162,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### As Letras\n\nNeste projeto, por hora, utilizaremos apenas o alfabeto latino, concentrando nosso desenvolvimento nele. Entretanto, tudo o que será apresentado pode ser estendido a outros alfabetos.\n\nO alfabeto latino é composto por letras agrupadas em dois subgrupos bem definidos: **consoantes** e **vogais**, conforme mostrado a seguir",
+               "text": "#### As Letras\n\nNeste projeto, começaremos pelo alfabeto latino. Ainda assim, as ideias daqui também servem para outros alfabetos.\n\nO alfabeto latino tem letras em dois grupos bem definidos: **consoantes** e **vogais**, conforme mostrado a seguir",
                "source": [
                   {
                      "type": 1,
@@ -206,7 +208,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<ul class=\"citation\"></li><li><b>Consoantes = </b> {b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z}</li><li><b>Vogais</b>= {a, e, i, o, u}</ul></p>",
+               "text": "<ul class=\"citation\"></li><li><b>Consoantes</b> = {b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y, z}</li><li><b>Vogais</b> = {a, e, i, o, u}</ul></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -215,7 +217,7 @@
                "PostMention": ""
             },
             {
-               "text": "Esses dois subgrupos recebem seus nomes devido à forma como seus sons são produzidos. As **vogais** são pronunciadas sem obstruções significativas no fluxo de ar, enquanto as **consoantes**, embora possuam sons próprios, são assim chamadas por \"soarem junto\" com as vogais, formando a chamada consonância",
+               "text": "O nome desses dois grupos vem de como seus sons são feitos. As **vogais** são faladas com o ar fluindo livremente, enquanto as **consoantes** são feitas quando o ar é bloqueado em parte. Além disso, a palavra \"consoante\" vem da ideia de \"soar junto\" com as vogais, daí a consonância",
                "source": [
                   {
                      "type": 0,
@@ -249,7 +251,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p>A partir da união de elementos desses dois subgrupos, será possível compreender a formação das palavras, tema explorado na próxima seção.</p>",
+               "text": "<p>Ao combinar elementos desses dois grupos, podemos compreender melhor como as palavras são formadas. Veremos esse tema na próxima seção.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -263,7 +265,7 @@
          "id": "SECTION_combination",
          "text": [
             {
-               "text": "### Criando Fonemas\n\n#### Os Limites\n\nAo agruparmos as letras do alfabeto, formamos sílabas, que são unidades fonéticas caracterizadas por um único som. Essas sílabas podem ser combinadas para formar palavras, que são conjuntos com significado próprio (<htcite0>; <htcite1>).\n\nA definição de palavra nos leva a uma reflexão:",
+               "text": "### Criando Fonemas\n\n#### Os Limites\n\nAo juntarmos as letras do alfabeto, formamos sílabas: unidades de som que falamos como um som só. As sílabas podem ser combinadas para formar palavras, que são grupos de letras com um significado próprio (<htcite0>; <htcite1>).\n\nA definição de palavra nos leva a uma pergunta:",
                "source": [
                   {
                      "type": 0,
@@ -297,7 +299,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\">?</div><div class=\"first_steps_reflection\"><b>Sobre os limites</b><br /><br />Se o sentido não fosse um requisito, o que impediria alguém de simplesmente colocar letras lado a lado, indefinidamente?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão: Sobre os limites</b><br /><br />Se as palavras não precisassem de significado, o que impediria alguém de colocar letras juntas para sempre?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -306,7 +308,7 @@
                "PostMention": ""
             },
             {
-               "text": "A resposta é que, além do sentido, não haveria outro limitador. Isso marca uma diferença fundamental entre números e palavras: enquanto números podem ser somados ou concatenados infinitamente, mantendo sentido e valor, palavras, por definição, formam um grupo fechado (<htcite0>).\n\n#### As Sílabas\n\nA definição de sílaba exige que o som seja pronunciado de uma vez só. Para aprofundarmos este conceito, analisemos o grupo de sílabas formado pela consoante 'b' em combinação com as vogais:",
+               "text": "A resposta é que, sem significado, não haveria nenhum limite. Isso mostra uma diferença grande entre números e palavras: números podem ser unidos infinitamente sem perder o seu significado, mas palavras, por definição, formam um grupo fechado (<htcite0>).\n\n#### As Sílabas\n\nUma sílaba é pronunciada como um som só. Para entender isso melhor, vejamos o grupo de sílabas que obtemos ao combinar a consoante 'b' com as vogais:",
                "source": [
                   {
                      "type": 1,
@@ -346,7 +348,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\">?</div><div class=\"first_steps_reflection\"><b>Total</b><br /><br />Por que a combinação da consoante 'b' com as vogais produz exatamente cinco sílabas?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão: Total</b><br /><br />Por que a combinação da consoante 'b' com as vogais produz exatamente cinco sílabas?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -355,7 +357,7 @@
                "PostMention": ""
             },
             {
-               "text": "Embora a resposta pareça óbvia, os detalhes dessas conexões são fundamentais para o entendimento.\n\n#### Uma Análise Combinatória\n\nPodemos combinar uma consoante com cada vogal de forma independente, porque sua escrita não é **mutuamente exclusiva**. Esse princípio permite que todas as combinações sejam possíveis. Matematicamente, isso é descrito pela *Regra do Produto*, que determina o total de combinações (T) possíveis",
+               "text": "A resposta pode parecer óbvia, mas esses detalhes são a chave para entender as palavras.\n\n#### Uma Análise Combinatória\n\nPodemos combinar uma consoante com cada vogal separadamente, porque uma letra não atrapalha as outras. Essa regra permite todas as combinações possíveis. Em matemáticas, isso é a *Regra do Produto*, que dá o total de combinações (T) possíveis",
                "source": [
                   {
                      "type": 1,
@@ -377,7 +379,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>T</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 consoante</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>5 vogais</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1 x 5</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>5</mi></math></p><p class=\"desc\"><b>Fórmula 2</b>: Total de combinações entre uma consoante e as vogais.</p>",
+               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>T</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>1 consoante</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">(</mo><mi>5 vogais</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">)</mo><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1 x 5</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>5</mi></math></p><p class=\"desc\"><b>Fórmula 2</b>: Total de combinações entre uma consoante e as cinco vogais.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -386,7 +388,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### A Natureza do Alfabeto e os Axiomas\n\nAs letras do alfabeto são constantes em sua representação escrita e sonora. Isso permite que possamos associá-las livremente. Por exemplo, ao combinarmos a consoante 'b' com as vogais, usamos o axioma associativo para formar o grupo SílabaB",
+               "text": "#### A Natureza do Alfabeto e os Axiomas\n\nAs letras do alfabeto sempre mantêm a mesma forma e o mesmo som. Como são tão estáveis, podemos combiná-las livremente. Por exemplo, ao juntar a consoante 'b' com as vogais, usamos o axioma associativo para formar o grupo **SílabaB**",
                "source": [
                   {
                      "type": 1,
@@ -417,7 +419,7 @@
                "PostMention": ""
             },
             {
-               "text": "A Fórmula 3 reflete o mesmo grupo descrito na Fórmula 1, levando-nos a uma reflexão:",
+               "text": "A Fórmula 3 mostra o mesmo grupo da Fórmula 1, o que nos leva a uma pergunta",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -426,7 +428,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Você sabia?</b><br /><br />Quando apenas memorizamos conceitos sem compreendê-los, muitos detalhes passam despercebidos. A definição de sílabas, vogais e consoantes está profundamente conectada à biologia e à física da fala. Essas conexões se refletem no alfabeto.<br /><br />Antes de texto, estas conexões estavam claras para você?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão: Você sabia?</b><br /><br />Quando só memorizamos ideias sem compreendê-las, perdemos muitos detalhes. As definições de sílabas, vogais e consoantes estão muito conectadas com a biologia e a física da fala. Dá para ver essas conexões no alfabeto.<br /><br />Antes de ler este texto, essas conexões estavam claras para você?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -435,7 +437,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Entendendo \"Um Só Som\"\n\nPassemos agora a uma questão prática: é contraditório falar em \"um som\" formado por duas letras? Vamos explorar isso:",
+               "text": "#### Entendendo \"Um Só Som\"\n\nAgora vamos a uma questão prática: é estranho falar em \"um só som\" formado por duas letras? Vamos descobrir:",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -453,7 +455,7 @@
                "PostMention": ""
             },
             {
-               "text": "O som da sílaba é diferente do som das letras isoladas. Para representar os dois sons da sílaba como um único som, usamos uma analogia com números racionais (frações)",
+               "text": "O som da sílaba é diferente do som das letras separadas. Para mostrar como os dois sons se tornam um só, usamos uma analogia com os números racionais (as frações)",
                "source": [
                   {
                      "type": 1,
@@ -484,7 +486,7 @@
                "PostMention": ""
             },
             {
-               "text": "Por exemplo, para a sílaba 'ba', que possui duas letras, aplicamos a regra algébrica da soma",
+               "text": "Por exemplo, a sílaba 'ba' tem duas letras, então aplicamos a regra algébrica da soma",
                "source": [
                   {
                      "type": 1,
@@ -506,7 +508,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>ba</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1 + 1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>2</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1</mi></math></p><p class=\"desc\"><b>Fórmula 5</b>: Unificação dos sons de uma sílaba.</p>",
+               "text": "<p class=\"center_notation\"><math displaystyle=\"false\" mathsize=\"1.5em\"><mi>ba</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">+</mo><mfrac><mi>1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>1 + 1</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>2</mi><mi>2</mi></mfrac><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi>1</mi></math></p><p class=\"desc\"><b>Fórmula 5</b>: Como os sons de uma sílaba se juntam em um só.</p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -515,7 +517,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Reunindo tudo\n\nAntes de prosseguir para as palavras, revisemos os conceitos apresentados:\n\n1. O alfabeto poderia ser usados como sistemas numéricos, sem restrições para a combinação de letras.\n2. No entanto, a definição de sílabas e palavras introduz limites ao uso das letras, exigindo som e significado.\n3. As sílabas podem ser analisadas por meio da álgebra (como entidades constantes) e da análise combinatória (para agrupá-las).\n4. Os sons das sílabas derivam dos sons das letras, podendo ser modelados como frações.\n\nCom isso em mente, estamos prontos para introduzir o conceito de palavras.",
+               "text": "#### Reunindo tudo\n\nAntes de seguir para as palavras, revisemos os pontos principais:\n\n1. Em teoria, o alfabeto poderia ser usado como um sistema numérico, sem limites para combinar as letras.\n2. Mas a definição de sílabas e palavras traz limites: as letras precisam de significado e de uma estrutura fixa.\n3. Podemos estudar as sílabas com álgebra (como objetos fixos) e com combinatória (para contar as combinações possíveis).\n4. Os sons das sílabas vêm dos sons das letras, e podemos modelá-los com frações.\n\nCom essas ideias prontas, estamos preparados para explorar o conceito de palavras.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -529,7 +531,7 @@
          "id": "SECTION_words",
          "text": [
             {
-               "text": "### Criando Palavras\n\nA criação de palavras é uma generalização do processo de formação de sílabas, já que as palavras são compostas por uma ou mais sílabas. No entanto, há uma particularidade importante que precisamos destacar.\n\n#### Análise Combinatória\n\nQuando lidamos com palavras formadas por sílabas diferentes, a ordem dessas sílabas pode alterar completamente o significado da palavra. Por exemplo, as palavras \"casa\" e \"saca\" possuem as mesmas sílabas, mas em ordens distintas, resultando em significados completamente diferentes.\n\nPor essa razão, para palavras com sílabas distintas, a combinação é calculada usando a *Regra da Soma*",
+               "text": "### Criando Palavras\n\nCriar palavras é como criar sílabas, só que maior: as palavras são feitas de uma ou mais sílabas. Ainda assim, há um detalhe importante que precisamos notar.\n\n#### Análise Combinatória\n\nQuando montamos palavras com sílabas diferentes, a ordem das sílabas pode mudar completamente o significado da palavra. Por exemplo, as palavras \"casa\" e \"saca\" têm as mesmas sílabas em outra ordem, então significam coisas diferentes.\n\nPor essa razão, para contar palavras feitas com sílabas diferentes, usamos a *Regra da Soma*",
                "source": [
                   {
                      "type": 1,
@@ -565,8 +567,8 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusão\n\nNeste texto, exploramos a conexão entre biologia, física e a formação de sílabas e palavras. Além disso, destacamos a aplicação de axiomas e teoremas matemáticos no processo de escrita.\n\nAinda há muito a ser explorado no estudo da formação dos textos, mas optamos por encerrar aqui, reconhecendo que o conhecimento é melhor absorvido de forma gradual e por etapas.",
-               "source": [],
+               "text": "### Conclusão\n\nNeste texto, vimos como a biologia e a física se conectam com a formação de sílabas e palavras. Também usamos axiomas e teoremas matemáticos para descrever os sistemas de escrita.\n\nAinda há muito a descobrir sobre como os textos são formados, mas vamos parar por aqui. Sabemos que se aprende melhor aos poucos, passo a passo.",
+               "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
