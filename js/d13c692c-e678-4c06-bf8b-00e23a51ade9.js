@@ -2,7 +2,8 @@
 
 // Playing with Sources: the levels of every family are stored in game_v2 (one
 // level per entry). Each family has a pool of levels, and every game draws
-// htSrcDrawd13c692c of them at random. Their imageDesc holds the localized level as HTML, with
+// htSrcDrawd13c692c of them at random (or the number given in
+// htSrcDrawFamilyd13c692c for that family). Their imageDesc holds the localized level as HTML, with
 // the dates already converted to the calendar chosen by the reader:
 //   .htSrcLevel[data-family][data-kind]
 //                             > .htSrcLevelTitle, .htSrcFacts > li
@@ -11,6 +12,8 @@
 var htSrcLevelsd13c692c = {};
 var htSrcGamed13c692c = [];
 var htSrcDrawd13c692c = 5;
+// Families with many contradictions draw more levels in each game.
+var htSrcDrawFamilyd13c692c = {"bef0d876-1105-4eb7-902c-72129d0baeb0": 10};
 var htSrcFamilyd13c692c = null;
 var htSrcLeveld13c692c = 0;
 var htSrcStepd13c692c = 0;
@@ -130,9 +133,9 @@ function htSrcOptionOrder(step, position) {
 var htSrcMinKindsd13c692c = {"primary": 1, "book": 2, "validate": 2, "wish": 2};
 
 // Draws the levels of one game: first the minimum of every kind, then the
-// other levels are drawn from the rest of the pool. The levels keep the order
-// of the pool.
-function htSrcDrawLevels(pool) {
+// other levels are drawn from the rest of the pool, until the game has total
+// levels. The levels keep the order of the pool.
+function htSrcDrawLevels(pool, total) {
     var kinds = {};
     for (var i = 0; i < pool.length; i++) {
         if (!(pool[i].kind in kinds)) {
@@ -161,7 +164,7 @@ function htSrcDrawLevels(pool) {
     for (var k = 0; k < pool.length; k++) {
         all.push(k);
     }
-    pick(all, htSrcDrawd13c692c - chosen.length);
+    pick(all, total - chosen.length);
 
     chosen.sort(function(a, b) { return a - b; });
     var levels = [];
@@ -265,7 +268,8 @@ function htSrcStart(family) {
     htSrcStepd13c692c = 0;
     htSrcScored13c692c = 0;
     htSrcTotald13c692c = 0;
-    htSrcGamed13c692c = htSrcDrawLevels(htSrcLevelsd13c692c[family]);
+    var total = (family in htSrcDrawFamilyd13c692c) ? htSrcDrawFamilyd13c692c[family] : htSrcDrawd13c692c;
+    htSrcGamed13c692c = htSrcDrawLevels(htSrcLevelsd13c692c[family], total);
     var levels = htSrcGamed13c692c;
     htSrcPositionsd13c692c = htSrcDrawPositions(levels);
     for (var i = 0; i < levels.length; i++) {
