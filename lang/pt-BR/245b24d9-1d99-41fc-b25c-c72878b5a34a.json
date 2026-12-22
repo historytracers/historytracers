@@ -27,10 +27,12 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1788614291"
+      "1797895392"
    ],
    "authors": null,
-   "reviewers": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
    "type": "class",
    "version": 2,
    "editing": false,
@@ -54,21 +56,14 @@
                      }
                   }
                ],
-               "date_time": [
-                  {
-                     "type": "gregory",
-                     "year": "2011",
-                     "month": "",
-                     "day": ""
-                  }
-               ],
+               "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
                "PostMention": ""
             },
             {
-               "text": "### Pré-requisitos\n\nEste texto é uma continuação dos demais textos desta seção, *História Geral* (<htcite0>). Por isso, sugerimos o estudo dos textos anteriores antes de prosseguir com este",
+               "text": "### Pré-requisitos\n\nEste texto é uma continuação dos demais textos desta seção, *História Geral* (<htcite0>). Por isso, sugerimos ler esses textos antes de prosseguir com este.",
                "source": [
                   {
                      "type": 1,
@@ -95,7 +90,7 @@
          "id": "SECTION_introduction",
          "text": [
             {
-               "text": "### Introdução\n\nNão é incomum vermos comparações serem realizadas de maneira superficial, sem uma análise aprofundada do contexto. Quando isso acontece, acabamos comparando situações distintas e classificando algo de maneira equivocada como \"maior\" ou \"melhor\" que outro. Foi justamente para evitar esse tipo de erro que, na seção *Primeiros Passos*, escrevemos o capítulo **\"Ser ou não Ser...\"** (<htcite0>), dedicado a explicar as bases das comparações.",
+               "text": "### Introdução\n\nAs pessoas frequentemente comparam coisas de forma superficial, sem olhar o contexto. Quando isso acontece, comparamos situações distintas e rotulamos algo como \"maior\" ou \"melhor\" que outro do modo errado. Para evitar esses erros, na seção *Primeiros Passos* escrevemos o capítulo **\"Ser ou não Ser...\"** (<htcite0>), que explica as bases da comparação.",
                "source": [
                   {
                      "type": 1,
@@ -117,7 +112,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 1: Comparações</b><br /><br />Antes de aprofundarmos no texto, vamos refletir sobre o nosso conhecimento atual:<br /><br />Neste momento, você considera que houve alguma civilização maior que outra? Se sim, por que você acha isso?<br /><br />Caso considere que não há, o que te leva a concluir que não é possível estabelecer uma escala hierárquica entre civilizações?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 1: Comparações</b><br /><br />Antes de ir mais fundo no texto, vamos refletir sobre o que pensamos agora:<br /><br />Neste momento, você acha que houve uma civilização maior que outra? Se sim, por quê?<br /><br />Se não acha, o que te levou a essa conclusão?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -131,7 +126,7 @@
          "id": "SECTION_origin",
          "text": [
             {
-               "text": "### Pessoas Melhores Que Outras?\n\nComo discutimos anteriormente, existe hoje um consenso de que nossa espécie se originou na África há pelo menos 250.000 anos e se espalhou pelo planeta Terra",
+               "text": "### Pessoas melhores que outras?\n\nComo discutimos antes, existe hoje um consenso de que nossa espécie se originou na África há pelo menos 250.000 anos e se espalhou pelo mundo",
                "source": [
                   {
                      "type": 1,
@@ -222,7 +217,7 @@
                "PostMention": ""
             },
             {
-               "text": "Por termos a mesma origem, caso um grupo de pessoas fosse considerado \"melhor\" que outros, a ponto de fazer uma cultura \"maior\", isso deveria estar explícito na genética dessas pessoas. No entanto, o que os estudos mais recentes sobre nossa espécie mostram é que simplesmente não há diferenças significativas que justifiquem a existência de raças (<htcite0>; <htcite1>). O fato de não ser possível encontrar mudanças genéticas significativas que justifiquem a divisão em raças nos leva a uma nova reflexão:",
+               "text": "Como todos temos a mesma origem, se um grupo fosse realmente \"melhor\" que os outros — com uma cultura \"superior\" — isso deveria aparecer nos genes. No entanto, estudos recentes sobre nossa espécie não mostram diferenças importantes que justifiquem a existência de raças (<htcite0>; <htcite1>). Sem provas genéticas para essas divisões, vamos a outra reflexão:",
                "source": [
                   {
                      "type": 1,
@@ -256,7 +251,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 2: Fatores externos</b><br /><br />Nós não temos, internamente, algo que permita a um grupo se sentir superior a outro.<br /><br />Você considera isso suficiente? Ou haveria fatores externos que ainda não foram considerados?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 2: Fatores externos</b><br /><br />Não temos diferenças dentro de nós que façam um grupo melhor que outro.<br /><br />Isso basta? Ou fatores externos ainda importam?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -270,7 +265,7 @@
          "id": "SECTION_culture",
          "text": [
             {
-               "text": "Cultura vs Civilização\n\nExistem diversas definições para o conceito de cultura. Até hoje, muitos ainda se baseiam na definição clássica formulada no século XIX, de acordo com o calendário gregoriano, pelo antropólogo Edward Burnett Tylor",
+               "text": "### Cultura vs. Civilização\n\nExistem muitas definições para o conceito de cultura. Até hoje, muitos ainda usam a definição clássica do século XIX, de acordo com o calendário gregoriano, escrita pelo antropólogo Edward Burnett Tylor",
                "source": [
                   {
                      "type": 1,
@@ -301,7 +296,7 @@
                "PostMention": ""
             },
             {
-               "text": "No entanto, essa definição foi sendo refinada com o avanço da antropologia. Em <htdate0>, por exemplo, A.L. Kroeber e Clyde Kluckhohn apresentaram 164 definições diferentes para o termo. Essa multiplicidade de interpretações evidencia a complexidade do conceito de cultura e sua relação com a civilização",
+               "text": "Mas pesquisas posteriores refinaram essa definição. Em <htdate0>, por exemplo, A. L. Kroeber e Clyde Kluckhohn contaram 164 definições diferentes para o termo. São tantos significados que isso mostra a complexidade da cultura e sua relação com a civilização",
                "source": [
                   {
                      "type": 1,
@@ -330,7 +325,7 @@
                "PostMention": "."
             },
             {
-               "text": "Thorsten Botz-Bornstein chama a atenção para mais de 250 anos de confusão entre os termos \"cultura\" e \"civilização\" (<htcite0>). Ele destaca que, embora alguns autores tenham considerado os dois conceitos como distintos, Tylor acabou por descartar essa distinção, eliminando a ideia de que a cultura seria inferior à civilização",
+               "text": "Thorsten Botz-Bornstein chama a atenção para a confusão de mais de 250 anos entre os termos \"cultura\" e \"civilização\" (<htcite0>). Alguns autores os tratam como distintos, mas Tylor discordou: rejeitou a ideia de que a cultura seja inferior à civilização",
                "source": [
                   {
                      "type": 1,
@@ -352,7 +347,7 @@
                "PostMention": "."
             },
             {
-               "text": "Contudo, como Botz-Bornstein aponta em sua obra, tratar cultura e civilização como equivalentes não se tornou uma regra universal (<htcite0>). A suposta diferença entre os dois conceitos foi frequentemente utilizada para justificar conflitos, especialmente durante as guerras mundiais do século XX, de acordo com o calendário gregoriano.",
+               "text": "Contudo, como Botz-Bornstein aponta em sua obra (<htcite0>), tratar cultura e civilização como equivalentes não se tornou uma regra universal. A suposta diferença entre os dois conceitos foi usada muitas vezes para justificar conflitos, especialmente durante as guerras mundiais do século XX, de acordo com o calendário gregoriano.",
                "source": [
                   {
                      "type": 1,
@@ -374,7 +369,7 @@
                "PostMention": ""
             },
             {
-               "text": "Tanto no artigo de Leslie A. White quanto no trabalho de Thorsten Botz-Bornstein, fica evidente que não há cultura sem civilização (<htcite0>; <htcite1>). Desde os primórdios da cultura, há milhares de anos, esses dois conceitos estão intrinsecamente ligados à nossa espécie, apesar das tentativas arbitrárias de separá-los.",
+               "text": "Tanto Leslie A. White quanto Thorsten Botz-Bornstein deixam claro que não há cultura sem civilização (<htcite0>; <htcite1>). Desde as primeiras sociedades humanas, há milhares de anos, essas duas ideias estão ligadas à nossa espécie, apesar das repetidas tentativas de separá-las.",
                "source": [
                   {
                      "type": 1,
@@ -413,7 +408,7 @@
          "id": "SECTION_selfdeclaration",
          "text": [
             {
-               "text": "### Auto-declaração de superioridade\n\nDevido à falta de documentação abrangente sobre todas as populações, focaremos em dois casos conhecidos. No entanto, não descartamos que existam outros exemplos além dos aqui apresentados.\n\n#### Gregos\n\nTalvez o caso mais conhecido para os ocidentais seja o dos gregos. Conforme demonstrado por Hyun Jin Kim, entre as últimas décadas do século VI e as primeiras décadas do século V A.E.C. (de acordo com o calendário gregoriano), desenvolveu-se entre os jônios a antítese entre gregos e bárbaros, que posteriormente se espalhou por toda a Grécia",
+               "text": "### Auto-declaração de superioridade\n\nComo não temos registros completos de todas as populações do mundo, vamos olhar dois casos conhecidos. Esses exemplos provavelmente não são os únicos da história.\n\n#### Gregos\n\nUm dos casos mais conhecidos do mundo ocidental é a Grécia antiga. Como mostra Hyun Jin Kim, entre as últimas décadas do século VI e as primeiras do século V A.E.C. (de acordo com o calendário gregoriano), os jônios criaram a oposição entre gregos e bárbaros. O resto da Grécia adotou depois essa ideia",
                "source": [
                   {
                      "type": 1,
@@ -464,7 +459,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### China\n\nDe forma independente da Grécia, observa-se na China um fenômeno parecido. O momento exato em que essa ideia surgiu também foi alvo de estudos profundos, com conclusões variadas.\n\nYuri Pines, ao analisar textos antigos chineses, aborda a dicotomia \"chineses-bárbaros\". Ele começa pela complexa identificação do que no Ocidente chamamos de \"China\", passando pelo período pré-imperial até chegar ao império chinês. No período pré-imperial, alguns textos não expressavam ideias raciais, como alguns estudiosos e leitores podem concluir. No entanto, a partir do período imperial, a ideia de superioridade chinesa tornou-se evidente em parte da população imperial, culminando séculos depois na construção da Grande Muralha e no abandono da ideia de universalização cultural",
+               "text": "#### China\n\nDe forma independente da Grécia, na China surgiu uma ideia parecida. Os especialistas ainda debatem quando ela começou exatamente, e nem todos concordam.\n\nYuri Pines estuda textos antigos e acompanha a divisão entre \"chinês\" e \"bárbaro\". Ele percorre a história complexa do que no Ocidente chamamos de \"China\", desde o período pré-imperial até o nascimento do império chinês. No período pré-imperial, alguns textos não expressavam ideias raciais, como alguns leitores poderiam pensar. Mas no período imperial, a ideia de superioridade chinesa ficou evidente entre alguns pensadores imperiais. Séculos depois, essa ideia levou à construção da Grande Muralha e ao abandono da ideia de que uma cultura pudesse ser para todos",
                "source": [
                   {
                      "type": 1,
@@ -508,7 +503,7 @@
                "PostMention": ""
             },
             {
-               "text": "#### Pontos comuns\n\nAs auto-declarações de superioridade dos gregos e dos chineses apresentam pelo menos dois pontos em comum, conforme é possível observar nos trabalhos de Hyun Jin Kim e Yuri Pines",
+               "text": "#### Pontos comuns\n\nTanto os gregos quanto os chineses se declararam superiores, e pelo menos duas coisas em comum se destacam, como mostram os trabalhos de Hyun Jin Kim e Yuri Pines",
                "source": [
                   {
                      "type": 1,
@@ -542,7 +537,7 @@
                "PostMention": ":"
             },
             {
-               "text": "<p><ul> <li><b>Declaração de superioridade:</b> Ambas as culturas chegaram a essa conclusão ao eleger características próprias como superiores. Não há evidências de que características biológicas ou físicas justifiquem essa suposta superioridade, nem mesmo em uma comparação direta entre as duas culturas.</li> <li><b>Guerras:</b> Tanto gregos quanto chineses travaram guerras contra seus vizinhos. Uma possível unificação em uma única cultura poderia ter evitado conflitos, mas a história mostra que as expansões frequentemente resultaram em mais guerras.</li> </ul></p>",
+               "text": "<p><ul> <li><b>Auto-declaração de superioridade:</b> Ambas as culturas decidiram que os traços próprios delas eram melhores. Não há provas biológicas ou físicas que apoiem essa afirmação, e as duas culturas nunca se compararam de forma justa para demonstrá-la.</li> <li><b>Guerras:</b> Gregos e chineses lutaram contra seus vizinhos. Unir-se em uma única cultura poderia ter evitado alguns conflitos, mas a história mostra que suas expansões levaram à guerra.</li> </ul></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -551,7 +546,7 @@
                "PostMention": ""
             },
             {
-               "text": "Com base no exposto, podemos continuar a refletir e construir nosso conhecimento:",
+               "text": "Com isso em mente, vamos continuar refletindo e construir o que aprendemos:",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -560,7 +555,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 3: Sobre conhecimentos</b><br /><br />Você sabia que gregos e chineses compartilhavam a ideia de superioridade, mesmo tendo chegado a essa conclusão de forma isolada?<br /><br />Acredita que conhece tudo sobre essas duas civilizações?<br /><br />O desconhecimento de outras culturas pode nos levar a conclusões erradas?<br /><br />Saindo um pouco do tema cultural, mas aplicando a mesma lógica: você já experimentou um alimento que julgava ruim, mas mudou de ideia ao prová-lo?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 3: Sobre conhecimentos</b><br /><br />Você sabia que gregos e chineses acreditavam ser superiores, sem se conhecerem?<br /><br />Você acha que conhece tudo sobre essas culturas?<br /><br />Conhecer pouco outras culturas pode nos levar a conclusões erradas?<br /><br />Vamos deixar o tema cultural um pouco de lado, mas com a mesma ideia: você já achou que uma comida seria ruim, só para mudar de ideia ao experimentá-la?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -569,7 +564,7 @@
                "PostMention": ""
             },
             {
-               "text": "Gostaríamos de encerrar esta seção com uma frase citada por Leslie A. White em seu artigo, que sintetiza perfeitamente a relação entre as culturas abordada aqui: \"Cultura é contagiosa\"",
+               "text": "Gostaríamos de encerrar esta seção com uma citação do artigo de Leslie A. White que resume como as culturas se relacionam: \"Cultura é contagiosa\"",
                "source": [
                   {
                      "type": 1,
@@ -596,7 +591,7 @@
          "id": "SECTION_origin",
          "text": [
             {
-               "text": "### A Origem dos Elementos Culturais\n\nUm equívoco comum ao comparar culturas é ignorar como uma determinada cultura foi construída. Frequentemente, as culturas absorvem elementos de outras, criando um intercâmbio que enriquece e transforma suas próprias tradições. Nesta seção, focaremos na cultura grega, já que não conhecemos os detalhes sobre a criação de elementos da cultura chinesa.\n\nÉ indiscutível a influência da cultura grega na formação da civilização ocidental. No entanto, muitos dos elementos atribuídos aos gregos não foram criados por eles, mas sim adaptados a partir de outras culturas. Os gregos souberam aproveitar o conhecimento de outros povos, integrando-o de maneira única em sua própria tradição.\n\n#### O Alfabeto\n\nO alfabeto grego, por exemplo, foi desenvolvido com base no alfabeto fenício. Os fenícios são frequentemente considerados os precursores do sistema de escrita adotado pelos gregos, que o adaptaram e expandiram para atender às suas necessidades",
+               "text": "### A Origem dos Elementos Culturais\n\nUm erro comum ao comparar culturas é ignorar como elas foram construídas. Frequentemente, as culturas pegam ideias de outras, e esse intercâmbio enriquece e transforma suas próprias tradições. Nesta seção, vamos focar na cultura grega, porque sabemos menos sobre como a cultura chinesa se formou.\n\nNinguém duvida da influência da cultura grega na formação da civilização ocidental. Mas algumas coisas famosas dos gregos não foram inventadas por eles: foram adaptadas de outras civilizações. Os gregos aprenderam a pegar conhecimentos de outros povos e a integrá-los às próprias tradições.\n\n#### O Alfabeto\n\nO alfabeto grego, por exemplo, foi criado com base no alfabeto fenício. Os fenícios são considerados com frequência os precursores do sistema de escrita que os gregos adotaram depois, mudando-o e ampliando-o para atender às suas necessidades",
                "source": [
                   {
                      "type": 1,
@@ -630,7 +625,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### A Matemática\n\nNa matemática, o famoso teorema atribuído a Pitágoras já era conhecido pelos babilônios muito antes de ser formalizado pelos gregos. Recentes descobertas arqueológicas comprovam que os babilônios utilizavam conceitos semelhantes ao \"triângulo de Pitágoras\" em seus cálculos",
+               "text": "#### A Matemática\n\nO famoso teorema de Pitágoras não foi uma descoberta apenas grega. Registros babilônicos mostram que eles já usavam ideias parecidas com o \"triângulo de Pitágoras\" em seus cálculos muito antes de Pitágoras",
                "source": [
                   {
                      "type": 1,
@@ -664,7 +659,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### A Religião\n\nNa religião, a deusa Afrodite, pode ter sido influenciada pela deusa suméria *Inanna*, conhecida como *Ishtar* na Babilônia. Essa influência teria chegado aos gregos através dos fenícios, e não pararam por aí. Elas continuaram se transformando e se disseminando chegando a crenças atuais",
+               "text": "#### A Religião\n\nA deusa Afrodite pode ter sido influenciada pela deusa suméria *Inanna*, conhecida como *Ishtar* na Babilônia. Essa influência pode ter chegado aos gregos pelos fenícios, e não parou aí. Essas crenças continuaram se espalhando e dando forma às tradições religiosas atuais",
                "source": [
                   {
                      "type": 1,
@@ -686,7 +681,7 @@
                "PostMention": "."
             },
             {
-               "text": "Limitamo-nos a esses três exemplos para ilustrar como a cultura grega foi influenciada por outras civilizações. Isso demonstra que nenhuma cultura surge de forma isolada, mas sim a partir de um complexo processo de trocas e adaptações.\n\nDiante disso, propomos uma reflexão:",
+               "text": "Escolhemos apenas três exemplos para mostrar como a cultura grega foi influenciada por outras civilizações. Isso demonstra que nenhuma cultura nasce isolada: cada uma muda por meio de um longo processo de troca e adaptação.\n\nDiante disso, propomos uma reflexão:",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -695,7 +690,7 @@
                "PostMention": ""
             },
             {
-               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 4: Sobre Origens</b><br /><br />A cultura grega foi influenciada por outras civilizações, assim como também exerceu influência sobre outras. Se considerarmos as culturas como diferentes, mas interconectadas, e buscarmos aprender com suas particularidades, não estaríamos promovendo um cenário menos conflituoso do que a imposição cultural por meio de guerras?</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 4: Sobre Origens</b><br /><br />A cultura grega foi influenciada por outras civilizações e, depois, influenciou elas em troca. Se virmos as culturas como distintas, mas conectadas, e tentarmos aprender com o que faz cada uma especial, poderíamos construir um mundo em que as culturas troquem ideias em vez de se impor pela guerra?</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -709,7 +704,7 @@
          "id": "SECTION_misunderstanding",
          "text": [
             {
-               "text": "### Desentendimentos\n\nAtualmente, mesmo com todo o conhecimento acumulado, ainda é comum encontrar comentários nas redes sociais ou em conversas cotidianas que evidenciam como os temas abordados neste texto continuam a impactar as pessoas. Nesta seção, discutiremos alguns equívocos que levam a interpretações distorcidas sobre as origens culturais e à crença em falsas superioridades.\n\n#### Inexistência de algo\n\nO desconhecimento das tecnologias utilizadas por determinadas culturas pode levar a conclusões equivocadas. Um exemplo claro é a visão eurocêntrica que reduz as civilizações indígenas das Américas (*Abya Yala*) a sociedades que \"viviam na Idade da Pedra\". Essa perspectiva ignora os avanços tecnológicos e culturais desses povos, além de revelar uma falta de compreensão sobre antropologia e arqueologia. Como destacado no texto *Cronologia*, diferentes regiões possuem tempos arqueológicos distintos, e há evidências do uso de diversos metais na América do Sul (*Abya Yala*)",
+               "text": "### Desentendimentos\n\nMesmo com tudo o que sabemos hoje, as pessoas ainda interpretam mal coisas nas redes sociais ou em conversas do dia a dia — e isso mostra por que os temas deste texto importam. Nesta seção, vamos ver erros comuns que distorcem as origens culturais e mantêm viva a falsa crença de que algumas culturas são superiores.\n\n#### Tecnologia e origens culturais\n\nUsar de modo errado ou malinterpretar as ferramentas com que se estudam culturas antigas pode levar a conclusões equivocadas. Um exemplo claro é a visão eurocêntrica que reduz as conquistas das civilizações indígenas das Américas (*Abya Yala*), chamando-as muitas vezes de sociedades que \"viviam na Idade da Pedra\". Essa visão ignora os avanços tecnológicos e culturais dessas civilizações e mostra, também, falta de compreensão de antropologia e arqueologia. Como explica o texto *Cronologia*, cada região tem seu próprio tempo arqueológico, e há provas de trabalho avançado de metais na América do Sul (*Abya Yala*)",
                "source": [
                   {
                      "type": 1,
@@ -731,7 +726,7 @@
                "PostMention": "."
             },
             {
-               "text": "Durante o período inicial da colonização, o etnocentrismo — a prática de comparar outras culturas a partir de sua cultura — levou a classificações equivocadas sobre sociedades nunca antes visitadas por europeus",
+               "text": "No início da colonização, o etnocentrismo — julgar outras culturas pelos próprios padrões — levou a classificações equivocadas de sociedades que os europeus nunca tinham conhecido",
                "source": [
                   {
                      "type": 1,
@@ -753,7 +748,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### Supostas origenes\n\nLa **Figura 1**, apresentada no topo desta página, foi elaborada com base em investigações científicas publicadas e revisadas ao longo dos séculos. Graças a esses avanços, hoje sabemos que as populações humanas, embora compartilhem uma origem comum na África, estiveram separadas por milênios. Esse isolamento só foi rompido nos últimos séculos, o que explica a existência de diferentes berços civilizatórios que se desenvolveram de forma independente, como discutido em textos anteriores desta seção",
+               "text": "#### Supostas origens\n\nA **Figura 1**, no topo desta página, baseia-se em séculos de pesquisa científica. Graças a esse trabalho, hoje sabemos que todas as populações humanas têm uma mesma origem na África, mas ficaram separadas por milênios. Os povos voltaram a se encontrar há apenas poucos séculos, por isso existem diferentes berços civilizatórios que cresceram de forma independente, como vimos em seções anteriores deste texto",
                "source": [
                   {
                      "type": 1,
@@ -821,7 +816,7 @@
                "PostMention": ""
             },
             {
-               "text": "No entanto, algumas pessoas insistem em estabelecer conexões entre sociedades distintas sem base em evidências arqueológicas ou genéticas, fazendo comparações superficiais. Um exemplo disso são as pirâmides encontradas nas Américas e no Egito, que, apesar de semelhanças visuais, não possuem nenhuma ligação histórica ou cultural comprovada",
+               "text": "No entanto, algumas pessoas conectam sociedades distintas sem provas arqueológicas ou genéticas, só por comparações superficiais. Por exemplo, as pirâmides das Américas e do Egito se parecem, mas não têm nenhuma ligação histórica ou cultural comprovada",
                "source": [
                   {
                      "type": 1,
@@ -843,7 +838,7 @@
                "PostMention": "."
             },
             {
-               "text": "<p class=\"desc\"><img id=\"imgCaralPiramideH1\" onclick=\"htImageZoom('imgCaralPiramideH1', '0%')\"  class=\"imgcenter\"/><b>Figura 5</b>: Pirâmide H1 no sítio arqueológico de Caral (<htcite0> ; <htcite1>). Foto tirada em <htdate2>, durante uma visita ao sítio.</p>",
+               "text": "<p class=\"desc\"><img id=\"imgCaralPiramideH1\" onclick=\"htImageZoom('imgCaralPiramideH1', '0%')\"  class=\"imgcenter\"/><b>Figura 5</b>: Pirâmide H1 no sítio arqueológico de Caral (<htcite0> ; <htcite1>). Foto tirada em <htdate0>, durante uma visita ao sítio.</p>",
                "source": [
                   {
                      "type": 1,
@@ -873,18 +868,6 @@
                "date_time": [
                   {
                      "type": "gregory",
-                     "year": "2024",
-                     "month": "",
-                     "day": ""
-                  },
-                  {
-                     "type": "gregory",
-                     "year": "2024",
-                     "month": "",
-                     "day": ""
-                  },
-                  {
-                     "type": "gregory",
                      "year": "2017",
                      "month": "6",
                      "day": "13"
@@ -896,7 +879,7 @@
                "PostMention": ""
             },
             {
-               "text": "Alguns dos pontos discutidos nesta subseção já foram abordados nos textos *Origens* e no primeiro apêndice da seção *Interpretação de Textos*. Trata-se de equívocos que surgem da leitura descontextualizada de textos antigos, especialmente do Mediterrâneo, sem considerar que o significado e a abrangência das palavras mudam ao longo do tempo. Isso pode levar a generalizações indevidas de eventos descritos em contextos locais",
+               "text": "Alguns destes temas já foram abordados no texto *Origens* e no primeiro apêndice da seção *Interpretação de Textos*. Esses erros costumam vir de ler textos antigos sem pensar em seu contexto histórico e cultural, especialmente textos do Mediterrâneo. Isso pode levar a afirmações gerais sobre eventos que foram locais",
                "source": [
                   {
                      "type": 1,
@@ -930,7 +913,7 @@
                "PostMention": "."
             },
             {
-               "text": "#### Tentativa de domínio\n\nDentre todos os problemas decorrentes da má interpretação das culturas, talvez o mais grave seja o uso desses equívocos como justificativa para a guerra. Atribuir inferioridade a um povo facilita sua desumanização, tornando mais aceitável sua agressão e dominação. Esse fenômeno foi amplamente observado durante a colonização das Américas (*Abya Yala*)",
+               "text": "#### Tentativa de domínio\n\nDe todos os problemas que vêm dos mal-entendidos culturais, o pior é usá-los para justificar a guerra. Chamar um grupo de pessoas de inferior pode apagar sua humanidade e facilitar ataques e dominação. Isso aconteceu em grande escala durante a colonização das Américas (*Abya Yala*)",
                "source": [
                   {
                      "type": 1,
@@ -969,7 +952,7 @@
          "id": "SECTION_conclusion",
          "text": [
             {
-               "text": "### Conclusão\n\nAo longo deste texto, observamos que a definição de cultura tem passado por transformações ao longo do tempo e que ela está intrinsecamente ligada ao conceito de civilização.\n\nAlém disso, vimos que as chamadas ‘superioridades culturais’ não têm nenhuma base genética. Muitas vezes, grupos de pessoas escolhem determinadas características para se destacar, com o objetivo de alcançar certos fins.\n\nEste é o último texto deste capítulo. A partir do próximo, abordaremos todas as pessoas de maneira igualitária, mas destacando as divisões criadas pela humanidade ao longo da história.",
+               "text": "### Conclusão\n\nNeste texto vimos como a definição de cultura mudou com o tempo e como ela está ligada de perto à ideia de civilização.\n\nTambém vimos que as supostas superioridades culturais não têm base genética. Muitas vezes, grupos escolhem certos traços para se diferenciar e alcançar seus próprios objetivos.\n\nEste é o último texto deste capítulo. Nos próximos, continuaremos estudando todas as pessoas como um só grupo, mas olhando também para as divisões que os humanos construíram ao longo da história.",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -982,19 +965,19 @@
    ],
    "exercise_v2": [
       {
-         "question": "Fatores genéticos podem ser usados para afirmar que um grupo de pessoas é superior a outro?",
+         "question": "Genes podem provar que um grupo de pessoas é melhor que outro?",
          "yesNoAnswer": "No",
-         "additionalInfo": "Na realidade, o que observamos é exatamente o oposto. As diferenças genéticas em nossa espécie são tão mínimas que não há base científica para afirmar que um grupo de pessoas é superior a outro."
+         "additionalInfo": "Na verdade, vemos o contrário. As diferenças genéticas dentro de nossa espécie são pequenas demais para provar que algum grupo de pessoas seja melhor que outro."
       },
       {
-         "question": "A cultura grega desenvolveu-se de forma completamente independente das demais culturas?",
+         "question": "A cultura grega se desenvolveu sozinha, sem outras culturas?",
          "yesNoAnswer": "No",
-         "additionalInfo": "Dados arqueológicos demonstram que os gregos absorveram conhecimentos e aspectos culturais de outros povos. Da mesma forma, diversas culturas incorporaram elementos da civilização grega."
+         "additionalInfo": "Dados arqueológicos mostram que os gregos pegaram conhecimentos e costumes de outros povos. Da mesma forma, outras culturas pegaram ideias dos gregos."
       },
       {
-         "question": "Os conceitos de cultura e civilização estão interligados?",
+         "question": "Cultura e civilização estão conectadas entre si?",
          "yesNoAnswer": "Yes",
-         "additionalInfo": "Como vimos ao longo deste texto, embora alguns pesquisadores tenham tentado separar os conceitos de cultura e civilização — chegando ao extremo de considerar a cultura como inferior à civilização —, esses termos estão intrinsecamente interligados."
+         "additionalInfo": "Como vimos no texto, alguns pesquisadores tentaram separar as duas ideias — chegando a chamar a cultura de inferior à civilização —, mas as duas estão muito ligadas."
       }
    ],
    "game_v2": null,
