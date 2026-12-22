@@ -377,14 +377,8 @@ function htSorobanSwitchMode(mode) {
     if (mode === 'calculi') {
         htCalculiInitState();
         htCalculiComputeLayout();
-        if (HT_SOROBAN_LEVELS.indexOf(localSorobanController.currentLevel) > HT_SOROBAN_LEVELS.indexOf(HT_CALCULI_MAX_LEVEL)) {
-            localSorobanController.currentLevel = HT_CALCULI_MAX_LEVEL;
-            htSorobanSetLevelBadge(HT_CALCULI_MAX_LEVEL);
-            startNewExercise();
-        } else {
-            htCalculiSetToNumber(currentValue);
-            if(window.checkCurrentStepPositive) window.checkCurrentStepPositive();
-        }
+        htCalculiSetToNumber(currentValue);
+        if(window.checkCurrentStepPositive) window.checkCurrentStepPositive();
         return;
     }
     const { upperMax, lowerMax } = htSorobanGetBeadConfig();
@@ -578,15 +572,13 @@ function htSchyotyHandleCanvasStart(e) {
 }
 
 // ----- Calculi (Roman abacus) Mode -----
-// Same design as "Roman abacus" (1aacf33a): six columns headed by Roman
-// numerals, one upper marker worth 5 and four lower markers worth 1.
+// Same design as "Roman abacus" (1aacf33a), extended from the six archaeological
+// columns to nine so that all abacuses can represent the same numbers: each column
+// has one upper marker worth 5 and four lower markers worth 1.
 
-var HT_CALCULI_HEADINGS = ["(((I)))", "((I))", "(I)", "C", "X", "I"];
-var HT_CALCULI_PLACES = [100000, 10000, 1000, 100, 10, 1];
+var HT_CALCULI_HEADINGS = ["((((((I))))))", "(((((I)))))", "((((I))))", "(((I)))", "((I))", "(I)", "C", "X", "I"];
+var HT_CALCULI_PLACES = [100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1];
 var HT_CALCULI_COLUMNS = HT_CALCULI_HEADINGS.length;
-var HT_CALCULI_MAX_LEVEL = "hundredThousands";
-var HT_SOROBAN_LEVELS = ["units", "tens", "hundreds", "thousands", "tenThousands",
-    "hundredThousands", "millions", "tenMillions", "hundredMillions"];
 
 function htCalculiInitState() {
     localSorobanController.calculiState = [];
@@ -898,11 +890,11 @@ function buildStepsForNumbers(a, b) {
         multipliers = [1, 10, 100, 1000, 10000, 100000, 1000000];
     } else if (localSorobanController.currentLevel === "tenMillions") {
         maxDigits = 8;
-        placeNames = [localSorobanController.TextManager.getUnitUnits(), localSorobanController.TextManager.getUnitTens(), localSorobanController.TextManager.getUnitHundreds(), localSorobanController.TextManager.getUnitThousands(), localSorobanController.TextManager.getUnitTenThousands(), localSorobanController.TextManager.getUnitHundredThousands(), localSorobanController.TextManager.getUnitMillions(), localSorobanController.TextManager.getTenMillions()];
+        placeNames = [localSorobanController.TextManager.getUnitUnits(), localSorobanController.TextManager.getUnitTens(), localSorobanController.TextManager.getUnitHundreds(), localSorobanController.TextManager.getUnitThousands(), localSorobanController.TextManager.getUnitTenThousands(), localSorobanController.TextManager.getUnitHundredThousands(), localSorobanController.TextManager.getUnitMillions(), localSorobanController.TextManager.getUnitTenMillions()];
         multipliers = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000];
     } else {
         maxDigits = 9;
-        placeNames = [localSorobanController.TextManager.getUnitUnits(), localSorobanController.TextManager.getUnitTens(), localSorobanController.TextManager.getUnitHundreds(), localSorobanController.TextManager.getUnitThousands(), localSorobanController.TextManager.getUnitTenThousands(), localSorobanController.TextManager.getUnitHundredThousands(), localSorobanController.TextManager.getUnitMillions(), localSorobanController.TextManager.getTenMillions(), localSorobanController.TextManager.getHundredMillions()];
+        placeNames = [localSorobanController.TextManager.getUnitUnits(), localSorobanController.TextManager.getUnitTens(), localSorobanController.TextManager.getUnitHundreds(), localSorobanController.TextManager.getUnitThousands(), localSorobanController.TextManager.getUnitTenThousands(), localSorobanController.TextManager.getUnitHundredThousands(), localSorobanController.TextManager.getUnitMillions(), localSorobanController.TextManager.getUnitTenMillions(), localSorobanController.TextManager.getUnitHundredMillions()];
         multipliers = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000];
     }
     
@@ -1042,10 +1034,6 @@ function toggleLevel() {
     } else if (localSorobanController.currentLevel === "tenThousands") {
         localSorobanController.currentLevel = "hundredThousands";
         htSorobanSetLevelBadge("hundredThousands");
-    } else if (localSorobanController.currentLevel === "hundredThousands" && localSorobanController.abacusMode === "calculi") {
-        localSorobanController.currentLevel = "units";
-        htSorobanSetLevelBadge("units");
-        document.getElementById('feedbackArea').innerHTML = `<div class="congrats">${localSorobanController.TextManager.getFinalLevelMessage()}</div>`;
     } else if (localSorobanController.currentLevel === "hundredThousands") {
         localSorobanController.currentLevel = "millions";
         htSorobanSetLevelBadge("millions");

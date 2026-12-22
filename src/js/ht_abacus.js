@@ -989,7 +989,8 @@ function htSorobanAnnounceFocusedColumn() {
     const live = htSorobanEnsureLiveRegion();
     let key = null;
     if (localSorobanController.abacusMode === 'calculi') {
-        const calculiPlaceKeys = ["hundredthousands", "tenthousands", "thousands", "hundreds", "tens", "units"];
+        const calculiPlaceKeys = ["hundredmillions", "tenmillions", "millions", "hundredthousands",
+            "tenthousands", "thousands", "hundreds", "tens", "units"];
         key = calculiPlaceKeys[col] || null;
     } else {
         key = htSorobanColumnPlaceKey(col);
@@ -1372,11 +1373,12 @@ function htSchyotyHandleCanvasStart(e) {
 }
 
 // ----- Calculi (Roman abacus) Mode -----
-// Same design as "Roman abacus" (1aacf33a): six columns headed by Roman
-// numerals, one upper marker worth 5 and four lower markers worth 1.
+// Same design as "Roman abacus" (1aacf33a), extended from the six archaeological
+// columns to nine so that all abacuses can represent the same numbers: each column
+// has one upper marker worth 5 and four lower markers worth 1.
 
-var HT_CALCULI_HEADINGS = ["(((I)))", "((I))", "(I)", "C", "X", "I"];
-var HT_CALCULI_PLACES = [100000, 10000, 1000, 100, 10, 1];
+var HT_CALCULI_HEADINGS = ["((((((I))))))", "(((((I)))))", "((((I))))", "(((I)))", "((I))", "(I)", "C", "X", "I"];
+var HT_CALCULI_PLACES = [100000000, 10000000, 1000000, 100000, 10000, 1000, 100, 10, 1];
 var HT_CALCULI_COLUMNS = HT_CALCULI_HEADINGS.length;
 
 function htCalculiInitState() {
