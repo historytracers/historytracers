@@ -39,7 +39,8 @@ var localSorobanController = {
     "schyotyBeadStep": 0,
     "schyotyActiveX0": 0,
     "schyotyInactiveX0": 0,
-    "schyotyWireL": 14
+    "schyotyWireL": 14,
+    "calculiState": []
 };
 
 function htSorobanGetBeadConfig() {
@@ -59,6 +60,9 @@ function htSorobanGetCurrentNumericValue() {
     if (localSorobanController.abacusMode === 'schyoty') {
         return htSchyotyGetNumericValue();
     }
+    if (localSorobanController.abacusMode === 'calculi') {
+        return htCalculiGetNumericValue();
+    }
     let digits = [];
     for(let i=0; i<localSorobanController.COLUMNS; i++){
         let col = localSorobanController.state[i];
@@ -75,6 +79,10 @@ function htSorobanGetCurrentNumericValue() {
 function htSorobanSetToNumber(value) {
     if (localSorobanController.abacusMode === 'schyoty') {
         htSchyotySetToNumber(value);
+        return;
+    }
+    if (localSorobanController.abacusMode === 'calculi') {
+        htCalculiSetToNumber(value);
         return;
     }
     if (isNaN(value)) value = 0;
@@ -142,6 +150,10 @@ function htSorobanUpdateDisplay() {
         htSchyotyUpdateDisplay();
         return;
     }
+    if (localSorobanController.abacusMode === 'calculi') {
+        htCalculiUpdateDisplay();
+        return;
+    }
     const numSpan = document.getElementById('numericValue');
     if (numSpan) numSpan.innerText = htSorobanComputeDecimalValue().display;
     htSorobanCheckOverflow();
@@ -150,6 +162,10 @@ function htSorobanUpdateDisplay() {
 function htSorobanComputeLayout() {
     if (localSorobanController.abacusMode === 'schyoty') {
         htSchyotyComputeLayout();
+        return;
+    }
+    if (localSorobanController.abacusMode === 'calculi') {
+        htCalculiComputeLayout();
         return;
     }
     if (!localSorobanController.canvas) return;
@@ -294,6 +310,10 @@ function htSorobanRender() {
         htSchyotyRender();
         return;
     }
+    if (localSorobanController.abacusMode === 'calculi') {
+        htCalculiRender();
+        return;
+    }
     if(!localSorobanController.ctx) return;
     localSorobanController.ctx.clearRect(0, 0, localSorobanController.canvasWidth, localSorobanController.canvasHeight);
     localSorobanController.ctx.fillStyle = '#fef5e0';
@@ -334,19 +354,37 @@ function htSorobanReset() {
         htSchyotyReset();
         return;
     }
+    if (localSorobanController.abacusMode === 'calculi') {
+        htCalculiReset();
+        return;
+    }
     for(let i=0;i<localSorobanController.COLUMNS;i++){ localSorobanController.state[i].upper=0; localSorobanController.state[i].lower=0; } htSorobanRender(); htSorobanUpdateDisplay();}
 function htSorobanSwitchMode(mode) { 
     if(localSorobanController.abacusMode === mode) return;
     const currentValue = htSorobanGetCurrentNumericValue();
     localSorobanController.abacusMode = mode;
-    document.getElementById('btnSorobanMode').classList.toggle('active', mode==='soroban');
-    document.getElementById('btnSuanpanMode').classList.toggle('active', mode==='suanpan');
-    document.getElementById('btnSchyotyMode').classList.toggle('active', mode==='schyoty');
+    document.getElementById('btnSorobanMode')?.classList.toggle('active', mode==='soroban');
+    document.getElementById('btnSuanpanMode')?.classList.toggle('active', mode==='suanpan');
+    document.getElementById('btnSchyotyMode')?.classList.toggle('active', mode==='schyoty');
+    document.getElementById('btnCalculiMode')?.classList.toggle('active', mode==='calculi');
     if (mode === 'schyoty') {
         htSchyotyInitState();
         htSchyotyComputeLayout();
         htSchyotySetToNumber(currentValue);
         if(window.checkCurrentStepPositive) window.checkCurrentStepPositive();
+        return;
+    }
+    if (mode === 'calculi') {
+        htCalculiInitState();
+        htCalculiComputeLayout();
+        if (HT_SOROBAN_LEVELS.indexOf(localSorobanController.currentLevel) > HT_SOROBAN_LEVELS.indexOf(HT_CALCULI_MAX_LEVEL)) {
+            localSorobanController.currentLevel = HT_CALCULI_MAX_LEVEL;
+            htSorobanSetLevelBadge(HT_CALCULI_MAX_LEVEL);
+            startNewExercise();
+        } else {
+            htCalculiSetToNumber(currentValue);
+            if(window.checkCurrentStepPositive) window.checkCurrentStepPositive();
+        }
         return;
     }
     const { upperMax, lowerMax } = htSorobanGetBeadConfig();
@@ -358,7 +396,7 @@ function htSorobanSwitchMode(mode) {
     if(window.checkCurrentStepPositive) window.checkCurrentStepPositive();
 }
 
-function setupEvents() { const canvas = localSorobanController.canvas; const getCoords = (e) => { const rect = canvas.getBoundingClientRect(); const scaleX = canvas.width/rect.width; const scaleY = canvas.height/rect.height; let cx, cy; if(e.touches){ cx=e.touches[0].clientX; cy=e.touches[0].clientY; e.preventDefault(); } else { cx=e.clientX; cy=e.clientY; } return { x: (cx-rect.left)*scaleX, y: (cy-rect.top)*scaleY }; }; canvas.onmousedown = (e) => { if (localSorobanController.abacusMode === 'schyoty') { htSchyotyHandleCanvasStart(e); return; } const {x,y}=getCoords(e); const hit=htSorobanGetHitRegion(x,y); if(hit?.type==='decimal') return; if(!localSorobanController.finalCongratsShown) setControlButtonsVisibility(false); if(hit?.type==='upper') htSorobanToggleUpper(hit.col, hit.idx); if(hit?.type==='lower') htSorobanHandleLowerClick(hit.col, hit.idx); }; canvas.ontouchstart = (e) => { e.preventDefault(); if (localSorobanController.abacusMode === 'schyoty') { htSchyotyHandleCanvasStart(e); return; } const {x,y}=getCoords(e); const hit=htSorobanGetHitRegion(x,y); if(!localSorobanController.finalCongratsShown) setControlButtonsVisibility(false); if(hit?.type==='upper') htSorobanToggleUpper(hit.col,hit.idx); if(hit?.type==='lower') htSorobanHandleLowerClick(hit.col,hit.idx); };}
+function setupEvents() { const canvas = localSorobanController.canvas; const getCoords = (e) => { const rect = canvas.getBoundingClientRect(); const scaleX = canvas.width/rect.width; const scaleY = canvas.height/rect.height; let cx, cy; if(e.touches){ cx=e.touches[0].clientX; cy=e.touches[0].clientY; e.preventDefault(); } else { cx=e.clientX; cy=e.clientY; } return { x: (cx-rect.left)*scaleX, y: (cy-rect.top)*scaleY }; }; canvas.onmousedown = (e) => { if (localSorobanController.abacusMode === 'schyoty') { htSchyotyHandleCanvasStart(e); return; } if (localSorobanController.abacusMode === 'calculi') { htCalculiHandleCanvasStart(e); return; } const {x,y}=getCoords(e); const hit=htSorobanGetHitRegion(x,y); if(hit?.type==='decimal') return; if(!localSorobanController.finalCongratsShown) setControlButtonsVisibility(false); if(hit?.type==='upper') htSorobanToggleUpper(hit.col, hit.idx); if(hit?.type==='lower') htSorobanHandleLowerClick(hit.col, hit.idx); }; canvas.ontouchstart = (e) => { e.preventDefault(); if (localSorobanController.abacusMode === 'schyoty') { htSchyotyHandleCanvasStart(e); return; } if (localSorobanController.abacusMode === 'calculi') { htCalculiHandleCanvasStart(e); return; } const {x,y}=getCoords(e); const hit=htSorobanGetHitRegion(x,y); if(!localSorobanController.finalCongratsShown) setControlButtonsVisibility(false); if(hit?.type==='upper') htSorobanToggleUpper(hit.col,hit.idx); if(hit?.type==='lower') htSorobanHandleLowerClick(hit.col,hit.idx); };}
 function initAbacus() { localSorobanController.canvas = document.getElementById('sorobanCanvas'); if(!localSorobanController.canvas) return; localSorobanController.ctx = localSorobanController.canvas.getContext('2d'); htSorobanInitState(); htSorobanComputeLayout(); setupEvents(); htSorobanRender(); htSorobanUpdateDisplay(); window.addEventListener('resize', () => { htSorobanComputeLayout(); htSorobanRender(); }); }
 
 // ----- Schyoty (счёты) Mode -----
@@ -539,6 +577,266 @@ function htSchyotyHandleCanvasStart(e) {
     }
 }
 
+// ----- Calculi (Roman abacus) Mode -----
+// Same design as "Roman abacus" (1aacf33a): six columns headed by Roman
+// numerals, one upper marker worth 5 and four lower markers worth 1.
+
+var HT_CALCULI_HEADINGS = ["(((I)))", "((I))", "(I)", "C", "X", "I"];
+var HT_CALCULI_PLACES = [100000, 10000, 1000, 100, 10, 1];
+var HT_CALCULI_COLUMNS = HT_CALCULI_HEADINGS.length;
+var HT_CALCULI_MAX_LEVEL = "hundredThousands";
+var HT_SOROBAN_LEVELS = ["units", "tens", "hundreds", "thousands", "tenThousands",
+    "hundredThousands", "millions", "tenMillions", "hundredMillions"];
+
+function htCalculiInitState() {
+    localSorobanController.calculiState = [];
+    for (let c = 0; c < HT_CALCULI_COLUMNS; c++) {
+        localSorobanController.calculiState.push({ upper: 0, lower: 0 });
+    }
+}
+
+function htCalculiComputeLayout() {
+    if (!localSorobanController.canvas) return;
+    const W = localSorobanController.canvasWidth = localSorobanController.canvas.width;
+    const H = localSorobanController.canvasHeight = localSorobanController.canvas.height;
+    const hMargin = 24;
+    localSorobanController.colWidth = (W - hMargin * 2) / HT_CALCULI_COLUMNS;
+    localSorobanController.startX = hMargin + localSorobanController.colWidth / 2;
+    localSorobanController.decimalTrackY = H * 0.5;
+    localSorobanController.decimalTrackTop = localSorobanController.decimalTrackY - 30;
+    localSorobanController.decimalTrackBottom = localSorobanController.decimalTrackY + 30;
+    localSorobanController.barY = localSorobanController.decimalTrackY;
+    const verticalStep = 26;
+    const upperBaseActive = localSorobanController.decimalTrackTop - 8;
+    const upperStartInactive = Math.max(localSorobanController.decimalTrackTop - 52, 20);
+    localSorobanController.upperPositions = [{ activeY: upperBaseActive, inactiveY: upperStartInactive }];
+    const lowerBaseActive = localSorobanController.decimalTrackBottom + 8;
+    localSorobanController.lowerPositions = [];
+    for (let b = 0; b < 4; b++) {
+        const activeY = lowerBaseActive + b * verticalStep;
+        localSorobanController.lowerPositions.push({ activeY, inactiveY: activeY + 30 });
+    }
+    localSorobanController.ballRadius = Math.max(
+        Math.min(localSorobanController.colWidth * 0.38, verticalStep * 0.45, 13), 9);
+}
+
+function htCalculiRender() {
+    const ctx = localSorobanController.ctx;
+    if (!ctx) return;
+    const W = localSorobanController.canvasWidth;
+    const H = localSorobanController.canvasHeight;
+    ctx.clearRect(0, 0, W, H);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fef5e0';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.2;
+    for (let i = 0; i < 60; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, i * 8);
+        ctx.lineTo(W, i * 8 + 3);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#c8b280';
+        ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = "#dac894";
+    ctx.globalAlpha = 0.4;
+    ctx.fillRect(6, localSorobanController.decimalTrackTop, W - 12,
+        localSorobanController.decimalTrackBottom - localSorobanController.decimalTrackTop);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "#b59762";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(7, localSorobanController.decimalTrackTop + 2, W - 14,
+        (localSorobanController.decimalTrackBottom - localSorobanController.decimalTrackTop) - 4);
+    ctx.fillStyle = '#c9a86b';
+    ctx.fillRect(5, localSorobanController.barY - 6, W - 10, 12);
+    ctx.fillStyle = '#e5c28e';
+    ctx.fillRect(5, localSorobanController.barY - 4, W - 10, 8);
+    ctx.fillStyle = '#f5e2b0';
+    ctx.fillRect(5, localSorobanController.barY - 2, W - 10, 4);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let c = 0; c < HT_CALCULI_COLUMNS; c++) {
+        const x = localSorobanController.startX + c * localSorobanController.colWidth;
+        ctx.font = 'bold 16px Georgia, "Times New Roman", serif';
+        ctx.fillStyle = '#40280f';
+        ctx.fillText(HT_CALCULI_HEADINGS[c], x, 36);
+        ctx.font = '10px Verdana, sans-serif';
+        ctx.fillStyle = '#7a4a24';
+        ctx.fillText(HT_CALCULI_PLACES[c].toString(), x, 56);
+    }
+
+    const radius = localSorobanController.ballRadius;
+    const upPos = localSorobanController.upperPositions[0];
+    for (let c = 0; c < HT_CALCULI_COLUMNS; c++) {
+        const x = localSorobanController.startX + c * localSorobanController.colWidth;
+        const col = localSorobanController.calculiState[c];
+        ctx.beginPath();
+        ctx.moveTo(x, 78);
+        ctx.lineTo(x, H - 28);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#b08054';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - 1, 76);
+        ctx.lineTo(x - 1, H - 26);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#e9c48b';
+        ctx.stroke();
+
+        if (upPos) {
+            const beadY = col.upper > 0 ? upPos.activeY : upPos.inactiveY;
+            const gradUp = ctx.createRadialGradient(x - 4, beadY - 3, 3, x, beadY, radius);
+            gradUp.addColorStop(0, '#f06a50');
+            gradUp.addColorStop(1, '#c03a28');
+            ctx.beginPath();
+            ctx.arc(x, beadY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = gradUp;
+            ctx.fill();
+            ctx.strokeStyle = '#4a2018';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(x - 3, beadY - 3, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffead4';
+            ctx.fill();
+        }
+
+        for (let b = 0; b < 4; b++) {
+            const pos = localSorobanController.lowerPositions[b];
+            if (!pos) continue;
+            const beadY = b < col.lower ? pos.activeY : pos.inactiveY;
+            const gradLow = ctx.createLinearGradient(x - 5, beadY - 4, x + 5, beadY + 4);
+            gradLow.addColorStop(0, '#7da0ae');
+            gradLow.addColorStop(1, '#3a6068');
+            ctx.beginPath();
+            ctx.arc(x, beadY, radius - 0.5, 0, Math.PI * 2);
+            ctx.fillStyle = gradLow;
+            ctx.fill();
+            ctx.strokeStyle = '#1a3a3a';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(x - 2.5, beadY - 2.5, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#c8e2ec';
+            ctx.fill();
+        }
+    }
+
+    ctx.strokeStyle = '#f9eec7';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(5, 5, W - 10, H - 10);
+    ctx.strokeStyle = '#b48b5a';
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(3, 3, W - 6, H - 6);
+}
+
+function htCalculiGetNumericValue() {
+    let value = 0;
+    for (let c = 0; c < HT_CALCULI_COLUMNS; c++) {
+        const col = localSorobanController.calculiState[c];
+        value += (col.upper * 5 + col.lower) * HT_CALCULI_PLACES[c];
+    }
+    return value;
+}
+
+function htCalculiSetToNumber(value) {
+    if (isNaN(value)) value = 0;
+    const str = Math.floor(Math.max(0, value)).toString().padStart(HT_CALCULI_COLUMNS, '0');
+    for (let c = 0; c < HT_CALCULI_COLUMNS; c++) {
+        const digit = parseInt(str[str.length - HT_CALCULI_COLUMNS + c]) || 0;
+        localSorobanController.calculiState[c].upper = Math.floor(digit / 5);
+        localSorobanController.calculiState[c].lower = digit % 5;
+    }
+    htCalculiRender();
+    htSorobanUpdateDisplay();
+}
+
+function htCalculiGetHitRegion(mouseX, mouseY) {
+    let colIdx = -1;
+    for (let c = 0; c < HT_CALCULI_COLUMNS; c++) {
+        const centerX = localSorobanController.startX + c * localSorobanController.colWidth;
+        if (Math.abs(mouseX - centerX) < localSorobanController.colWidth * 0.45) {
+            colIdx = c;
+            break;
+        }
+    }
+    if (colIdx === -1) return null;
+    const col = localSorobanController.calculiState[colIdx];
+    const centerX = localSorobanController.startX + colIdx * localSorobanController.colWidth;
+    const radius = localSorobanController.ballRadius;
+    const upPos = localSorobanController.upperPositions[0];
+    if (upPos) {
+        const beadY = col.upper > 0 ? upPos.activeY : upPos.inactiveY;
+        if (Math.abs(mouseY - beadY) < radius + 8 && Math.hypot(mouseX - centerX, mouseY - beadY) < radius + 6) {
+            if (mouseY < localSorobanController.decimalTrackTop - 2) {
+                return { type: 'upper', col: colIdx, beadIdx: 0 };
+            }
+        }
+    }
+    for (let b = 0; b < 4; b++) {
+        const pos = localSorobanController.lowerPositions[b];
+        if (!pos) continue;
+        const beadY = b < col.lower ? pos.activeY : pos.inactiveY;
+        if (Math.abs(mouseY - beadY) < radius + 8 && Math.hypot(mouseX - centerX, mouseY - beadY) < radius + 6) {
+            if (mouseY > localSorobanController.decimalTrackBottom + 2) {
+                return { type: 'lower', col: colIdx, beadIdx: b };
+            }
+        }
+    }
+    return null;
+}
+
+function htCalculiHandleClick(hit) {
+    const col = localSorobanController.calculiState[hit.col];
+    if (hit.type === 'upper') {
+        col.upper = col.upper > 0 ? 0 : 1;
+    } else if (hit.type === 'lower') {
+        col.lower = hit.beadIdx < col.lower ? hit.beadIdx : Math.min(hit.beadIdx + 1, 4);
+    }
+    htCalculiRender();
+    htSorobanUpdateDisplay();
+    if (window.checkCurrentStepPositive) window.checkCurrentStepPositive();
+}
+
+function htCalculiUpdateDisplay() {
+    const numSpan = document.getElementById('numericValue');
+    if (numSpan) numSpan.innerText = htCalculiGetNumericValue().toString();
+    const warnDiv = document.getElementById('suanpanWarning');
+    if (warnDiv) warnDiv.classList.add('hidden');
+}
+
+function htCalculiReset() {
+    htCalculiInitState();
+    htCalculiRender();
+    htSorobanUpdateDisplay();
+}
+
+function htCalculiHandleCanvasStart(e) {
+    if (!localSorobanController.canvas) return;
+    const rect = localSorobanController.canvas.getBoundingClientRect();
+    const scaleX = localSorobanController.canvas.width / rect.width;
+    const scaleY = localSorobanController.canvas.height / rect.height;
+    let clientX, clientY;
+    if (e.touches) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+        e.preventDefault();
+    } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+    }
+    const canvasX = (clientX - rect.left) * scaleX;
+    const canvasY = (clientY - rect.top) * scaleY;
+    const hit = htCalculiGetHitRegion(canvasX, canvasY);
+    if (hit) {
+        if (!localSorobanController.finalCongratsShown) setControlButtonsVisibility(false);
+        htCalculiHandleClick(hit);
+    }
+}
+
 // ================ TUTOR WITH 9 LEVELS & FIXED CARRY (NO EXTRA STEPS) ================
 function getAbacusValue() { return htSorobanGetCurrentNumericValue(); }
 function setAbacusToNumber(val) { htSorobanSetToNumber(val); }
@@ -709,43 +1007,57 @@ function resetTutorToStepOne() {
     setControlStepVisibility(true);
 }
 
+function htSorobanSetLevelBadge(level) {
+    const T = localSorobanController.TextManager;
+    const badges = {
+        "units": ['🔢 ' + T.getUnitUnits(), "#ffb347"],
+        "tens": ['🔟 ' + T.getUnitTens(), "#4caf50"],
+        "hundreds": ['🏆 ' + T.getUnitHundreds(), "#ff7043"],
+        "thousands": ['🔥 ' + T.getUnitThousands(), "#9c27b0"],
+        "tenThousands": ['💎 ' + T.getUnitTenThousands(), "#e91e63"],
+        "hundredThousands": ['🌟 ' + T.getUnitHundredThousands(), "#00bcd4"],
+        "millions": ['💰 ' + T.getUnitMillions(), "#ff9800"],
+        "tenMillions": ['💎 ' + T.getUnitTenMillions(), "#9c27b0"],
+        "hundredMillions": ['👑 ' + T.getUnitHundredMillions(), "#f44336"]
+    };
+    const badge = badges[level];
+    if (!badge) return;
+    document.getElementById('levelBadge').innerHTML = badge[0];
+    document.getElementById('levelBadge').style.background = badge[1];
+}
+
 function toggleLevel() {
     if (localSorobanController.currentLevel === "units") {
         localSorobanController.currentLevel = "tens";
-        document.getElementById('levelBadge').innerHTML = '🔟 '+localSorobanController.TextManager.getUnitTens();
-        document.getElementById('levelBadge').style.background = "#4caf50";
+        htSorobanSetLevelBadge("tens");
     } else if (localSorobanController.currentLevel === "tens") {
         localSorobanController.currentLevel = "hundreds";
-        document.getElementById('levelBadge').innerHTML = '🏆 '+localSorobanController.TextManager.getUnitHundreds();
-        document.getElementById('levelBadge').style.background = "#ff7043";
+        htSorobanSetLevelBadge("hundreds");
     } else if (localSorobanController.currentLevel === "hundreds") {
         localSorobanController.currentLevel = "thousands";
-        document.getElementById('levelBadge').innerHTML = '🔥 '+localSorobanController.TextManager.getUnitThousands();
-        document.getElementById('levelBadge').style.background = "#9c27b0";
+        htSorobanSetLevelBadge("thousands");
     } else if (localSorobanController.currentLevel === "thousands") {
         localSorobanController.currentLevel = "tenThousands";
-        document.getElementById('levelBadge').innerHTML = '💎 '+localSorobanController.TextManager.getUnitTenThousands();
-        document.getElementById('levelBadge').style.background = "#e91e63";
+        htSorobanSetLevelBadge("tenThousands");
     } else if (localSorobanController.currentLevel === "tenThousands") {
         localSorobanController.currentLevel = "hundredThousands";
-        document.getElementById('levelBadge').innerHTML = '🌟 '+localSorobanController.TextManager.getUnitHundredThousands();
-        document.getElementById('levelBadge').style.background = "#00bcd4";
+        htSorobanSetLevelBadge("hundredThousands");
+    } else if (localSorobanController.currentLevel === "hundredThousands" && localSorobanController.abacusMode === "calculi") {
+        localSorobanController.currentLevel = "units";
+        htSorobanSetLevelBadge("units");
+        document.getElementById('feedbackArea').innerHTML = `<div class="congrats">${localSorobanController.TextManager.getFinalLevelMessage()}</div>`;
     } else if (localSorobanController.currentLevel === "hundredThousands") {
         localSorobanController.currentLevel = "millions";
-        document.getElementById('levelBadge').innerHTML = '💰 '+localSorobanController.TextManager.getUnitMillions();
-        document.getElementById('levelBadge').style.background = "#ff9800";
+        htSorobanSetLevelBadge("millions");
     } else if (localSorobanController.currentLevel === "millions") {
         localSorobanController.currentLevel = "tenMillions";
-        document.getElementById('levelBadge').innerHTML = '💎 '+localSorobanController.TextManager.getTenMillions();
-        document.getElementById('levelBadge').style.background = "#9c27b0";
+        htSorobanSetLevelBadge("tenMillions");
     } else if (localSorobanController.currentLevel === "tenMillions") {
         localSorobanController.currentLevel = "hundredMillions";
-        document.getElementById('levelBadge').innerHTML = '👑 '+localSorobanController.TextManager.getHundredMillions();
-        document.getElementById('levelBadge').style.background = "#f44336";
+        htSorobanSetLevelBadge("hundredMillions");
     } else {
         localSorobanController.currentLevel = "units";
-        document.getElementById('levelBadge').innerHTML = '🔢 '+localSorobanController.TextManager.getUnitUnits();
-        document.getElementById('levelBadge').style.background = "#ffb347";
+        htSorobanSetLevelBadge("units");
         document.getElementById('feedbackArea').innerHTML = `<div class="congrats">${localSorobanController.TextManager.getFinalLevelMessage()}</div>`;
     }
     startNewExercise();
@@ -935,6 +1247,7 @@ function htLoadContent() {
     _('btnSorobanMode') && (_('btnSorobanMode').onclick = () => { htSorobanSwitchMode('soroban'); });
     _('btnSuanpanMode') && (_('btnSuanpanMode').onclick = () => { htSorobanSwitchMode('suanpan'); });
     _('btnSchyotyMode') && (_('btnSchyotyMode').onclick = () => { htSorobanSwitchMode('schyoty'); });
+    _('btnCalculiMode') && (_('btnCalculiMode').onclick = () => { htSorobanSwitchMode('calculi'); });
     window.checkCurrentStepPositive = checkCurrentStepPositive;
     
     _('stepMessage') && (_('stepMessage').innerHTML = `${localSorobanController.TextManager.getStepPrefix()} ${localSorobanController.TextManager.getWelcomeMessage()}`);
