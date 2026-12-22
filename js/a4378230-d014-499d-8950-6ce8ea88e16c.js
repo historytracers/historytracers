@@ -667,11 +667,19 @@ function htLoadContent() {
     const htChosenAdditionOrigSwitchMode = htSorobanSwitchMode;
     htSorobanSwitchMode = function(mode) {
         if (localSorobanController.abacusMode === mode) return;
+        const ctl = localChosenAdditionController;
+        const wasSolved = ctl.active && !ctl.helpMode && ctl.solved;
         const currentValue = htChosenAdditionCurrentValue();
         htChosenAdditionOrigSwitchMode(mode);
         localSorobanController.decimalMarkerCol = htChosenAdditionStartMarkerCol();
         htSetAbacusValue(currentValue);
         htChosenAdditionOnBoardChange();
+        if (wasSolved && ctl.active && !ctl.helpMode && ctl.solved && htChosenAdditionMatchesValue(ctl.expected)) {
+            const TM = ctl.TextManager;
+            htChosenAdditionShowCongrats(TM.getCongratsMessage(TM.formatNumber(ctl.a), TM.formatNumber(ctl.b), TM.formatNumber(ctl.expected)));
+            htChosenAdditionSetStepVisibility(false);
+            htChosenAdditionSetHelpVisibility(false);
+        }
     };
 
     // "⟳ Reset abacus" keeps the chosen addition: it only clears the board

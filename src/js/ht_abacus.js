@@ -1670,7 +1670,7 @@ function htCalculiHandleKeydown(e) {
         e.preventDefault();
     } else if (e.key === 'ArrowDown' || e.key === '1') {
         const c = localSorobanController.calculiState[col];
-        c.lower = c.lower >= 4 ? 3 : c.lower + 1;
+        c.lower = c.lower >= 4 ? 0 : c.lower + 1;
         htSorobanRender();
         htSorobanUpdateDisplay();
         e.preventDefault();
