@@ -1282,6 +1282,118 @@ func htRenderMathFraction(numerator string, denominator string, lang string) str
 
 var markdownFractionHTMLPattern = regexp.MustCompile(`(?is)<sup>(.*?)</sup>\s*(?:&frasl;|⁄|&#8260;)\s*<sub>(.*?)</sub>`)
 
+// htIsNonReadableAttributeToken reports whether a class name or id belongs to
+// interactive game/application markup. Their text is part of the game
+// interface (buttons, prompts, feedback, hidden templates) and must not be
+// written to audio files.
+func htIsNonReadableAttributeToken(token string) bool {
+	lower := strings.ToLower(token)
+	// Printable board sheets reuse words such as "abacus" and "bone" in their
+	// names, but they are content, not a game.
+	if strings.HasPrefix(lower, "htboard") {
+		return false
+	}
+	for _, part := range []string{
+		"hidden", "text-store", "tutor", "abacus", "soroban", "bone",
+		"schyoty", "chooser", "quipu", "mtdraw", "level-badge", "levelbadge",
+		"reset-tutor", "reset-btn", "resetbutton", "resettutorbtn",
+		"range-slider", "slider-container", "problem-display", "problemdisplay",
+		"step-panel", "exercise-header", "warning-message", "buildingtable",
+		"yupana-panel", "game-next-btn", "gamehelp", "gameimage",
+	} {
+		if strings.Contains(lower, part) {
+			return true
+		}
+	}
+	if strings.HasSuffix(lower, "slider") || strings.HasPrefix(lower, "slider-") {
+		return true
+	}
+	if strings.HasPrefix(lower, "game") || strings.HasSuffix(lower, "game") ||
+		strings.Contains(lower, "game-") {
+		return true
+	}
+	for _, prefix := range []string{
+		"comp", "order", "htcv", "htsrc", "htadd", "htmultgroup", "htmultfill",
+		"htsequence", "htgreatersmaller", "htmeasure", "htrect", "htstrings",
+		"htcube", "htcomplement", "htcarry", "htoddeven", "htgroupthrees",
+		"htdivisiontyped",
+	} {
+		if strings.HasPrefix(lower, prefix) {
+			return true
+		}
+	}
+	return false
+}
+
+// htIsNonReadableElement reports whether an HTML element is hidden from
+// readers or belongs to an interactive game/application interface.
+func htIsNonReadableElement(n *html.Node) bool {
+	if n.Type != html.ElementNode {
+		return false
+	}
+	switch n.Data {
+	case "script", "style", "noscript", "head", "meta", "link", "svg",
+		"input", "select", "option", "button", "textarea", "label":
+		return true
+	}
+
+	for _, a := range n.Attr {
+		switch a.Key {
+		case "hidden":
+			return true
+		case "style":
+			compactStyle := strings.ToLower(strings.Join(strings.Fields(a.Val), ""))
+			if strings.Contains(compactStyle, "display:none") ||
+				strings.Contains(compactStyle, "visibility:hidden") {
+				return true
+			}
+		case "class":
+			for _, token := range strings.Fields(a.Val) {
+				if htIsNonReadableAttributeToken(token) {
+					return true
+				}
+			}
+		case "id":
+			id := strings.TrimSpace(a.Val)
+			// Markdown generates heading ids by lowercasing the title text
+			// (e.g. "The Game" -> "the-game"), so only camelCase/custom ids
+			// from interactive markup are checked.
+			if id != strings.ToLower(id) && htIsNonReadableAttributeToken(id) {
+				return true
+			}
+			if id == "yupana-panel" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// htContainsFilteredControl reports whether a node has a form field that
+// makes its surrounding block part of an interactive widget interface.
+func htContainsFilteredControl(n *html.Node, includeButtons bool) bool {
+	for c := n.FirstChild; c != nil; c = c.NextSibling {
+		if c.Type != html.ElementNode {
+			if htContainsFilteredControl(c, includeButtons) {
+				return true
+			}
+			continue
+		}
+		switch c.Data {
+		case "input", "select", "textarea":
+			return true
+		case "button":
+			if includeButtons {
+				return true
+			}
+		}
+		if htContainsFilteredControl(c, includeButtons) {
+			return true
+		}
+	}
+	return false
+}
+
 func htHTML2Text(htmlStr string, lang string) (string, error) {
 	// Markdown renders plain fractions such as "1/2" as
 	// <sup>1</sup>&frasl;<sub>2</sub>. Turn them back into MathML fractions
@@ -1294,17 +1406,6 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 		return "", err
 	}
 	var b strings.Builder
-
-	isHidden := func(n *html.Node) bool {
-		if n.Type != html.ElementNode {
-			return false
-		}
-		switch n.Data {
-		case "script", "style", "noscript", "head", "meta", "link", "svg":
-			return true
-		}
-		return false
-	}
 
 	blockTags := map[string]bool{
 		"p": true, "div": true, "br": true,
@@ -1345,28 +1446,32 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 	}
 
 	// main recursive traversal
-	var walk func(*html.Node, bool)
-	walk = func(n *html.Node, hidden bool) {
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
 		if n == nil {
 			return
 		}
-		if isHidden(n) {
-			hidden = true
+		if n.Type == html.ElementNode {
+			if htIsNonReadableElement(n) {
+				return
+			}
+			if n.Data != "html" && n.Data != "body" &&
+				htContainsFilteredControl(n, n.Data == "table") {
+				return
+			}
 		}
 
 		switch n.Type {
 		case html.TextNode:
-			if !hidden {
-				text := strings.TrimSpace(n.Data)
-				if text != "" {
-					if b.Len() > 0 {
-						last := b.String()[b.Len()-1]
-						if last != ' ' && last != '\n' {
-							b.WriteByte(' ')
-						}
+			text := strings.TrimSpace(n.Data)
+			if text != "" {
+				if b.Len() > 0 {
+					last := b.String()[b.Len()-1]
+					if last != ' ' && last != '\n' {
+						b.WriteByte(' ')
 					}
-					b.WriteString(text)
 				}
+				b.WriteString(text)
 			}
 
 		case html.ElementNode:
@@ -1465,7 +1570,7 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 				}
 			} else {
 				for c := n.FirstChild; c != nil; c = c.NextSibling {
-					walk(c, hidden)
+					walk(c)
 				}
 			}
 
@@ -1477,12 +1582,12 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 
 		default:
 			for c := n.FirstChild; c != nil; c = c.NextSibling {
-				walk(c, hidden)
+				walk(c)
 			}
 		}
 	}
 
-	walk(doc, false)
+	walk(doc)
 
 	// Normalize whitespace and remove empty lines
 	result := strings.ReplaceAll(b.String(), "\r", "")

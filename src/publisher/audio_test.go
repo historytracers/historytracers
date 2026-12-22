@@ -1000,6 +1000,70 @@ func TestHTIsInteractiveApp(t *testing.T) {
 	}
 }
 
+func TestHTTextToHumanTextSkipsHiddenAndGameText(t *testing.T) {
+	boneGame := `<p class="desc">Visible caption.</p>` +
+		`<div class="htBoneWrap"><p id="htBonePrompt">Dedos levantados O osso Setas.</p>` +
+		`<button type="button">Nova prática</button>` +
+		`<p id="htBoneCongrats" style="display: none;">Parabéns! As marcas no osso coincidem com a soma!</p>` +
+		`<p class="desc">As setas ao lado do osso adicionam ou removem marcas.</p>` +
+		`<span id="htBoneHandAltTpl" class="text-store">Mão com {n} dedos levantados</span></div>` +
+		`<p>After text.</p>`
+	got := htTextToHumanText(&HTText{Text: boneGame, Format: "html"}, "pt-BR", false)
+	for _, want := range []string{"Visible caption.", "After text."} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in %q", want, got)
+		}
+	}
+	for _, absent := range []string{
+		"Dedos levantados", "O osso", "Setas", "Nova prática",
+		"Parabéns!", "As setas ao lado do osso", "Mão com {n}",
+	} {
+		if strings.Contains(got, absent) {
+			t.Errorf("game text %q leaked into audio: %q", absent, got)
+		}
+	}
+
+	hiddenStore := `<p><span id="htZoomImageMsg"></span></p>` +
+		`<div class="text-store" style="display:none"><span>Nova prática</span></div>` +
+		`<p hidden>O osso</p>` +
+		`<p>Visible prerequisites.</p>`
+	got = htTextToHumanText(&HTText{Text: hiddenStore, Format: "html"}, "pt-BR", false)
+	if !strings.Contains(got, "Visible prerequisites.") {
+		t.Errorf("visible text missing: %q", got)
+	}
+	if strings.Contains(got, "Nova prática") || strings.Contains(got, "O osso") {
+		t.Errorf("hidden text leaked into audio: %q", got)
+	}
+
+	atwGame := `<div class="atw-game" data-atw="bones"><p>Dedos levantados O osso Setas.</p></div>`
+	got = htTextToHumanText(&HTText{Text: atwGame, Format: "html"}, "pt-BR", false)
+	if strings.TrimSpace(got) != "" {
+		t.Errorf("atw game markup was not skipped: %q", got)
+	}
+
+	// Markdown heading ids and content classes must not be mistaken for game
+	// markup (e.g. "the-game", "comparing", "htSlideRefs").
+	for _, keep := range []struct {
+		name string
+		html string
+		want string
+	}{
+		{"heading game", htMarkdownToHTML("#### The Game"), "The Game"},
+		{"heading bones", htMarkdownToHTML("#### In Africa: Practicing with Bones"), "In Africa: Practicing with Bones"},
+		{"heading comparing", htMarkdownToHTML("#### Comparing"), "Comparing"},
+		{"gallery refs", `<div class="htSlideRefs"><b>Related content:</b><ul><li>Item</li></ul></div>`, "Related content"},
+		{"smartphone text", `<span class="smGameTextTitleSize">Title</span>`, "Title"},
+	} {
+		text, err := htHTML2Text(keep.html, "en-US")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(text, keep.want) {
+			t.Errorf("%s: missing %q in %q", keep.name, keep.want, text)
+		}
+	}
+}
+
 func TestHTTextToHumanText(t *testing.T) {
 	txt := &HTText{Text: "<p>Hello <b>world</b> (<htcite0>)</p>", Format: "html", ImgDesc: "Figure 1"}
 	got := htTextToHumanText(txt, "en-US", false)
