@@ -30,6 +30,7 @@ function htLoadContent() {
     htSetImageSrc("imgMundus", "images/Archive/mundusnovuslette00vesp_0011.jpg");
     htSetImageSrc("imgDalton73", "images/Archive/newsystemofchemi01daltuoft_0087.jpg");
     htSetImageSrc("imgKhaldunBook1", "images/Archive/16173_0242.jpg");
+    htSetImageSrc("imgGraves", "images/Archive/worldssixteencru00grav_0_0011.jpg");
     htPlusDivs(0);
 
     return false;
