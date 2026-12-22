@@ -683,7 +683,11 @@ function htFillAbacoGameValue() {
             const feedback = document.getElementById('feedbackArea');
             if (feedback) {
                 const msg = document.getElementById('txt_finalLevelMessage');
-                feedback.innerHTML = '<div class="congrats">' + (msg ? msg.innerText : '') + '</div>';
+                const congrats = document.createElement('div');
+                congrats.className = 'congrats';
+                congrats.textContent = msg ? msg.innerText : '';
+                feedback.textContent = '';
+                feedback.appendChild(congrats);
             }
             return;
         }
@@ -700,7 +704,11 @@ function htFillAbacoGameValue() {
             const feedback = document.getElementById('feedbackArea');
             if (feedback) {
                 const msg = document.getElementById('txt_finalLevelMessage');
-                feedback.innerHTML = '<div class="congrats">' + (msg ? msg.innerText : '') + '</div>';
+                const congrats = document.createElement('div');
+                congrats.className = 'congrats';
+                congrats.textContent = msg ? msg.innerText : '';
+                feedback.textContent = '';
+                feedback.appendChild(congrats);
             }
             return;
         }
