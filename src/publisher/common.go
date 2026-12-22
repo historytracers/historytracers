@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/google/uuid"
 
@@ -1024,6 +1025,330 @@ func htReplaceSubtraction(text string, lang string) string {
 	return strings.Join(lines, "\n")
 }
 
+type htAudioTerm struct {
+	en string
+	es string
+	pt string
+}
+
+func (t htAudioTerm) text(lang string) string {
+	switch lang {
+	case "es-ES":
+		if t.es != "" {
+			return t.es
+		}
+	case "pt-BR":
+		if t.pt != "" {
+			return t.pt
+		}
+	}
+	return t.en
+}
+
+var htMathSymbolTerms = map[rune]htAudioTerm{
+	// Arithmetic and relations.
+	'+': {"plus", "más", "mais"},
+	'=': {"equals", "igual", "igual"},
+	'×': {"times", "veces", "vezes"},
+	'÷': {"divided by", "dividido por", "dividido por"},
+	'−': {"minus", "menos", "menos"},
+	'±': {"plus or minus", "más o menos", "mais ou menos"},
+	'∓': {"minus or plus", "menos o más", "menos ou mais"},
+	'∔': {"plus", "más", "mais"},
+	'∸': {"minus", "menos", "menos"},
+	'∷': {"proportion", "proporción", "proporção"},
+	'·': {"times", "veces", "vezes"},
+	'⋅': {"times", "veces", "vezes"},
+	'∙': {"times", "veces", "vezes"},
+	'∘': {"composed with", "compuesto con", "composto com"},
+	'∕': {"divided by", "dividido por", "dividido por"},
+	'⁄': {"divided by", "dividido por", "dividido por"},
+	'∣': {"divides", "divide", "divide"},
+	'∤': {"does not divide", "no divide", "não divide"},
+	'∥': {"parallel to", "paralelo a", "paralelo a"},
+	'∦': {"not parallel to", "no paralelo a", "não paralelo a"},
+	'<': {"less than", "menor que", "menor que"},
+	'>': {"greater than", "mayor que", "maior que"},
+	'≤': {"less than or equal to", "menor o igual que", "menor ou igual a"},
+	'≦': {"less than or equal to", "menor o igual que", "menor ou igual a"},
+	'≥': {"greater than or equal to", "mayor o igual que", "maior ou igual a"},
+	'≧': {"greater than or equal to", "mayor o igual que", "maior ou igual a"},
+	'≪': {"much less than", "mucho menor que", "muito menor que"},
+	'⋘': {"much less than", "mucho menor que", "muito menor que"},
+	'≫': {"much greater than", "mucho mayor que", "muito maior que"},
+	'⋙': {"much greater than", "mucho mayor que", "muito maior que"},
+	'⋚': {"less than, greater than, or equal to", "menor que, mayor que o igual a", "menor que, maior que ou igual a"},
+	'⋛': {"greater than, less than, or equal to", "mayor que, menor que o igual a", "maior que, menor que ou igual a"},
+	'≠': {"not equal to", "no es igual a", "não é igual a"},
+	'≈': {"approximately equal to", "aproximadamente igual a", "aproximadamente igual a"},
+	'≉': {"not approximately equal to", "no es aproximadamente igual a", "não é aproximadamente igual a"},
+	'≅': {"congruent to", "congruente con", "congruente com"},
+	'≃': {"approximately equal to", "aproximadamente igual a", "aproximadamente igual a"},
+	'≡': {"equivalent to", "equivalente a", "equivalente a"},
+	'≢': {"not equivalent to", "no equivalente a", "não equivalente a"},
+	'∼': {"approximately equal to", "aproximadamente igual a", "aproximadamente igual a"},
+	'~': {"approximately", "aproximadamente", "aproximadamente"},
+	'≔': {"defined as", "definido como", "definido como"},
+	'≕': {"defined as", "definido como", "definido como"},
+	'≜': {"defined as", "definido como", "definido como"},
+	'≝': {"defined as", "definido como", "definido como"},
+	'≮': {"not less than", "no es menor que", "não é menor que"},
+	'≯': {"not greater than", "no es mayor que", "não é maior que"},
+	'≰': {"neither less than nor equal to", "no es menor ni igual que", "não é menor nem igual a"},
+	'≱': {"neither greater than nor equal to", "no es mayor ni igual que", "não é maior nem igual a"},
+	'≺': {"precedes", "precede a", "precede"},
+	'≻': {"succeeds", "sucede a", "sucede"},
+	'≼': {"precedes or equal to", "precede o es igual a", "precede ou é igual a"},
+	'≽': {"succeeds or equal to", "sucede o es igual a", "sucede ou é igual a"},
+	'∝': {"proportional to", "proporcional a", "proporcional a"},
+
+	// Set theory and logic.
+	'∪': {"union", "unión", "união"},
+	'⋃': {"union", "unión", "união"},
+	'∩': {"intersection", "intersección", "interseção"},
+	'⋂': {"intersection", "intersección", "interseção"},
+	'⋀': {"and", "y", "e"},
+	'⋁': {"or", "o", "ou"},
+	'∈': {"belongs to", "pertenece a", "pertence a"},
+	'∉': {"does not belong to", "no pertenece a", "não pertence a"},
+	'∋': {"contains", "contiene", "contém"},
+	'∌': {"does not contain", "no contiene", "não contém"},
+	'⊂': {"subset of", "subconjunto de", "subconjunto de"},
+	'⊆': {"subset of or equal to", "subconjunto de o igual a", "subconjunto de ou igual a"},
+	'⊃': {"superset of", "superconjunto de", "superconjunto de"},
+	'⊇': {"superset of or equal to", "superconjunto de o igual a", "superconjunto de ou igual a"},
+	'⊄': {"not a subset of", "no es subconjunto de", "não é subconjunto de"},
+	'⊅': {"not a superset of", "no es superconjunto de", "não é superconjunto de"},
+	'⊈': {"not a subset of or equal to", "no es subconjunto ni igual a", "não é subconjunto nem igual a"},
+	'⊉': {"not a superset of or equal to", "no es superconjunto ni igual a", "não é superconjunto nem igual a"},
+	'∅': {"empty set", "conjunto vacío", "conjunto vazio"},
+	'∖': {"set difference", "diferencia de conjuntos", "diferença de conjuntos"},
+	'⊎': {"multiset union", "unión de multiconjuntos", "união de multiconjuntos"},
+	'∀': {"for all", "para todo", "para todo"},
+	'∃': {"there exists", "existe", "existe"},
+	'∄': {"there does not exist", "no existe", "não existe"},
+	'∧': {"and", "y", "e"},
+	'∨': {"or", "o", "ou"},
+	'¬': {"not", "no", "não"},
+	'⊢': {"proves", "demuestra", "demonstra"},
+	'⊣': {"does not prove", "no demuestra", "não demonstra"},
+	'⊨': {"entails", "implica", "implica"},
+	'⊤': {"top", "verdadero", "verdadeiro"},
+	'⊥': {"perpendicular", "perpendicular", "perpendicular"},
+
+	// Calculus and miscellaneous math.
+	'√': {"square root of", "raíz cuadrada de", "raiz quadrada de"},
+	'∛': {"cube root of", "raíz cúbica de", "raiz cúbica de"},
+	'∜': {"fourth root of", "raíz cuarta de", "raiz quarta de"},
+	'∞': {"infinity", "infinito", "infinito"},
+	'∑': {"summation", "sumatoria", "somatório"},
+	'∏': {"product", "producto", "produtório"},
+	'∐': {"coproduct", "coproducto", "coproduto"},
+	'∫': {"integral", "integral", "integral"},
+	'∬': {"double integral", "integral doble", "integral dupla"},
+	'∭': {"triple integral", "integral triple", "integral tripla"},
+	'∮': {"contour integral", "integral de contorno", "integral de contorno"},
+	'∂': {"partial derivative", "derivada parcial", "derivada parcial"},
+	'∇': {"gradient", "gradiente", "gradiente"},
+	'∠': {"angle", "ángulo", "ângulo"},
+	'∡': {"measured angle", "ángulo medido", "ângulo medido"},
+	'∟': {"right angle", "ángulo recto", "ângulo reto"},
+	'∴': {"therefore", "por lo tanto", "portanto"},
+	'∵': {"because", "porque", "porque"},
+	'∎': {"end of proof", "fin de la demostración", "fim da demonstração"},
+	'⊕': {"circled plus", "más en círculo", "mais em círculo"},
+	'⊖': {"circled minus", "menos en círculo", "menos em círculo"},
+	'⊗': {"circled times", "por en círculo", "vezes em círculo"},
+	'⊙': {"circled dot", "punto en círculo", "ponto em círculo"},
+	'⊞': {"boxed plus", "más en cuadro", "mais em caixa"},
+	'⊟': {"boxed minus", "menos en cuadro", "menos em caixa"},
+	'∆': {"increment", "incremento", "incremento"},
+	'′': {"prime", "prima", "linha"},
+	'″': {"double prime", "doble prima", "dupla linha"},
+	'‴': {"triple prime", "triple prima", "tripla linha"},
+	'^': {"to the power of", "a la potencia de", "à potência de"},
+
+	// Arrows.
+	'←': {"left arrow", "flecha izquierda", "seta para a esquerda"},
+	'→': {"right arrow", "flecha derecha", "seta para a direita"},
+	'↑': {"up arrow", "flecha hacia arriba", "seta para cima"},
+	'↓': {"down arrow", "flecha hacia abajo", "seta para baixo"},
+	'↔': {"left right arrow", "flecha bidireccional", "seta bidirecional"},
+	'↕': {"up down arrow", "flecha vertical", "seta vertical"},
+	'↦': {"maps to", "corresponde a", "corresponde a"},
+	'⇐': {"is implied by", "es implicado por", "é implicado por"},
+	'⇒': {"implies", "implica", "implica"},
+	'⇔': {"if and only if", "si y solo si", "se e somente se"},
+	'⇍': {"is not implied by", "no es implicado por", "não é implicado por"},
+	'⇏': {"does not imply", "no implica", "não implica"},
+	'⟵': {"left arrow", "flecha izquierda", "seta para a esquerda"},
+	'⟶': {"right arrow", "flecha derecha", "seta para a direita"},
+	'⟷': {"left right arrow", "flecha bidireccional", "seta bidirecional"},
+	'⟹': {"implies", "implica", "implica"},
+	'⟸': {"is implied by", "es implicado por", "é implicado por"},
+	'⟺': {"if and only if", "si y solo si", "se e somente se"},
+	'⟼': {"maps to", "corresponde a", "corresponde a"},
+}
+
+type htMathSymbolSequence struct {
+	text string
+	term htAudioTerm
+}
+
+var htMathSymbolSequences = []htMathSymbolSequence{
+	{"<=>", htAudioTerm{"if and only if", "si y solo si", "se e somente se"}},
+	{"<->", htAudioTerm{"left right arrow", "flecha bidireccional", "seta bidirecional"}},
+	{"<=", htAudioTerm{"less than or equal to", "menor o igual que", "menor ou igual a"}},
+	{">=", htAudioTerm{"greater than or equal to", "mayor o igual que", "maior ou igual a"}},
+	{"!=", htAudioTerm{"not equal to", "no es igual a", "não é igual a"}},
+	{"<>", htAudioTerm{"not equal to", "no es igual a", "não é igual a"}},
+	{"=>", htAudioTerm{"implies", "implica", "implica"}},
+	{"->", htAudioTerm{"right arrow", "flecha derecha", "seta para a direita"}},
+	{"<-", htAudioTerm{"left arrow", "flecha izquierda", "seta para a esquerda"}},
+	{":=", htAudioTerm{"defined as", "definido como", "definido como"}},
+}
+
+func htIsHorizontalAudioSpace(r rune) bool {
+	return r == ' ' || r == '\t' || r == '\u00A0'
+}
+
+// htReplaceMathSymbols converts mathematical symbols that remain after the
+// arithmetic conversions into localized words. It handles both Unicode math
+// operators (for example "∪", "≈", "≤", "∑", "√") and common ASCII sequences
+// ("<=", ">=", "->").
+func htReplaceMathSymbols(text string, lang string) string {
+	return htReplaceMathSymbolsWithOptions(text, lang, true, true)
+}
+
+func htReplaceMathSymbolSequences(text string, lang string) string {
+	return htReplaceMathSymbolsWithOptions(text, lang, false, true)
+}
+
+func htReplaceMathSymbolsWithOptions(text string, lang string, includeSymbols bool, includeSequences bool) string {
+	runes := []rune(text)
+	out := make([]rune, 0, len(runes)+16)
+	sequenceRunes := make([][]rune, len(htMathSymbolSequences))
+	for i := range htMathSymbolSequences {
+		sequenceRunes[i] = []rune(htMathSymbolSequences[i].text)
+	}
+	genericSymbolTerm := htAudioTerm{"mathematical symbol", "símbolo matemático", "símbolo matemático"}
+	genericArrowTerm := htAudioTerm{"arrow", "flecha", "seta"}
+
+	trimTrailingSpaces := func() {
+		for len(out) > 0 && htIsHorizontalAudioSpace(out[len(out)-1]) {
+			out = out[:len(out)-1]
+		}
+	}
+	addWord := func(word string, hasNext bool, next rune) {
+		trimTrailingSpaces()
+		if len(out) > 0 {
+			last := out[len(out)-1]
+			if last != '\n' && last != '\r' && last != '(' && last != '[' && last != '{' {
+				out = append(out, ' ')
+			}
+		}
+		out = append(out, []rune(word)...)
+		if hasNext && next != '\n' && next != '\r' &&
+			!strings.ContainsRune(".,;:!?)]}", next) {
+			out = append(out, ' ')
+		}
+	}
+
+	for i := 0; i < len(runes); {
+		// Keep HTML tags untouched; they are removed later by htRemoveHTMLTags.
+		if runes[i] == '<' {
+			j := i + 1
+			if j < len(runes) && runes[j] == '/' {
+				j++
+			}
+			if j < len(runes) && ((runes[j] >= 'a' && runes[j] <= 'z') || (runes[j] >= 'A' && runes[j] <= 'Z')) {
+				k := j
+				for k < len(runes) && runes[k] != '>' && runes[k] != '\n' && runes[k] != '\r' {
+					k++
+				}
+				if k < len(runes) && runes[k] == '>' {
+					out = append(out, runes[i:k+1]...)
+					i = k + 1
+					continue
+				}
+			}
+		}
+
+		matched := false
+		for si := 0; includeSequences && si < len(htMathSymbolSequences); si++ {
+			seq := sequenceRunes[si]
+			if i+len(seq) > len(runes) {
+				continue
+			}
+			equal := true
+			for j := range seq {
+				if runes[i+j] != seq[j] {
+					equal = false
+					break
+				}
+			}
+			if !equal {
+				continue
+			}
+			next := i + len(seq)
+			for next < len(runes) && htIsHorizontalAudioSpace(runes[next]) {
+				next++
+			}
+			var nextRune rune
+			if next < len(runes) {
+				nextRune = runes[next]
+			}
+			addWord(htMathSymbolSequences[si].term.text(lang), next < len(runes), nextRune)
+			i = next
+			matched = true
+			break
+		}
+		if matched {
+			continue
+		}
+
+		r := runes[i]
+		if !includeSymbols {
+			out = append(out, r)
+			i++
+			continue
+		}
+		term, ok := htMathSymbolTerms[r]
+		if !ok && unicode.Is(unicode.Sm, r) {
+			if r >= 0x2190 && r <= 0x21FF {
+				term = genericArrowTerm
+			} else if r >= 0x27F0 && r <= 0x27FF {
+				term = genericArrowTerm
+			} else if r >= 0x2900 && r <= 0x297F {
+				term = genericArrowTerm
+			} else {
+				term = genericSymbolTerm
+			}
+			ok = true
+		}
+		if !ok {
+			out = append(out, r)
+			i++
+			continue
+		}
+
+		next := i + 1
+		if next < len(runes) && runes[next] == '\uFE0F' {
+			next++
+		}
+		for next < len(runes) && htIsHorizontalAudioSpace(runes[next]) {
+			next++
+		}
+		var nextRune rune
+		if next < len(runes) {
+			nextRune = runes[next]
+		}
+		addWord(term.text(lang), next < len(runes), nextRune)
+		i = next
+	}
+	return string(out)
+}
+
 func htReplaceMath(text string, lang string) string {
 	timesStr := " times "
 	plusStr := " plus "
@@ -1042,7 +1367,8 @@ func htReplaceMath(text string, lang string) string {
 		divisionStr = " " + strings.TrimSpace(localKeywords[36]) + " "
 	}
 
-	ret := htReplaceSubtraction(text, lang)
+	ret := htReplaceMathSymbolSequences(text, lang)
+	ret = htReplaceSubtraction(ret, lang)
 	ret = htReplaceMultiplication(ret, timesStr)
 	ret = htReplaceDivision(ret, divisionStr)
 
@@ -1057,6 +1383,8 @@ func htReplaceMath(text string, lang string) string {
 
 	ret = strings.ReplaceAll(ret, " =", " "+equalsStr)
 	ret = strings.ReplaceAll(ret, "= ", equalsStr+" ")
+
+	ret = htReplaceMathSymbols(ret, lang)
 
 	return ret
 }

@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode"
 
 	. "github.com/historytracers/common"
 )
@@ -120,6 +121,148 @@ func TestHTReplaceMathUsesLocalizedKeywords(t *testing.T) {
 		t.Run(tc.lang+"/"+tc.in, func(t *testing.T) {
 			if got := htReplaceMath(tc.in, tc.lang); got != tc.want {
 				t.Errorf("htReplaceMath(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHTReplaceMathSymbols(t *testing.T) {
+	useRepoSource(t)
+
+	cases := []struct {
+		name string
+		lang string
+		in   string
+		want string
+	}{
+		{
+			name: "union en-US",
+			lang: "en-US",
+			in:   "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want: "H equals A union M union O union E union C union I union h",
+		},
+		{
+			name: "union es-ES",
+			lang: "es-ES",
+			in:   "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want: "H igual A unión M unión O unión E unión C unión I unión h",
+		},
+		{
+			name: "union pt-BR",
+			lang: "pt-BR",
+			in:   "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want: "H igual A união M união O união E união C união I união h",
+		},
+		{
+			name: "set and logic symbols",
+			lang: "en-US",
+			in:   "x ∈ A ∩ B, y ∉ C, A ⊆ B, A ⊂ B, A ⊇ B, A ⊃ B, A ∖ B, A = ∅",
+			want: "x belongs to A intersection B, y does not belong to C, A subset of or equal to B, A subset of B, A superset of or equal to B, A superset of B, A set difference B, A equals empty set",
+		},
+		{
+			name: "comparisons and arithmetic",
+			lang: "en-US",
+			in:   "a ≤ b ≥ c ≠ d ≈ e ≪ f ≫ g ± h < i > j",
+			want: "a less than or equal to b greater than or equal to c not equal to d approximately equal to e much less than f much greater than g plus or minus h less than i greater than j",
+		},
+		{
+			name: "calculus and miscellaneous",
+			lang: "en-US",
+			in:   "r = √25 ≈ 7.1; ∑ n; ∞; ∝; ∠; ⊥; ∥; ∴; ∵; ∫; ∂; ∇",
+			want: "r equals square root of 25 approximately equal to 7.1; summation n; infinity; proportional to; angle; perpendicular; parallel to; therefore; because; integral; partial derivative; gradient",
+		},
+		{
+			name: "arrows and implication",
+			lang: "en-US",
+			in:   "Menu → Options ⇔ A ⇒ B",
+			want: "Menu right arrow Options if and only if A implies B",
+		},
+		{
+			name: "ascii sequences",
+			lang: "en-US",
+			in:   "a <= b, c >= d, e != f, g -> h",
+			want: "a less than or equal to b, c greater than or equal to d, e not equal to f, g right arrow h",
+		},
+		{
+			name: "localized union in expression",
+			lang: "pt-BR",
+			in:   "A ∪ B",
+			want: "A união B",
+		},
+		{
+			name: "localized intersection in expression",
+			lang: "es-ES",
+			in:   "A ∩ B",
+			want: "A intersección B",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := htReplaceMath(tc.in, tc.lang)
+			if got != tc.want {
+				t.Errorf("htReplaceMath(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHTReplaceMathSymbolsRemovesAllMathSymbols(t *testing.T) {
+	useRepoSource(t)
+
+	in := "∪∩∈∉⊆⊂⊇⊃∅∖≈≫≪±∞∝√⊕⇔∑→≥≤≠⇒∀∃∧∨¬∫∂∇⋃⋂∔∸⨯⊏"
+	for _, lang := range htLangPaths {
+		got := htReplaceMath(in, lang)
+		for _, r := range got {
+			if unicode.Is(unicode.Sm, r) {
+				t.Errorf("%s: math symbol %q remained in %q", lang, r, got)
+			}
+		}
+		if strings.TrimSpace(got) == "" {
+			t.Errorf("%s: symbols produced empty text", lang)
+		}
+	}
+}
+
+func TestHTAudioTextConvertsUnionSymbol(t *testing.T) {
+	useRepoSource(t)
+
+	cases := []struct {
+		name   string
+		lang   string
+		format string
+		in     string
+		want   string
+	}{
+		{
+			name:   "markdown/en-US",
+			lang:   "en-US",
+			format: "markdown",
+			in:     "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want:   "H equals A union M union O union E union C union I union h.",
+		},
+		{
+			name:   "html entity/es-ES",
+			lang:   "es-ES",
+			format: "html",
+			in:     "<p>H = A &cup; M</p>",
+			want:   "H igual A unión M.",
+		},
+		{
+			name:   "html entity/pt-BR",
+			lang:   "pt-BR",
+			format: "html",
+			in:     "<p>H = A &cup; M</p>",
+			want:   "H igual A união M.",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			txt := HTText{Text: tc.in, Format: tc.format}
+			audioText := htTextToHumanText(&txt, tc.lang, false)
+			audioText = htAdjustAudioStringBeforeWrite(audioText, tc.lang)
+			if got := strings.TrimSpace(audioText); got != tc.want {
+				t.Errorf("audio text for %q in %q = %q, want %q", tc.in, tc.lang, got, tc.want)
 			}
 		})
 	}
