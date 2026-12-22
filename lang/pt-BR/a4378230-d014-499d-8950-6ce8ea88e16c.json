@@ -1,0 +1,119 @@
+{
+   "title": "Somando sozinho números escolhidos com Soroban, Suanpan (算盤) e Schyoty (счёты)",
+   "header": "Somando sozinho números escolhidos com Soroban, Suanpan (算盤) e Schyoty (счёты)",
+   "sources": [
+      "a4378230-d014-499d-8950-6ce8ea88e16c"
+   ],
+   "scripts": [
+      "a4378230-d014-499d-8950-6ce8ea88e16c",
+      "ht_abacus"
+   ],
+   "audio": null,
+   "index": [
+      "first_steps",
+      "math_games"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1797905211"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><p style=\"font-style: italic;\" id=\"htChinaZhongguo\"></p><p style=\"font-style: italic;\" id=\"htJapanNipponNihonKoku\"></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Pré-requisitos\n\nEste jogo é uma variação da atividade anterior (<htcite0>), em que o aplicativo escolhia os dois números a somar. Aqui você escolhe ambos os números — qualquer valor inteiro entre **0** e **9999999** — e depois faz a soma sozinho no ábaco, com a mesma ajuda passo a passo sob demanda. Recomendamos concluir essa prática primeiro.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "13e3ba0c-1646-40a7-84f5-9866ff298109",
+                     "text": "History Tracers Team",
+                     "page": "Somando sozinho com Soroban, Suanpan (算盤) e Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### O ábaco\n\nReconhecendo a importância dos exercícios de prática como forma de reforçar o conhecimento (<htcite0>), apresentamos a seguir um ábaco que executa uma soma com esta ferramenta. Isso se aplica a todas as versões, sejam elas desenvolvidas na China (Zhongguo, 中國), no Japão (Nippon-koku ou Nihon-koku, 日本国) ou na Rússia.\n\n#### O ábaco desta seção\n\nNa primeira tela você escolhe os dois números inteiros que quer somar, cada um entre **0** e **9999999**. Use apenas algarismos; zeros à esquerda são aceitos. Clique em **Calcular** para mostrar o ábaco: ele começa vazio, com o ponto decimal (⚫) na coluna das unidades, a mais à direita, e você coloca o resultado. O indicador \"Valor\" mostra o que há no ábaco a cada momento. Assim que o ábaco mostrar a soma, você receberá os parabéns.\n\nSe não conseguir sozinho, clique em **Ajude-me!**: o jogo limpa o ábaco e ensina a mesma soma escolhida passo a passo, como na prática anterior (<htcite1>) — primeiro escrevendo o primeiro número e depois somando cada algarismo do segundo número em sua coluna, levando 1 para a coluna seguinte quando o resultado é 10 ou mais. Clique em **Próximo passo** após cada etapa até chegar à soma.\n\nA qualquer momento você pode clicar em **🔢 Novos números** para escolher outro par. Os nove selos de nível são apenas um marcador de progresso: em cada nível você pode escolher qualquer par de números no intervalo permitido.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "0e18261e-e542-4bd1-a074-a42b9c0eb25d",
+                     "text": "Costa, M., Cardoso, A. P., Lacerda, C., Lopes, A., & Gomes, C.",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2016",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "13e3ba0c-1646-40a7-84f5-9866ff298109",
+                     "text": "History Tracers Team",
+                     "page": "Somando sozinho com Soroban, Suanpan (算盤) e Schyoty (счёты)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"text-store\"> <span id=\"txt_stepPrefix\">🧮</span> <span id=\"txt_setupMessage\">🧮 Escolha os dois números acima e clique em 'Calcular' para colocar você mesmo a soma no ábaco. Se não conseguir, clique em 'Ajude-me!' e o aplicativo ensinará a mesma soma passo a passo.</span> <span id=\"txt_chooseNumbersLabel\">🎯 Escolha dois números inteiros (cada um entre 0 e 9999999, apenas algarismos):</span> <span id=\"txt_firstPlaceholder\">Primeiro número (ex.: 1234)</span> <span id=\"txt_secondPlaceholder\">Segundo número (ex.: 567)</span> <span id=\"txt_calculate\">🎯 Calcular</span> <span id=\"txt_setupHelp\">Ajude-me!</span> <span id=\"txt_challengeMessage\">🧮 Calcule a soma escolhida sozinho no ábaco: coloque o resultado. O ponto decimal (⚫) fica na coluna das unidades (a mais à direita). Se não conseguir, clique em 'Ajude-me!'.</span> <span id=\"txt_challengeStatus\">🎲 Calcule a soma escolhida</span> <span id=\"txt_helpIntro\">🧮 Vamos passo a passo:</span> <span id=\"txt_correctMessage\">✅ Correto! Clique em 'Próximo passo' para continuar.</span> <span id=\"txt_congratsMessage\">🎉🎉🎉 PARABÉNS! 🎉🎉🎉<br>Você calculou {a} + {b} = {result} sozinho!<br>Clique em 'Novos números' para praticar mais!</span> <span id=\"txt_helpDoneMessage\">🎉🎉🎉 VOCÊ CONSEGUIU COM AJUDA! 🎉🎉🎉<br>Você calculou {a} + {b} = {result}!<br>Agora clique em 'Novos números' e tente sozinho.</span> <span id=\"txt_finalLevelMessage\">🎉🏆 TODOS OS NÍVEIS CONCLUÍDOS! 🏆🎉<br>Você praticou somas escolhidas por você sozinho em todos os níveis! Continue escolhendo números para praticar.</span> <span id=\"txt_step1Instruction\">📌 <strong>Passo 1:</strong> Escreva o primeiro número <strong>{a}</strong> na(s) coluna(s) do ábaco ({columns}).</span> <span id=\"txt_simpleAddInstruction\">➕ <strong>Adicione nas {placeName}:</strong> Adicione <strong>{digit}</strong> na coluna das {placeName}. Após essa adição, o ábaco deverá mostrar <strong>{result}</strong>.</span> <span id=\"txt_carryInstruction\">⚡ <strong>Levando 1:</strong> Adicionando <strong>{digit}</strong> a {placeName} teremos {digitA} + {digit} = {total}, ou seja, o resultado é maior ou igual a 10. Logo, você também precisará:<br> &nbsp;&nbsp;➡️  Remover o complemento <strong>{complement}</strong> na coluna da(s) {placeName}, que serão adicionados a outra coluna.<br>&nbsp;&nbsp;➡️  Adicionar <strong>1</strong> na coluna da <strong>{nextPlace}</strong>.<br>&nbsp;&nbsp;➡️  Por favor, preste atenção: a ação de levar 1 em uma coluna pode acabar criando a necessidade de se levar 1 novamente para atingir o resultado desejado.<br>Após esses movimentos, o ábaco deverá mostrar <strong>{result}</strong>.</span> <span id=\"txt_finalInstruction\">🎉 <strong>Final:</strong> {a} + {b} = <strong>{result}</strong>. O ábaco deverá mostrar esta soma!</span> <span id=\"txt_stepStatus\">📖 Passo {current}/{total}</span> <span id=\"txt_restoreMarker\">O ponto decimal (⚫) deve ficar na coluna {column}, contando da esquerda. Mova-o de volta; as contas já colocadas são mantidas.</span> <span id=\"txt_next\">próxima</span> <span id=\"txt_invalidFormat\">⚠ Digite dois números inteiros usando apenas algarismos (de {min} a {max}).</span> <span id=\"txt_invalidRange\">⚠ Escolha dois números inteiros entre {min} e {max}.</span> <span id=\"txt_units\">UNIDADES</span> <span id=\"txt_tens\">DEZENAS</span> <span id=\"txt_hundreds\">CENTENAS</span> <span id=\"txt_thousands\">MILHAR</span> <span id=\"txt_tenthousands\">DEZENAS DE MILHAR</span> <span id=\"txt_hundredthousands\">CENTENAS DE MILHAR</span> <span id=\"txt_million\">MILHÃO</span> <span id=\"txt_tenmillions\">DEZENA DE MILHÃO</span> <span id=\"txt_hundredmillions\">CENTENA DE MILHÃO</span> <span id=\"txt_lvl0\">🔢 UNIDADES · x</span> <span id=\"txt_lvl1\">🔟 DEZENAS · xx</span> <span id=\"txt_lvl2\">🏆 CENTENAS · xxx</span> <span id=\"txt_lvl3\">🔥 UNIDADES DE MILHAR · xxxx</span> <span id=\"txt_lvl4\">💎 DEZENAS DE MILHAR · xxxxx</span> <span id=\"txt_lvl5\">🌟 CENTENAS DE MILHAR · xxxxxx</span> <span id=\"txt_lvl6\">💰 MILHÕES · xxxxxxx</span> <span id=\"txt_lvl7\">👑 DEZENAS DE MILHÃO · xxxxxxxx</span> <span id=\"txt_lvl8\">🚀 CENTENAS DE MILHÃO · xxxxxxxxx</span></div><div id=\"chooserSetup\" class=\"chooser-setup\"><div class=\"tutor-panel\" id=\"setupTutorPanel\"><div class=\"tutor-header\"><span id=\"setupLevelBadge\" class=\"level-badge\">🔢 UNIDADES · x</span></div><div class=\"choose-number-panel\"><label id=\"chooseNumbersLabel\" for=\"firstNumberInput\">🎯 Escolha dois números inteiros (cada um entre 0 e 9999999, apenas algarismos):</label><div class=\"choose-number-row\"><input id=\"firstNumberInput\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"Primeiro número (ex.: 1234)\" aria-label=\"Primeiro número a somar, entre 0 e 9999999\" /> <input id=\"secondNumberInput\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" placeholder=\"Segundo número (ex.: 567)\" aria-label=\"Segundo número a somar, entre 0 e 9999999\" /> <button id=\"calculateBtn\" class=\"step-btn primary\">🎯 Calcular</button> <button id=\"setupHelpBtn\" class=\"step-btn\">Ajude-me!</button></div><div id=\"chooseError\" class=\"choose-error\"></div></div><div id=\"setupMessage\" class=\"step-message\">🧮 Escolha os dois números acima e clique em 'Calcular' para colocar você mesmo a soma no ábaco. Se não conseguir, clique em 'Ajude-me!' e o aplicativo ensinará a mesma soma passo a passo.</div></div></div><div id=\"chooserGame\" class=\"htChooserHidden\"><div class=\"soroban-container\"><div class=\"soroban-frame\"><canvas id=\"sorobanCanvas\" width=\"860\" height=\"400\" tabindex=\"0\" role=\"application\" aria-label=\"Ábaco interativo soroban e suanpan. Nos modos soroban e suanpan use as setas esquerda e direita para escolher uma coluna, Cima ou 5 para ativar uma conta superior, Baixo ou 1 para ativar uma conta inferior, vírgula e ponto para mover a vírgula decimal, e 0 para limpar a coluna. No modo schyoty, clique nas contas de uma fileira para movê-las para a esquerda.\" style=\"width:100%; height:auto; aspect-ratio:860/400; max-width:688px; margin:0 auto; display:block;\"></canvas></div><div class=\"value-panel\"><div class=\"value-panel-left\"><div class=\"readout\">Valor: <span id=\"numericValue\">0</span></div> <div id=\"suanpanWarning\" class=\"warning-message hidden\"><span class=\"warning-icon\">⚠</span><span id=\"warningText\">Número maior que 9</span></div></div><button id=\"resetButton\" class=\"reset-btn\">⟳ Reiniciar ábaco</button></div><div class=\"tutor-panel\" id=\"tutorPanel\"> <div class=\"tutor-header\"> <div class=\"problem-box\" id=\"problemDisplay\">-- + --</div><div style=\"display: flex; align-items: center; gap: 8px;\"> <span class=\"status-badge\" id=\"stepStatus\">🎲 Calcule a soma escolhida</span> <span id=\"levelBadge\" class=\"level-badge\">🔢 UNIDADES · x</span></div> <div style=\"display: flex; gap: 8px;\"> <button id=\"resetTutorBtn\" class=\"reset-tutor-btn\">🔢 Novos números</button> <button id=\"nextLevelBtn\" class=\"reset-tutor-btn\" style=\"background: #7e5a41;\">⭐ Próximo nível</button> </div></div> <div class=\"step-message\" id=\"stepMessage\">🧮 Calcule a soma escolhida sozinho no ábaco: coloque o resultado. O ponto decimal (⚫) fica na coluna das unidades (a mais à direita). Se não conseguir, clique em 'Ajude-me!'.</div><div class=\"step-buttons\"><button id=\"gameHelpBtn\" class=\"step-btn\">Ajude-me!</button><button id=\"nextStepBtn\" class=\"step-btn primary hidden\">➡ Próximo passo</button></div> <div id=\"feedbackArea\" style=\"min-height: 70px;\"></div> </div><div class=\"footer\"> <div class=\"mode-selector\"> <span class=\"mode-label\">🧮 Ábaco:</span> <button id=\"btnSorobanMode\" class=\"mode-btn\">Soroban</button> <button id=\"btnSuanpanMode\" class=\"mode-btn active\">Suanpan</button><button id=\"btnSchyotyMode\" class=\"mode-btn\">Schyoty (счёты)</button> </div> <div class=\"info-area\"> </div> <div class=\"decimal-control\">⚫ Ponto decimal · marca a coluna das unidades</div> </div> </div></div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}
