@@ -989,7 +989,7 @@ function htSorobanAnnounceFocusedColumn() {
     const live = htSorobanEnsureLiveRegion();
     let key = null;
     if (localSorobanController.abacusMode === 'calculi') {
-        const calculiPlaceKeys = ["hundredmillions", "tenmillions", "millions", "hundredthousands",
+        const calculiPlaceKeys = ["hundredmillions", "tenmillions", "million", "hundredthousands",
             "tenthousands", "thousands", "hundreds", "tens", "units"];
         key = calculiPlaceKeys[col] || null;
     } else {

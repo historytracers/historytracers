@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Adding alone with Soroban (算盤), Suanpan (算盤) and Schyoty (счёты).
+// Adding alone with Soroban, Suanpan (算盤), Schyoty (счёты) and Calculi.
 // The abacus board is the shared one (js/ht_abacus.js). Unlike the previous
 // practice (f91d9720-3085-4e71-ae5d-7e7cf6b7b7b2), no step instructions are
 // shown at first: the two numbers to add are drawn at random for the current
@@ -11,7 +11,8 @@
 //
 // The decimal point (⚫) always stays at the rightmost column: the column
 // where it sits is the units, and the columns to its left are the other
-// integer orders. In Schyoty mode row r counts 10^r.
+// integer orders. In Schyoty mode row r counts 10^r; in Calculi mode the nine
+// columns run from hundred millions (10^8) to units (10^0), with no marker.
 
 var localAdditionAloneController = {
     "levelIdx": 0,
@@ -43,15 +44,20 @@ function htAdditionAloneIsSchyoty() {
     return localSorobanController.abacusMode === 'schyoty';
 }
 
+function htAdditionAloneIsCalculi() {
+    return localSorobanController.abacusMode === 'calculi';
+}
+
 function htAdditionAloneCurrentValue() {
     if (htAdditionAloneIsSchyoty()) return htSchyotyGetNumericValue();
+    if (htAdditionAloneIsCalculi()) return htCalculiGetNumericValue();
     return htSorobanGetCurrentNumericValue();
 }
 
 // Digits of a value in the nine columns, from the most significant column to
 // the units column (the decimal point column).
 function htAdditionAloneColumnsForValue(value) {
-    const columns = localSorobanController.COLUMNS;
+    const columns = htAdditionAloneIsCalculi() ? HT_CALCULI_COLUMNS : localSorobanController.COLUMNS;
     const digits = [];
     for (let i = 0; i < columns; i++) {
         const power = columns - 1 - i;
@@ -69,24 +75,24 @@ function htAdditionAloneSchyotyDigitsForValue(value) {
     return digits;
 }
 
+function htAdditionAloneColumnState() {
+    return htAdditionAloneIsCalculi() ? localSorobanController.calculiState : localSorobanController.state;
+}
+
 function htAdditionAloneColumnDigitsRaw() {
+    const state = htAdditionAloneColumnState();
     const digits = [];
-    for (let i = 0; i < localSorobanController.COLUMNS; i++) {
-        const col = localSorobanController.state[i];
+    const columns = htAdditionAloneIsCalculi() ? HT_CALCULI_COLUMNS : localSorobanController.COLUMNS;
+    for (let i = 0; i < columns; i++) {
+        const col = state[i];
+        if (!col) return [];
         digits.push((col.upper * 5) + col.lower);
     }
     return digits;
 }
 
 function htAdditionAloneColumnDigitsDisplay() {
-    const digits = [];
-    for (let i = 0; i < localSorobanController.COLUMNS; i++) {
-        const col = localSorobanController.state[i];
-        let value = (col.upper * 5) + col.lower;
-        if (value > 9) value = 9;
-        digits.push(value);
-    }
-    return digits;
+    return htAdditionAloneColumnDigitsRaw().map(function(value) { return value > 9 ? 9 : value; });
 }
 
 function htAdditionAloneBoardDigitsMatch(value) {
@@ -100,6 +106,7 @@ function htAdditionAloneBoardDigitsMatch(value) {
     }
     const target = htAdditionAloneColumnsForValue(value);
     const digits = htAdditionAloneColumnDigitsRaw();
+    if (digits.length !== target.length) return false;
     for (let i = 0; i < target.length; i++) {
         if (digits[i] !== target[i]) return false;
     }
@@ -107,7 +114,7 @@ function htAdditionAloneBoardDigitsMatch(value) {
 }
 
 function htAdditionAloneBoardMarkerMatches() {
-    if (htAdditionAloneIsSchyoty()) return true;
+    if (htAdditionAloneIsSchyoty() || htAdditionAloneIsCalculi()) return true;
     return localSorobanController.decimalMarkerCol === htAdditionAloneStartMarkerCol();
 }
 
@@ -120,6 +127,8 @@ function htAdditionAloneUpdateDisplay() {
     if (numSpan) {
         if (htAdditionAloneIsSchyoty()) {
             numSpan.innerText = htSchyotyGetNumericValue().toString();
+        } else if (htAdditionAloneIsCalculi()) {
+            numSpan.innerText = htCalculiGetNumericValue().toString();
         } else if (localSorobanController.state && localSorobanController.state.length > 0) {
             const digits = htAdditionAloneColumnDigitsDisplay();
             const markerCol = localSorobanController.decimalMarkerCol;
@@ -140,6 +149,9 @@ function htAdditionAloneUpdateDisplay() {
 function htAdditionAloneClearAbacus() {
     if (htAdditionAloneIsSchyoty()) {
         htSchyotyInitState();
+    } else if (htAdditionAloneIsCalculi()) {
+        htCalculiInitState();
+        htCalculiComputeLayout();
     } else {
         for (let i = 0; i < localSorobanController.COLUMNS; i++) {
             localSorobanController.state[i].upper = 0;
@@ -375,6 +387,7 @@ function htAdditionAloneStartHelp() {
 }
 
 function htAdditionAloneShowRestoreMarker() {
+    if (htAdditionAloneIsSchyoty() || htAdditionAloneIsCalculi()) return;
     const TM = localAdditionAloneController.TextManager;
     const feedback = document.getElementById('feedbackArea');
     if (feedback) {
@@ -559,8 +572,8 @@ function htLoadContent() {
         htAdditionAloneOnBoardChange();
     };
 
-    // Switching between Soroban, Suanpan and Schyoty keeps the value already
-    // set on the board, as in the previous practice, instead of clearing it.
+    // Switching between Soroban, Suanpan, Schyoty and Calculi keeps the value
+    // already set on the board, as in the previous practice, instead of clearing it.
     const htAdditionAloneOrigSwitchMode = htSorobanSwitchMode;
     htSorobanSwitchMode = function(mode) {
         const previousMode = localSorobanController.abacusMode;
