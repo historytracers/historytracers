@@ -1300,6 +1300,7 @@ func htIsNonReadableAttributeToken(token string) bool {
 		"range-slider", "slider-container", "problem-display", "problemdisplay",
 		"step-panel", "exercise-header", "warning-message", "buildingtable",
 		"yupana-panel", "game-next-btn", "gamehelp", "gameimage",
+		"tblhandscounting", "htlongdivisionformat",
 	} {
 		if strings.Contains(lower, part) {
 			return true
@@ -1367,6 +1368,62 @@ func htIsNonReadableElement(n *html.Node) bool {
 		}
 	}
 	return false
+}
+
+// htHasDirectFormControl reports whether a parent has a form control as a
+// direct child. HTML5 parsing can move malformed game markup (for example
+// "<p><h3>Title</h3>Select: <select>") directly under body, so its labels and
+// inline elements are siblings of the form controls rather than children.
+func htHasDirectFormControl(parent *html.Node) bool {
+	if parent == nil || parent.Type != html.ElementNode {
+		return false
+	}
+	if parent.Data != "body" && parent.Data != "html" {
+		return false
+	}
+	for c := parent.FirstChild; c != nil; c = c.NextSibling {
+		if c.Type == html.ElementNode &&
+			(c.Data == "input" || c.Data == "select" || c.Data == "textarea") {
+			return true
+		}
+	}
+	return false
+}
+
+// htIsInteractiveTable reports whether a table is part of an interactive
+// game board (for example the Yupana movement tables) rather than readable
+// content. Those tables use dot markers or tc/tf cells to draw the board.
+func htIsInteractiveTable(n *html.Node) bool {
+	if n.Type != html.ElementNode || n.Data != "table" {
+		return false
+	}
+	var scan func(*html.Node) bool
+	scan = func(node *html.Node) bool {
+		if node.Type == html.ElementNode {
+			for _, a := range node.Attr {
+				if a.Key == "class" {
+					for _, token := range strings.Fields(a.Val) {
+						if strings.EqualFold(token, "dot") {
+							return true
+						}
+					}
+				}
+				if a.Key == "id" {
+					id := strings.ToLower(a.Val)
+					if strings.HasPrefix(id, "tc") || strings.HasPrefix(id, "tf") {
+						return true
+					}
+				}
+			}
+		}
+		for c := node.FirstChild; c != nil; c = c.NextSibling {
+			if scan(c) {
+				return true
+			}
+		}
+		return false
+	}
+	return scan(n)
 }
 
 // htContainsFilteredControl reports whether a node has a form field that
@@ -1452,13 +1509,19 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 			return
 		}
 		if n.Type == html.ElementNode {
-			if htIsNonReadableElement(n) {
+			if htIsNonReadableElement(n) || htIsInteractiveTable(n) {
 				return
 			}
 			if n.Data != "html" && n.Data != "body" &&
 				htContainsFilteredControl(n, n.Data == "table") {
 				return
 			}
+			if n.Parent != nil && htHasDirectFormControl(n.Parent) && !blockTags[n.Data] {
+				return
+			}
+		}
+		if n.Type == html.TextNode && htHasDirectFormControl(n.Parent) {
+			return
 		}
 
 		switch n.Type {

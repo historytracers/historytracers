@@ -1041,6 +1041,57 @@ func TestHTTextToHumanTextSkipsHiddenAndGameText(t *testing.T) {
 		t.Errorf("atw game markup was not skipped: %q", got)
 	}
 
+	// Malformed game markup ("<p><h3>...") can leave labels and inline
+	// elements as direct siblings of form controls under body.
+	malformed := `<p><h3>The game</h3>Select a level: <select id="sequenceOrder"></select></p>` +
+		`<p>Select a numerical system: <input type="radio" value="ha"> Hindu-Arabic <input type="radio" value="yupana"><i>Yupana</i></p>` +
+		`<p class="desc">Attribution text.</p>`
+	got = htTextToHumanText(&HTText{Text: malformed, Format: "html"}, "en-US", false)
+	if !strings.Contains(got, "The game") || !strings.Contains(got, "Attribution text.") {
+		t.Errorf("visible text missing from malformed game markup: %q", got)
+	}
+	for _, absent := range []string{"Select a level", "Select a numerical system", "Hindu-Arabic", "Yupana"} {
+		if strings.Contains(got, absent) {
+			t.Errorf("game control label %q leaked into audio: %q", absent, got)
+		}
+	}
+
+	// Interactive Yupana game tables are skipped, but their caption remains.
+	yupanaTable := `<table id="yupana0" class="tawapukllay"><tr><th><i>Yupana</i></th><th>Left Hand</th><th>Right Hand</th><th>Arrows</th></tr>` +
+		`<tr id="tf1"><td id="tc1f1"><span class="dot five_dot_c1_up"></span></td><td><i class="fa-solid fa-caret-up" id="traineeUp0"></i></td></tr></table>` +
+		`<p class="desc">Table 1: Representation of a Yupana line.</p>`
+	got = htTextToHumanText(&HTText{Text: yupanaTable, Format: "html"}, "en-US", false)
+	if !strings.Contains(got, "Table 1: Representation of a Yupana line.") {
+		t.Errorf("table caption missing: %q", got)
+	}
+	for _, absent := range []string{"Left Hand", "Right Hand", "Arrows", "Yupana Left"} {
+		if strings.Contains(got, absent) {
+			t.Errorf("game table text %q leaked into audio: %q", absent, got)
+		}
+	}
+
+	// A static content table that reuses the Yupana styling name is kept.
+	staticTable := `<table id="yupana0" class="tawapukllay htCompact"><tr><th>King</th><th>Order</th></tr>` +
+		`<tr><td>Yax Pasaj Chan Yopaat</td><td>K'iin</td></tr></table>`
+	got = htTextToHumanText(&HTText{Text: staticTable, Format: "html"}, "en-US", false)
+	if !strings.Contains(got, "Yax Pasaj Chan Yopaat") || !strings.Contains(got, "K'iin") {
+		t.Errorf("static content table was skipped: %q", got)
+	}
+
+	// Interactive UI controls and dynamic hand-counting tables are skipped.
+	for _, uiBlock := range []struct {
+		html   string
+		absent string
+	}{
+		{`<p class="htLongDivisionFormat"><b>Division format:</b> <button type="button">Result below</button></p>`, "Division format"},
+		{`<table class="tawapukllay mesoNumTable" id="tblHandsCounting"><tr><th>Left hand</th><th>Right hand</th></tr></table>`, "Left hand"},
+	} {
+		got = htTextToHumanText(&HTText{Text: uiBlock.html, Format: "html"}, "en-US", false)
+		if strings.Contains(got, uiBlock.absent) {
+			t.Errorf("interactive UI %q leaked into audio: %q", uiBlock.absent, got)
+		}
+	}
+
 	// Markdown heading ids and content classes must not be mistaken for game
 	// markup (e.g. "the-game", "comparing", "htSlideRefs").
 	for _, keep := range []struct {
