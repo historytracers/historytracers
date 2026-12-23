@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode"
 
 	. "github.com/historytracers/common"
 )
@@ -120,6 +121,148 @@ func TestHTReplaceMathUsesLocalizedKeywords(t *testing.T) {
 		t.Run(tc.lang+"/"+tc.in, func(t *testing.T) {
 			if got := htReplaceMath(tc.in, tc.lang); got != tc.want {
 				t.Errorf("htReplaceMath(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHTReplaceMathSymbols(t *testing.T) {
+	useRepoSource(t)
+
+	cases := []struct {
+		name string
+		lang string
+		in   string
+		want string
+	}{
+		{
+			name: "union en-US",
+			lang: "en-US",
+			in:   "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want: "H equals A union M union O union E union C union I union h",
+		},
+		{
+			name: "union es-ES",
+			lang: "es-ES",
+			in:   "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want: "H igual A unión M unión O unión E unión C unión I unión h",
+		},
+		{
+			name: "union pt-BR",
+			lang: "pt-BR",
+			in:   "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want: "H igual A união M união O união E união C união I união h",
+		},
+		{
+			name: "set and logic symbols",
+			lang: "en-US",
+			in:   "x ∈ A ∩ B, y ∉ C, A ⊆ B, A ⊂ B, A ⊇ B, A ⊃ B, A ∖ B, A = ∅",
+			want: "x belongs to A intersection B, y does not belong to C, A subset of or equal to B, A subset of B, A superset of or equal to B, A superset of B, A set difference B, A equals empty set",
+		},
+		{
+			name: "comparisons and arithmetic",
+			lang: "en-US",
+			in:   "a ≤ b ≥ c ≠ d ≈ e ≪ f ≫ g ± h < i > j",
+			want: "a less than or equal to b greater than or equal to c not equal to d approximately equal to e much less than f much greater than g plus or minus h less than i greater than j",
+		},
+		{
+			name: "calculus and miscellaneous",
+			lang: "en-US",
+			in:   "r = √25 ≈ 7.1; ∑ n; ∞; ∝; ∠; ⊥; ∥; ∴; ∵; ∫; ∂; ∇",
+			want: "r equals square root of 25 approximately equal to 7.1; summation n; infinity; proportional to; angle; perpendicular; parallel to; therefore; because; integral; partial derivative; gradient",
+		},
+		{
+			name: "arrows and implication",
+			lang: "en-US",
+			in:   "Menu → Options ⇔ A ⇒ B",
+			want: "Menu right arrow Options if and only if A implies B",
+		},
+		{
+			name: "ascii sequences",
+			lang: "en-US",
+			in:   "a <= b, c >= d, e != f, g -> h",
+			want: "a less than or equal to b, c greater than or equal to d, e not equal to f, g right arrow h",
+		},
+		{
+			name: "localized union in expression",
+			lang: "pt-BR",
+			in:   "A ∪ B",
+			want: "A união B",
+		},
+		{
+			name: "localized intersection in expression",
+			lang: "es-ES",
+			in:   "A ∩ B",
+			want: "A intersección B",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := htReplaceMath(tc.in, tc.lang)
+			if got != tc.want {
+				t.Errorf("htReplaceMath(%q, %q) = %q, want %q", tc.in, tc.lang, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestHTReplaceMathSymbolsRemovesAllMathSymbols(t *testing.T) {
+	useRepoSource(t)
+
+	in := "∪∩∈∉⊆⊂⊇⊃∅∖≈≫≪±∞∝√⊕⇔∑→≥≤≠⇒∀∃∧∨¬∫∂∇⋃⋂∔∸⨯⊏"
+	for _, lang := range htLangPaths {
+		got := htReplaceMath(in, lang)
+		for _, r := range got {
+			if unicode.Is(unicode.Sm, r) {
+				t.Errorf("%s: math symbol %q remained in %q", lang, r, got)
+			}
+		}
+		if strings.TrimSpace(got) == "" {
+			t.Errorf("%s: symbols produced empty text", lang)
+		}
+	}
+}
+
+func TestHTAudioTextConvertsUnionSymbol(t *testing.T) {
+	useRepoSource(t)
+
+	cases := []struct {
+		name   string
+		lang   string
+		format string
+		in     string
+		want   string
+	}{
+		{
+			name:   "markdown/en-US",
+			lang:   "en-US",
+			format: "markdown",
+			in:     "H = A ∪ M ∪ O ∪ E ∪ C ∪ I ∪ h",
+			want:   "H equals A union M union O union E union C union I union h.",
+		},
+		{
+			name:   "html entity/es-ES",
+			lang:   "es-ES",
+			format: "html",
+			in:     "<p>H = A &cup; M</p>",
+			want:   "H igual A unión M.",
+		},
+		{
+			name:   "html entity/pt-BR",
+			lang:   "pt-BR",
+			format: "html",
+			in:     "<p>H = A &cup; M</p>",
+			want:   "H igual A união M.",
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			txt := HTText{Text: tc.in, Format: tc.format}
+			audioText := htTextToHumanText(&txt, tc.lang, false)
+			audioText = htAdjustAudioStringBeforeWrite(audioText, tc.lang)
+			if got := strings.TrimSpace(audioText); got != tc.want {
+				t.Errorf("audio text for %q in %q = %q, want %q", tc.in, tc.lang, got, tc.want)
 			}
 		})
 	}
@@ -997,6 +1140,121 @@ func TestHTIsInteractiveApp(t *testing.T) {
 	}
 	if htIsInteractiveApp("<p>plain text</p>") {
 		t.Error("plain text should not be interactive")
+	}
+}
+
+func TestHTTextToHumanTextSkipsHiddenAndGameText(t *testing.T) {
+	boneGame := `<p class="desc">Visible caption.</p>` +
+		`<div class="htBoneWrap"><p id="htBonePrompt">Dedos levantados O osso Setas.</p>` +
+		`<button type="button">Nova prática</button>` +
+		`<p id="htBoneCongrats" style="display: none;">Parabéns! As marcas no osso coincidem com a soma!</p>` +
+		`<p class="desc">As setas ao lado do osso adicionam ou removem marcas.</p>` +
+		`<span id="htBoneHandAltTpl" class="text-store">Mão com {n} dedos levantados</span></div>` +
+		`<p>After text.</p>`
+	got := htTextToHumanText(&HTText{Text: boneGame, Format: "html"}, "pt-BR", false)
+	for _, want := range []string{"Visible caption.", "After text."} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in %q", want, got)
+		}
+	}
+	for _, absent := range []string{
+		"Dedos levantados", "O osso", "Setas", "Nova prática",
+		"Parabéns!", "As setas ao lado do osso", "Mão com {n}",
+	} {
+		if strings.Contains(got, absent) {
+			t.Errorf("game text %q leaked into audio: %q", absent, got)
+		}
+	}
+
+	hiddenStore := `<p><span id="htZoomImageMsg"></span></p>` +
+		`<div class="text-store" style="display:none"><span>Nova prática</span></div>` +
+		`<p hidden>O osso</p>` +
+		`<p>Visible prerequisites.</p>`
+	got = htTextToHumanText(&HTText{Text: hiddenStore, Format: "html"}, "pt-BR", false)
+	if !strings.Contains(got, "Visible prerequisites.") {
+		t.Errorf("visible text missing: %q", got)
+	}
+	if strings.Contains(got, "Nova prática") || strings.Contains(got, "O osso") {
+		t.Errorf("hidden text leaked into audio: %q", got)
+	}
+
+	atwGame := `<div class="atw-game" data-atw="bones"><p>Dedos levantados O osso Setas.</p></div>`
+	got = htTextToHumanText(&HTText{Text: atwGame, Format: "html"}, "pt-BR", false)
+	if strings.TrimSpace(got) != "" {
+		t.Errorf("atw game markup was not skipped: %q", got)
+	}
+
+	// Malformed game markup ("<p><h3>...") can leave labels and inline
+	// elements as direct siblings of form controls under body.
+	malformed := `<p><h3>The game</h3>Select a level: <select id="sequenceOrder"></select></p>` +
+		`<p>Select a numerical system: <input type="radio" value="ha"> Hindu-Arabic <input type="radio" value="yupana"><i>Yupana</i></p>` +
+		`<p class="desc">Attribution text.</p>`
+	got = htTextToHumanText(&HTText{Text: malformed, Format: "html"}, "en-US", false)
+	if !strings.Contains(got, "The game") || !strings.Contains(got, "Attribution text.") {
+		t.Errorf("visible text missing from malformed game markup: %q", got)
+	}
+	for _, absent := range []string{"Select a level", "Select a numerical system", "Hindu-Arabic", "Yupana"} {
+		if strings.Contains(got, absent) {
+			t.Errorf("game control label %q leaked into audio: %q", absent, got)
+		}
+	}
+
+	// Interactive Yupana game tables are skipped, but their caption remains.
+	yupanaTable := `<table id="yupana0" class="tawapukllay"><tr><th><i>Yupana</i></th><th>Left Hand</th><th>Right Hand</th><th>Arrows</th></tr>` +
+		`<tr id="tf1"><td id="tc1f1"><span class="dot five_dot_c1_up"></span></td><td><i class="fa-solid fa-caret-up" id="traineeUp0"></i></td></tr></table>` +
+		`<p class="desc">Table 1: Representation of a Yupana line.</p>`
+	got = htTextToHumanText(&HTText{Text: yupanaTable, Format: "html"}, "en-US", false)
+	if !strings.Contains(got, "Table 1: Representation of a Yupana line.") {
+		t.Errorf("table caption missing: %q", got)
+	}
+	for _, absent := range []string{"Left Hand", "Right Hand", "Arrows", "Yupana Left"} {
+		if strings.Contains(got, absent) {
+			t.Errorf("game table text %q leaked into audio: %q", absent, got)
+		}
+	}
+
+	// A static content table that reuses the Yupana styling name is kept.
+	staticTable := `<table id="yupana0" class="tawapukllay htCompact"><tr><th>King</th><th>Order</th></tr>` +
+		`<tr><td>Yax Pasaj Chan Yopaat</td><td>K'iin</td></tr></table>`
+	got = htTextToHumanText(&HTText{Text: staticTable, Format: "html"}, "en-US", false)
+	if !strings.Contains(got, "Yax Pasaj Chan Yopaat") || !strings.Contains(got, "K'iin") {
+		t.Errorf("static content table was skipped: %q", got)
+	}
+
+	// Interactive UI controls and dynamic hand-counting tables are skipped.
+	for _, uiBlock := range []struct {
+		html   string
+		absent string
+	}{
+		{`<p class="htLongDivisionFormat"><b>Division format:</b> <button type="button">Result below</button></p>`, "Division format"},
+		{`<table class="tawapukllay mesoNumTable" id="tblHandsCounting"><tr><th>Left hand</th><th>Right hand</th></tr></table>`, "Left hand"},
+	} {
+		got = htTextToHumanText(&HTText{Text: uiBlock.html, Format: "html"}, "en-US", false)
+		if strings.Contains(got, uiBlock.absent) {
+			t.Errorf("interactive UI %q leaked into audio: %q", uiBlock.absent, got)
+		}
+	}
+
+	// Markdown heading ids and content classes must not be mistaken for game
+	// markup (e.g. "the-game", "comparing", "htSlideRefs").
+	for _, keep := range []struct {
+		name string
+		html string
+		want string
+	}{
+		{"heading game", htMarkdownToHTML("#### The Game"), "The Game"},
+		{"heading bones", htMarkdownToHTML("#### In Africa: Practicing with Bones"), "In Africa: Practicing with Bones"},
+		{"heading comparing", htMarkdownToHTML("#### Comparing"), "Comparing"},
+		{"gallery refs", `<div class="htSlideRefs"><b>Related content:</b><ul><li>Item</li></ul></div>`, "Related content"},
+		{"smartphone text", `<span class="smGameTextTitleSize">Title</span>`, "Title"},
+	} {
+		text, err := htHTML2Text(keep.html, "en-US")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(text, keep.want) {
+			t.Errorf("%s: missing %q in %q", keep.name, keep.want, text)
+		}
 	}
 }
 

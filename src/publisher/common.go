@@ -15,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/google/uuid"
 
@@ -1024,6 +1025,330 @@ func htReplaceSubtraction(text string, lang string) string {
 	return strings.Join(lines, "\n")
 }
 
+type htAudioTerm struct {
+	en string
+	es string
+	pt string
+}
+
+func (t htAudioTerm) text(lang string) string {
+	switch lang {
+	case "es-ES":
+		if t.es != "" {
+			return t.es
+		}
+	case "pt-BR":
+		if t.pt != "" {
+			return t.pt
+		}
+	}
+	return t.en
+}
+
+var htMathSymbolTerms = map[rune]htAudioTerm{
+	// Arithmetic and relations.
+	'+': {"plus", "más", "mais"},
+	'=': {"equals", "igual", "igual"},
+	'×': {"times", "veces", "vezes"},
+	'÷': {"divided by", "dividido por", "dividido por"},
+	'−': {"minus", "menos", "menos"},
+	'±': {"plus or minus", "más o menos", "mais ou menos"},
+	'∓': {"minus or plus", "menos o más", "menos ou mais"},
+	'∔': {"plus", "más", "mais"},
+	'∸': {"minus", "menos", "menos"},
+	'∷': {"proportion", "proporción", "proporção"},
+	'·': {"times", "veces", "vezes"},
+	'⋅': {"times", "veces", "vezes"},
+	'∙': {"times", "veces", "vezes"},
+	'∘': {"composed with", "compuesto con", "composto com"},
+	'∕': {"divided by", "dividido por", "dividido por"},
+	'⁄': {"divided by", "dividido por", "dividido por"},
+	'∣': {"divides", "divide", "divide"},
+	'∤': {"does not divide", "no divide", "não divide"},
+	'∥': {"parallel to", "paralelo a", "paralelo a"},
+	'∦': {"not parallel to", "no paralelo a", "não paralelo a"},
+	'<': {"less than", "menor que", "menor que"},
+	'>': {"greater than", "mayor que", "maior que"},
+	'≤': {"less than or equal to", "menor o igual que", "menor ou igual a"},
+	'≦': {"less than or equal to", "menor o igual que", "menor ou igual a"},
+	'≥': {"greater than or equal to", "mayor o igual que", "maior ou igual a"},
+	'≧': {"greater than or equal to", "mayor o igual que", "maior ou igual a"},
+	'≪': {"much less than", "mucho menor que", "muito menor que"},
+	'⋘': {"much less than", "mucho menor que", "muito menor que"},
+	'≫': {"much greater than", "mucho mayor que", "muito maior que"},
+	'⋙': {"much greater than", "mucho mayor que", "muito maior que"},
+	'⋚': {"less than, greater than, or equal to", "menor que, mayor que o igual a", "menor que, maior que ou igual a"},
+	'⋛': {"greater than, less than, or equal to", "mayor que, menor que o igual a", "maior que, menor que ou igual a"},
+	'≠': {"not equal to", "no es igual a", "não é igual a"},
+	'≈': {"approximately equal to", "aproximadamente igual a", "aproximadamente igual a"},
+	'≉': {"not approximately equal to", "no es aproximadamente igual a", "não é aproximadamente igual a"},
+	'≅': {"congruent to", "congruente con", "congruente com"},
+	'≃': {"approximately equal to", "aproximadamente igual a", "aproximadamente igual a"},
+	'≡': {"equivalent to", "equivalente a", "equivalente a"},
+	'≢': {"not equivalent to", "no equivalente a", "não equivalente a"},
+	'∼': {"approximately equal to", "aproximadamente igual a", "aproximadamente igual a"},
+	'~': {"approximately", "aproximadamente", "aproximadamente"},
+	'≔': {"defined as", "definido como", "definido como"},
+	'≕': {"defined as", "definido como", "definido como"},
+	'≜': {"defined as", "definido como", "definido como"},
+	'≝': {"defined as", "definido como", "definido como"},
+	'≮': {"not less than", "no es menor que", "não é menor que"},
+	'≯': {"not greater than", "no es mayor que", "não é maior que"},
+	'≰': {"neither less than nor equal to", "no es menor ni igual que", "não é menor nem igual a"},
+	'≱': {"neither greater than nor equal to", "no es mayor ni igual que", "não é maior nem igual a"},
+	'≺': {"precedes", "precede a", "precede"},
+	'≻': {"succeeds", "sucede a", "sucede"},
+	'≼': {"precedes or equal to", "precede o es igual a", "precede ou é igual a"},
+	'≽': {"succeeds or equal to", "sucede o es igual a", "sucede ou é igual a"},
+	'∝': {"proportional to", "proporcional a", "proporcional a"},
+
+	// Set theory and logic.
+	'∪': {"union", "unión", "união"},
+	'⋃': {"union", "unión", "união"},
+	'∩': {"intersection", "intersección", "interseção"},
+	'⋂': {"intersection", "intersección", "interseção"},
+	'⋀': {"and", "y", "e"},
+	'⋁': {"or", "o", "ou"},
+	'∈': {"belongs to", "pertenece a", "pertence a"},
+	'∉': {"does not belong to", "no pertenece a", "não pertence a"},
+	'∋': {"contains", "contiene", "contém"},
+	'∌': {"does not contain", "no contiene", "não contém"},
+	'⊂': {"subset of", "subconjunto de", "subconjunto de"},
+	'⊆': {"subset of or equal to", "subconjunto de o igual a", "subconjunto de ou igual a"},
+	'⊃': {"superset of", "superconjunto de", "superconjunto de"},
+	'⊇': {"superset of or equal to", "superconjunto de o igual a", "superconjunto de ou igual a"},
+	'⊄': {"not a subset of", "no es subconjunto de", "não é subconjunto de"},
+	'⊅': {"not a superset of", "no es superconjunto de", "não é superconjunto de"},
+	'⊈': {"not a subset of or equal to", "no es subconjunto ni igual a", "não é subconjunto nem igual a"},
+	'⊉': {"not a superset of or equal to", "no es superconjunto ni igual a", "não é superconjunto nem igual a"},
+	'∅': {"empty set", "conjunto vacío", "conjunto vazio"},
+	'∖': {"set difference", "diferencia de conjuntos", "diferença de conjuntos"},
+	'⊎': {"multiset union", "unión de multiconjuntos", "união de multiconjuntos"},
+	'∀': {"for all", "para todo", "para todo"},
+	'∃': {"there exists", "existe", "existe"},
+	'∄': {"there does not exist", "no existe", "não existe"},
+	'∧': {"and", "y", "e"},
+	'∨': {"or", "o", "ou"},
+	'¬': {"not", "no", "não"},
+	'⊢': {"proves", "demuestra", "demonstra"},
+	'⊣': {"does not prove", "no demuestra", "não demonstra"},
+	'⊨': {"entails", "implica", "implica"},
+	'⊤': {"top", "verdadero", "verdadeiro"},
+	'⊥': {"perpendicular", "perpendicular", "perpendicular"},
+
+	// Calculus and miscellaneous math.
+	'√': {"square root of", "raíz cuadrada de", "raiz quadrada de"},
+	'∛': {"cube root of", "raíz cúbica de", "raiz cúbica de"},
+	'∜': {"fourth root of", "raíz cuarta de", "raiz quarta de"},
+	'∞': {"infinity", "infinito", "infinito"},
+	'∑': {"summation", "sumatoria", "somatório"},
+	'∏': {"product", "producto", "produtório"},
+	'∐': {"coproduct", "coproducto", "coproduto"},
+	'∫': {"integral", "integral", "integral"},
+	'∬': {"double integral", "integral doble", "integral dupla"},
+	'∭': {"triple integral", "integral triple", "integral tripla"},
+	'∮': {"contour integral", "integral de contorno", "integral de contorno"},
+	'∂': {"partial derivative", "derivada parcial", "derivada parcial"},
+	'∇': {"gradient", "gradiente", "gradiente"},
+	'∠': {"angle", "ángulo", "ângulo"},
+	'∡': {"measured angle", "ángulo medido", "ângulo medido"},
+	'∟': {"right angle", "ángulo recto", "ângulo reto"},
+	'∴': {"therefore", "por lo tanto", "portanto"},
+	'∵': {"because", "porque", "porque"},
+	'∎': {"end of proof", "fin de la demostración", "fim da demonstração"},
+	'⊕': {"circled plus", "más en círculo", "mais em círculo"},
+	'⊖': {"circled minus", "menos en círculo", "menos em círculo"},
+	'⊗': {"circled times", "por en círculo", "vezes em círculo"},
+	'⊙': {"circled dot", "punto en círculo", "ponto em círculo"},
+	'⊞': {"boxed plus", "más en cuadro", "mais em caixa"},
+	'⊟': {"boxed minus", "menos en cuadro", "menos em caixa"},
+	'∆': {"increment", "incremento", "incremento"},
+	'′': {"prime", "prima", "linha"},
+	'″': {"double prime", "doble prima", "dupla linha"},
+	'‴': {"triple prime", "triple prima", "tripla linha"},
+	'^': {"to the power of", "a la potencia de", "à potência de"},
+
+	// Arrows.
+	'←': {"left arrow", "flecha izquierda", "seta para a esquerda"},
+	'→': {"right arrow", "flecha derecha", "seta para a direita"},
+	'↑': {"up arrow", "flecha hacia arriba", "seta para cima"},
+	'↓': {"down arrow", "flecha hacia abajo", "seta para baixo"},
+	'↔': {"left right arrow", "flecha bidireccional", "seta bidirecional"},
+	'↕': {"up down arrow", "flecha vertical", "seta vertical"},
+	'↦': {"maps to", "corresponde a", "corresponde a"},
+	'⇐': {"is implied by", "es implicado por", "é implicado por"},
+	'⇒': {"implies", "implica", "implica"},
+	'⇔': {"if and only if", "si y solo si", "se e somente se"},
+	'⇍': {"is not implied by", "no es implicado por", "não é implicado por"},
+	'⇏': {"does not imply", "no implica", "não implica"},
+	'⟵': {"left arrow", "flecha izquierda", "seta para a esquerda"},
+	'⟶': {"right arrow", "flecha derecha", "seta para a direita"},
+	'⟷': {"left right arrow", "flecha bidireccional", "seta bidirecional"},
+	'⟹': {"implies", "implica", "implica"},
+	'⟸': {"is implied by", "es implicado por", "é implicado por"},
+	'⟺': {"if and only if", "si y solo si", "se e somente se"},
+	'⟼': {"maps to", "corresponde a", "corresponde a"},
+}
+
+type htMathSymbolSequence struct {
+	text string
+	term htAudioTerm
+}
+
+var htMathSymbolSequences = []htMathSymbolSequence{
+	{"<=>", htAudioTerm{"if and only if", "si y solo si", "se e somente se"}},
+	{"<->", htAudioTerm{"left right arrow", "flecha bidireccional", "seta bidirecional"}},
+	{"<=", htAudioTerm{"less than or equal to", "menor o igual que", "menor ou igual a"}},
+	{">=", htAudioTerm{"greater than or equal to", "mayor o igual que", "maior ou igual a"}},
+	{"!=", htAudioTerm{"not equal to", "no es igual a", "não é igual a"}},
+	{"<>", htAudioTerm{"not equal to", "no es igual a", "não é igual a"}},
+	{"=>", htAudioTerm{"implies", "implica", "implica"}},
+	{"->", htAudioTerm{"right arrow", "flecha derecha", "seta para a direita"}},
+	{"<-", htAudioTerm{"left arrow", "flecha izquierda", "seta para a esquerda"}},
+	{":=", htAudioTerm{"defined as", "definido como", "definido como"}},
+}
+
+func htIsHorizontalAudioSpace(r rune) bool {
+	return r == ' ' || r == '\t' || r == '\u00A0'
+}
+
+// htReplaceMathSymbols converts mathematical symbols that remain after the
+// arithmetic conversions into localized words. It handles both Unicode math
+// operators (for example "∪", "≈", "≤", "∑", "√") and common ASCII sequences
+// ("<=", ">=", "->").
+func htReplaceMathSymbols(text string, lang string) string {
+	return htReplaceMathSymbolsWithOptions(text, lang, true, true)
+}
+
+func htReplaceMathSymbolSequences(text string, lang string) string {
+	return htReplaceMathSymbolsWithOptions(text, lang, false, true)
+}
+
+func htReplaceMathSymbolsWithOptions(text string, lang string, includeSymbols bool, includeSequences bool) string {
+	runes := []rune(text)
+	out := make([]rune, 0, len(runes)+16)
+	sequenceRunes := make([][]rune, len(htMathSymbolSequences))
+	for i := range htMathSymbolSequences {
+		sequenceRunes[i] = []rune(htMathSymbolSequences[i].text)
+	}
+	genericSymbolTerm := htAudioTerm{"mathematical symbol", "símbolo matemático", "símbolo matemático"}
+	genericArrowTerm := htAudioTerm{"arrow", "flecha", "seta"}
+
+	trimTrailingSpaces := func() {
+		for len(out) > 0 && htIsHorizontalAudioSpace(out[len(out)-1]) {
+			out = out[:len(out)-1]
+		}
+	}
+	addWord := func(word string, hasNext bool, next rune) {
+		trimTrailingSpaces()
+		if len(out) > 0 {
+			last := out[len(out)-1]
+			if last != '\n' && last != '\r' && last != '(' && last != '[' && last != '{' {
+				out = append(out, ' ')
+			}
+		}
+		out = append(out, []rune(word)...)
+		if hasNext && next != '\n' && next != '\r' &&
+			!strings.ContainsRune(".,;:!?)]}", next) {
+			out = append(out, ' ')
+		}
+	}
+
+	for i := 0; i < len(runes); {
+		// Keep HTML tags untouched; they are removed later by htRemoveHTMLTags.
+		if runes[i] == '<' {
+			j := i + 1
+			if j < len(runes) && runes[j] == '/' {
+				j++
+			}
+			if j < len(runes) && ((runes[j] >= 'a' && runes[j] <= 'z') || (runes[j] >= 'A' && runes[j] <= 'Z')) {
+				k := j
+				for k < len(runes) && runes[k] != '>' && runes[k] != '\n' && runes[k] != '\r' {
+					k++
+				}
+				if k < len(runes) && runes[k] == '>' {
+					out = append(out, runes[i:k+1]...)
+					i = k + 1
+					continue
+				}
+			}
+		}
+
+		matched := false
+		for si := 0; includeSequences && si < len(htMathSymbolSequences); si++ {
+			seq := sequenceRunes[si]
+			if i+len(seq) > len(runes) {
+				continue
+			}
+			equal := true
+			for j := range seq {
+				if runes[i+j] != seq[j] {
+					equal = false
+					break
+				}
+			}
+			if !equal {
+				continue
+			}
+			next := i + len(seq)
+			for next < len(runes) && htIsHorizontalAudioSpace(runes[next]) {
+				next++
+			}
+			var nextRune rune
+			if next < len(runes) {
+				nextRune = runes[next]
+			}
+			addWord(htMathSymbolSequences[si].term.text(lang), next < len(runes), nextRune)
+			i = next
+			matched = true
+			break
+		}
+		if matched {
+			continue
+		}
+
+		r := runes[i]
+		if !includeSymbols {
+			out = append(out, r)
+			i++
+			continue
+		}
+		term, ok := htMathSymbolTerms[r]
+		if !ok && unicode.Is(unicode.Sm, r) {
+			if r >= 0x2190 && r <= 0x21FF {
+				term = genericArrowTerm
+			} else if r >= 0x27F0 && r <= 0x27FF {
+				term = genericArrowTerm
+			} else if r >= 0x2900 && r <= 0x297F {
+				term = genericArrowTerm
+			} else {
+				term = genericSymbolTerm
+			}
+			ok = true
+		}
+		if !ok {
+			out = append(out, r)
+			i++
+			continue
+		}
+
+		next := i + 1
+		if next < len(runes) && runes[next] == '\uFE0F' {
+			next++
+		}
+		for next < len(runes) && htIsHorizontalAudioSpace(runes[next]) {
+			next++
+		}
+		var nextRune rune
+		if next < len(runes) {
+			nextRune = runes[next]
+		}
+		addWord(term.text(lang), next < len(runes), nextRune)
+		i = next
+	}
+	return string(out)
+}
+
 func htReplaceMath(text string, lang string) string {
 	timesStr := " times "
 	plusStr := " plus "
@@ -1042,7 +1367,8 @@ func htReplaceMath(text string, lang string) string {
 		divisionStr = " " + strings.TrimSpace(localKeywords[36]) + " "
 	}
 
-	ret := htReplaceSubtraction(text, lang)
+	ret := htReplaceMathSymbolSequences(text, lang)
+	ret = htReplaceSubtraction(ret, lang)
 	ret = htReplaceMultiplication(ret, timesStr)
 	ret = htReplaceDivision(ret, divisionStr)
 
@@ -1057,6 +1383,8 @@ func htReplaceMath(text string, lang string) string {
 
 	ret = strings.ReplaceAll(ret, " =", " "+equalsStr)
 	ret = strings.ReplaceAll(ret, "= ", equalsStr+" ")
+
+	ret = htReplaceMathSymbols(ret, lang)
 
 	return ret
 }
@@ -1282,6 +1610,175 @@ func htRenderMathFraction(numerator string, denominator string, lang string) str
 
 var markdownFractionHTMLPattern = regexp.MustCompile(`(?is)<sup>(.*?)</sup>\s*(?:&frasl;|⁄|&#8260;)\s*<sub>(.*?)</sub>`)
 
+// htIsNonReadableAttributeToken reports whether a class name or id belongs to
+// interactive game/application markup. Their text is part of the game
+// interface (buttons, prompts, feedback, hidden templates) and must not be
+// written to audio files.
+func htIsNonReadableAttributeToken(token string) bool {
+	lower := strings.ToLower(token)
+	// Printable board sheets reuse words such as "abacus" and "bone" in their
+	// names, but they are content, not a game.
+	if strings.HasPrefix(lower, "htboard") {
+		return false
+	}
+	for _, part := range []string{
+		"hidden", "text-store", "tutor", "abacus", "soroban", "bone",
+		"schyoty", "chooser", "quipu", "mtdraw", "level-badge", "levelbadge",
+		"reset-tutor", "reset-btn", "resetbutton", "resettutorbtn",
+		"range-slider", "slider-container", "problem-display", "problemdisplay",
+		"step-panel", "exercise-header", "warning-message", "buildingtable",
+		"yupana-panel", "game-next-btn", "gamehelp", "gameimage",
+		"tblhandscounting", "htlongdivisionformat",
+	} {
+		if strings.Contains(lower, part) {
+			return true
+		}
+	}
+	if strings.HasSuffix(lower, "slider") || strings.HasPrefix(lower, "slider-") {
+		return true
+	}
+	if strings.HasPrefix(lower, "game") || strings.HasSuffix(lower, "game") ||
+		strings.Contains(lower, "game-") {
+		return true
+	}
+	for _, prefix := range []string{
+		"comp", "order", "htcv", "htsrc", "htadd", "htmultgroup", "htmultfill",
+		"htsequence", "htgreatersmaller", "htmeasure", "htrect", "htstrings",
+		"htcube", "htcomplement", "htcarry", "htoddeven", "htgroupthrees",
+		"htdivisiontyped",
+	} {
+		if strings.HasPrefix(lower, prefix) {
+			return true
+		}
+	}
+	return false
+}
+
+// htIsNonReadableElement reports whether an HTML element is hidden from
+// readers or belongs to an interactive game/application interface.
+func htIsNonReadableElement(n *html.Node) bool {
+	if n.Type != html.ElementNode {
+		return false
+	}
+	switch n.Data {
+	case "script", "style", "noscript", "head", "meta", "link", "svg",
+		"input", "select", "option", "button", "textarea", "label":
+		return true
+	}
+
+	for _, a := range n.Attr {
+		switch a.Key {
+		case "hidden":
+			return true
+		case "style":
+			compactStyle := strings.ToLower(strings.Join(strings.Fields(a.Val), ""))
+			if strings.Contains(compactStyle, "display:none") ||
+				strings.Contains(compactStyle, "visibility:hidden") {
+				return true
+			}
+		case "class":
+			for _, token := range strings.Fields(a.Val) {
+				if htIsNonReadableAttributeToken(token) {
+					return true
+				}
+			}
+		case "id":
+			id := strings.TrimSpace(a.Val)
+			// Markdown generates heading ids by lowercasing the title text
+			// (e.g. "The Game" -> "the-game"), so only camelCase/custom ids
+			// from interactive markup are checked.
+			if id != strings.ToLower(id) && htIsNonReadableAttributeToken(id) {
+				return true
+			}
+			if id == "yupana-panel" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// htHasDirectFormControl reports whether a parent has a form control as a
+// direct child. HTML5 parsing can move malformed game markup (for example
+// "<p><h3>Title</h3>Select: <select>") directly under body, so its labels and
+// inline elements are siblings of the form controls rather than children.
+func htHasDirectFormControl(parent *html.Node) bool {
+	if parent == nil || parent.Type != html.ElementNode {
+		return false
+	}
+	if parent.Data != "body" && parent.Data != "html" {
+		return false
+	}
+	for c := parent.FirstChild; c != nil; c = c.NextSibling {
+		if c.Type == html.ElementNode &&
+			(c.Data == "input" || c.Data == "select" || c.Data == "textarea") {
+			return true
+		}
+	}
+	return false
+}
+
+// htIsInteractiveTable reports whether a table is part of an interactive
+// game board (for example the Yupana movement tables) rather than readable
+// content. Those tables use dot markers or tc/tf cells to draw the board.
+func htIsInteractiveTable(n *html.Node) bool {
+	if n.Type != html.ElementNode || n.Data != "table" {
+		return false
+	}
+	var scan func(*html.Node) bool
+	scan = func(node *html.Node) bool {
+		if node.Type == html.ElementNode {
+			for _, a := range node.Attr {
+				if a.Key == "class" {
+					for _, token := range strings.Fields(a.Val) {
+						if strings.EqualFold(token, "dot") {
+							return true
+						}
+					}
+				}
+				if a.Key == "id" {
+					id := strings.ToLower(a.Val)
+					if strings.HasPrefix(id, "tc") || strings.HasPrefix(id, "tf") {
+						return true
+					}
+				}
+			}
+		}
+		for c := node.FirstChild; c != nil; c = c.NextSibling {
+			if scan(c) {
+				return true
+			}
+		}
+		return false
+	}
+	return scan(n)
+}
+
+// htContainsFilteredControl reports whether a node has a form field that
+// makes its surrounding block part of an interactive widget interface.
+func htContainsFilteredControl(n *html.Node, includeButtons bool) bool {
+	for c := n.FirstChild; c != nil; c = c.NextSibling {
+		if c.Type != html.ElementNode {
+			if htContainsFilteredControl(c, includeButtons) {
+				return true
+			}
+			continue
+		}
+		switch c.Data {
+		case "input", "select", "textarea":
+			return true
+		case "button":
+			if includeButtons {
+				return true
+			}
+		}
+		if htContainsFilteredControl(c, includeButtons) {
+			return true
+		}
+	}
+	return false
+}
+
 func htHTML2Text(htmlStr string, lang string) (string, error) {
 	// Markdown renders plain fractions such as "1/2" as
 	// <sup>1</sup>&frasl;<sub>2</sub>. Turn them back into MathML fractions
@@ -1294,17 +1791,6 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 		return "", err
 	}
 	var b strings.Builder
-
-	isHidden := func(n *html.Node) bool {
-		if n.Type != html.ElementNode {
-			return false
-		}
-		switch n.Data {
-		case "script", "style", "noscript", "head", "meta", "link", "svg":
-			return true
-		}
-		return false
-	}
 
 	blockTags := map[string]bool{
 		"p": true, "div": true, "br": true,
@@ -1345,28 +1831,38 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 	}
 
 	// main recursive traversal
-	var walk func(*html.Node, bool)
-	walk = func(n *html.Node, hidden bool) {
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
 		if n == nil {
 			return
 		}
-		if isHidden(n) {
-			hidden = true
+		if n.Type == html.ElementNode {
+			if htIsNonReadableElement(n) || htIsInteractiveTable(n) {
+				return
+			}
+			if n.Data != "html" && n.Data != "body" &&
+				htContainsFilteredControl(n, n.Data == "table") {
+				return
+			}
+			if n.Parent != nil && htHasDirectFormControl(n.Parent) && !blockTags[n.Data] {
+				return
+			}
+		}
+		if n.Type == html.TextNode && htHasDirectFormControl(n.Parent) {
+			return
 		}
 
 		switch n.Type {
 		case html.TextNode:
-			if !hidden {
-				text := strings.TrimSpace(n.Data)
-				if text != "" {
-					if b.Len() > 0 {
-						last := b.String()[b.Len()-1]
-						if last != ' ' && last != '\n' {
-							b.WriteByte(' ')
-						}
+			text := strings.TrimSpace(n.Data)
+			if text != "" {
+				if b.Len() > 0 {
+					last := b.String()[b.Len()-1]
+					if last != ' ' && last != '\n' {
+						b.WriteByte(' ')
 					}
-					b.WriteString(text)
 				}
+				b.WriteString(text)
 			}
 
 		case html.ElementNode:
@@ -1465,7 +1961,7 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 				}
 			} else {
 				for c := n.FirstChild; c != nil; c = c.NextSibling {
-					walk(c, hidden)
+					walk(c)
 				}
 			}
 
@@ -1477,12 +1973,12 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 
 		default:
 			for c := n.FirstChild; c != nil; c = c.NextSibling {
-				walk(c, hidden)
+				walk(c)
 			}
 		}
 	}
 
-	walk(doc, false)
+	walk(doc)
 
 	// Normalize whitespace and remove empty lines
 	result := strings.ReplaceAll(b.String(), "\r", "")

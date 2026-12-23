@@ -4065,6 +4065,7 @@ function htFillWebPage(page, data)
         window.htCheckAnswers = undefined;
         window.htTriangleLoadContent = undefined;
         window.htSorobanLoadContent = undefined;
+        window.checkCurrentStepPositive = undefined;
     }
 
     // Remove Family Book title when not on genealogy pages (it will be recreated in htFillFamilies)

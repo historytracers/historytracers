@@ -1,0 +1,130 @@
+{
+   "title": "Sumando solo con Soroban, Suanpan (算盤), Schyoty (счёты) y Calculi",
+   "header": "Sumando solo con Soroban, Suanpan (算盤), Schyoty (счёты) y Calculi",
+   "sources": [
+      "61455ac4-1672-417a-bd25-4068ade2f05a"
+   ],
+   "scripts": [
+      "61455ac4-1672-417a-bd25-4068ade2f05a",
+      "ht_abacus"
+   ],
+   "audio": [
+      {
+         "url": "https://www.historytracers.org/audios/61455ac4-1672-417a-bd25-4068ade2f05a_es-ES.ogg",
+         "external": true,
+         "spotify": false
+      },
+      {
+         "url": "https://open.spotify.com/episode/70g91rn7zwFFNcut5xmkBn?si=z4zp2kTUTI-Wgi2SInAPSw",
+         "external": true,
+         "spotify": true
+      }
+   ],
+   "index": [
+      "first_steps",
+      "math_games"
+   ],
+   "license": [
+      "SPDX-License-Identifier: GPL-3.0-or-later",
+      "CC BY-NC 4.0 DEED"
+   ],
+   "last_update": [
+      "1797950160"
+   ],
+   "authors": null,
+   "reviewers": [
+      "CodeRabbit"
+   ],
+   "type": "class",
+   "version": 2,
+   "editing": false,
+   "content": [
+      {
+         "id": "SECTION_prerequisites",
+         "text": [
+            {
+               "text": "<p><p style=\"font-style: italic;\" id=\"htChinaZhongguo\"></p><p style=\"font-style: italic;\" id=\"htJapanNipponNihonKoku\"></p>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            },
+            {
+               "text": "### Requisitos previos\n\nEste juego practica lo aprendido en la actividad anterior (<htcite0>), donde el ábaco enseñaba, paso a paso, a sumar dos números. Aquí haces la suma solo, nivel por nivel: no se muestran instrucciones y colocas tú el resultado en el ábaco. Si no puedes hacerlo solo, haz clic en **¡Ayúdame!** y el juego te enseña la misma suma paso a paso. Recomendamos completar primero esa práctica.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "20fe6243-9d1b-44bf-8357-e715cf88d820",
+                     "text": "History Tracers Team",
+                     "page": "Ejercitando la suma con Soroban, Suanpan (算盤), Schyoty (счёты) y Calculi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            }
+         ]
+      },
+      {
+         "id": "SECTION_game",
+         "text": [
+            {
+               "text": "### El ábaco\n\nReconociendo la importancia de los ejercicios de práctica como forma de reforzar el conocimiento (<htcite0>), presentamos a continuación un ábaco que realiza una suma con esta herramienta. Esto se aplica a todas las versiones, ya sea la desarrollada en China (Zhongguo, 中國), Japón (Nippon-koku o Nihon-koku, 日本国), Rusia o la antigua Roma (el ábaco romano, Calculi).\n\nUsa los botones situados debajo del ábaco para cambiar entre Soroban, Suanpan (算盤), Schyoty (счёты) y Calculi (ábaco romano); el valor mostrado se mantiene. El Calculi mostrado aquí amplía las seis columnas del ábaco romano arqueológico con tres columnas más (millones, decenas de millones y centenas de millones), de modo que tiene nueve columnas y permite los mismos ejercicios que los demás ábacos. En los modos Calculi y Schyoty no hay punto decimal móvil: la columna más a la derecha es la de las unidades.\n\n#### El ábaco de esta sección\n\nCuando se carga la página, el ábaco se inicializa con el primer nivel (unidades) y dos números para sumar. Esta vez trabajas solo: sin instrucciones paso a paso, coloca el resultado de la suma en el ábaco. El punto decimal (⚫) permanece en la columna más a la derecha: esa columna es la de las unidades y las de su izquierda son los demás órdenes. El indicador \"Valor\" muestra lo que hay en el ábaco en cada momento. En cuanto el ábaco muestre la suma, recibirás las felicitaciones.\n\nSi no puedes hacerlo solo, haz clic en **¡Ayúdame!**: el juego limpia el ábaco y te enseña la misma suma paso a paso, como en la práctica del texto anterior (<htcite1>) — primero escribiendo el primer número y luego sumando cada dígito del segundo número en su columna, llevando 1 a la columna siguiente cuando el resultado es 10 o más. Haz clic en **Siguiente paso** después de cada etapa hasta llegar a la suma.\n\nPuedes repetir tantos ejercicios como desees en el mismo nivel. Solo haz clic en \"🎲 Nuevo ejercicio\" en cualquier momento. Si te sientes cómodo con el nivel actual, puedes avanzar al siguiente nivel haciendo clic en \"⭐ Siguiente nivel\".",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "0e18261e-e542-4bd1-a074-a42b9c0eb25d",
+                     "text": "Costa, M., Cardoso, A. P., Lacerda, C., Lopes, A., & Gomes, C.",
+                     "page": "",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2016",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "20fe6243-9d1b-44bf-8357-e715cf88d820",
+                     "text": "History Tracers Team",
+                     "page": "Ejercitando la suma con Soroban, Suanpan (算盤), Schyoty (счёты) y Calculi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": ""
+            },
+            {
+               "text": "<div class=\"text-store\"> <span id=\"txt_stepPrefix\">🧮</span> <span id=\"txt_challengeMessage\">🧮 Calcula solo en el ábaco: coloca el resultado de la suma. El punto decimal (⚫) permanece en la columna de las unidades (la más a la derecha). Si no puedes, haz clic en '¡Ayúdame!'.</span> <span id=\"txt_challengeStatus\">🎲 Calcula solo</span> <span id=\"txt_helpIntro\">🧮 Vamos paso a paso:</span> <span id=\"txt_correctMessage\">✅ ¡Correcto! Haz clic en 'Siguiente paso' para continuar.</span> <span id=\"txt_congratsMessage\">🎉🎉🎉 ¡FELICIDADES! 🎉🎉🎉<br>¡Calculaste {a} + {b} = {result} solo!<br>¡Haz clic en 'Nuevo ejercicio' para practicar más!</span> <span id=\"txt_helpDoneMessage\">🎉🎉🎉 ¡LO CONSEGUISTE CON AYUDA! 🎉🎉🎉<br>Calculaste {a} + {b} = {result}.<br>Ahora haz clic en 'Nuevo ejercicio' e inténtalo tú solo.</span> <span id=\"txt_finalLevelMessage\">🎉🏆 ¡TODOS LOS NIVELES COMPLETADOS! 🏆🎉<br>¡Practicaste sumas solo en todos los niveles, de las unidades a las centenas de millón! Sigue practicando.</span> <span id=\"txt_step1Instruction\">📌 <strong>Paso 1:</strong> Escribe el primer número <strong>{a}</strong> en la(s) columna(s) del ábaco ({columns}).</span> <span id=\"txt_simpleAddInstruction\">➕ <strong>Añade en las {placeName}:</strong> Añade <strong>{digit}</strong> en la columna de las {placeName}. Después de esta suma, el ábaco debería mostrar <strong>{result}</strong>.</span> <span id=\"txt_carryInstruction\">⚡ <strong>Llevando 1:</strong> Al añadir <strong>{digit}</strong> a {placeName} tendremos {digitA} + {digit} = {total}, es decir, el resultado es mayor o igual a 10. Por lo tanto, también necesitarás:<br> &nbsp;&nbsp;➡  Quitar el complemento <strong>{complement}</strong> en la columna de las {placeName}, que se añadirán a otra columna.<br>&nbsp;&nbsp;➡  Añadir <strong>1</strong> en la columna de las <strong>{nextPlace}</strong>.<br>&nbsp;&nbsp;➡  Por favor, presta atención: la acción de llevar 1 en una columna puede acabar creando la necesidad de llevar 1 nuevamente para alcanzar el resultado deseado.<br>Después de estos movimientos, el ábaco debería mostrar <strong>{result}</strong>.</span> <span id=\"txt_finalInstruction\">🎉 <strong>Final:</strong> {a} + {b} = <strong>{result}</strong>. ¡El ábaco debería mostrar esta suma!</span> <span id=\"txt_stepStatus\">📖 Paso {current}/{total}</span> <span id=\"txt_restoreMarker\">El punto decimal (⚫) debe estar en la columna {column}, contando desde la izquierda. Muévelo de nuevo; las cuentas ya colocadas se conservan.</span> <span id=\"txt_next\">siguiente</span> <span id=\"txt_units\">UNIDADES</span> <span id=\"txt_tens\">DECENAS</span> <span id=\"txt_hundreds\">CENTENAS</span> <span id=\"txt_thousands\">MILES</span> <span id=\"txt_tenthousands\">DECENAS DE MILES</span> <span id=\"txt_hundredthousands\">CENTENAS DE MILES</span> <span id=\"txt_million\">MILLÓN</span> <span id=\"txt_tenmillions\">DECENA DE MILLÓN</span> <span id=\"txt_hundredmillions\">CENTENA DE MILLÓN</span> <span id=\"txt_lvl0\">🔢 UNIDADES · x</span> <span id=\"txt_lvl1\">🔟 DECENAS · xx</span> <span id=\"txt_lvl2\">🏆 CENTENAS · xxx</span> <span id=\"txt_lvl3\">🔥 UNIDADES DE MILLAR · xxxx</span> <span id=\"txt_lvl4\">💎 DECENAS DE MILLAR · xxxxx</span> <span id=\"txt_lvl5\">🌟 CENTENAS DE MILLAR · xxxxxx</span> <span id=\"txt_lvl6\">💰 MILLONES · xxxxxxx</span> <span id=\"txt_lvl7\">👑 DECENAS DE MILLÓN · xxxxxxxx</span> <span id=\"txt_lvl8\">🚀 CENTENAS DE MILLÓN · xxxxxxxxx</span></div><div class=\"soroban-container\"><div class=\"soroban-frame\"><canvas id=\"sorobanCanvas\" width=\"860\" height=\"400\" tabindex=\"0\" role=\"application\" aria-label=\"Ábaco interactivo soroban y suanpan. En los modos soroban y suanpan usa las flechas izquierda y derecha para elegir una columna, Arriba o 5 para activar una cuenta superior, Abajo o 1 para activar una cuenta inferior, coma y punto para mover la coma decimal, y 0 para vaciar la columna. En el modo schyoty, haz clic en las cuentas de una fila para moverlas a la izquierda. En el modo calculi, usa las flechas izquierda y derecha para elegir una columna, Arriba o 5 para activar la cuenta superior, Abajo o 1 para activar una cuenta inferior y 0 para vaciar la columna.\" style=\"width:100%; height:auto; aspect-ratio:860/400; max-width:688px; margin:0 auto; display:block;\"></canvas></div><div class=\"value-panel\"><div class=\"value-panel-left\"><div class=\"readout\">Valor: <span id=\"numericValue\">0</span></div> <div id=\"suanpanWarning\" class=\"warning-message hidden\"><span class=\"warning-icon\">⚠</span><span id=\"warningText\">Número mayor que 9</span></div></div><button id=\"resetButton\" class=\"reset-btn\">⟳ Reiniciar ábaco</button></div><div class=\"tutor-panel\" id=\"tutorPanel\"> <div class=\"tutor-header\"> <div class=\"problem-box\" id=\"problemDisplay\">-- + --</div><div style=\"display: flex; align-items: center; gap: 8px;\"> <span class=\"status-badge\" id=\"stepStatus\">🎲 Calcula solo</span> <span id=\"levelBadge\" class=\"level-badge\">🔢 UNIDADES · x</span></div> <div style=\"display: flex; gap: 8px;\"> <button id=\"resetTutorBtn\" class=\"reset-tutor-btn\">🎲 Nuevo ejercicio</button> <button id=\"nextLevelBtn\" class=\"reset-tutor-btn\" style=\"background: #7e5a41;\">⭐ Siguiente nivel</button> </div></div> <div class=\"step-message\" id=\"stepMessage\">🧮 Calcula solo en el ábaco: coloca el resultado de la suma. El punto decimal (⚫) permanece en la columna de las unidades (la más a la derecha). Si no puedes, haz clic en '¡Ayúdame!'.</div><div class=\"step-buttons\"><button id=\"gameHelpBtn\" class=\"step-btn\">¡Ayúdame!</button><button id=\"nextStepBtn\" class=\"step-btn primary hidden\">➡ Siguiente paso</button></div> <div id=\"feedbackArea\" style=\"min-height: 70px;\"></div> </div><div class=\"footer\"> <div class=\"mode-selector\"> <span class=\"mode-label\">🧮 Ábaco:</span> <button id=\"btnSorobanMode\" class=\"mode-btn\">Soroban</button> <button id=\"btnSuanpanMode\" class=\"mode-btn active\">Suanpan</button><button id=\"btnSchyotyMode\" class=\"mode-btn\">Schyoty (счёты)</button><button id=\"btnCalculiMode\" class=\"mode-btn\">Calculi (ábaco romano)</button> </div> <div class=\"info-area\"> </div> <div class=\"decimal-control\">⚫ Punto decimal · marca la columna de las unidades</div> </div> </div>",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": ""
+            }
+         ]
+      }
+   ],
+   "exercise_v2": null,
+   "game_v2": null,
+   "date_time": null
+}
