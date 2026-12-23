@@ -6,5 +6,6 @@ $(document).ready(function(){
 
 function htLoadContent() {
     htSetImageSrc("imgGilgamesh", "images/BritishMuseum/mid_00107404_001.jpg");
+    htSetImageSrc("imgGraves", "images/Archive/worldssixteencru00grav_0_0011.jpg");
 }
 
