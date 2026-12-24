@@ -444,9 +444,9 @@ test('htFamilyTreeBranch follows both directions and stops on loops', () => {
   // "c" is listed as their own father in the data.
   assert.equal(run(`JSON.stringify(htFamilyTreeBranch(t, 'c', 'parents').map(n => n.id))`), '["b"]');
   assert.equal(run(`htFamilyTreeBranch(t, 'c', 'parents')[0].branches.length`), 2);
-  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children')[0].branches[0].id`), 'c');
+  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children').find(n => n.id === 'b').branches[0].id`), 'c');
   run(`t.children.set('c', new Map([['a', true]]))`);
-  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children')[0].branches[0].branches.length`), 0);
+  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children').find(n => n.id === 'b').branches[0].branches.length`), 0);
 });
 
 test('htFamilyTreeDepth respects the available columns and rows', () => {
@@ -456,4 +456,23 @@ test('htFamilyTreeDepth respects the available columns and rows', () => {
   assert.equal(run(`htFamilyTreeDepth(b, 4, 10)`), 4);
   assert.equal(run(`htFamilyTreeDepth(b, 4, 1)`), 1);
   assert.equal(run(`htFamilyTreeDepth([], 3, 10)`), 3);
+});
+
+test('htFamilyTreeSpouses lists the spouses and children know their other parent', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
+  assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'a'))`), '[{"id":"w","name":"Wife","real":true,"realRelation":true}]');
+  // The marriage is only listed by the husband, but the wife has it as well.
+  assert.equal(run(`htFamilyTreeSpouses(t, 'w')[0].id`), 'a');
+  // Children without a known mother come first and start from the person.
+  assert.equal(run(`JSON.stringify(htFamilyTreeBranch(t, 'a', 'children').map(n => [n.id, n.otherParent]))`), '[["leaf",null],["b","w"]]');
+  assert.equal(run(`htFamilyTreeSpouses(t, 'c').length`), 0);
+});
+
+test('htBuildFamilyTree shows parents of a child together without a marriage entry', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree([{ people: [{ id: 'k', fullname: 'K', is_real: true,
+    parents: [{ father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M', type: 'theory' }] }] }])`);
+  assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'f').map(n => [n.id, n.realRelation]))`), '[["m",true]]');
+  assert.equal(run(`t.otherParent.get('m|k')`), 'f');
 });

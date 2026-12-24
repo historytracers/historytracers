@@ -2188,8 +2188,8 @@ body.ht-print-doc {
 /* Family tree opened on top of the page (htOpenFamilyTree): descendants on
    the left, the person in the center and ascendants on the right. */
 #htFamilyTree {
-  --ht-tree-box: 78px;
-  --ht-tree-gap: 16px;
+  --ht-tree-box: 82px;
+  --ht-tree-gap: 14px;
   box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
@@ -2330,6 +2330,21 @@ body.ht-print-doc {
   border-radius: 6px;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+.htTreeCouple {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  gap: 5px;
+  width: var(--ht-tree-box);
+}
+
+/* The free space on the right is used by the line of the marriage. */
+.htTreeBox.htTreeSpouse {
+  width: calc(100% - 10px);
+  padding: 5px 1px;
 }
 
 .htTreeCenter {
