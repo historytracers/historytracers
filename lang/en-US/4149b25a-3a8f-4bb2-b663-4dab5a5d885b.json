@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "4149b25a-3a8f-4bb2-b663-4dab5a5d885b"
    ],
    "audio": [
@@ -29,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1793831371"
+      "1798146216"
    ],
    "authors": "",
    "reviewers": "Roberto Palomino, CodeRabbit",
@@ -4755,31 +4756,121 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "Is the Inca civilization well documented?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "It is still not possible to confirm definitively that the Inca civilization had a writing system, which makes it difficult to interpret their records in the traditional way."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Who wrote about the Incas?</b></p><ul class=\"htSrcFacts\"><li>The Incas recorded information with knotted cords (<i>quipus</i>), but today nobody can read them as a text.</li><li>Pedro Sánchez de Hoz, who accompanied Pizarro, wrote his report in <htdate0>, shortly after the Spaniards captured Atahualpa in Cajamarca in <htdate1>.</li><li>Juan de Betanzos finished his chronicle in <htdate2>, and Felipe Guaman Poma de Ayala finished his in <htdate3>.</li><li>These chronicles place Manco Capac, the first king (<i>Sapa</i>), about three centuries before the conquest.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which of these authors wrote closest to the events he describes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Pedro Sánchez de Hoz, who described what he saw during the conquest.</span><span class=\"htSrcWhy\">Correct! He wrote only a few years after the events that he witnessed.</span></li><li><span class=\"htSrcOption\">Felipe Guaman Poma de Ayala, because his chronicle is the most detailed.</span><span class=\"htSrcWhy\">A detailed text is not necessarily close to the events: Poma de Ayala finished his chronicle more than eighty years after the conquest.</span></li><li><span class=\"htSrcOption\">Juan de Betanzos, because he wrote about the first kings.</span><span class=\"htSrcWhy\">Betanzos wrote about two decades after the conquest, but the first kings would have lived centuries before him.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can the chronicles of Betanzos and Poma de Ayala be primary sources for the life of Manco Capac?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They were written about three centuries after him, from stories told orally, so for him they are later references.</span><span class=\"htSrcWhy\">Exactly! A chronicle is a primary source only for events close to the time of its author.</span></li><li><span class=\"htSrcOption\">Yes, because they are the oldest texts about the Incas that we have.</span><span class=\"htSrcWhy\">Being the oldest text we have does not make it close to the events: about three centuries still separate Manco Capac from the chroniclers.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1532",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1551",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1615",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "Are the earliest generations of the Inca the most uncertain?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "The accounts of the earliest Inca generations are filled with allegories, metaphors, and improbable events, strongly suggesting that they may be largely mythological."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>One chronicle, two kinds of kings</b></p><ul class=\"htSrcFacts\"><li>Juan de Betanzos gives a much more detailed report on Viracocha than on the kings before him.</li><li>About Lloque Yupanqui, the third king, Betanzos says that he was born with teeth and already able to walk, and compares him to the legendary Merlin.</li><li>The anthropologist Susan A. Niles classifies the length of the reigns of the first generations as mythological.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">For which king is the chronicle of Betanzos most useful as evidence?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Viracocha, the king closest to the time of the chronicler, described with many details.</span><span class=\"htSrcWhy\">Correct! The memory of recent kings was still alive among the people who informed the chronicler. This is why History Tracers uses the chronicle as a primary source from Viracocha onward.</span></li><li><span class=\"htSrcOption\">Lloque Yupanqui, because his birth is described in detail.</span><span class=\"htSrcWhy\">A baby born walking is a legend, not a historical detail.</span></li><li><span class=\"htSrcOption\">Both equally, because they are in the same book.</span><span class=\"htSrcWhy\">The same book can be close to some events and very far from others. We must evaluate each piece of information.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why did Betanzos compare Lloque Yupanqui to Merlin?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">He explained an Andean story with a legend known by European readers, interpreting it through his own culture.</span><span class=\"htSrcWhy\">Exactly! The comparison tells us more about the author and his readers than about the king.</span></li><li><span class=\"htSrcOption\">Because Merlin really visited the Andes.</span><span class=\"htSrcWhy\">Merlin is a legendary figure of European stories, and nothing connects him with the Andes.</span></li><li><span class=\"htSrcOption\">Because the Incas knew the stories about Merlin.</span><span class=\"htSrcWhy\">Nothing shows that the Incas knew European legends before the conquest: the comparison was made by the chronicler.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Did the Inca have only one dynasty?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Two dynasties are recognized: <i>Hurin</i> and <i>Hanan</i>."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>The parents of Jesus?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala, an indigenous chronicler, wrote that Sinchi Roca and his wife were the parents of Jesus Christ.</li><li>In another passage of the same chronicle, he gives information that agrees with the Gospels.</li><li>The Gospel of Matthew was already cited by Christian texts more than a thousand years before the time in which the chronicles place Sinchi Roca.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Could Sinchi Roca be the father of Jesus?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Jesus was known more than a thousand years before Sinchi Roca, and a child cannot be older than his parents.</span><span class=\"htSrcWhy\">Correct! The dates make this biological relationship impossible.</span></li><li><span class=\"htSrcOption\">Yes, because a chronicler wrote it.</span><span class=\"htSrcWhy\">A written claim is not proof: it must be compared with other evidence.</span></li><li><span class=\"htSrcOption\">Yes, because the chronicler was indigenous and knew the Inca history.</span><span class=\"htSrcWhy\">Knowing the traditions of his people does not make a claim possible when the dates show the contrary.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should we do with this claim?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Ask what the author wanted: he probably tried to connect the Inca past with the Christian history known by his readers, so the passage is symbolic.</span><span class=\"htSrcWhy\">Exactly! A claim that is impossible in biology can still reveal the wishes and beliefs of the author. On History Tracers this relationship is only a hypothesis followed by a reflection.</span></li><li><span class=\"htSrcOption\">Ignore the whole chronicle of Poma de Ayala, because of this passage.</span><span class=\"htSrcWhy\">One symbolic passage does not erase the rest of the chronicle: each piece of information must be evaluated.</span></li><li><span class=\"htSrcOption\">Write Jesus as the biological son of Sinchi Roca in the family tree.</span><span class=\"htSrcWhy\">The dates make it impossible. A family tree must show that this is the claim of an author, not a biological relationship.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Did Carbon-14 dating confirm the periods once attributed to the Inca before its discovery?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "The timelines previously attributed to the Inca are questionable, as they propose impossible lifespans for the early generations. Additionally, there are notable discrepancies between different chronicles. Carbon-14 dating results suggest that the civilization might be much older than originally believed."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Twelve kings, twelve tribes</b></p><ul class=\"htSrcFacts\"><li>The chronicles present twelve generations of kings (<i>Sapa</i>), from Manco Capac to the time of the conquest.</li><li>Dr. Robert Barker suggests that this number may be connected with the twelve tribes of Israel, and that more generations may have existed.</li><li>Some chronicles mention people who do not fit in this list, such as Quispe Yupanqui, Urcon and Amaro Topa.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why should a symbolic number make us careful?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">An author may arrange a list to reach a number that has meaning for him or for his readers, adding or hiding people.</span><span class=\"htSrcWhy\">Correct! When a list matches a symbolic number, we must ask whether the number shaped the list.</span></li><li><span class=\"htSrcOption\">Because twelve generations are too few for a dynasty.</span><span class=\"htSrcWhy\">The problem is not the size of the number, but its symbolic meaning.</span></li><li><span class=\"htSrcOption\">We do not need to be careful: numbers in chronicles are always exact.</span><span class=\"htSrcWhy\">Chroniclers wrote with their own beliefs and purposes, and numbers can be symbolic too.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How can we test whether people were hidden from the list?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Compare different chronicles looking for people who were left out, and use other sciences, such as archaeology and Carbon-14 dating.</span><span class=\"htSrcWhy\">Exactly! This is the path followed by Dr. Barker.</span></li><li><span class=\"htSrcOption\">Trust the chronicle with the most beautiful illustrations.</span><span class=\"htSrcWhy\">Illustrations show how the author imagined the past; they do not prove it.</span></li><li><span class=\"htSrcOption\">Accept the list because many authors repeat it.</span><span class=\"htSrcWhy\">A list copied by many authors can still be the same arranged list.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Was the Inca expansion peaceful, since Indigenous people did not engage in wars?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "There is no evidence to support the claim that Indigenous people, including the Incas, never engaged in war. On the contrary, the chronicles describe the Incas fighting various battles to expand their territory from Cuzco, as well as engaging in multiple civil wars."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Amaro Topa, a hidden generation?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala and several researchers say that Tupak Yupanki was a son of Pachacuti.</li><li>Bartolomé de las Casas says that Amaro Topa was chosen as the successor of Pachacuti, and Juan de Santa Cruz Pachacuti Yamqui Salcamaygua agrees with him.</li><li>Betanzos describes conquests in the region known today as Bolivia that can be linked to Amaro Topa, and Dr. Robert Barker cites two other chronicles that mention him. Barker argues that Tupak Yupanki was a grandson or great-grandson of Pachacuti.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should Amaro Topa appear in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a hypothesis between Pachacuti and Tupak Yupanki, because several chronicles mention him.</span><span class=\"htSrcWhy\">Correct! This is how History Tracers presents him: several chronicles support his existence, but the relationship is not certain.</span></li><li><span class=\"htSrcOption\">He must be removed, because Poma de Ayala does not place him between them.</span><span class=\"htSrcWhy\">The silence of one author does not prove that a person did not exist.</span></li><li><span class=\"htSrcOption\">As a certain king, with exact dates.</span><span class=\"htSrcWhy\">The chronicles do not give his dates, and we must not invent certainty.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why could a chronicle leave out a person like Amaro Topa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The story may have been told by the branch of the family that kept the power, or adjusted to keep the number of kings.</span><span class=\"htSrcWhy\">Exactly! A silence can be a choice of the narrators, not a proof.</span></li><li><span class=\"htSrcOption\">Because people who did not rule were never mentioned.</span><span class=\"htSrcWhy\">The chroniclers mentioned many people who did not rule, such as wives and brothers.</span></li><li><span class=\"htSrcOption\">Because the chroniclers knew that he never existed.</span><span class=\"htSrcWhy\">Other chroniclers mention him as a successor of Pachacuti, so the silence of some of them cannot be taken as proof.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Urcon, a forgotten king?</b></p><ul class=\"htSrcFacts\"><li>According to John H. Rowe, Urcon Inca was the son chosen by Viracocha as his successor.</li><li>Felipe Guaman Poma de Ayala says that Titu Cusi Yupanki was the firstborn and rightful heir.</li><li>Dr. Robert Barker suggests that Urcon was crowned by his father, but abandoned Cuzco when the Chancas approached. Titu Cusi Yupanki won the battle and, after the death of Urcon, became king (<i>Sapa</i>) with the name Pachacuti.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why could later accounts present Titu Cusi Yupanki as the rightful heir?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">His descendants kept the power and could tell the story in a way that made the winner legitimate.</span><span class=\"htSrcWhy\">Correct! Those who keep the power often keep the memory. A claim of legitimacy can be a wish of the narrators.</span></li><li><span class=\"htSrcOption\">Because among the Incas the firstborn always became king.</span><span class=\"htSrcWhy\">The sources disagree exactly about who was chosen, so we cannot apply a rule that they do not confirm.</span></li><li><span class=\"htSrcOption\">Because Urcon never existed.</span><span class=\"htSrcWhy\">Rowe and Barker found Urcon in the chronicles. Disagreeing about his role is not the same as denying his existence.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should a family tree record about Urcon?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Both sons of Viracocha, noting that Urcon may have been crowned and that the sources disagree about the succession.</span><span class=\"htSrcWhy\">Exactly! We keep the versions and show the disagreement.</span></li><li><span class=\"htSrcOption\">Only Pachacuti, because he won.</span><span class=\"htSrcWhy\">Removing the loser repeats the wish of the winners.</span></li><li><span class=\"htSrcOption\">Only Urcon, because Rowe is a modern historian.</span><span class=\"htSrcWhy\">Rowe interprets the chronicles; he is not a primary source, and other researchers disagree with him.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Wife or mother?</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala mentions Cusi Chimbo as the wife of Inca Roca.</li><li>Other chronicles and recent research present her as a wife of Capac Yupanqui and the mother of Inca Roca.</li><li>After the death of Capac Yupanqui, a civil war started between the factions of his wives, Cusi Chimbo and Cusi Hilpay.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What is the most careful way to record Cusi Chimbo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Record both versions and, when it is not clear which wife was the mother, use an unknown spouse, as History Tracers does.</span><span class=\"htSrcWhy\">Correct! Recognizing the uncertainty is better than inventing a certain relationship.</span></li><li><span class=\"htSrcOption\">Follow Poma de Ayala, because he drew the queens.</span><span class=\"htSrcWhy\">A drawing made centuries later does not prove a relationship.</span></li><li><span class=\"htSrcOption\">Choose the version that we like most.</span><span class=\"htSrcWhy\">Our preferences must not decide history: the evidence must.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are these chronicles primary sources for the family of Inca Roca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. All of them were written long after Inca Roca, and their disagreement shows that the memory of this period was uncertain.</span><span class=\"htSrcWhy\">Exactly! A chronicle is a primary source only for events close to its author.</span></li><li><span class=\"htSrcOption\">Yes. Every chronicle is a primary source.</span><span class=\"htSrcWhy\">Being called a chronicle is not enough: we must measure the distance between the author and the events.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Portraits of kings</b></p><ul class=\"htSrcFacts\"><li>Felipe Guaman Poma de Ayala illustrated his chronicle with drawings of every king (<i>Sapa</i>) and his main wife (<i>Coya</i>), including the first kings.</li><li>He finished his chronicle in <htdate0>, centuries after the time in which he places the first kings.</li><li>Researchers classify the reigns of the first generations as mythological or unknown.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Do these drawings prove that the first kings existed?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They show how the author imagined them, centuries later.</span><span class=\"htSrcWhy\">Correct! Nobody drew the first kings during their lives.</span></li><li><span class=\"htSrcOption\">Yes. Nobody would draw a person who did not exist.</span><span class=\"htSrcWhy\">Artists also draw gods, legends and characters of stories.</span></li><li><span class=\"htSrcOption\">Yes, because their clothes are Andean.</span><span class=\"htSrcWhy\">Andean clothes show that the author knew his own culture, not that a specific king existed.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Then, what can these drawings teach us?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">How people in the time of the author saw the Inca past, and what the author wanted to show to his readers.</span><span class=\"htSrcWhy\">Exactly! They are primary sources for the time of the author, not for the time of the kings.</span></li><li><span class=\"htSrcOption\">Nothing. They must be ignored.</span><span class=\"htSrcWhy\">They are valuable, but as evidence of another time.</span></li><li><span class=\"htSrcOption\">The real face of each king.</span><span class=\"htSrcWhy\">Nobody portrayed the first kings during their lives, so the faces are imagined.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1615",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>When did the rule of Viracocha end?</b></p><ul class=\"htSrcFacts\"><li>Cabello Balboa stated, without clear evidence, that Titu Cusi Yupanki defeated the Chancas between <htdate0> and <htdate1>.</li><li>In <htdate2>, John H. Rowe proposed <htdate3> as the end of the rule of Viracocha, and this year became common in books.</li><li>Dr. Robert Barker used Carbon-14 measurements from archaeological sites such as Farfán, Cerro Azul, Pachacamac and Chancay, and concluded that the hypothesis of Rowe was an \"invalid fact\".</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Without written dates from the time, how can we test a chronology?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">With physical evidence, such as Carbon-14 dating at archaeological sites.</span><span class=\"htSrcWhy\">Correct! Sciences work together: physics and chemistry can test what the chronicles cannot.</span></li><li><span class=\"htSrcOption\">By choosing the year repeated most often in books.</span><span class=\"htSrcWhy\">Repetition does not create proof.</span></li><li><span class=\"htSrcOption\">By trusting the oldest modern study.</span><span class=\"htSrcWhy\">Being older does not make a hypothesis right: new evidence can change it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we write the year proposed by Rowe in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As an approximate and debated date, not as an exact year.</span><span class=\"htSrcWhy\">Exactly! History Tracers writes \"approximately\" and explains the debate.</span></li><li><span class=\"htSrcOption\">As an exact year, because it was published.</span><span class=\"htSrcWhy\">A publication does not make a hypothesis certain.</span></li><li><span class=\"htSrcOption\">We must never mention it.</span><span class=\"htSrcWhy\">We can mention it, explaining that it is a hypothesis that has been questioned.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1430",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1440",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1945",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1438",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"4149b25a-3a8f-4bb2-b663-4dab5a5d885b\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>An eyewitness in Cuzco</b></p><ul class=\"htSrcFacts\"><li>Pedro Sánchez de Hoz accompanied Pizarro in the first years of the conquest and wrote his report in <htdate0>.</li><li>He described the walls of Cuzco and wrote that the Spaniards who saw them said that neither the bridge of Segovia nor the works of Hercules or of the Romans were as impressive.</li><li>He also gives information about Huayna Capac, who was no longer in power when the Spaniards arrived.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">For which information is Sánchez de Hoz a primary source?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">For what he saw himself, such as the walls of Cuzco. What he wrote about Huayna Capac he heard from other people.</span><span class=\"htSrcWhy\">Correct! Even an eyewitness depends on others for what happened before he arrived.</span></li><li><span class=\"htSrcOption\">For everything he wrote, including the earlier kings.</span><span class=\"htSrcWhy\">He did not see the kings who ruled before his arrival, so for them he repeats what he was told.</span></li><li><span class=\"htSrcOption\">For nothing, because he was a Spaniard.</span><span class=\"htSrcWhy\">Being a foreigner can affect his point of view, but he still saw Cuzco with his own eyes.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why did he compare the walls with the bridge of Segovia, Hercules and the Romans?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">He wrote for Spanish readers and used comparisons that they knew, so we must remember his point of view when we read him.</span><span class=\"htSrcWhy\">Exactly! Asking who the readers were helps us to understand the wishes of the author.</span></li><li><span class=\"htSrcOption\">Because the Incas learned to build with the Romans.</span><span class=\"htSrcWhy\">The Inca constructions are Andean works: the comparison is only the way the author praised them.</span></li><li><span class=\"htSrcOption\">Because the walls were copies of the bridge of Segovia.</span><span class=\"htSrcWhy\">Nothing connects the walls of Cuzco with that bridge: the comparison was written for Spanish readers.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1534",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       }
    ],
    "date_time": null

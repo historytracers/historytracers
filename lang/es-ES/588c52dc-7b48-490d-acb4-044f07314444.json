@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "588c52dc-7b48-490d-acb4-044f07314444"
    ],
    "audio": [
@@ -29,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798141619"
+      "1798146216"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -25500,26 +25501,110 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "¿La línea genealógica propuesta por Don Pedro para Ordoño II incluye más personas que la propuesta por las crónicas contemporáneas a los ancestr os de Ordoño? ¿Es esta la razón por la que Don Pedro está en lo correcto?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Cuando definimos que nuestro árbol genealógico debe tener el máximo número de personas posibles, un error común es seleccionar el camino con más personas, independientemente de la existencia de pruebas. La ascendencia propuesta por Don Pedro parece estar equivocada al considerar las crónicas medievales, ya que las fuentes primarias contemporáneas tienen mucha más relevancia comparadas con un nobiliario escrito siglos después."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La muerte de Ramiro II</b></p><ul class=\"htSrcFacts\"><li>La crónica de Sampiro, escrita en el reino de León cerca de medio siglo después de los hechos, y los cronistas árabes dicen que Ramiro II abdicó y murió en <htdate0>.</li><li>Felgueiras Gaio, que escribió su <i>Nobiliário</i> más de ocho siglos después, dice en el título Araujos que Ramiro II murió en <htdate1>.</li><li>En otro título de la misma obra (Coelhos), Gaio dice que Ramiro II murió en <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cuál es la información más confiable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Las crónicas medievales, escritas más cerca de la vida del rey.</span><span class=\"htSrcWhy\">¡Correcto! Fueron escritas mucho más cerca de los hechos, y los cronistas cristianos y árabes concuerdan entre sí.</span></li><li><span class=\"htSrcOption\">Gaio, en el título Araujos.</span><span class=\"htSrcWhy\">Gaio escribió más de ocho siglos después del rey y no presenta ningún documento de la época para esta fecha.</span></li><li><span class=\"htSrcOption\">Gaio, en el título Coelhos.</span><span class=\"htSrcWhy\">Ninguna fuente primaria apoya esta fecha, y el propio Gaio da otro año en otro título.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio da dos años diferentes para la muerte del mismo rey. ¿Es posible que una persona muera dos veces?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Al menos una de las fechas está equivocada, así que no podemos confiar en el autor en este punto sin documentos.</span><span class=\"htSrcWhy\">¡Exacto! Cuando un libro se contradice, debemos buscar fuentes primarias.</span></li><li><span class=\"htSrcOption\">Sí, si las dos fechas están escritas en el mismo libro.</span><span class=\"htSrcWhy\">Una persona muere solo una vez. Dos fechas en el mismo libro muestran que el autor se equivocó.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "951",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "950",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "988",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "¿Es Lovesendo Ramires el hijo mejor documentado de Ramiro II con su esposa Ortega/Artiga?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "La leyenda de la Gaya menciona a un Aboazar que, por el patronímico, debería ser llamado Aboazar Ramírez. Sin embargo, al analizar los documentos históricos disponibles, concluimos que existió un Aboazar Lovesendes, personaje que José Mattoso asocia a la leyenda de la Gaya (<htcite0> ; <htcite1>). Lovesendo Ramírez aparece solo recientemente en algunos estudios, aparentemente para solucionar el problema del patronímico (<htcite2> ; <htcite3>)."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La esposa de Alfonso IV</b></p><ul class=\"htSrcFacts\"><li>El Códice de Roda, compilado pocas décadas después de la muerte de Alfonso IV (hacia <htdate0>), dice que su esposa fue Oneca.</li><li>El conde Pedro de Barcelos, en un libro de linajes escrito unos cuatro siglos después, la llama Urraca.</li><li>Felgueiras Gaio, más de ocho siglos después, la llama Urraca, hija de Sancho Abarca.</li><li>Las notas de Álvaro Ferreira de Vera la llaman reina Sancha, y Bernardo de Brito la llama Ximena.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué nombre debemos escribir en un árbol genealógico?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Oneca, el nombre que da el Códice de Roda.</span><span class=\"htSrcWhy\">¡Correcto! Es la fuente más cercana a la vida de Alfonso IV.</span></li><li><span class=\"htSrcOption\">Urraca, porque dos autores lo usan.</span><span class=\"htSrcWhy\">El conde Pedro y Gaio escribieron siglos después, y el autor más reciente puede haber copiado simplemente al más antiguo.</span></li><li><span class=\"htSrcOption\">Sancha o Ximena.</span><span class=\"htSrcWhy\">Estos nombres solo aparecen en libros muy posteriores, sin un documento de la época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Cuatro libros tardíos dan tres nombres diferentes. ¿Un nombre se vuelve más confiable porque más libros lo repiten?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Lo que importa es cuán cerca de los hechos está la fuente, no cuántos libros la repiten.</span><span class=\"htSrcWhy\">¡Correcto! Los autores posteriores a menudo se copian entre sí, así que la repetición no crea pruebas.</span></li><li><span class=\"htSrcOption\">Sí, el nombre que aparece más veces es el verdadero.</span><span class=\"htSrcWhy\">Contar libros no es un método: un error copiado muchas veces sigue siendo un error.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "933",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "¿La determinación de la relación de parentesco entre los reyes de León requiere el estudio de diferentes documentos?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "En la época del reino de León, no existían registros como los que tenemos hoy en día, por lo que debemos utilizar diferentes crónicas y documentos para descubrir la ancestralidad. Algunas crónicas contemporáneas son contradictorias, lo que añade un grado más de dificultad. Para complicar aún más el escenario, siglos después de los eventos, algunos nobiliarios fueron escritos, aparentemente para dar legitimidad a ciertas líneas de descendencia. Estos nobiliarios a menudo establecen relaciones tratadas como hechos, incluso sin documentos o crónicas que respalden esas conexiones hipotéticas."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>El padre de Ordoño IV</b></p><ul class=\"htSrcFacts\"><li>El Códice de Roda dice que Ordoño, más tarde llamado \"el Malo\", fue hijo de Alfonso IV y Oneca.</li><li>El historiador César Álvarez Álvarez también afirma que Alfonso IV dejó un único hijo, Ordoño IV.</li><li>Felgueiras Gaio, en el título Coelhos, hace a Ordoño hijo de Ordoño II, es decir, hermano de Alfonso IV en lugar de su hijo.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Quién fue el padre de Ordoño IV?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Alfonso IV, como dice el Códice de Roda.</span><span class=\"htSrcWhy\">¡Correcto! Una fuente medieval nombra a sus padres, y los historiadores modernos concuerdan con ella.</span></li><li><span class=\"htSrcOption\">Ordoño II, como dice Gaio.</span><span class=\"htSrcWhy\">Gaio no presenta ningún documento, y seguirlo convertiría a un hijo en un hermano.</span></li><li><span class=\"htSrcOption\">No podemos saber nada sobre sus padres.</span><span class=\"htSrcWhy\">Sí podemos: una fuente medieval nombra a sus padres.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Puede una persona tener dos padres biológicos diferentes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Cuando dos fuentes nombran padres diferentes, al menos una está equivocada, y seguimos la fuente más cercana a los hechos.</span><span class=\"htSrcWhy\">¡Exacto! Solo una de las versiones puede ser verdadera.</span></li><li><span class=\"htSrcOption\">Sí, si dos libros lo dicen.</span><span class=\"htSrcWhy\">Una persona tiene un solo padre biológico. Dos libros que dicen cosas diferentes muestran que uno de ellos está equivocado.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "¿Los primogénitos de los reyes de León solían llevar el nombre de sus padres?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "No es raro que se afirme que cuando no se encuentra información sobre el padre de una persona en tiempos lejanos, y esta persona es el primer hijo o hija, entonces llevaba el nombre del padre o de la madre, respectivamente. Sin embargo, al analizar a los reyes de León, vemos que esta regla es débil y no puede ser adoptada como una norma general."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La primera esposa de Ramiro II</b></p><ul class=\"htSrcFacts\"><li>Un documento del monasterio de Celanova nombra a Adosinda como la primera esposa de Ramiro II, y los historiadores la nombran como madre de Vermudo y del futuro Ordoño III.</li><li>El conde Pedro de Barcelos la llama Aldora, y Bernardo de Brito y Felgueiras Gaio la llaman Aldara o Urraca.</li><li>Estos libros, escritos siglos después, cuentan que la reina fue llevada a Gaia y que, después de rescatarla, el rey la mandó arrojar al río (o al mar).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué nombre apoyan los documentos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Adosinda, el nombre del documento de Celanova.</span><span class=\"htSrcWhy\">¡Correcto! El documento es la evidencia más cercana a la reina.</span></li><li><span class=\"htSrcOption\">Aldara o Urraca, como dicen los libros de linajes.</span><span class=\"htSrcWhy\">Estos nombres vienen de libros escritos siglos después, que además no concuerdan entre sí.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">La historia de la reina arrojada al río solo aparece en libros escritos siglos después, sin ningún documento de la época. ¿Cómo debemos llamarla?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Una leyenda, o una hipótesis sin una fuente primaria confiable.</span><span class=\"htSrcWhy\">¡Correcto! Sin una fuente primaria, la historia no puede tratarse como un hecho.</span></li><li><span class=\"htSrcOption\">Un hecho probado, porque tres autores lo cuentan.</span><span class=\"htSrcWhy\">Brito y Gaio siguen al conde Pedro, así que los tres relatos son una sola historia copiada, no tres testigos independientes.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>La muerte de Ramiro III</b></p><ul class=\"htSrcFacts\"><li>La crónica de Sampiro dice que Ramiro III murió en León en el decimosexto año de su reinado, después de la guerra civil contra Vermudo.</li><li>El <i>Chronicon Compostellani</i>, otra crónica medieval, le da quince años de reinado.</li><li>Los investigadores modernos sitúan su muerte en <htdate0> (Medieval Lands) o en <htdate1> (Margarita Torres Sevilla).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Las dos crónicas son fuentes primarias y no concuerdan. ¿Qué podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Ramiro III murió en León después de la guerra civil contra Vermudo, sin precisar el año exacto.</span><span class=\"htSrcWhy\">¡Correcto! Las dos fuentes confirman el hecho; solo su fecha es incierta.</span></li><li><span class=\"htSrcOption\">Que murió en el decimosexto año de su reinado, porque Sampiro es más famoso.</span><span class=\"htSrcWhy\">Las dos son fuentes primarias medievales. Elegir una de ellas sin nuevas evidencias sería adivinar.</span></li><li><span class=\"htSrcOption\">Nada: el desacuerdo muestra que el rey nunca existió.</span><span class=\"htSrcWhy\">Las fuentes solo discrepan sobre el número de años. Concuerdan en que Ramiro III reinó y murió.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Cuando dos fuentes primarias dan fechas diferentes para el mismo hecho, ¿cómo debemos escribirlo?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Escribir que el hecho ocurrió y presentar las fechas posibles, citando las dos fuentes.</span><span class=\"htSrcWhy\">¡Exacto! El lector puede ver las evidencias y la incertidumbre.</span></li><li><span class=\"htSrcOption\">Elegir la fecha que más nos guste.</span><span class=\"htSrcWhy\">Nuestra preferencia no es una evidencia. Ocultar una fuente oculta la incertidumbre al lector.</span></li><li><span class=\"htSrcOption\">Calcular el promedio de las dos fechas.</span><span class=\"htSrcWhy\">Un promedio crea una fecha que ninguna fuente da.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "984",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Los padres de Ordoño el Ciego</b></p><ul class=\"htSrcFacts\"><li>El <i>Chronicon Regum Legionensium</i>, una crónica medieval, afirma que la infanta Cristina, hija de Vermudo II, se casó con el infante ciego Ordoño, hijo del infante Ramiro.</li><li>En el título Ribeiros, Felgueiras Gaio hace a Ordoño hijo de Ramiro, hijo del rey Fruela II, y registra otras opiniones: hijo de Ramiro II y de la reina Teresa (Felipe de la Gándara), hijo de Ramiro III y de la reina Urraca (José Freire Montarroyo) e hijo de Fruela II (otros autores).</li><li>En los títulos Botos y Vargas, el mismo autor lo llama hijo de Ramiro II e hijo de Fruela II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué podemos decir sobre el padre de Ordoño el Ciego?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">La crónica medieval lo llama hijo de un infante Ramiro; las otras versiones son hipótesis sin fuente primaria.</span><span class=\"htSrcWhy\">¡Correcto! Seguimos la crónica medieval y tratamos las opiniones posteriores como hipótesis.</span></li><li><span class=\"htSrcOption\">Era hijo de Ramiro II, porque Gaio lo dice en el título Botos.</span><span class=\"htSrcWhy\">En otros títulos Gaio da otros padres. Ninguna fuente primaria apoya esta versión.</span></li><li><span class=\"htSrcOption\">Era hijo de Ramiro III, como dice Montarroyo.</span><span class=\"htSrcWhy\">Esta es solo una de las opiniones posteriores registradas por Gaio, sin un documento de la época.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio enumera cinco padres posibles tomados de diferentes autores. ¿Esta lista prueba alguno de ellos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Una lista de opiniones muestra que los autores no lo sabían; cada versión sigue necesitando una fuente primaria.</span><span class=\"htSrcWhy\">¡Exacto! Muchas opiniones sin evidencias no suman una prueba.</span></li><li><span class=\"htSrcOption\">Sí, la versión que aparece en más títulos está probada.</span><span class=\"htSrcWhy\">Repetir una versión en varios títulos del mismo libro no crea nuevas evidencias.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>La esposa de Ordoño III</b></p><ul class=\"htSrcFacts\"><li>Según la historiadora Margarita Torres Sevilla, los documentos muestran que la esposa de Ordoño III fue Urraca Fernández, hija del conde Fernán González, y que fue la madre de Vermudo II.</li><li>En el título Castros, Felgueiras Gaio también nombra a Urraca, hija de Fernán González, como esposa de Ordoño III.</li><li>En el título Barbosas, el mismo autor nombra a una reina Elvira Omelezinda, del linaje Barbosa, como esposa de Ordoño III.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué esposa de Ordoño III está apoyada por los documentos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, hija de Fernán González.</span><span class=\"htSrcWhy\">¡Correcto! Los documentos nombran a Urraca.</span></li><li><span class=\"htSrcOption\">Elvira Omelezinda, como dice el título Barbosas.</span><span class=\"htSrcWhy\">Ningún documento de la época nombra a esta reina; solo aparece en un libro de linajes escrito siglos después.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio concuerda con los documentos en un título y no en otro. ¿Por qué aceptamos a Urraca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque los documentos la nombran, no porque Gaio lo haga.</span><span class=\"htSrcWhy\">¡Exacto! Un libro posterior solo acierta donde las fuentes primarias lo confirman.</span></li><li><span class=\"htSrcOption\">Porque el título Castros es más confiable que el título Barbosas.</span><span class=\"htSrcWhy\">Los dos títulos vienen del mismo autor tardío. Solo los documentos nos permiten decidir.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Vermudo II en dos crónicas</b></p><ul class=\"htSrcFacts\"><li>Vermudo II comenzó a gobernar el reino en <htdate0>.</li><li>La crónica de Sampiro lo llama prudente (<i>prudens</i>).</li><li>El <i>Chronicon Regum Legionensium</i> lo describe como \"necio y tirano en todo lo que hacía\".</li><li>Según Margarita Torres Sevilla, los documentos muestran que nació hacia <htdate1> o <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Dos crónicas medievales describen al rey de maneras opuestas. ¿Qué podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Vermudo II reinó y que los cronistas lo juzgaron de forma diferente; su carácter es una cuestión de interpretación.</span><span class=\"htSrcWhy\">¡Correcto! Las dos fuentes primarias confirman su reinado, pero no la misma opinión sobre él.</span></li><li><span class=\"htSrcOption\">Que fue prudente, como dice Sampiro.</span><span class=\"htSrcWhy\">Otra fuente primaria dice lo contrario, así que no podemos afirmarlo.</span></li><li><span class=\"htSrcOption\">Que fue un tirano, como dice la otra crónica.</span><span class=\"htSrcWhy\">Otra fuente primaria dice lo contrario, así que no podemos afirmarlo.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Por qué la historiadora escribe que Vermudo nació \"hacia\" uno de dos años?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque los documentos confirman su nacimiento, pero no dan su fecha exacta.</span><span class=\"htSrcWhy\">¡Exacto! Afirmamos el hecho y mostramos la incertidumbre sobre su fecha.</span></li><li><span class=\"htSrcOption\">Porque nació dos veces.</span><span class=\"htSrcWhy\">Una persona nace solo una vez. Dos años posibles muestran incertidumbre, no dos nacimientos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "952",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "953",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Jimena y el campesino Tello</b></p><ul class=\"htSrcFacts\"><li>Un documento del monasterio de Sahagún menciona a Jimena, hija de Ordoño II.</li><li>Siguiendo el libro de linajes del conde Pedro, Bernardo de Brito cuenta que Jimena huyó de la corte y se casó con un campesino llamado Tello, del que descendería el linaje Meneses. El propio Brito cuenta esta historia con dudas.</li><li>Cristóvão Alão de Morais llama apócrifa a esta tradición, porque el apellido Telles viene de Tello Pires, hijo de Pedro Bernardes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué nos dice la fuente primaria sobre Jimena?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que existió como hija de Ordoño II; la historia de Tello no tiene fuente primaria.</span><span class=\"htSrcWhy\">¡Correcto! El documento confirma a la persona, no la leyenda contada sobre ella.</span></li><li><span class=\"htSrcOption\">Que se casó con el campesino Tello.</span><span class=\"htSrcWhy\">Este matrimonio solo aparece en libros de linajes escritos siglos después.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito cuenta la historia con dudas, y Morais la llama apócrifa. ¿Qué debemos concluir?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que ni siquiera los autores de libros de linajes confiaban en ella; es una hipótesis sin una fuente primaria confiable.</span><span class=\"htSrcWhy\">¡Exacto! Cuando incluso los libros que cuentan una historia dudan de ella, debemos tener cuidado.</span></li><li><span class=\"htSrcOption\">Que los Meneses descienden con certeza de Jimena.</span><span class=\"htSrcWhy\">Ninguna fuente primaria muestra esta descendencia, y los propios autores dudan de ella.</span></li></ul></div></div>",
+         "date_time": null
       }
    ],
    "date_time": [

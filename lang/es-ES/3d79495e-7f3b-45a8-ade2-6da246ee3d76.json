@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "3d79495e-7f3b-45a8-ade2-6da246ee3d76"
    ],
    "audio": [
@@ -28,7 +29,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1794018729"
+      "1798146217"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -1267,16 +1268,42 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "¿Describen los textos antiguos el mundo natural con exactitud?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Debido al conocimiento limitado de cada época —en especial si lo comparamos con el actual—, los textos antiguos no describen el mundo tal como lo conocemos hoy. En cambio, registran el entendimiento que sus autores tenían en su tiempo."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3d79495e-7f3b-45a8-ade2-6da246ee3d76\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Meskalamdug: un rey ausente de la lista</b></p><ul class=\"htSrcFacts\"><li>Meskalamdug no se menciona en la <i>Lista de los Reyes Sumerios</i>, que Julian Reade describe como una lista de reyes en la que “no podemos confiar”.</li><li>Objetos de su tumba y un sello cilíndrico lo identifican como <i>lugal</i> (rey); Reade sitúa los entierros de estos reyes entre <htdate0> y <htdate1>.</li><li>Reade sugiere que Meskalamdug pudo haber sido el abuelo, y no el padre, de Mesannepada.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Debemos excluir a Meskalamdug porque la lista no lo menciona?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Objetos hechos en su época, de su tumba y su sello, confirman que existió y fue rey.</span><span class=\"htSrcWhy\">¡Correcto! La evidencia de su propia época pesa más que un silencio en una lista posterior.</span></li><li><span class=\"htSrcOption\">Sí. Si fuera importante, la lista lo mencionaría.</span><span class=\"htSrcWhy\">Las listas dejan personas fuera; esta también omite a Aannepada, que está confirmado por una tablilla.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cómo debemos dibujar el vínculo entre Meskalamdug y Mesannepada?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como hipótesis: pudo haber sido el padre o, más probablemente, el abuelo.</span><span class=\"htSrcWhy\">¡Exactamente! Ambos hombres son reales, pero la relación entre ellos no está confirmada.</span></li><li><span class=\"htSrcOption\">Como padre e hijo, porque ambos son reyes de Ur.</span><span class=\"htSrcWhy\">Gobernar la misma ciudad no hace a dos personas padre e hijo.</span></li><li><span class=\"htSrcOption\">No debemos vincularlos de ninguna manera.</span><span class=\"htSrcWhy\">Un investigador propone una relación; podemos registrarla, siempre que la marquemos como hipótesis.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2390",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "¿Todos los reyes mencionados en el texto están presentes en la <i>Lista de los Reyes Sumerios</i>?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "La lista, como cualquier registro antiguo, debe ser analizada con extrema cautela, dada la escasez de documentos de aquel período. De hecho, hay figuras históricas cuya existencia está comprobada, pero que no figuran en la lista."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3d79495e-7f3b-45a8-ade2-6da246ee3d76\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Aannepada y Meskiagunna</b></p><ul class=\"htSrcFacts\"><li>Una tablilla hallada en Tell Al-'Ubaid, fechada hacia <htdate0>, dice: “A'annepada, rey de Ur, hijo de Mesannepada, rey de Ur, construyó el templo de Ninhursag”.</li><li>La <i>Lista de los Reyes Sumerios</i> no menciona a Aannepada; nombra a Meskiagunna como rey de la Primera Dinastía de Ur.</li><li>No se ha encontrado ningún registro contemporáneo de Meskiagunna, y la lista probablemente fue compilada a partir de tradiciones orales.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué hijo de Mesannepada está confirmado por una fuente de su época?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Aannepada, nombrado en la tablilla de Tell Al-'Ubaid.</span><span class=\"htSrcWhy\">¡Correcto! La tablilla es una fuente primaria que lo nombra a él y a su padre.</span></li><li><span class=\"htSrcOption\">Meskiagunna, nombrado en la lista.</span><span class=\"htSrcWhy\">La lista se escribió mucho después, y ningún registro de su época menciona a Meskiagunna.</span></li><li><span class=\"htSrcOption\">Ninguno de los dos.</span><span class=\"htSrcWhy\">La tablilla de Tell Al-'Ubaid confirma a Aannepada.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué debemos hacer con Meskiagunna?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Mantenerlo como una persona conocida solo por la lista: pudo haber existido, o puede ser una confusión con Aannepada.</span><span class=\"htSrcWhy\">¡Exactamente! Sin evidencia, la pregunta queda abierta, y mostramos ambas posibilidades.</span></li><li><span class=\"htSrcOption\">Marcarlo como un rey real, como su hermano.</span><span class=\"htSrcWhy\">Solo Aannepada tiene una fuente de su época; Meskiagunna no.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2500",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3d79495e-7f3b-45a8-ade2-6da246ee3d76\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Mesannepada, “rey de Kish”</b></p><ul class=\"htSrcFacts\"><li>Artefactos del cementerio real y la tablilla de Tell Al-'Ubaid confirman que Mesannepada existió.</li><li>Aunque era rey de Ur, Mesannepada usó el título “Rey de Kish”, probablemente la ciudad dominante de su época.</li><li>Un cilindro nombra a su esposa <i>Ninbanda</i>; Glenn Magid señala que <i>Nin</i>+<i>Banda</i> puede significar “joven señora/reina”, y otro texto nombra a <i>NU.GIG</i> como su esposa.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿El título “Rey de Kish” muestra que Mesannepada pertenecía a una familia de Kish?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Era rey de Ur; el título probablemente expresaba el prestigio de Kish, no su origen.</span><span class=\"htSrcWhy\">¡Correcto! Un título puede mostrar lo que un rey quería reclamar, no de dónde venía su familia.</span></li><li><span class=\"htSrcOption\">Sí. Un rey siempre toma el nombre de la ciudad de sus antepasados.</span><span class=\"htSrcWhy\">Nada en las fuentes relaciona a Mesannepada con los reyes de Kish.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Podemos estar seguros de que “Ninbanda” era el nombre de su esposa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Puede ser un título; puede ser la misma persona que <i>NU.GIG</i>, o pueden ser dos mujeres diferentes.</span><span class=\"htSrcWhy\">¡Exactamente! Registramos el nombre que da la fuente y explicamos las otras posibilidades.</span></li><li><span class=\"htSrcOption\">Sí. Toda palabra escrita en un cilindro es un nombre propio.</span><span class=\"htSrcWhy\">Los cilindros también registran títulos; la esposa de Meskalamdug también es conocida solo por este título.</span></li><li><span class=\"htSrcOption\">No, así que debe eliminarse del árbol.</span><span class=\"htSrcWhy\">No saber su nombre exacto no significa que no haya existido.</span></li></ul></div></div>",
+         "date_time": null
       }
    ],
    "date_time": null

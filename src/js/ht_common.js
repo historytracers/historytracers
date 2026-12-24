@@ -2338,6 +2338,13 @@ function htFillFamilies(page, table) {
         htWriteQuestions(table.exercise_v2, "", 0);
     }
 
+    // Families with levels of the game Playing with Sources show it instead of
+    // the questions. keywords[156] is the localized board of the game.
+    if (table.game_v2 != undefined && table.game_v2.constructor === vectorConstructor) {
+        htAddPaperDivs("#paper", "sourcesGame", keywords[156], "", "", 0);
+        htWriteGame(table.game_v2, "", 0);
+    }
+
     if (table.date_time != undefined && table.date_time.constructor === vectorConstructor) {
         htFillHTDate(table.date_time);
     } else if (table.fill_dates != undefined && table.fill_dates.constructor === vectorConstructor) {
@@ -4051,7 +4058,9 @@ function htFillWebPage(page, data)
     // htLoadContent() cannot run on, or rebind hooks of, a board that is no
     // longer on screen. Background loads (source files, language lists) must
     // not clear the hooks of the page that is still displayed.
-    const isContentPage = data && (
+    // "tree" is loaded in background by htFillFamilies(), while the scripts of
+    // the family are still arriving.
+    const isContentPage = data && page !== "tree" && (
         data.type === "class" ||
         data.type === "index" ||
         data.type === "atlas" ||

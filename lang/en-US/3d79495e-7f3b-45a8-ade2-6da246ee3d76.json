@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "3d79495e-7f3b-45a8-ade2-6da246ee3d76"
    ],
    "audio": [
@@ -28,7 +29,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1794018729"
+      "1798146216"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -1267,16 +1268,42 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "Do ancient texts always describe the natural world accurately?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Because knowledge of the natural world was limited in every epoch — especially when compared with the present — ancient texts do not describe the world exactly as we know it. Instead, they reflect the understanding their authors had at the time."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3d79495e-7f3b-45a8-ade2-6da246ee3d76\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Meskalamdug: a king missing from the list</b></p><ul class=\"htSrcFacts\"><li>Meskalamdug is not mentioned in the <i>Sumerian King List</i>, which Julian Reade describes as a list of kings “we cannot trust”.</li><li>Objects from his tomb and a cylinder seal identify him as <i>lugal</i> (king); Reade places the burials of these kings between <htdate0> and <htdate1>.</li><li>Reade suggests that Meskalamdug may have been the grandfather, rather than the father, of Mesannepada.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we exclude Meskalamdug because the list does not mention him?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Objects made in his time, from his tomb and his seal, confirm that he existed and was king.</span><span class=\"htSrcWhy\">Correct! Evidence from his own time weighs more than a silence in a later list.</span></li><li><span class=\"htSrcOption\">Yes. If he were important, the list would mention him.</span><span class=\"htSrcWhy\">Lists leave people out; this one also omits Aannepada, who is confirmed by a tablet.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we draw the link between Meskalamdug and Mesannepada?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a hypothesis: he may have been the father or, more likely, the grandfather.</span><span class=\"htSrcWhy\">Exactly! Both men are real, but the relationship between them is not confirmed.</span></li><li><span class=\"htSrcOption\">As father and son, because they are both kings of Ur.</span><span class=\"htSrcWhy\">Ruling the same city does not make two people father and son.</span></li><li><span class=\"htSrcOption\">We should not link them at all.</span><span class=\"htSrcWhy\">A researcher proposes a relationship; we can record it, as long as we mark it as a hypothesis.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2390",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "Are all the kings mentioned in this text included in the <i>Sumerian King List</i>?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "The list, like any ancient text, must be treated with caution, given the scarcity of documents from that period. Some historical figures whose existence is confirmed are not mentioned in it at all."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3d79495e-7f3b-45a8-ade2-6da246ee3d76\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Aannepada and Meskiagunna</b></p><ul class=\"htSrcFacts\"><li>A tablet found at Tell Al-'Ubaid, dated around <htdate0>, says: “A'annepada, king of Ur, son of Mesannepada, king of Ur, built the Ninhursag temple”.</li><li>The <i>Sumerian King List</i> does not mention Aannepada; it names Meskiagunna as a king of the First Dynasty of Ur.</li><li>No contemporary record of Meskiagunna has been found, and the list was probably compiled from oral traditions.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which son of Mesannepada is confirmed by a source from his time?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Aannepada, named in the tablet of Tell Al-'Ubaid.</span><span class=\"htSrcWhy\">Correct! The tablet is a primary source that names him and his father.</span></li><li><span class=\"htSrcOption\">Meskiagunna, named in the list.</span><span class=\"htSrcWhy\">The list was written much later, and no record from his time mentions Meskiagunna.</span></li><li><span class=\"htSrcOption\">Neither of them.</span><span class=\"htSrcWhy\">The tablet of Tell Al-'Ubaid confirms Aannepada.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should we do with Meskiagunna?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Keep him as a person known only from the list: he may have existed, or he may be a confusion with Aannepada.</span><span class=\"htSrcWhy\">Exactly! Without evidence, the question stays open, and we show both possibilities.</span></li><li><span class=\"htSrcOption\">Mark him as a real king, like his brother.</span><span class=\"htSrcWhy\">Only Aannepada has a source from his time; Meskiagunna does not.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2500",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"3d79495e-7f3b-45a8-ade2-6da246ee3d76\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Mesannepada, “king of Kish”</b></p><ul class=\"htSrcFacts\"><li>Artifacts from the royal cemetery and the tablet of Tell Al-'Ubaid confirm that Mesannepada existed.</li><li>Although he was king of Ur, Mesannepada used the title “King of Kish”, probably the dominant city of his time.</li><li>A cylinder names his wife <i>Ninbanda</i>; Glenn Magid notes that <i>Nin</i>+<i>Banda</i> may mean “young lady/queen”, and another text names <i>NU.GIG</i> as his wife.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Does the title “King of Kish” show that Mesannepada belonged to a family from Kish?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. He was king of Ur; the title probably expressed the prestige of Kish, not his origin.</span><span class=\"htSrcWhy\">Correct! A title can show what a king wanted to claim, not where his family came from.</span></li><li><span class=\"htSrcOption\">Yes. A king always takes the name of the city of his ancestors.</span><span class=\"htSrcWhy\">Nothing in the sources links Mesannepada to the kings of Kish.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we be sure that “Ninbanda” was the name of his wife?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. It may be a title; she may be the same person as <i>NU.GIG</i>, or they may be two different women.</span><span class=\"htSrcWhy\">Exactly! We record the name that the source gives and explain the other possibilities.</span></li><li><span class=\"htSrcOption\">Yes. Every word written on a cylinder is a personal name.</span><span class=\"htSrcWhy\">Cylinders also record titles; Meskalamdug's wife is also known only by this title.</span></li><li><span class=\"htSrcOption\">No, so she must be removed from the tree.</span><span class=\"htSrcWhy\">Not knowing her exact name does not mean that she did not exist.</span></li></ul></div></div>",
+         "date_time": null
       }
    ],
    "date_time": null

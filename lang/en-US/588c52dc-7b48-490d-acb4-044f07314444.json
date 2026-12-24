@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "588c52dc-7b48-490d-acb4-044f07314444"
    ],
    "audio": [
@@ -29,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798141618"
+      "1798146216"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -25500,26 +25501,110 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "Does the lineage proposed by Don Pedro for Ordoño II include more people than the contemporaneous chronicles of Ordoño's ancestors? Is this the reason Don Pedro is considered correct?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "When we decide that our family tree must include as many people as possible, a common mistake is to choose the path with the most individuals, regardless of evidence. The lineage proposed by Don Pedro appears to be incorrect when we examine primary sources, as these contemporaneous sources are more reliable than a nobiliary written centuries later."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The death of Ramiro II</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Sampiro, written in the kingdom of León about half a century after the events, and the Arab chroniclers say that Ramiro II abdicated and died in <htdate0>.</li><li>Felgueiras Gaio, who wrote his <i>Nobiliário</i> more than eight centuries later, says in the title Araujos that Ramiro II died in <htdate1>.</li><li>In another title of the same work (Coelhos), Gaio says that Ramiro II died in <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which information is the most reliable?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The medieval chronicles, written closest to the life of the king.</span><span class=\"htSrcWhy\">Correct! They were written much closer to the events, and Christian and Arab chroniclers agree with each other.</span></li><li><span class=\"htSrcOption\">Gaio, in the title Araujos.</span><span class=\"htSrcWhy\">Gaio wrote more than eight centuries after the king and does not show any document of the time for this date.</span></li><li><span class=\"htSrcOption\">Gaio, in the title Coelhos.</span><span class=\"htSrcWhy\">No primary source supports this date, and Gaio himself gives a different year in another title.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio gives two different years for the death of the same king. Is it possible for a person to die twice?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. At least one of the dates is wrong, so we cannot trust the author on this point without documents.</span><span class=\"htSrcWhy\">Exactly! When a book contradicts itself, we must look for primary sources.</span></li><li><span class=\"htSrcOption\">Yes, if both dates are written in the same book.</span><span class=\"htSrcWhy\">A person dies only once. Two dates in the same book show that the author made a mistake.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "951",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "950",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "988",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "Is Lovesendo Ramires the most well-documented son of Ramiro II with his wife Ortega/Artiga?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "The Gaia legend mentions an Aboazar who, by patronymic, could be named Aboazar Ramírez. However, upon examining available historical documents, we conclude that there was an Aboazar Lovesendes, a figure José Mattoso associates with the legend of Gaia (<htcite0> ; <htcite1>). Lovesendo Ramires has only recently appeared in some studies, seemingly to address the issue with the patronymic (<htcite2> ; <htcite3>)."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The wife of Alfonso IV</b></p><ul class=\"htSrcFacts\"><li>The Codex of Roda, compiled a few decades after the death of Alfonso IV (around <htdate0>), says that his wife was Oneca.</li><li>Count Pedro de Barcelos, in a lineage book written about four centuries later, calls her Urraca.</li><li>Felgueiras Gaio, more than eight centuries later, calls her Urraca, daughter of Sancho Abarca.</li><li>The notes of Álvaro Ferreira de Vera call her Queen Sancha, and Bernardo de Brito calls her Ximena.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which name should we write in a family tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Oneca, the name given by the Codex of Roda.</span><span class=\"htSrcWhy\">Correct! It is the source closest to the life of Alfonso IV.</span></li><li><span class=\"htSrcOption\">Urraca, because two authors use it.</span><span class=\"htSrcWhy\">Count Pedro and Gaio wrote centuries later, and the later author may simply have copied the earlier one.</span></li><li><span class=\"htSrcOption\">Sancha or Ximena.</span><span class=\"htSrcWhy\">These names appear only in much later books, without a document of the time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Four late books give three different names. Does a name become more reliable because more books repeat it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. What matters is how close the source is to the events, not how many books repeat it.</span><span class=\"htSrcWhy\">Right! Later authors often copy each other, so repetition does not create proof.</span></li><li><span class=\"htSrcOption\">Yes, the name that appears most often is the true one.</span><span class=\"htSrcWhy\">Counting books is not a method: a mistake copied many times is still a mistake.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "933",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "Is determining family relationships during the Kingdom of León complex and requires analysis of various documents?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "During the Kingdom of León, there were no IDs like we have today, so it is necessary to use various chronicles and documents to discover ancestry. Some chronicles contemporaneous to the people are contradictory, adding another layer of complexity. To make matters worse, lineage books written centuries after the events often attempted to create a legitimate lineage, establishing relationships described as facts without any supporting chronicles or documents."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The father of Ordoño IV</b></p><ul class=\"htSrcFacts\"><li>The Codex of Roda says that Ordoño, later called \"the Bad\", was a son of Alfonso IV and Oneca.</li><li>The historian César Álvarez Álvarez also states that Alfonso IV left a single son, Ordoño IV.</li><li>Felgueiras Gaio, in the title Coelhos, makes Ordoño a son of Ordoño II, that is, a brother of Alfonso IV instead of his son.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who was the father of Ordoño IV?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Alfonso IV, as the Codex of Roda says.</span><span class=\"htSrcWhy\">Correct! A medieval source names his parents, and modern historians agree with it.</span></li><li><span class=\"htSrcOption\">Ordoño II, as Gaio says.</span><span class=\"htSrcWhy\">Gaio does not show any document, and following him would turn a son into a brother.</span></li><li><span class=\"htSrcOption\">We cannot know anything about his parents.</span><span class=\"htSrcWhy\">We can: a medieval source names his parents.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can a person have two different biological fathers?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. When two sources name different fathers, at least one is wrong, and we follow the source closest to the events.</span><span class=\"htSrcWhy\">Exactly! Only one of the versions can be true.</span></li><li><span class=\"htSrcOption\">Yes, if two books say so.</span><span class=\"htSrcWhy\">A person has only one biological father. Two books saying different things show that one of them is wrong.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Did the firstborn children of the Kings of León typically have the same name as their parents?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "It is common to hear that when we do not know the names of the parents in ancient times, and the person in question is the first child of a couple, this person is assumed to have the father's or mother's name. However, the case of the kings of León shows that this is a weak rule and cannot be accepted as a general guideline."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The first wife of Ramiro II</b></p><ul class=\"htSrcFacts\"><li>A document from the monastery of Celanova names Adosinda as the first wife of Ramiro II, and the historians name her as the mother of Vermudo and of the future Ordoño III.</li><li>Count Pedro de Barcelos calls her Aldora, and Bernardo de Brito and Felgueiras Gaio call her Aldara or Urraca.</li><li>These books, written centuries later, tell that the queen was carried off to Gaia and that, after rescuing her, the king had her thrown into the river (or into the sea).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which name do the documents support?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Adosinda, the name in the document of Celanova.</span><span class=\"htSrcWhy\">Correct! The document is the evidence closest to the queen.</span></li><li><span class=\"htSrcOption\">Aldara or Urraca, as the lineage books say.</span><span class=\"htSrcWhy\">These names come from books written centuries later, which also disagree with each other.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The story of the queen thrown into the river is told only in books written centuries later, without any document of the time. What should we call it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A legend, or a hypothesis without a reliable primary source.</span><span class=\"htSrcWhy\">Right! Without a primary source, the story cannot be treated as a fact.</span></li><li><span class=\"htSrcOption\">A proven fact, because three authors tell it.</span><span class=\"htSrcWhy\">Brito and Gaio follow Count Pedro, so the three accounts are one story copied, not three independent witnesses.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The death of Ramiro III</b></p><ul class=\"htSrcFacts\"><li>The chronicle of Sampiro says that Ramiro III died in León in the sixteenth year of his reign, after the civil war against Vermudo.</li><li>The <i>Chronicon Compostellani</i>, another medieval chronicle, gives him fifteen years of reign.</li><li>Modern researchers place his death in <htdate0> (Medieval Lands) or in <htdate1> (Margarita Torres Sevilla).</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Both chronicles are primary sources, and they disagree. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Ramiro III died in León after the civil war against Vermudo, without fixing the exact year.</span><span class=\"htSrcWhy\">Correct! Both sources confirm the event; only its date is uncertain.</span></li><li><span class=\"htSrcOption\">That he died in the sixteenth year of his reign, because Sampiro is more famous.</span><span class=\"htSrcWhy\">Both are medieval primary sources. Choosing one of them without new evidence would be a guess.</span></li><li><span class=\"htSrcOption\">Nothing: the disagreement shows that the king never existed.</span><span class=\"htSrcWhy\">The sources disagree only about the number of years. They agree that Ramiro III reigned and died.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">When two primary sources give different dates for the same event, how should we write it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Write that the event happened and present the possible dates, citing both sources.</span><span class=\"htSrcWhy\">Exactly! The reader can see the evidence and the uncertainty.</span></li><li><span class=\"htSrcOption\">Choose the date we like more.</span><span class=\"htSrcWhy\">Our preference is not evidence. Hiding one source hides the uncertainty from the reader.</span></li><li><span class=\"htSrcOption\">Calculate the average of the two dates.</span><span class=\"htSrcWhy\">An average creates a date that no source gives.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "984",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The parents of Ordoño the Blind</b></p><ul class=\"htSrcFacts\"><li>The <i>Chronicon Regum Legionensium</i>, a medieval chronicle, states that the Infanta Cristina, daughter of Vermudo II, married the blind Infante Ordoño, son of the Infante Ramiro.</li><li>In the title Ribeiros, Felgueiras Gaio makes Ordoño a son of Ramiro, son of King Fruela II, and records other opinions: a son of Ramiro II and Queen Teresa (Felipe de la Gándara), a son of Ramiro III and Queen Urraca (José Freire Montarroyo) and a son of Fruela II (other authors).</li><li>In the titles Botos and Vargas, the same author calls him a son of Ramiro II and a son of Fruela II.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we say about the father of Ordoño the Blind?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The medieval chronicle calls him a son of an Infante Ramiro; the other versions are hypotheses without a primary source.</span><span class=\"htSrcWhy\">Correct! We follow the medieval chronicle and treat the later opinions as hypotheses.</span></li><li><span class=\"htSrcOption\">He was a son of Ramiro II, because Gaio says so in the title Botos.</span><span class=\"htSrcWhy\">In other titles Gaio gives other fathers. No primary source supports this version.</span></li><li><span class=\"htSrcOption\">He was a son of Ramiro III, as Montarroyo says.</span><span class=\"htSrcWhy\">This is only one of the later opinions recorded by Gaio, without a document of the time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio lists five possible fathers taken from different authors. Does this list prove any of them?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. A list of opinions shows that the authors did not know; each version still needs a primary source.</span><span class=\"htSrcWhy\">Exactly! Many opinions without evidence do not add up to proof.</span></li><li><span class=\"htSrcOption\">Yes, the version that appears in more titles is proved.</span><span class=\"htSrcWhy\">Repeating a version in several titles of the same book does not create new evidence.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>The wife of Ordoño III</b></p><ul class=\"htSrcFacts\"><li>According to the historian Margarita Torres Sevilla, the documents show that the wife of Ordoño III was Urraca Fernández, daughter of Count Fernán González, and that she was the mother of Vermudo II.</li><li>In the title Castros, Felgueiras Gaio also names Urraca, daughter of Fernán González, as the wife of Ordoño III.</li><li>In the title Barbosas, the same author names a queen Elvira Omelezinda, of the Barbosa lineage, as the wife of Ordoño III.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which wife of Ordoño III is supported by the documents?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Urraca, daughter of Fernán González.</span><span class=\"htSrcWhy\">Correct! The documents name Urraca.</span></li><li><span class=\"htSrcOption\">Elvira Omelezinda, as the title Barbosas says.</span><span class=\"htSrcWhy\">No document of the time names this queen; she appears only in a lineage book written centuries later.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Gaio agrees with the documents in one title and not in another. Why do we accept Urraca?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because the documents name her, not because Gaio does.</span><span class=\"htSrcWhy\">Exactly! A later book is right only where the primary sources confirm it.</span></li><li><span class=\"htSrcOption\">Because the title Castros is more reliable than the title Barbosas.</span><span class=\"htSrcWhy\">Both titles come from the same late author. Only the documents allow us to decide.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Vermudo II in two chronicles</b></p><ul class=\"htSrcFacts\"><li>Vermudo II began to rule the kingdom in <htdate0>.</li><li>The chronicle of Sampiro calls him prudent (<i>prudens</i>).</li><li>The <i>Chronicon Regum Legionensium</i> describes him as \"foolish and a tyrant in everything he did\".</li><li>According to Margarita Torres Sevilla, the documents show that he was born around <htdate1> or <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Two medieval chronicles describe the king in opposite ways. What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Vermudo II reigned and that the chroniclers judged him differently; his character is a matter of interpretation.</span><span class=\"htSrcWhy\">Correct! Both primary sources confirm his reign, but not the same opinion about him.</span></li><li><span class=\"htSrcOption\">That he was prudent, as Sampiro says.</span><span class=\"htSrcWhy\">Another primary source says the opposite, so we cannot affirm it.</span></li><li><span class=\"htSrcOption\">That he was a tyrant, as the other chronicle says.</span><span class=\"htSrcWhy\">Another primary source says the opposite, so we cannot affirm it.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Why does the historian write that Vermudo was born \"around\" one of two years?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because the documents confirm his birth but do not give its exact date.</span><span class=\"htSrcWhy\">Exactly! We affirm the event and show the uncertainty about its date.</span></li><li><span class=\"htSrcOption\">Because he was born twice.</span><span class=\"htSrcWhy\">A person is born only once. Two possible years show uncertainty, not two births.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "985",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "952",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "953",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"588c52dc-7b48-490d-acb4-044f07314444\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Jimena and the peasant Tello</b></p><ul class=\"htSrcFacts\"><li>A document from the monastery of Sahagún mentions Jimena, daughter of Ordoño II.</li><li>Following the lineage book of Count Pedro, Bernardo de Brito tells that Jimena fled the court and married a peasant called Tello, from whom the Meneses lineage would descend. Brito himself tells this story with doubts.</li><li>Cristóvão Alão de Morais calls this tradition apocryphal, because the surname Telles comes from Tello Pires, son of Pedro Bernardes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does the primary source tell us about Jimena?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That she existed as a daughter of Ordoño II; the story of Tello has no primary source.</span><span class=\"htSrcWhy\">Correct! The document confirms the person, not the legend told about her.</span></li><li><span class=\"htSrcOption\">That she married the peasant Tello.</span><span class=\"htSrcWhy\">This marriage appears only in lineage books written centuries later.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Brito tells the story with doubts, and Morais calls it apocryphal. What should we conclude?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That even the authors of lineage books did not trust it; it is a hypothesis without a reliable primary source.</span><span class=\"htSrcWhy\">Exactly! When even the books that tell a story doubt it, we must be careful.</span></li><li><span class=\"htSrcOption\">That the Meneses certainly descend from Jimena.</span><span class=\"htSrcWhy\">No primary source shows this descent, and the authors themselves doubt it.</span></li></ul></div></div>",
+         "date_time": null
       }
    ],
    "date_time": [
