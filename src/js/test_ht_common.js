@@ -461,7 +461,7 @@ test('htFamilyTreeDepth respects the available columns and rows', () => {
 test('htFamilyTreeSpouses lists the spouses and children know their other parent', () => {
   const { run } = createSandbox();
   run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
-  assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'a'))`), '[{"id":"w","name":"Wife","real":true,"realRelation":true}]');
+  assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'a'))`), '[{"id":"w","name":"Wife","real":true,"haplogroups":[],"realRelation":true}]');
   // The marriage is only listed by the husband, but the wife has it as well.
   assert.equal(run(`htFamilyTreeSpouses(t, 'w')[0].id`), 'a');
   // Children without a known mother come first and start from the person.
@@ -475,4 +475,44 @@ test('htBuildFamilyTree shows parents of a child together without a marriage ent
     parents: [{ father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M', type: 'theory' }] }] }])`);
   assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'f').map(n => [n.id, n.realRelation]))`), '[["m",true]]');
   assert.equal(run(`t.otherParent.get('m|k')`), 'f');
+});
+
+test('the family tree carries the haplogroups of the people who have them', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'm', fullname: 'M', is_real: true, haplogroup: [{ type: 'Y', haplogroup: 'E1b1a' }, { type: 'mtDNA', haplogroup: 'L0a' }],
+      children: [{ id: 'k', name: 'K', type: 'theory' }] },
+    { id: 'k', fullname: 'K', is_real: true, haplogroup: null }] }])`);
+  assert.equal(run(`htFamilyTreeBranch(t, 'k', 'parents')[0].haplogroups.map(h => h.type + ':' + h.haplogroup).join()`), 'Y:E1b1a,mtDNA:L0a');
+  assert.equal(run(`htFamilyTreeBranch(t, 'm', 'children')[0].haplogroups.length`), 0);
+});
+
+test('the family tree follows the links to other files, in both directions, only once', async () => {
+  const { sandbox, run } = createSandbox();
+  const files = {
+    f1: [{ people: [{ id: 'h', fullname: 'Helena', is_real: true, haplogroup: [{ type: 'mtDNA', haplogroup: 'A2' }],
+      marriages: [{ id: 'p', name: 'Pedro', type: 'theory', family_id: 'F2', external_family_file: true }] }] }],
+    f2: [{ people: [{ id: 'p', fullname: 'Pedro', is_real: true,
+      marriages: [{ id: 'h', name: 'Helena', type: 'theory', family_id: 'F1', external_family_file: true }],
+      children: [{ id: 'b', name: 'Braz', marriage_id: 'h', type: 'theory', family_id: 'BLOCK', external_family_file: false }] }] }]
+  };
+  const ids = { F1: '11111111-1111-1111-1111-111111111111', F2: '22222222-2222-2222-2222-222222222222', BLOCK: '33333333-3333-3333-3333-333333333333' };
+  const json = (name) => JSON.parse(JSON.stringify(files[name]).replace(/F1|F2|BLOCK/g, (m) => ids[m]));
+  const requested = [];
+  run(`htLoadPageMountURL = (id) => id`);
+  sandbox.$.ajax = (options) => { requested.push(options.url); return Promise.resolve({ families: json('f2') }); };
+  sandbox.f1 = json('f1');
+  const result = await run(`htLoadFamilyTreeFiles(f1, ['${ids.F1}'])`);
+  assert.deepEqual(requested, [ids.F2]);
+  assert.equal(result.complete, true);
+  sandbox.merged = result.families;
+  run(`var t = htBuildFamilyTree(merged)`);
+  assert.equal(run(`htFamilyTreeBranch(t, 'h', 'children')[0].id`), 'b');
+  assert.equal(run(`t.people.get('h').haplogroups[0].haplogroup`), 'A2');
+
+  // A file that cannot be loaded keeps the people of the current file.
+  sandbox.$.ajax = () => Promise.reject(new Error('404'));
+  const failed = await run(`htLoadFamilyTreeFiles(f1, ['${ids.F1}'])`);
+  assert.equal(failed.complete, false);
+  assert.equal(failed.families.length, 1);
 });

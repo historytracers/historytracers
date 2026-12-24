@@ -10,6 +10,7 @@ var lastTreeLoaded = { "page" : null, "arg" : '' };
 
 var personNameMap = new Map();
 var htFamilyTreeData = htBuildFamilyTree([]);
+var htFamilyTreeSource = { page: "", families: [], complete: true };
 
 var contentMap = new Map();
 
@@ -1521,6 +1522,8 @@ function htAppendFamilyData(prefix, id, familyID, name, table, page) {
 // The tree opens on top of the page: the selected person is in the center,
 // descendants are on the left and ascendants on the right. Spouses are below
 // the person, and the lines of the children start from their other parent.
+// Haplogroups are listed below the name of the people who have them. An arrow
+// next to a box, only present while the next generation is not visible, opens it.
 
 function htTreeRelationIsReal(type) {
     return typeof type === "string" && type.trim() === "theory";
@@ -1535,7 +1538,7 @@ function htBuildFamilyTree(families) {
 
     var addPerson = function(id, name) {
         if (id && name && !tree.people.has(id)) {
-            tree.people.set(id, { name: name, real: undefined });
+            tree.people.set(id, { name: name, real: undefined, haplogroups: [] });
         }
     };
     var addLink = function(map, from, to, isReal) {
@@ -1573,7 +1576,14 @@ function htBuildFamilyTree(families) {
         ((family && family.people) || []).forEach(function(person) {
             if (person && person.id && (person.fullname || person.name)) {
                 people.push(person);
-                tree.people.set(person.id, { name: person.fullname || person.name, real: Boolean(person.is_real) });
+                // The same person can have an entry in two files: the first
+                // one is from the file on the screen.
+                var known = tree.people.get(person.id);
+                if (!known) {
+                    tree.people.set(person.id, { name: person.fullname || person.name, real: Boolean(person.is_real), haplogroups: person.haplogroup || [] });
+                } else if (!known.haplogroups.length) {
+                    known.haplogroups = person.haplogroup || [];
+                }
             }
         });
     });
@@ -1638,7 +1648,7 @@ function htFamilyTreeSpouses(tree, id) {
         return tree.people.has(spouse[0]);
     }).map(function(spouse) {
         var person = tree.people.get(spouse[0]);
-        return { id: spouse[0], name: person.name, real: person.real, realRelation: spouse[1] };
+        return { id: spouse[0], name: person.name, real: person.real, haplogroups: person.haplogroups, realRelation: spouse[1] };
     });
 }
 
@@ -1656,7 +1666,7 @@ function htFamilyTreeBranch(tree, id, direction, path) {
         if (!person || currentPath.indexOf(nextID) >= 0) {
             return;
         }
-        ret.push({ id: nextID, name: person.name, real: person.real, realRelation: isReal,
+        ret.push({ id: nextID, name: person.name, real: person.real, haplogroups: person.haplogroups, realRelation: isReal,
                    otherParent: (direction === "children") ? tree.otherParent.get(id + "|" + nextID) : undefined,
                    spouses: (direction === "children") ? htFamilyTreeSpouses(tree, nextID) : [],
                    branches: htFamilyTreeBranch(tree, nextID, direction, currentPath) });
@@ -1689,12 +1699,18 @@ function htFamilyTreeDepth(branches, maxDepth, maxRows) {
     return depth;
 }
 
-function htFamilyTreeBox(name, isReal, isProved) {
+function htFamilyTreeBox(person, isProved) {
     var box = document.createElement("div");
-    box.className = "htTreeBox " + (isReal ? "htTreeReal" : "htTreeNotReal") + (isProved ? "" : " htTreeHypothetical");
+    box.className = "htTreeBox " + (person.real ? "htTreeReal" : "htTreeNotReal") + (isProved ? "" : " htTreeHypothetical");
     var label = document.createElement("span");
-    label.innerHTML = name;
+    label.innerHTML = person.name;
     box.appendChild(label);
+    person.haplogroups.forEach(function(haplogroup) {
+        var line = document.createElement("span");
+        line.className = "htTreeHaplogroup";
+        line.textContent = haplogroup.type + ": " + haplogroup.haplogroup;
+        box.appendChild(line);
+    });
     return box;
 }
 
@@ -1705,13 +1721,36 @@ function htFamilyTreeCouple(box, spouses) {
     couple.appendChild(box);
     couple.treeOrigins = new Map();
     spouses.forEach(function(spouse) {
-        var spouseBox = htFamilyTreeBox(spouse.name, spouse.real, spouse.real && spouse.realRelation);
+        var spouseBox = htFamilyTreeBox(spouse, spouse.real && spouse.realRelation);
         spouseBox.classList.add("htTreeSpouse");
         spouseBox.dataset.proved = spouse.realRelation;
         couple.treeOrigins.set(spouse.id, spouseBox);
         couple.appendChild(spouseBox);
     });
     return couple;
+}
+
+// Arrow that shows the next generation. It is removed when there is nothing
+// else to show.
+function htFamilyTreeArrow(box, next, direction) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "htTreeArrow";
+    button.textContent = (direction === "children") ? "\u2190" : "\u2192";
+    button.setAttribute("aria-label", keywords[(direction === "children") ? 159 : 160] + ": " + box.firstChild.textContent);
+    button.addEventListener("click", function() {
+        // Keep the selected box in the same place of the screen.
+        var scroll = box.closest(".htTreeScroll");
+        var before = box.getBoundingClientRect();
+        next.hidden = false;
+        button.remove();
+        var after = box.getBoundingClientRect();
+        scroll.scrollLeft += after.left - before.left;
+        scroll.scrollTop += after.top - before.top;
+        htDrawFamilyTreeLines();
+        scroll.focus({ preventScroll: true });
+    });
+    return button;
 }
 
 function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
@@ -1721,7 +1760,7 @@ function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
         var item = document.createElement("div");
         item.className = "htTreeNode";
         item.dataset.proved = node.realRelation;
-        var box = htFamilyTreeBox(node.name, node.real, node.real && node.realRelation);
+        var box = htFamilyTreeBox(node, node.real && node.realRelation);
         var couple = htFamilyTreeCouple(box, node.spouses);
         item.appendChild(couple);
         // Boxes connected by the line of this person.
@@ -1730,27 +1769,10 @@ function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
 
         if (node.branches.length) {
             var next = htFamilyTreeGroup(node.branches, direction, depth - 1, couple);
-            var button = document.createElement("button");
-            var showNext = function(isOpen) {
-                next.hidden = !isOpen;
-                button.textContent = isOpen ? "\u2212" : "+" + node.branches.length;
-                button.setAttribute("aria-expanded", isOpen);
-            };
-            button.type = "button";
-            button.className = "htTreeToggle";
-            button.setAttribute("aria-label", keywords[(direction === "children") ? 159 : 160] + ": " + box.textContent);
-            showNext(depth > 1);
-            button.addEventListener("click", function() {
-                // Keep the selected box in the same place of the screen.
-                var scroll = box.closest(".htTreeScroll");
-                var before = box.getBoundingClientRect();
-                showNext(next.hidden);
-                var after = box.getBoundingClientRect();
-                scroll.scrollLeft += after.left - before.left;
-                scroll.scrollTop += after.top - before.top;
-                htDrawFamilyTreeLines();
-            });
-            box.appendChild(button);
+            next.hidden = depth <= 1;
+            if (next.hidden) {
+                box.appendChild(htFamilyTreeArrow(box, next, direction));
+            }
             // Descendants grow to the left, ascendants to the right.
             if (direction === "children") {
                 item.insertBefore(next, couple);
@@ -1892,7 +1914,85 @@ function htCloseFamilyTree() {
     return false;
 }
 
+// Files with people of these families that were not loaded yet. A person can
+// have the parents in one file and the children in another one.
+function htFamilyTreeLinkedFiles(families, loaded) {
+    var files = new Set();
+    var addFile = function(id, isExternal) {
+        if (isExternal === true && /^[0-9a-f-]{36}$/.test(id) && loaded.indexOf(id) < 0) {
+            files.add(id);
+        }
+    };
+    families.forEach(function(family) {
+        (family.people || []).forEach(function(person) {
+            (person.parents || []).forEach(function(couple) {
+                addFile(couple.father_family, couple.father_external_family_file);
+                addFile(couple.mother_family, couple.mother_external_family_file);
+            });
+            (person.marriages || []).concat(person.children || []).forEach(function(link) {
+                addFile(link.family_id, link.external_family_file);
+            });
+        });
+    });
+    return Array.from(files);
+}
+
+// Load the linked files, and the files linked by them. A file that cannot be
+// loaded does not stop the others, but it is requested again by the next tree.
+function htLoadFamilyTreeFiles(families, loaded) {
+    var files = htFamilyTreeLinkedFiles(families, loaded);
+    if (!files.length) {
+        return Promise.resolve({ families: families, complete: true });
+    }
+    var complete = true;
+    return Promise.all(files.map(function(id) {
+        return Promise.resolve($.ajax({
+            type: 'GET',
+            url: htLoadPageMountURL(id, "", ""),
+            data: 'nocache='+Date.now(),
+            dataType: 'json',
+            timeout: 15000
+        })).then(function(data) {
+            return (data.families || []).filter(Boolean);
+        }).catch(function() {
+            complete = false;
+            return [];
+        });
+    })).then(function(results) {
+        return htLoadFamilyTreeFiles(families.concat(...results), loaded.concat(files));
+    }).then(function(result) {
+        return { families: result.families, complete: result.complete && complete };
+    });
+}
+
 function htOpenFamilyTree(personID) {
+    var source = htFamilyTreeSource;
+    if (source.complete) {
+        return htShowFamilyTree(personID);
+    }
+
+    // When people click again while the files are loading, the last one opens.
+    source.personID = personID;
+    if (source.loading) {
+        return false;
+    }
+    source.loading = true;
+    $("#loading_msg").show();
+    htLoadFamilyTreeFiles(source.families, [source.page]).then(function(result) {
+        $("#loading_msg").hide();
+        source.loading = false;
+        // The reader can be on another page now.
+        if (htFamilyTreeSource !== source) {
+            return;
+        }
+        htFamilyTreeData = htBuildFamilyTree(result.families);
+        source.complete = result.complete;
+        htShowFamilyTree(source.personID);
+    });
+    return false;
+}
+
+function htShowFamilyTree(personID) {
     var person = htFamilyTreeData.people.get(personID);
     if (!person) {
         return false;
@@ -1912,7 +2012,7 @@ function htOpenFamilyTree(personID) {
 
     var scroll = dialog.querySelector(".htTreeScroll");
     var chart = dialog.querySelector(".htTreeChart");
-    var center = htFamilyTreeBox(person.name, person.real, person.real);
+    var center = htFamilyTreeBox(person, person.real);
     center.classList.add("htTreeCenter");
     var couple = htFamilyTreeCouple(center, htFamilyTreeSpouses(htFamilyTreeData, personID));
     couple.classList.add("htTreeCenterCouple");
@@ -1922,7 +2022,7 @@ function htOpenFamilyTree(personID) {
 
     var chartStyle = getComputedStyle(chart);
     var gap = parseFloat(chartStyle.columnGap);
-    var sideWidth = (scroll.clientWidth - center.offsetWidth) / 2 - parseFloat(chartStyle.paddingLeft);
+    var sideWidth = (scroll.clientWidth - center.offsetWidth) / 2 - parseFloat(chartStyle.paddingLeft) - parseFloat(chartStyle.getPropertyValue("--ht-tree-arrow"));
     var maxDepth = Math.max(1, Math.floor(sideWidth / (center.offsetWidth + gap)));
     var maxRows = Math.max(6, Math.floor(scroll.clientHeight / 60));
     ["children", "parents"].forEach(function(direction) {
@@ -1940,7 +2040,7 @@ function htOpenFamilyTree(personID) {
     centralize();
     var keepVisible = htKeepFamilyTreeVisible(scroll);
     scroll.addEventListener("scroll", keepVisible);
-    // Opening or closing a branch changes the size of the tree.
+    // Opening a branch changes the size of the tree.
     scroll.addEventListener("click", keepVisible);
     htEnableFamilyTreeDrag(scroll);
     // The size changes when the window is resized or the phone is rotated.
@@ -2343,6 +2443,7 @@ function htFillFamilies(page, table) {
     // file and internal links can be rendered with stale ids.
     personNameMap.clear();
     htFamilyTreeData = htBuildFamilyTree(validFamilies);
+    htFamilyTreeSource = { page: page, families: validFamilies, complete: htFamilyTreeLinkedFiles(validFamilies, [page]).length === 0 };
 
     // helper to show one family page at a time (book) - also handles index page
     // Always (re)define so the closure captures the current `page` (file id,

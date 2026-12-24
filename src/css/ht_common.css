@@ -2188,19 +2188,20 @@ body.ht-print-doc {
 /* Family tree opened on top of the page (htOpenFamilyTree): descendants on
    the left, the person in the center and ascendants on the right. */
 #htFamilyTree {
-  --ht-tree-box: 82px;
-  --ht-tree-gap: 14px;
+  --ht-tree-box: 78px;
+  --ht-tree-gap: 19px;
+  --ht-tree-arrow: 18px;
   box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
   height: 100vh;
   height: 100dvh;
   max-height: 100vh;
-  padding: 8px;
+  padding: 4px;
   border: none;
   background: white;
   color: black;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 
 #htFamilyTree[open] {
@@ -2261,7 +2262,7 @@ body.ht-print-doc {
   width: max-content;
   min-width: 100%;
   min-height: 100%;
-  padding: 6px;
+  padding: 6px 2px;
   cursor: grab;
   user-select: none;
 }
@@ -2274,7 +2275,17 @@ body.ht-print-doc {
    the space is necessary to keep the selected person in the center. */
 .htTreeDescendants,
 .htTreeAscendants {
-  min-width: calc(50cqw - var(--ht-tree-box) / 2 - var(--ht-tree-gap) - 6.5px);
+  min-width: calc(50cqw - var(--ht-tree-box) / 2 - var(--ht-tree-gap) - 2.5px);
+  box-sizing: border-box;
+}
+
+/* Space for the arrows of the last generation. */
+.htTreeDescendants {
+  padding-left: var(--ht-tree-arrow);
+}
+
+.htTreeAscendants {
+  padding-right: var(--ht-tree-arrow);
 }
 
 .htTreeChart svg {
@@ -2343,8 +2354,8 @@ body.ht-print-doc {
 
 /* The free space on the right is used by the line of the marriage. */
 .htTreeBox.htTreeSpouse {
-  width: calc(100% - 10px);
-  padding: 5px 1px;
+  width: calc(100% - 8px);
+  padding: 5px 0;
 }
 
 .htTreeCenter {
@@ -2368,23 +2379,44 @@ body.ht-print-doc {
   border-style: dashed;
 }
 
-.htTreeToggle {
+.htTreeHaplogroup {
   display: block;
-  min-width: 32px;
-  min-height: 24px;
-  margin: 4px auto 0;
+  margin-top: 2px;
+  font-size: 0.9em;
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* Outside the box, on the side where the next generation opens. */
+.htTreeArrow {
+  position: absolute;
+  top: 50%;
+  width: var(--ht-tree-arrow);
+  height: 28px;
+  margin: 0 2px;
+  padding: 0;
+  transform: translateY(-50%);
   border: 1px solid gray;
-  border-radius: 12px;
+  border-radius: 8px;
   background: white;
   color: black;
   font: inherit;
   cursor: pointer;
 }
 
+.htTreeDescendants .htTreeArrow {
+  right: 100%;
+}
+
+.htTreeAscendants .htTreeArrow {
+  left: 100%;
+}
+
 @media screen and (min-width: 600px) {
   #htFamilyTree {
     --ht-tree-box: 120px;
     --ht-tree-gap: 36px;
+    --ht-tree-arrow: 26px;
     width: 96vw;
     height: 94vh;
     padding: 14px;
