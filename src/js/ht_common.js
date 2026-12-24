@@ -1729,6 +1729,77 @@ function htDrawFamilyTreeLines() {
     });
 }
 
+// Move the tree by dragging it with the mouse. Touch screens already move it
+// with the finger, using the scroll of the browser.
+function htEnableFamilyTreeDrag(scroll) {
+    var start = null;
+    scroll.addEventListener("pointerdown", function(event) {
+        // The scroll bars belong to the scroll element, the tree does not.
+        if (event.pointerType !== "mouse" || event.button !== 0 || event.target === scroll) {
+            return;
+        }
+        start = { x: event.clientX, y: event.clientY, left: scroll.scrollLeft, top: scroll.scrollTop, moving: false };
+    });
+    scroll.addEventListener("pointermove", function(event) {
+        if (!start) {
+            return;
+        }
+        if (!(event.buttons & 1)) {
+            start = null;
+            scroll.classList.remove("htTreeMoving");
+            return;
+        }
+        var x = event.clientX - start.x;
+        var y = event.clientY - start.y;
+        // A small movement is still a click on a button of the tree.
+        if (!start.moving && Math.abs(x) + Math.abs(y) < 5) {
+            return;
+        }
+        if (!start.moving) {
+            start.moving = true;
+            scroll.setPointerCapture(event.pointerId);
+            scroll.classList.add("htTreeMoving");
+        }
+        scroll.scrollLeft = start.left - x;
+        scroll.scrollTop = start.top - y;
+    });
+    ["pointerup", "pointercancel"].forEach(function(name) {
+        scroll.addEventListener(name, function() {
+            start = null;
+            scroll.classList.remove("htTreeMoving");
+        });
+    });
+}
+
+// The sides of the tree can have very different heights, so a corner can be
+// empty. Do not let the screen (mouse, scroll bars, wheel) leave the tree. The
+// lines are part of it: they are the way to a person far from the others.
+function htKeepFamilyTreeVisible(scroll) {
+    var last = { left: scroll.scrollLeft, top: scroll.scrollTop };
+    var hasTree = function(left, top) {
+        var view = scroll.getBoundingClientRect();
+        var moveX = left - scroll.scrollLeft;
+        var moveY = top - scroll.scrollTop;
+        return Array.from(scroll.querySelectorAll(".htTreeBox, path")).some(function(item) {
+            var rect = item.getBoundingClientRect();
+            return rect.width > 0 &&
+                   rect.right - moveX > view.left + 20 && rect.left - moveX < view.left + scroll.clientWidth - 20 &&
+                   rect.bottom - moveY > view.top + 20 && rect.top - moveY < view.top + scroll.clientHeight - 20;
+        });
+    };
+    return function() {
+        var options = [[scroll.scrollLeft, scroll.scrollTop], [scroll.scrollLeft, last.top], [last.left, scroll.scrollTop], [last.left, last.top]];
+        var allowed = options.find(function(option) {
+            return hasTree(option[0], option[1]);
+        });
+        if (allowed) {
+            scroll.scrollLeft = allowed[0];
+            scroll.scrollTop = allowed[1];
+        }
+        last = { left: scroll.scrollLeft, top: scroll.scrollTop };
+    };
+}
+
 function htCloseFamilyTree() {
     var dialog = document.getElementById("htFamilyTree");
     if (dialog) {
@@ -1782,6 +1853,11 @@ function htOpenFamilyTree(personID) {
         htDrawFamilyTreeLines();
     };
     centralize();
+    var keepVisible = htKeepFamilyTreeVisible(scroll);
+    scroll.addEventListener("scroll", keepVisible);
+    // Opening or closing a branch changes the size of the tree.
+    scroll.addEventListener("click", keepVisible);
+    htEnableFamilyTreeDrag(scroll);
     // The size changes when the window is resized or the phone is rotated.
     var observer = new ResizeObserver(centralize);
     observer.observe(dialog);

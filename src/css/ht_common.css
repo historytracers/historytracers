@@ -2247,12 +2247,14 @@ body.ht-print-doc {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  container-type: size;
 }
 
 .htTreeChart {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
   align-items: center;
   column-gap: var(--ht-tree-gap);
   box-sizing: border-box;
@@ -2260,6 +2262,19 @@ body.ht-print-doc {
   min-width: 100%;
   min-height: 100%;
   padding: 6px;
+  cursor: grab;
+  user-select: none;
+}
+
+.htTreeMoving .htTreeChart {
+  cursor: grabbing;
+}
+
+/* Each side ends at its last person: it is only wider than its people when
+   the space is necessary to keep the selected person in the center. */
+.htTreeDescendants,
+.htTreeAscendants {
+  min-width: calc(50cqw - var(--ht-tree-box) / 2 - var(--ht-tree-gap) - 6.5px);
 }
 
 .htTreeChart svg {
