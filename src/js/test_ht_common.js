@@ -415,3 +415,45 @@ test('htFillWebPage joins array reviewers and substitutes Qodo', () => {
   assert.equal(reviewersOf('Qodo and Team'), QODO_LINK + ' and Team');
   assert.equal(reviewersOf(['Alice', 'CodeRabbit', 'Qodo']), 'Alice, ' + CODE_RABBIT_LINK + ', ' + QODO_LINK);
 });
+
+const TREE_FAMILIES = `[{ people: [
+  { id: 'a', fullname: 'A', is_real: true, marriages: [{ id: 'w', name: 'Wife', type: 'theory' }],
+    children: [{ id: 'b', name: 'b', marriage_id: 'w', type: 'theory' }, { id: 'leaf', name: 'Leaf', type: 'hypothesis' }] },
+  { id: 'b', fullname: 'B', is_real: true,
+    parents: [{ father_id: 'a', father_name: 'A', mother_id: 'w', mother_name: 'Wife', type: 'hypothesis' }],
+    children: [{ id: 'c', name: 'c', type: 'theory' }] },
+  { id: 'c', fullname: 'C', is_real: false,
+    parents: [{ father_id: 'c', father_name: 'C', mother_id: 'b', mother_name: 'B', type: 'theory' }] }
+] }]`;
+
+test('htBuildFamilyTree merges both sides of the relationships and the hypothetical type wins', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
+  assert.equal(run(`JSON.stringify([...t.children.get('a')])`), '[["b",false],["leaf",false]]');
+  assert.equal(run(`JSON.stringify([...t.parents.get('b')])`), '[["a",false],["w",false]]');
+  assert.equal(run(`t.people.get('b').name`), 'B');
+  // People without an entry are real only when a proved relationship says so.
+  assert.equal(run(`t.people.get('w').real`), true);
+  assert.equal(run(`t.people.get('leaf').real`), false);
+  assert.equal(run(`t.people.get('c').real`), false);
+});
+
+test('htFamilyTreeBranch follows both directions and stops on loops', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
+  // "c" is listed as their own father in the data.
+  assert.equal(run(`JSON.stringify(htFamilyTreeBranch(t, 'c', 'parents').map(n => n.id))`), '["b"]');
+  assert.equal(run(`htFamilyTreeBranch(t, 'c', 'parents')[0].branches.length`), 2);
+  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children')[0].branches[0].id`), 'c');
+  run(`t.children.set('c', new Map([['a', true]]))`);
+  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children')[0].branches[0].branches.length`), 0);
+});
+
+test('htFamilyTreeDepth respects the available columns and rows', () => {
+  const { run } = createSandbox();
+  run(`var b = htFamilyTreeBranch(htBuildFamilyTree(${TREE_FAMILIES}), 'c', 'parents')`);
+  assert.equal(run(`htFamilyTreeDepth(b, 1, 10)`), 1);
+  assert.equal(run(`htFamilyTreeDepth(b, 4, 10)`), 4);
+  assert.equal(run(`htFamilyTreeDepth(b, 4, 1)`), 1);
+  assert.equal(run(`htFamilyTreeDepth([], 3, 10)`), 3);
+});
