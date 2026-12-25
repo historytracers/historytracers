@@ -1780,12 +1780,11 @@ function htDeduceHaplogroups(tree, type, isParent, isChild) {
 }
 
 // Identify the maternal ("mtDNA") or paternal ("Y") line of each person, used to
-// select the colors of the borders. Different from the haplogroups, lines also
-// follow hypothetical relationships, because the tree shows them (dashed), but
-// never adoptions. A
-// child has one parent of each sex: proved parents are preferred, and nobody is
-// followed when there is more than one option. People with the same haplogroup
-// have the same line, and people with different haplogroups never have.
+// select the colors of the borders. Only proved biological relationships are
+// followed: a supposed father never has the color of a supposed son. Nobody is
+// followed when there is more than one proved parent of the same sex. People
+// with the same haplogroup have the same line, and people with different
+// haplogroups never have.
 function htFindFamilyTreeLines(tree, type, isParent, isChild) {
     var first = new Map();
     var findFirst = function(id) {
@@ -1800,12 +1799,8 @@ function htFindFamilyTreeLines(tree, type, isParent, isChild) {
             return;
         }
         var options = Array.from(parents).filter(function(parent) {
-            return tree.people.has(parent[0]) && !tree.adopted.has(parent[0] + "|" + childID) && isParent(tree.people.get(parent[0]));
+            return parent[1] && tree.people.has(parent[0]) && !tree.adopted.has(parent[0] + "|" + childID) && isParent(tree.people.get(parent[0]));
         });
-        var proved = options.filter(function(parent) {
-            return parent[1];
-        });
-        options = proved.length ? proved : options;
         if (options.length === 1) {
             var parentLine = findFirst(options[0][0]);
             var childLine = findFirst(childID);
@@ -1842,36 +1837,129 @@ function htFindFamilyTreeLines(tree, type, isParent, isChild) {
     });
 }
 
-function htFamilyTreeColor(index) {
-    if (index < htFamilyTreePalette.length) {
-        return htFamilyTreePalette[index];
-    }
-    // Large trees: the golden angle keeps the next hues far from each other.
-    return "hsl(" + Math.round(index * 137.508 % 360) + ", " + (index % 2 ? 45 : 75) + "%, 45%)";
+// Position of a color ("#rrggbb") in the OKLab space, where the distance between
+// two colors is the difference that people see.
+function htColorToOKLab(color) {
+    var rgb = [1, 3, 5].map(function(start) {
+        var value = parseInt(color.substring(start, start + 2), 16) / 255;
+        return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    });
+    var l = Math.cbrt(0.4122214708 * rgb[0] + 0.5363325363 * rgb[1] + 0.0514459929 * rgb[2]);
+    var m = Math.cbrt(0.2119034982 * rgb[0] + 0.6806995451 * rgb[1] + 0.1073969566 * rgb[2]);
+    var n = Math.cbrt(0.0883024619 * rgb[0] + 0.2817188376 * rgb[1] + 0.6299787005 * rgb[2]);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * n,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * n,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * n];
 }
 
-// Give a color to each line, starting from the nearest relatives of the person
-// in the center, who receive the colors that are easier to distinguish. Lines
-// keep their colors when another person becomes the center.
-function htSetFamilyTreeColors(tree, personID) {
-    tree.colors = tree.colors || new Map();
-    var queue = new Set([personID]);
-    queue.forEach(function(id) {
-        var person = tree.people.get(id);
-        if (!person) {
-            return;
-        }
-        ["Y", "mtDNA"].forEach(function(type) {
-            var line = person.real && person.lines[type];
-            if (line && !tree.colors.has(line)) {
-                tree.colors.set(line, htFamilyTreeColor(tree.colors.size));
+// Smallest distance between a color and the colors of a list.
+function htColorDistance(color, others) {
+    var first = htColorToOKLab(color);
+    return others.reduce(function(smallest, other) {
+        var second = htColorToOKLab(other);
+        return Math.min(smallest, Math.hypot(first[0] - second[0], first[1] - second[1], first[2] - second[2]));
+    }, Infinity);
+}
+
+// The palette and, for large trees, more colors that are visible on the light
+// and on the dark background.
+function htFamilyTreeColorOptions() {
+    var ret = htFamilyTreePalette.slice();
+    for (var hue = 0; hue < 360; hue += 10) {
+        [[90, 30], [90, 42], [80, 55], [80, 68], [40, 38], [40, 55]].forEach(function(tone) {
+            var light = tone[1] / 100;
+            var range = tone[0] / 100 * Math.min(light, 1 - light);
+            var color = "#" + [0, 8, 4].map(function(shift) {
+                var position = (shift + hue / 30) % 12;
+                var value = light - range * Math.max(-1, Math.min(position - 3, 9 - position, 1));
+                return Math.round(value * 255).toString(16).padStart(2, "0");
+            }).join("");
+            var lightness = htColorToOKLab(color)[0];
+            if (lightness > 0.45 && lightness < 0.75) {
+                ret.push(color);
             }
         });
-        // A Set also visits what is added during the loop.
-        [tree.parents, tree.children, tree.spouses].forEach(function(links) {
+    }
+    return ret;
+}
+
+// Give a color to the lines of the people on the screen ("visible"), who are
+// sorted by their distance to the person in the center. Two different lines on
+// the screen must never look the same: a line keeps the color it already has
+// only when it is different enough from the others. "painted" has the lines
+// that cannot change, because the reader is already looking at them.
+function htSetFamilyTreeColors(tree, visible, painted) {
+    tree.colors = tree.colors || new Map();
+    painted = painted || new Set();
+    var enough = 0.15;
+    var options = htFamilyTreeColorOptions();
+    var used = Array.from(painted).map(function(line) {
+        return tree.colors.get(line);
+    });
+    visible.forEach(function(id) {
+        var person = tree.people.get(id);
+        ["Y", "mtDNA"].forEach(function(type) {
+            var line = person.real && person.lines[type];
+            if (!line || painted.has(line)) {
+                return;
+            }
+            var color = tree.colors.get(line);
+            if (!color || htColorDistance(color, used) < enough) {
+                // The most different color on this screen wins. Colors that other
+                // lines had before lose points, so that the reader does not
+                // relate people of different screens.
+                var before = Array.from(tree.colors.values());
+                var best = -1;
+                options.forEach(function(option, index) {
+                    var distance = htColorDistance(option, used);
+                    var isPalette = index < htFamilyTreePalette.length;
+                    var score = (distance >= enough) ? 1 + Math.min(distance, 0.3) + Math.min(htColorDistance(option, before), enough) / 3 + (isPalette ? 0.02 : 0) : distance;
+                    if (score > best) {
+                        best = score;
+                        color = option;
+                    }
+                });
+                tree.colors.set(line, color);
+            }
+            used.push(color);
+            painted.add(line);
+        });
+    });
+    return painted;
+}
+
+// Paint the boxes on the screen. It runs when the tree opens and when the reader
+// opens a branch.
+function htPaintFamilyTree(chart, centerID) {
+    var boxes = new Map();
+    chart.querySelectorAll(".htTreeBox").forEach(function(box) {
+        if (box.offsetParent !== null) {
+            boxes.set(box.dataset.person, (boxes.get(box.dataset.person) || []).concat(box));
+        }
+    });
+    // A Set also visits what is added during the loop: nearest relatives first.
+    var queue = new Set([centerID]);
+    queue.forEach(function(id) {
+        [htFamilyTreeData.parents, htFamilyTreeData.children, htFamilyTreeData.spouses].forEach(function(links) {
             (links.get(id) || new Map()).forEach(function(ignore, nextID) {
                 queue.add(nextID);
             });
+        });
+    });
+    var visible = Array.from(queue).filter(function(id) {
+        return boxes.has(id);
+    });
+    chart.paintedLines = htSetFamilyTreeColors(htFamilyTreeData, visible, chart.paintedLines);
+    visible.forEach(function(id) {
+        var border = htFamilyTreeBorder(htFamilyTreeData, id);
+        boxes.get(id).forEach(function(box) {
+            if (border && !box.classList.contains("htTreeLineage")) {
+                box.classList.add("htTreeLineage");
+                box.style.setProperty("--ht-tree-bottom", border.bottom);
+                if (border.top) {
+                    box.style.setProperty("--ht-tree-top", border.top);
+                }
+            }
         });
     });
 }
@@ -1946,14 +2034,7 @@ function htFamilyTreeDepth(branches, maxDepth, maxRows) {
 function htFamilyTreeBox(person, isProved) {
     var box = document.createElement("div");
     box.className = "htTreeBox " + (person.real ? "htTreeReal" : "htTreeNotReal") + (isProved ? "" : " htTreeHypothetical");
-    var border = htFamilyTreeBorder(htFamilyTreeData, person.id);
-    if (border) {
-        box.classList.add("htTreeLineage");
-        if (border.top) {
-            box.style.setProperty("--ht-tree-top", border.top);
-        }
-        box.style.setProperty("--ht-tree-bottom", border.bottom);
-    }
+    box.dataset.person = person.id;
     var label = document.createElement("span");
     label.className = "htTreeName";
     label.innerHTML = person.name;
@@ -2028,6 +2109,7 @@ function htAddFamilyTreeFocus(box, personID, next) {
             return;
         }
         next.hidden = false;
+        htPaintFamilyTree(box.closest(".htTreeChart"), box.closest(".htTreeChart").dataset.center);
         htCentralizeFamilyTree(box);
     });
 }
@@ -2039,6 +2121,7 @@ function htAddFamilyTreeParents(box, next) {
         var scroll = box.closest(".htTreeScroll");
         var before = box.getBoundingClientRect();
         next.hidden = false;
+        htPaintFamilyTree(box.closest(".htTreeChart"), box.closest(".htTreeChart").dataset.center);
         event.currentTarget.remove();
         var after = box.getBoundingClientRect();
         scroll.scrollLeft += after.left - before.left;
@@ -2406,7 +2489,6 @@ function htShowFamilyTree(personID) {
         return false;
     }
 
-    htSetFamilyTreeColors(htFamilyTreeData, personID);
     var dialog = document.createElement("dialog");
     dialog.id = "htFamilyTree";
     dialog.setAttribute("aria-labelledby", "htFamilyTreeTitle");
@@ -2442,6 +2524,9 @@ function htShowFamilyTree(personID) {
         side.classList.add((direction === "children") ? "htTreeDescendants" : "htTreeAscendants");
         chart.insertBefore(side, (direction === "children") ? couple : null);
     });
+
+    chart.dataset.center = personID;
+    htPaintFamilyTree(chart, personID);
 
     var centralize = function() {
         htCentralizeFamilyTree(center);

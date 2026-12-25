@@ -216,7 +216,8 @@ Genealogy content (`lang/<lang>/<uuid>.json` with `type: "genealogy"`) must neve
    3. Take the sex from what the source says ("son", "daughter", "wife of", "nun", *filius*, *filia*), and then from the name when it is not ambiguous. Do not trust the last letter of the name: Fruela, Oppa, Geila, Vela and Musa are men; Baddo, Elo, Unisco and Argilo are women. For an unnamed person, the placeholder must agree with the field (`Desconhecido`/`Desconocido` for a man, `Desconhecida`/`Desconocida` for a woman).
    4. Never guess. When the source does not tell the sex (e.g. "had children", without names), omit the field: the chart shows the top of the border without color, which is correct, while a wrong sex shows a false lineage. Tell the developer who was left without `sex`.
    5. Set `"adopted_child": true` in the `children[]` entry of an adoptive parent: adoption does not pass the Y chromosome, mitochondrial DNA or haplogroups.
-   6. Before finishing, list the people of the file without `sex` (person entries, and `children[]` entries whose `id` has no person entry in any file), and compare the values in the three languages. Then open the tree of a person of each changed family: sons must have the top color of their father, and all children the bottom color of their mother.
+   6. Only relationships with `"type": "theory"` pass colors and haplogroups. A supposed parent (`hypothesis`) never shares the color of the supposed child, so use `theory` only when a primary source or reliable reference supports the relationship.
+   7. Before finishing, list the people of the file without `sex` (person entries, and `children[]` entries whose `id` has no person entry in any file), and compare the values in the three languages. Then open the tree of a person of each changed family: sons with a proved relationship must have the top color of their father, and children the bottom color of their mother.
 
 ## "Around the World" and "Contradictions" boxes
 
