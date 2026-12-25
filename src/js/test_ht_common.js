@@ -516,3 +516,25 @@ test('the family tree follows the links to other files, in both directions, only
   assert.equal(failed.complete, false);
   assert.equal(failed.families.length, 1);
 });
+
+test('the details of the tree tell what the person inherited from each parent', () => {
+  const { run } = createSandbox();
+  run(`keywords[163] = 'mt'; keywords[165] = 'Y chromosome'; keywords[167] = 'half';`);
+  run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'c', fullname: 'C', is_real: true, sex: 'masculino', haplogroup: [{ type: 'mtDNA', haplogroup: 'A2' }, { type: 'Y', haplogroup: 'R1b' }],
+      parents: [{ type: 'theory', father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M' }],
+      children: [{ id: 'k', name: 'K', type: 'theory' }] },
+    { id: 'd', fullname: 'D', is_real: true, sex: 'female' }] }, { treeFile: 'other', people: [{ id: 'k', fullname: 'K', sex: 'female', surname: 'Leme' }] }])`);
+  const dna = (id) => run(`htMountInheritedDNA(t.people.get('${id}'))`);
+  assert.match(dna('c'), /mt \(A2\).*Y chromosome \(R1b\).*half/);
+  assert.match(dna('f'), /Y chromosome</);
+  for (const id of ['m', 'd', 'k']) {
+    assert.match(dna(id), /mt<.*half/);
+    assert.doesNotMatch(dna(id), /Y chromosome/);
+  }
+  // Without an own entry, the person is in the entry of a relative.
+  assert.equal(run(`t.people.get('f').place.personID`), 'c');
+  assert.equal(run(`t.people.get('f').details`), null);
+  // The own entry of the other file is better than a mention in this one.
+  assert.equal(run(`t.people.get('k').place.file + t.people.get('k').place.personID + t.people.get('k').details.surname`), 'otherkLeme');
+});

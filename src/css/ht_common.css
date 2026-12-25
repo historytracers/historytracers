@@ -2354,13 +2354,14 @@ body.ht-print-doc {
 
 /* The free space on the right is used by the line of the marriage. */
 .htTreeBox.htTreeSpouse {
-  width: calc(100% - 8px);
+  width: calc(100% - 5px);
   padding: 5px 0;
 }
 
 .htTreeCenter {
   padding: 5px 0;
   border-width: 3px;
+  font-size: 0.9em;
   font-weight: bold;
 }
 
@@ -2385,6 +2386,88 @@ body.ht-print-doc {
   font-size: 0.9em;
   font-weight: normal;
   font-style: italic;
+}
+
+/* Top left of the box. The first line of the name keeps a free space for it, and
+   a word that does not fit beside it goes to the next line. */
+.htTreeName::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+}
+
+.htTreeInfoButton {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid gray;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font: bold 10px/1 sans-serif;
+  cursor: pointer;
+}
+
+/* Larger area for fingers, inside the box. */
+.htTreeInfoButton::after {
+  content: "";
+  position: absolute;
+  inset: -5px -9px -9px -5px;
+}
+
+#htFamilyTreeInfo {
+  box-sizing: border-box;
+  width: 480px;
+  max-width: 94vw;
+  max-height: 90vh;
+  padding: 0;
+  border: 2px solid black;
+  border-radius: 12px;
+  background: white;
+  color: black;
+  font-size: 0.95rem;
+  overflow: auto;
+}
+
+#htFamilyTreeInfo::backdrop {
+  background: rgba(0,0,0,0.4);
+}
+
+.htTreeInfo {
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+
+.htTreeInfo .personal_events_class,
+.htTreeInfo .no_personal_events_class,
+.htTreeDNA {
+  width: auto;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.htTreeDNA {
+  border: 1px solid gray;
+}
+
+.htTreeDNA p {
+  margin: 0 0 6px;
+}
+
+.htTreeDNA p:last-child {
+  margin: 0;
+}
+
+.htTreeInfoLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 /* Outside the box: children on the left, parents on the right. */
@@ -2423,6 +2506,10 @@ body.ht-print-doc {
     border-radius: 12px;
     font-size: 0.85rem;
   }
+
+  .htTreeCenter {
+    font-size: 1em;
+  }
 }
 
 @media screen and (min-width: 1200px) {
@@ -2431,5 +2518,5 @@ body.ht-print-doc {
   }
 }
 
-.design-dark #htFamilyTree{background:#1e272e;color:#eceff1}
+.design-dark #htFamilyTree,.design-dark #htFamilyTreeInfo{background:#1e272e;color:#eceff1}
 .design-dark .htTreeLegend span,.design-dark .htTreeBox{border-color:#90a4ae}

@@ -1525,7 +1525,8 @@ function htAppendFamilyData(prefix, id, familyID, name, table, page) {
 // Haplogroups are listed below the name of the people who have them. The arrow
 // on the right opens the parents while they are not visible (the parents of a
 // spouse are in the tree of the spouse). The arrow on the left brings the person
-// into focus with all children.
+// into focus with all children. The symbol on the top left opens the details of
+// the person.
 
 function htTreeRelationIsReal(type) {
     return typeof type === "string" && type.trim() === "theory";
@@ -1540,7 +1541,14 @@ function htBuildFamilyTree(families) {
 
     var addPerson = function(id, name) {
         if (id && name && !tree.people.has(id)) {
-            tree.people.set(id, { name: name, real: undefined, haplogroups: [] });
+            tree.people.set(id, { id: id, name: name, real: undefined, haplogroups: [], details: null });
+        }
+    };
+    // Entry where the reader finds a person without an own entry.
+    var addPlace = function(id, owner) {
+        var known = tree.people.get(id);
+        if (known && !known.place) {
+            known.place = { file: files.get(owner), personID: owner.id };
         }
     };
     var addLink = function(map, from, to, isReal) {
@@ -1574,18 +1582,26 @@ function htBuildFamilyTree(families) {
     };
 
     var people = [];
+    var files = new Map();
+    var detailNames = ["sex", "gender", "birth", "baptism", "death", "surname", "patronymic"];
     (families || []).forEach(function(family) {
         ((family && family.people) || []).forEach(function(person) {
             if (person && person.id && (person.fullname || person.name)) {
                 people.push(person);
+                files.set(person, family.treeFile);
                 // The same person can have an entry in two files: the first
                 // one is from the file on the screen.
                 var known = tree.people.get(person.id);
                 if (!known) {
-                    tree.people.set(person.id, { name: person.fullname || person.name, real: Boolean(person.is_real), haplogroups: person.haplogroup || [] });
+                    known = { id: person.id, name: person.fullname || person.name, real: Boolean(person.is_real), haplogroups: person.haplogroup || [],
+                              details: {}, place: { file: family.treeFile, personID: person.id } };
+                    tree.people.set(person.id, known);
                 } else if (!known.haplogroups.length) {
                     known.haplogroups = person.haplogroup || [];
                 }
+                detailNames.forEach(function(name) {
+                    known.details[name] = known.details[name] || person[name];
+                });
             }
         });
     });
@@ -1594,6 +1610,7 @@ function htBuildFamilyTree(families) {
         (person.marriages || []).forEach(function(marriage) {
             if (marriage.id) {
                 addPerson(marriage.id, marriage.name);
+                addPlace(marriage.id, person);
                 addSpouses(person.id, marriage.id, htTreeRelationIsReal(marriage.type));
                 references.push([person.id, marriage.id, htTreeRelationIsReal(marriage.type)]);
             }
@@ -1601,12 +1618,18 @@ function htBuildFamilyTree(families) {
         (person.parents || []).forEach(function(couple) {
             addPerson(couple.father_id, couple.father_name);
             addPerson(couple.mother_id, couple.mother_name);
+            addPlace(couple.father_id, person);
+            addPlace(couple.mother_id, person);
+            if (tree.people.has(couple.father_id)) {
+                tree.people.get(couple.father_id).isFather = true;
+            }
             addRelation(couple.father_id, person.id, couple.type);
             addRelation(couple.mother_id, person.id, couple.type);
             addCouple(couple.father_id, couple.mother_id, person.id, couple.type);
         });
         (person.children || []).forEach(function(child) {
             addPerson(child.id, child.name);
+            addPlace(child.id, person);
             addRelation(person.id, child.id, child.type);
             addRelation(child.marriage_id, child.id, child.type);
             addCouple(person.id, child.marriage_id, child.id, child.type);
@@ -1705,7 +1728,17 @@ function htFamilyTreeBox(person, isProved) {
     var box = document.createElement("div");
     box.className = "htTreeBox " + (person.real ? "htTreeReal" : "htTreeNotReal") + (isProved ? "" : " htTreeHypothetical");
     var label = document.createElement("span");
+    label.className = "htTreeName";
     label.innerHTML = person.name;
+    var info = document.createElement("button");
+    info.type = "button";
+    info.className = "htTreeInfoButton";
+    info.textContent = "\u2139\uFE0E";
+    info.setAttribute("aria-label", keywords[161] + ": " + label.textContent);
+    info.addEventListener("click", function() {
+        htOpenFamilyTreeInfo(person.id);
+    });
+    box.appendChild(info);
     box.appendChild(label);
     person.haplogroups.forEach(function(haplogroup) {
         var line = document.createElement("span");
@@ -1744,7 +1777,7 @@ function htAddFamilyTreeArrow(box, isLeft, onClick) {
     button.type = "button";
     button.className = "htTreeArrow " + (isLeft ? "htTreeArrowLeft" : "htTreeArrowRight");
     button.textContent = isLeft ? "\u2190" : "\u2192";
-    button.setAttribute("aria-label", keywords[isLeft ? 159 : 160] + ": " + box.firstChild.textContent);
+    button.setAttribute("aria-label", keywords[isLeft ? 159 : 160] + ": " + box.querySelector(".htTreeName").textContent);
     button.addEventListener("click", onClick);
     box.appendChild(button);
 }
@@ -1960,6 +1993,110 @@ function htCloseFamilyTree() {
     return false;
 }
 
+function htIsMale(person) {
+    var sex = person.details && person.details.sex;
+    return sex ? /^(male|masculin[oe])$/i.test(sex.trim()) : Boolean(person.isFather);
+}
+
+// What the person inherited from each parent, with the known haplogroups.
+function htMountInheritedDNA(person) {
+    var mountLine = function(type, label, text) {
+        var names = person.haplogroups.filter(function(haplogroup) {
+            return haplogroup.type === type;
+        }).map(function(haplogroup) {
+            return haplogroup.haplogroup;
+        });
+        return "<p><b>" + keywords[label] + (names.length ? " (" + names.join(", ") + ")" : "") + "</b>: " + keywords[text] + "</p>";
+    };
+    return "<div class=\"htTreeDNA\">" + mountLine("mtDNA", 163, 164) + (htIsMale(person) ? mountLine("Y", 165, 166) : "") +
+        "<p>" + keywords[167] + "</p></div>";
+}
+
+// Details of a person, on top of the tree.
+function htOpenFamilyTreeInfo(personID) {
+    var person = htFamilyTreeData.people.get(personID);
+    var tree = document.getElementById("htFamilyTree");
+    if (!person || !tree) {
+        return false;
+    }
+
+    // Without an own entry there is nothing to say about the existence of the person.
+    var details = Object.assign({}, person.details, { is_real: person.real || !person.details, haplogroup: person.haplogroups });
+    var info = document.createElement("dialog");
+    info.id = "htFamilyTreeInfo";
+    info.setAttribute("aria-labelledby", "htFamilyTreeInfoTitle");
+    info.innerHTML = "<div class=\"htTreeInfo\"><b id=\"htFamilyTreeInfoTitle\">" + person.name + "</b>" +
+        htMountPersonEvents(details) + htMountInheritedDNA(person) +
+        "<div class=\"htTreeInfoLinks\"><a href=\"javascript:void(0);\">" + keywords[162] + "</a><a href=\"javascript:void(0);\">" + keywords[158] + "</a></div></div>";
+    // The sources open on the page, that is behind the tree: show only their names.
+    info.querySelectorAll(".personal_events_class a").forEach(function(link) {
+        link.replaceWith(...link.childNodes);
+    });
+
+    var closeInfo = function() {
+        info.close();
+        info.remove();
+    };
+    var links = info.querySelectorAll(".htTreeInfoLinks a");
+    links[0].addEventListener("click", function(event) {
+        event.preventDefault();
+        htGoToFamilyTreePerson(person);
+    });
+    links[1].addEventListener("click", function(event) {
+        event.preventDefault();
+        closeInfo();
+    });
+    var isOutside = function(event) {
+        var rect = info.getBoundingClientRect();
+        return event.target === info && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom);
+    };
+    // A text selection that ends outside the box does not close it.
+    var pressedOutside = false;
+    info.addEventListener("pointerdown", function(event) {
+        pressedOutside = isOutside(event);
+    });
+    info.addEventListener("click", function(event) {
+        if (pressedOutside && isOutside(event)) {
+            closeInfo();
+        }
+    });
+    info.addEventListener("close", function() {
+        info.remove();
+    });
+    tree.appendChild(info);
+    info.showModal();
+    return false;
+}
+
+// Close the tree and show the person on the page. People without an own entry
+// are in the entry of a relative.
+function htGoToFamilyTreePerson(person) {
+    var place = person.place;
+    htCloseFamilyTree();
+    if (place.file) {
+        htLoadPage("tree", "html", place.file + "&person_id=" + place.personID, false);
+        return;
+    }
+
+    var owner = $("#name-" + place.personID);
+    var family = owner.closest("[id^='paper-family-']");
+    if (family.length) {
+        htShowFamily(family.attr("id").replace("paper-family-", ""));
+    }
+    htSetCurrentLinkBasis(htFamilyTreeSource.page, place.personID);
+    var target = owner;
+    if (place.personID !== person.id) {
+        var ids = ["tree-children-" + person.id, "tree-relationship-" + place.personID + "-" + person.id];
+        var mention = $("#tree-" + place.personID).find("[id]").filter(function() {
+            return ids.indexOf(this.id) >= 0;
+        }).first();
+        target = mention.length ? mention : owner;
+    }
+    if (target.length) {
+        $("html, body").scrollTop(target.offset().top);
+    }
+}
+
 // Files with people of these families that were not loaded yet. A person can
 // have the parents in one file and the children in another one.
 function htFamilyTreeLinkedFiles(families, loaded) {
@@ -1999,7 +2136,10 @@ function htLoadFamilyTreeFiles(families, loaded) {
             dataType: 'json',
             timeout: 15000
         })).then(function(data) {
-            return (data.families || []).filter(Boolean);
+            return (data.families || []).filter(Boolean).map(function(family) {
+                family.treeFile = id;
+                return family;
+            });
         }).catch(function() {
             complete = false;
             return [];
