@@ -1491,7 +1491,8 @@ function htAppendFamilyData(prefix, id, familyID, name, table, page) {
         } else {
             title = keywords[9];
             goToTop ="";
-            personalEvents = htMountPersonEvents(table);
+            var known = htFamilyTreeData.people.get(id);
+            personalEvents = htMountPersonEvents(known ? Object.assign({}, table, { haplogroup: known.haplogroups }) : table);
         }
         var treeLink = (prefix == "tree") ? " (<a href=\"javascript:void(0);\" onclick=\"return htOpenFamilyTree('"+id+"');\">"+keywords[157]+"</a>)" : "";
 
@@ -1542,6 +1543,11 @@ function htBuildFamilyTree(families) {
     var addPerson = function(id, name) {
         if (id && name && !tree.people.has(id)) {
             tree.people.set(id, { id: id, name: name, real: undefined, haplogroups: [], details: null });
+        }
+    };
+    var addRole = function(id, role) {
+        if (tree.people.has(id)) {
+            tree.people.get(id)[role] = true;
         }
     };
     // Entry where the reader finds a person without an own entry.
@@ -1620,9 +1626,8 @@ function htBuildFamilyTree(families) {
             addPerson(couple.mother_id, couple.mother_name);
             addPlace(couple.father_id, person);
             addPlace(couple.mother_id, person);
-            if (tree.people.has(couple.father_id)) {
-                tree.people.get(couple.father_id).isFather = true;
-            }
+            addRole(couple.father_id, "isFather");
+            addRole(couple.mother_id, "isMother");
             addRelation(couple.father_id, person.id, couple.type);
             addRelation(couple.mother_id, person.id, couple.type);
             addCouple(couple.father_id, couple.mother_id, person.id, couple.type);
@@ -1630,6 +1635,11 @@ function htBuildFamilyTree(families) {
         (person.children || []).forEach(function(child) {
             addPerson(child.id, child.name);
             addPlace(child.id, person);
+            var isFather = htIsMale(tree.people.get(person.id));
+            if (isFather || htIsFemale(tree.people.get(person.id))) {
+                addRole(person.id, isFather ? "isFather" : "isMother");
+                addRole(child.marriage_id, isFather ? "isMother" : "isFather");
+            }
             addRelation(person.id, child.id, child.type);
             addRelation(child.marriage_id, child.id, child.type);
             addCouple(person.id, child.marriage_id, child.id, child.type);
@@ -1665,7 +1675,89 @@ function htBuildFamilyTree(families) {
         }
     });
 
+    htDeduceHaplogroups(tree, "mtDNA", htIsFemale, function() { return true; });
+    htDeduceHaplogroups(tree, "Y", htIsMale, htIsMale);
     return tree;
+}
+
+// The sex of people without an own entry is known when they are the father or
+// the mother of somebody. A placeholder used as both has no known sex.
+function htIsMale(person) {
+    var sex = person.details && person.details.sex;
+    return sex ? /^(male|masculin[oe])$/i.test(sex.trim()) : Boolean(person.isFather && !person.isMother);
+}
+
+function htIsFemale(person) {
+    var sex = person.details && person.details.sex;
+    return sex ? /^(female|fem[ei]nin[oe])$/i.test(sex.trim()) : Boolean(person.isMother && !person.isFather);
+}
+
+// Mitochondrial DNA is the same in the mother and all her children, and the Y
+// chromosome in the father and his sons, so one documented haplogroup is also
+// the one of the other people of the same line, in both directions. Only proved
+// relationships are followed, and nothing is deduced when the documented
+// haplogroups of a line are different.
+function htDeduceHaplogroups(tree, type, isParent, isChild) {
+    var links = new Map();
+    tree.children.forEach(function(children, parentID) {
+        children.forEach(function(isReal, childID) {
+            var parent = tree.people.get(parentID);
+            var child = tree.people.get(childID);
+            if (isReal && parent && child && isParent(parent) && isChild(child)) {
+                [[parentID, childID], [childID, parentID]].forEach(function(link) {
+                    links.set(link[0], (links.get(link[0]) || []).concat(link[1]));
+                });
+            }
+        });
+    });
+
+    var documented = function(id) {
+        return tree.people.get(id).haplogroups.filter(function(haplogroup) {
+            return haplogroup.type === type;
+        });
+    };
+    var visited = new Set();
+    links.forEach(function(ignore, firstID) {
+        if (visited.has(firstID)) {
+            return;
+        }
+        var line = [firstID];
+        visited.add(firstID);
+        for (var i = 0; i < line.length; i++) {
+            links.get(line[i]).forEach(function(id) {
+                if (!visited.has(id)) {
+                    visited.add(id);
+                    line.push(id);
+                }
+            });
+        }
+
+        var known = line.filter(function(id) {
+            return documented(id).length > 0;
+        });
+        var names = new Set();
+        known.forEach(function(id) {
+            documented(id).forEach(function(haplogroup) {
+                names.add(haplogroup.haplogroup);
+            });
+        });
+        if (names.size !== 1) {
+            return;
+        }
+        // Start from the documented people: the others mention the nearest one.
+        var origin = new Map(known.map(function(id) {
+            return [id, id];
+        }));
+        origin.forEach(function(originID, id) {
+            links.get(id).forEach(function(nextID) {
+                if (!origin.has(nextID)) {
+                    origin.set(nextID, originID);
+                    var person = tree.people.get(nextID);
+                    person.haplogroups = person.haplogroups.concat({ type: type, haplogroup: Array.from(names)[0], deducedFrom: tree.people.get(originID).name });
+                }
+            });
+        });
+    });
 }
 
 function htFamilyTreeSpouses(tree, id) {
@@ -1993,11 +2085,6 @@ function htCloseFamilyTree() {
     return false;
 }
 
-function htIsMale(person) {
-    var sex = person.details && person.details.sex;
-    return sex ? /^(male|masculin[oe])$/i.test(sex.trim()) : Boolean(person.isFather);
-}
-
 // What the person inherited from each parent, with the known haplogroups.
 function htMountInheritedDNA(person) {
     var mountLine = function(type, label, text) {
@@ -2292,7 +2379,7 @@ function htMountPersonEvents(table) {
             }
 
             var sources = haplogroup.sources;
-            var lnk = "";
+            var lnk = haplogroup.deducedFrom ? keywords[168]+" "+haplogroup.deducedFrom : "";
             for (const i in sources) { 
                 let source = sources[i];
                 var fcnt = htFillHistorySourcesSelectFunction(source.type);

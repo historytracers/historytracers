@@ -527,9 +527,10 @@ test('the details of the tree tell what the person inherited from each parent', 
     { id: 'd', fullname: 'D', is_real: true, sex: 'female' }] }, { treeFile: 'other', people: [{ id: 'k', fullname: 'K', sex: 'female', surname: 'Leme' }] }])`);
   const dna = (id) => run(`htMountInheritedDNA(t.people.get('${id}'))`);
   assert.match(dna('c'), /mt \(A2\).*Y chromosome \(R1b\).*half/);
-  assert.match(dna('f'), /Y chromosome</);
+  assert.match(dna('f'), /Y chromosome \(R1b\)</);
+  assert.match(dna('m'), /mt \(A2\)</);
   for (const id of ['m', 'd', 'k']) {
-    assert.match(dna(id), /mt<.*half/);
+    assert.match(dna(id), /mt.*half/);
     assert.doesNotMatch(dna(id), /Y chromosome/);
   }
   // Without an own entry, the person is in the entry of a relative.
@@ -537,4 +538,33 @@ test('the details of the tree tell what the person inherited from each parent', 
   assert.equal(run(`t.people.get('f').details`), null);
   // The own entry of the other file is better than a mention in this one.
   assert.equal(run(`t.people.get('k').place.file + t.people.get('k').place.personID + t.people.get('k').details.surname`), 'otherkLeme');
+});
+
+test('haplogroups are deduced along the proved maternal and paternal lines', () => {
+  const { run } = createSandbox();
+  const tree = (children, extra) => run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'f', fullname: 'F', is_real: true, sex: 'male', haplogroup: [{ type: 'Y', haplogroup: 'Q1b' }, { type: 'mtDNA', haplogroup: 'B2' }],
+      children: ${children} }].concat(${extra || '[]'}) }])`);
+  const list = (id) => run(`t.people.get('${id}').haplogroups.map((h) => h.type + h.haplogroup + (h.deducedFrom ? '<' + h.deducedFrom : '')).join()`);
+  const kids = `[{ id: 's', name: 'S', type: 'theory', marriage_id: 'm' }, { id: 'd', name: 'D', type: 'theory', marriage_id: 'm' },
+    { id: 'x', name: 'X', type: 'theory', marriage_id: 'm' }, { id: 'h', name: 'H', type: 'hypothesis', marriage_id: 'm' }]`;
+  const mother = `{ father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M', type: 'theory' }`;
+  const people = (haplogroup) => `[{ id: 's', fullname: 'S', is_real: true, sex: 'masculino', parents: [${mother}], haplogroup: [{ type: 'mtDNA', haplogroup: 'C1b' }],
+      children: [{ id: 'g', name: 'G', type: 'theory' }] },
+    { id: 'd', fullname: 'D', is_real: true, sex: 'femenino', haplogroup: ${haplogroup}, children: [{ id: 'n', name: 'N', type: 'theory' }] }]`;
+
+  tree(kids, people('[]'));
+  assert.equal(list('m'), 'mtDNAC1b<S');        // from the son to the mother
+  assert.equal(list('d'), 'mtDNAC1b<S');        // to the sister, without the Y chromosome
+  assert.equal(list('n'), 'mtDNAC1b<S');        // to the children of the sister
+  assert.equal(list('x'), 'mtDNAC1b<S');        // unknown sex: no Y chromosome
+  assert.equal(list('s'), 'mtDNAC1b,YQ1b<F');   // the son has the Y chromosome of the father
+  assert.equal(list('f'), 'YQ1b,mtDNAB2');      // nothing passes between husband and wife
+  assert.equal(list('g'), '');                  // the mtDNA of a man is not inherited
+  assert.equal(list('h'), '');                  // hypothetical relationship
+
+  // Documented haplogroups that contradict each other: nothing is deduced.
+  tree(kids, people(`[{ type: 'mtDNA', haplogroup: 'A2' }]`));
+  assert.equal(list('m') + list('x') + list('n'), '');
+  assert.equal(list('d'), 'mtDNAA2');
 });
