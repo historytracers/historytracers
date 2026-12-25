@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "bef0d876-1105-4eb7-902c-72129d0baeb0"
    ],
    "audio": [
@@ -30,7 +31,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1797697865"
+      "1798146217"
    ],
    "authors": [],
    "reviewers": "CodeRabbit",
@@ -27161,50 +27162,198 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "As primeiras gerações da família Leme possuem documentação abundante?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Lamentavelmente, pouco se sabe sobre as primeiras gerações da família. Isso nos leva a considerar a existência de Maertin Lem (I) e Maertin Lem (II) como indivíduos independentes, baseando-nos nos registros disponíveis."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Os filhos de Maertin Lem e Leonor Rodrigues</b></p><ul class=\"htSrcFacts\"><li>Maertin Lem, um mercador de Bruges que se estabeleceu em Lisboa, teve filhos com Leonor Rodrigues, uma mulher solteira.</li><li>Uma carta de legitimação, registrada na chancelaria do rei Afonso V, nomeia os seus filhos: Martim, Antonio e Rui.</li><li>Luiz Gonzaga da Silva Leme, que escreveu a <i>Genealogia Paulistana</i> mais de quatro séculos depois, dá seis filhos: Antonio, Luiz, Martim, Rodrigo, Catharina e Maria.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual lista devemos usar para os filhos do casal?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A carta de legitimação, escrita na chancelaria durante a vida dos pais.</span><span class=\"htSrcWhy\">Correto! A carta foi feita para estes filhos quando eles estavam vivos, então é uma fonte primária.</span></li><li><span class=\"htSrcOption\">Silva Leme, porque a lista dele é mais longa.</span><span class=\"htSrcWhy\">Uma lista mais longa não é uma lista melhor. Silva Leme não mostra o documento de onde tirou os nomes a mais.</span></li><li><span class=\"htSrcOption\">Nenhuma: as duas listas não concordam, então os filhos não existiram.</span><span class=\"htSrcWhy\">As duas fontes concordam que o casal teve filhos, e a carta nomeia três deles.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que devemos fazer com Luiz, Catharina e Maria, que só aparecem em Silva Leme?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Registrá-los como a versão de um livro tardio, em um quadro de Contradições, até que um documento os confirme.</span><span class=\"htSrcWhy\">Exatamente! Os nomes não são apagados, mas não entram na árvore como fatos.</span></li><li><span class=\"htSrcOption\">Adicioná-los à árvore como filhos, porque um genealogista escreveu os seus nomes.</span><span class=\"htSrcWhy\">Um livro tardio sem documentos só pode dar uma hipótese.</span></li><li><span class=\"htSrcOption\">Retirar também Antonio e Martim, porque Silva Leme também os nomeia.</span><span class=\"htSrcWhy\">Antonio e Martim são confirmados pela carta de legitimação, então permanecem na árvore.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Os tratados eram assinados na presença de testemunhas?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "Além dos monarcas, os tratados da época eram firmados na presença de testemunhas, usualmente nobres, que também assinavam os documentos como forma de validação."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Fernão Dias era filho de Pero Leme?</b></p><ul class=\"htSrcFacts\"><li>Silva Leme, seguindo Pedro Taques, diz que Pero Leme teve um filho, Fernando Dias Paes, com uma primeira esposa, Isabel Paes, de modo que Lucrécia Leme teria se casado com o próprio tio.</li><li>O testamento e o inventário de Pero Leme nomeiam apenas as suas filhas Leonor Leme e Antonia.</li><li>Na edição da <i>Nobiliarchia Paulistana</i> consultada pelo History Tracers, Pedro Taques dá a Pero Leme apenas duas esposas: Luzia Fernandes, mãe de Leonor, e Gracia Rodrigues, mãe de Antonia.</li><li>O historiador Américo de Moura, que leu o testamento e o codicilo, duvida do casamento com Isabel Paes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Podemos escrever na árvore genealógica que Fernão Dias era filho de Pero Leme?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Não. Os documentos de Pero Leme nomeiam apenas Leonor e Antonia, então esta relação é apenas uma hipótese dos livros.</span><span class=\"htSrcWhy\">Correto! Quando um pai lista os seus filhos no testamento, um filho ausente da lista precisa de outro documento.</span></li><li><span class=\"htSrcOption\">Sim, porque Silva Leme e Pedro Taques concordam.</span><span class=\"htSrcWhy\">Aqui Silva Leme segue Pedro Taques, então eles não são duas testemunhas independentes.</span></li><li><span class=\"htSrcOption\">Sim, porque Fernão Dias e Pero Leme moravam na mesma vila.</span><span class=\"htSrcWhy\">Morar no mesmo lugar não prova que duas pessoas eram pai e filho.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A versão de Silva Leme diz que segue Pedro Taques, mas a <i>Nobiliarchia</i> consultada dá a Pero Leme apenas Luzia Fernandes e Gracia Rodrigues. O que isso mostra?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que os livros tardios nem sequer concordam entre si, então devemos voltar aos documentos da época.</span><span class=\"htSrcWhy\">Exatamente! Quando os livros se contradizem, o testamento e o inventário decidem.</span></li><li><span class=\"htSrcOption\">Que Pedro Taques sempre tem razão e Silva Leme sempre erra.</span><span class=\"htSrcWhy\">Os dois autores cometem erros. Cada afirmação deve ser comparada com as fontes primárias.</span></li><li><span class=\"htSrcOption\">Que Pero Leme teve três esposas ao mesmo tempo.</span><span class=\"htSrcWhy\">Nenhuma fonte diz isso. Os livros simplesmente dão versões diferentes da mesma família.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Os europeus evitaram miscigenação com os povos indígenas?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Embora algumas publicações antigas tentassem forçar interpretações específicas, exames genéticos e análises de documentos históricos têm demonstrado que muitos desses textos eram falsificados."
-      },
-      {
-         "question": "A distância de 370 léguas, definida pelo Tratado de Tordesilhas a partir das ilhas de Cabo Verde (<htcite0>), corresponde a <math displaystyle=\"false\" mathsize=\"1.5em\"><mi>y</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mfrac><mi>5.5 quilômetros</mi><mi>1 légua</mi></mfrac><mi>370 léguas</mi><mo lspace=\"0.1667em\" rspace=\"0.1667em\">=</mo><mi></mi><mn>2035.0</mn><mi>quilômetros</mi></math>?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "Utilizando a constante de proporcionalidade <math displaystyle=\"false\" mathsize=\"1.5em\"><mfrac><mi>5.5 quilômetros</mi><mi>1 légua</mi></mfrac></math> com <b>(F. 8)</b>, chegamos ao valor de 2.035,0 quilômetros, medidos a partir das ilhas de Cabo Verde.",
-         "source": [
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Leonor Leme já era casada?</b></p><ul class=\"htSrcFacts\"><li>Pedro Taques diz que Leonor Leme veio da Madeira já casada com Braz Esteves e que a família estava em São Vicente em <htdate0>.</li><li>Uma escritura de venda guardada na Torre do Tombo mostra os seus pais, Pero Leme e Luzia Fernandes, vendendo os seus bens em São Mamede, no termo de Óbidos, em <htdate1>, antes de saírem de Lisboa para o Brasil. A partir desta escritura, a pesquisadora Margarida Paes Leme conclui que Leonor tinha então cerca de dois anos.</li><li>Manoel Valente Barbas observa que o primeiro filho de Leonor nasceu em <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Leonor podia já estar casada quando, segundo Pedro Taques, a família estava em São Vicente?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Muito pouco provável: ela teria cerca de dez anos, e o seu primeiro filho só nasceu uma década depois.</span><span class=\"htSrcWhy\">Correto! As datas tiradas dos documentos não combinam com o relato de Pedro Taques.</span></li><li><span class=\"htSrcOption\">Sim, porque Pedro Taques escreveu isso.</span><span class=\"htSrcWhy\">Pedro Taques não conhecia a escritura de venda. O seu relato deve ser comparado com os documentos.</span></li><li><span class=\"htSrcOption\">Sim, porque naquela época as pessoas se casavam muito jovens, até com dois anos.</span><span class=\"htSrcWhy\">Uma menina de cerca de dois anos não podia vir para o Brasil já casada. A escritura mostra que ela viajou com os pais.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual método usamos para avaliar a afirmação de Pedro Taques?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Comparamos as idades e datas dadas por documentos da época com a história contada pelo livro.</span><span class=\"htSrcWhy\">Exatamente! Uma cronologia construída com fontes primárias é um bom teste para um relato tardio.</span></li><li><span class=\"htSrcOption\">Escolhemos o autor mais famoso.</span><span class=\"htSrcWhy\">Fama não é prova. Para esta pergunta, a escritura de venda é mais confiável do que qualquer livro famoso.</span></li><li><span class=\"htSrcOption\">Contamos quantos livros repetem a mesma história.</span><span class=\"htSrcWhy\">Silva Leme repete Pedro Taques, mas copiar uma história não a torna verdadeira.</span></li></ul></div></div>",
+         "date_time": [
             {
-               "type": 0,
-               "uuid": "086440f2-0df7-4589-ac73-0353cf1b5312",
-               "text": "Biblioteca Nacional de Portugal - BNP, BN MS. 5, n.º 25",
-               "page": "F. 6r",
-               "date_time": {
-                  "type": "gregory",
-                  "year": "1494",
-                  "month": "",
-                  "day": ""
-               }
+               "type": "gregory",
+               "year": "1550",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1542",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1560",
+               "month": "-1",
+               "day": "-1"
             }
          ]
       },
       {
-         "question": "Ao encontrar um documento parcial com informações incompletas, o método científico recomenda a busca por mais dados antes de conclusões definitivas?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "O conhecimento não possui limites. Encontrar um documento parcial ou com informações contraditórias não significa que todas as respostas estejam nele. O caso de Garcia Roiz Paes ilustra isso: se tivéssemos nos limitado ao que restava do seu documento para a Ordem de Cristo, poderíamos erroneamente concluir que ele possuía ascendência judaica. Porém, investigações mais profundas revelaram que seu filho esclareceu as lacunas no documento e explicou as difamações contra a família, originadas durante uma guerra."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Quantos filhos teve Matheus Leme?</b></p><ul class=\"htSrcFacts\"><li>Pedro Taques e Silva Leme dão a Matheus Leme e Antonia de Chaves sete filhos: quatro filhas e três filhos.</li><li>No seu testamento, Matheus Leme declara nove filhos, cinco filhas e quatro filhos, dos quais seis estavam vivos.</li><li>O inventário da sua esposa, Antonia de Chaves, nomeia oito filhos, entre eles um filho chamado Matheus, que falta nos livros.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual fonte é a mais confiável para o número de filhos?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">O testamento de Matheus Leme, no qual o próprio pai declarou os seus filhos.</span><span class=\"htSrcWhy\">Correto! Ninguém conhecia os seus filhos melhor do que o pai, e o testamento foi escrito durante a vida dele.</span></li><li><span class=\"htSrcOption\">Pedro Taques e Silva Leme, porque concordam.</span><span class=\"htSrcWhy\">O acordo deles não os torna independentes: Silva Leme frequentemente segue Pedro Taques.</span></li><li><span class=\"htSrcOption\">Nenhuma, porque os números são diferentes.</span><span class=\"htSrcWhy\">O testamento e o inventário são fontes primárias. A pequena diferença entre eles pode ser explicada, por exemplo, por filhos que morreram.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que os livros poderiam dar menos filhos do que o testamento?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Os filhos que morreram jovens, como alguns dos declarados no testamento, eram muitas vezes esquecidos pelos genealogistas posteriores.</span><span class=\"htSrcWhy\">Exatamente! O testamento diz que apenas seis dos nove filhos estavam vivos, então os livros podem listar apenas as famílias que continuaram.</span></li><li><span class=\"htSrcOption\">Porque o testamento inventou filhos.</span><span class=\"htSrcWhy\">Um pai não tinha motivo para inventar filhos que dividiriam os seus bens.</span></li><li><span class=\"htSrcOption\">Porque Matheus teve sete filhos e dois deles eram gêmeos contados duas vezes.</span><span class=\"htSrcWhy\">Nenhuma fonte diz isso. Não devemos inventar uma explicação que nenhum documento apoia.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "É correto afirmar que pertencer a um grupo com determinado tipo genético constitui uma forma de difamação?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "Afirmações como essas não fazem sentido, pois não há diferenças genéticas entre os seres humanos que justifiquem a ideia de raças dentro da espécie. Contudo, durante a Inquisição, era comum o uso da acusação de \"judeu\" como forma de difamação."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Quando morreu Simão Borges Cerqueira?</b></p><ul class=\"htSrcFacts\"><li>No título dos Lemes, Silva Leme diz que Simão Borges Cerqueira, marido de Leonor Leme, morreu em <htdate0>.</li><li>No título dos Borges de Cerqueira da mesma obra, Silva Leme diz que ele morreu em <htdate1>.</li><li>As Atas da Câmara de São Paulo mostram Simão Borges escrevendo uma ata da câmara como escrivão em <htdate2> e sendo convocado para servir como escrivão em <htdate3>.</li><li>O seu inventário foi aberto em <htdate4>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual data de morte podemos rejeitar imediatamente?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A do título dos Borges de Cerqueira, porque as Atas o mostram vivo e trabalhando anos depois.</span><span class=\"htSrcWhy\">Correto! Um homem que escreve atas da câmara não pode ter morrido anos antes.</span></li><li><span class=\"htSrcOption\">A do título dos Lemes, porque está mais perto do inventário.</span><span class=\"htSrcWhy\">Estar perto do inventário é um ponto a favor desta data, não contra.</span></li><li><span class=\"htSrcOption\">As duas, porque Silva Leme não é uma fonte primária.</span><span class=\"htSrcWhy\">Silva Leme é uma referência posterior, mas uma das suas datas concorda com as fontes primárias. Só rejeitamos o que os documentos contradizem.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que podemos afirmar com as fontes primárias?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Simão Borges estava vivo quando foi convocado como escrivão e já tinha morrido antes da abertura do seu inventário.</span><span class=\"htSrcWhy\">Exatamente! As Atas e o inventário nos dão um período para a sua morte sem inventar um dia exato.</span></li><li><span class=\"htSrcOption\">Que ele morreu duas vezes, como escreveu Silva Leme.</span><span class=\"htSrcWhy\">Uma pessoa morre apenas uma vez. Duas datas no mesmo livro mostram que o autor cometeu um erro.</span></li><li><span class=\"htSrcOption\">Que ele morreu no dia em que o inventário foi aberto.</span><span class=\"htSrcWhy\">Um inventário é aberto depois da morte, às vezes meses depois. Ele dá um limite, não o dia da morte.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1632",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1623",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1630",
+               "month": "4",
+               "day": "12"
+            },
+            {
+               "type": "gregory",
+               "year": "1632",
+               "month": "5",
+               "day": "22"
+            },
+            {
+               "type": "gregory",
+               "year": "1633",
+               "month": "2",
+               "day": "7"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>De onde era Manuel João Branco?</b></p><ul class=\"htSrcFacts\"><li>Pedro Taques diz que Manuel João Branco, marido de Maria Leme, era natural de Setúbal e que, depois de visitar a corte, voltou para São Paulo, onde morreu.</li><li>Silva Leme repete este relato e diz que ele foi inventariado em <htdate0>.</li><li>No seu testamento, Manuel João Branco declara que era filho de Simão João e Felippa Vaz, naturais de Rascoia, no termo de Avelar.</li><li>O seu inventário diz que ele morreu na cidade de Lisboa, e foi aberto em <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">De onde eram os pais de Manuel João Branco?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">De Rascoia, no termo de Avelar, como ele mesmo declarou no seu testamento.</span><span class=\"htSrcWhy\">Correto! O testamento dá as palavras de Manuel João Branco sobre os seus próprios pais.</span></li><li><span class=\"htSrcOption\">De Setúbal, porque dois autores dizem isso.</span><span class=\"htSrcWhy\">Silva Leme repete Pedro Taques, então os dois livros contam como uma única versão, e ela não concorda com o testamento.</span></li><li><span class=\"htSrcOption\">Não podemos saber, porque as fontes não concordam.</span><span class=\"htSrcWhy\">O desacordo é entre uma fonte primária e livros tardios. Neste caso, preferimos o testamento.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Silva Leme e o testamento concordam nos nomes dos pais, Simão João e Felippa Vaz. O que devemos fazer?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Aceitar os nomes, que o testamento confirma, e rejeitar os lugares e as datas que o testamento e o inventário contradizem.</span><span class=\"htSrcWhy\">Exatamente! Um livro pode acertar alguns detalhes e errar outros, então cada detalhe é avaliado separadamente.</span></li><li><span class=\"htSrcOption\">Rejeitar tudo o que Silva Leme escreveu.</span><span class=\"htSrcWhy\">Os nomes dos pais são confirmados pelo testamento, então esta parte do seu relato pode ser usada.</span></li><li><span class=\"htSrcOption\">Aceitar tudo o que Silva Leme escreveu, porque ele acertou os nomes.</span><span class=\"htSrcWhy\">Acertar os nomes não torna corretos os seus lugares e datas: o inventário mostra que Manuel morreu em Lisboa.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1641",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1643",
+               "month": "7",
+               "day": "16"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Jorge ou Belchior?</b></p><ul class=\"htSrcFacts\"><li>O inventário de Braz Esteves Leme foi aberto em <htdate0>. Na sua lista de filhos naturais, os netos Jeronymo e Matheus herdam no lugar do seu falecido pai, Jorge Esteves.</li><li>Na petição para reconhecer os herdeiros, no mesmo inventário, os dois netos são \"filhos que ficaram de Belchior Esteves defunto seu pae\".</li><li>Silva Leme não menciona Jorge e coloca Jeronimo entre os filhos de Braz Esteves Leme.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A lista e a petição são fontes primárias, e não concordam sobre o nome do pai. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Jeronymo e Matheus eram netos de Braz Esteves Leme por um filho que já tinha morrido, sem fixar o nome desse filho.</span><span class=\"htSrcWhy\">Correto! Os dois documentos concordam na relação; eles discordam apenas no nome.</span></li><li><span class=\"htSrcOption\">Que o pai era Jorge, porque a lista aparece primeiro no inventário.</span><span class=\"htSrcWhy\">Aparecer primeiro em um documento não torna uma página mais confiável do que outra página do mesmo documento.</span></li><li><span class=\"htSrcOption\">Que Jeronymo era filho de Braz Esteves Leme, como diz Silva Leme.</span><span class=\"htSrcWhy\">As duas fontes primárias fazem de Jeronymo um neto, não um filho. A versão de Silva Leme vai contra elas.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Como este pai deve ser escrito na árvore genealógica?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como uma única pessoa, com os dois nomes na sua história e o desacordo explicado em um quadro de Contradições.</span><span class=\"htSrcWhy\">Exatamente! É assim que o History Tracers o registra: uma única entrada de pessoa e as duas versões mostradas ao leitor.</span></li><li><span class=\"htSrcOption\">Como dois irmãos diferentes, Jorge e Belchior, cada um com os mesmos dois filhos.</span><span class=\"htSrcWhy\">Os dois documentos descrevem os mesmos dois netos. Criar dois pais duplicaria os filhos.</span></li><li><span class=\"htSrcOption\">Devemos deixá-lo fora da árvore.</span><span class=\"htSrcWhy\">Deixá-lo de fora também quebraria a ligação entre Braz Esteves Leme e os seus netos, que os dois documentos confirmam.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1636",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Salvador ou Antonio?</b></p><ul class=\"htSrcFacts\"><li>O inventário de Antonio Pedroso de Barros nomeia os seus filhos legítimos: Pedro, Salvador, Ignez e Luzia.</li><li>O inventário da sua mãe, Luzia Leme, nomeia os seus órfãos: Pedro, Antonio, Ignez e Luzia.</li><li>Pedro Taques, que escreveu muito depois, diz que o filho chamado Antonio Pedroso de Barros tinha sido batizado como Salvador.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Os dois inventários são fontes primárias e dão nomes diferentes a um dos filhos. O que podemos afirmar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que o casal teve quatro filhos, Pedro, Ignez, Luzia e um filho que aparece como Salvador em um inventário e como Antonio no outro.</span><span class=\"htSrcWhy\">Correto! Três nomes concordam, e os dois documentos contam quatro filhos, então a diferença está em um nome.</span></li><li><span class=\"htSrcOption\">Que eles tiveram cinco filhos: Pedro, Salvador, Antonio, Ignez e Luzia.</span><span class=\"htSrcWhy\">Cada inventário lista apenas quatro filhos. Adicionar os dois nomes criaria uma pessoa que nenhum documento conta.</span></li><li><span class=\"htSrcOption\">Que um dos inventários é falso.</span><span class=\"htSrcWhy\">Nomes diferentes para a mesma pessoa são comuns nos documentos desta época. Isso não torna um inventário falso.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A explicação de Pedro Taques pode nos ajudar?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sim, como uma hipótese que explica os dois documentos, mas continuamos mostrando os dois nomes e dizemos que a explicação vem de um livro tardio.</span><span class=\"htSrcWhy\">Exatamente! Um livro tardio pode sugerir como conciliar as fontes primárias, mas não as substitui.</span></li><li><span class=\"htSrcOption\">Não. Tudo o que Pedro Taques escreveu deve ser ignorado.</span><span class=\"htSrcWhy\">Livros tardios podem ser úteis quando as suas afirmações concordam com os documentos. Aqui a sua explicação combina com os dois inventários.</span></li><li><span class=\"htSrcOption\">Sim, e prova que o filho sempre se chamou Salvador.</span><span class=\"htSrcWhy\">Pedro Taques não mostra o registro de batismo, então a sua explicação continua sendo uma hipótese.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Os herdeiros de Antonia Leme</b></p><ul class=\"htSrcFacts\"><li>No seu testamento, Antonia Leme nomeia oito filhos, entre eles Maria do Prado, casada com André Corrêa, e uma filha solteira, Maria Lemes.</li><li>A lista de herdeiros feita depois da sua morte nomeia os herdeiros da sua falecida filha Antonia de Castro, e Maria do Prado, casada com André Rodrigues Saraiva; Maria Lemes não aparece.</li><li>O testamento não menciona Antonia de Castro, Izabel nem Francisco, que aparecem na lista de herdeiros.</li><li>Pedro Taques dá oito filhos, sem Antonia de Castro, entre eles Maria Leme do Prado, esposa de João Pereira de Avelar.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O testamento e a lista de herdeiros são fontes primárias. Quais filhos podemos aceitar com mais confiança?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Os que aparecem nos dois documentos.</span><span class=\"htSrcWhy\">Correto! Quando duas fontes primárias nomeiam a mesma pessoa, a evidência é mais forte.</span></li><li><span class=\"htSrcOption\">Apenas os do testamento, porque Antonia Leme o escreveu ela mesma.</span><span class=\"htSrcWhy\">A lista de herdeiros foi feita para a partilha dos seus bens, e também nomeia filhos que o testamento omite.</span></li><li><span class=\"htSrcOption\">Apenas os do livro de Pedro Taques, porque ele lista oito filhos como o testamento.</span><span class=\"htSrcWhy\">O mesmo número não é a mesma lista: Pedro Taques omite Antonia de Castro, que está na lista de herdeiros.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O marido de Maria do Prado é André Corrêa no testamento e André Rodrigues Saraiva na lista de herdeiros. O que devemos escrever?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que Maria do Prado era casada, e mostrar os dois nomes, porque não podemos dizer se eram o mesmo homem ou dois maridos.</span><span class=\"htSrcWhy\">Exatamente! Os dois documentos confirmam o casamento; apenas a identidade do marido é incerta.</span></li><li><span class=\"htSrcOption\">João Pereira de Avelar, o marido dado por Pedro Taques.</span><span class=\"htSrcWhy\">Este terceiro nome vem apenas de um livro tardio e não aparece em nenhum dos documentos.</span></li><li><span class=\"htSrcOption\">Devemos escolher um dos dois nomes ao acaso.</span><span class=\"htSrcWhy\">Uma escolha ao acaso esconde a incerteza. O leitor deve ver que os documentos não concordam.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Uma peça de José de Anchieta</b></p><ul class=\"htSrcFacts\"><li>No seu testemunho no processo apostólico para a canonização de José de Anchieta, Aleixo Leme diz que participou de uma peça de Anchieta encenada na vila de São Vicente.</li><li>Manoel Valente Barbas situa esta peça, a <i>Pregação Universal</i>, em São Vicente, na passagem do ano de <htdate0> para <htdate1>.</li><li>H. V. Castro Coelho, com base em uma edição moderna das peças de Anchieta, diz que ela foi encenada na vila de São Paulo em <htdate2>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O testemunho de Aleixo Leme é uma fonte primária para o lugar onde a peça foi encenada?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sim. Ele participou da peça e descreve o que ele mesmo viu.</span><span class=\"htSrcWhy\">Correto! Uma testemunha que participou do fato é uma fonte primária para ele, mesmo que a sua memória também deva ser verificada.</span></li><li><span class=\"htSrcOption\">Não, porque foi escrito em um processo religioso.</span><span class=\"htSrcWhy\">O objetivo do processo não muda o fato de que Aleixo esteve presente na peça.</span></li><li><span class=\"htSrcOption\">Não, porque Aleixo Leme era membro da família estudada.</span><span class=\"htSrcWhy\">Fazer parte da família não impede alguém de ser testemunha. Aqui ele fala de um fato do qual participou.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Castro Coelho situa a peça em São Paulo. O que devemos fazer com a sua versão?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Registrá-la como uma versão diferente, mas preferir a testemunha, a menos que um documento da época apoie São Paulo.</span><span class=\"htSrcWhy\">Exatamente! Um autor moderno precisa mostrar evidências da época para contradizer alguém que esteve lá.</span></li><li><span class=\"htSrcOption\">Preferi-la, porque é o estudo mais recente.</span><span class=\"htSrcWhy\">Ser recente não torna um estudo correto. O que importa é a evidência que apoia cada afirmação.</span></li><li><span class=\"htSrcOption\">Decidir que a peça foi encenada nas duas vilas no mesmo dia.</span><span class=\"htSrcWhy\">Nenhuma fonte diz isso. Seria uma nova afirmação inventada para evitar a contradição.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1576",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1577",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1576",
+               "month": "1",
+               "day": "31"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Um inventário impresso em um livro</b></p><ul class=\"htSrcFacts\"><li>O inventário de Fernão Dias foi aberto em <htdate0>, poucos dias depois da sua morte.</li><li>Séculos depois, os inventários e testamentos de São Paulo foram transcritos e impressos na série <i>Inventários e Testamentos</i>.</li><li>No seu testamento, Fernão Dias diz que apenas Francisco e Vicente, filhos da sua primeira esposa, Helena Teixeira, foram para a Bahia, e que Francisco se casou lá e teve uma filha.</li><li>Silva Leme, seguindo Pedro Taques, diz que os três filhos de Helena Teixeira foram para a Bahia, onde Antonio Teixeira se casou e deixou uma filha.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\"><i>Inventários e Testamentos</i> é um livro impresso, publicado séculos depois de Fernão Dias. Ele continua sendo uma fonte primária para a sua família?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sim. Ele transcreve o testamento e o inventário escritos na época, sem acrescentar as conclusões de um genealogista.</span><span class=\"htSrcWhy\">Correto! O que importa é o texto: uma transcrição fiel conserva as palavras do documento original.</span></li><li><span class=\"htSrcOption\">Não, porque todo livro impresso é uma referência posterior.</span><span class=\"htSrcWhy\">Uma edição impressa de um documento é diferente de um livro que conta uma história sobre a família. Ela reproduz o próprio documento.</span></li><li><span class=\"htSrcOption\">Não, porque foi impresso depois do livro de Silva Leme.</span><span class=\"htSrcWhy\">A data de impressão não importa: o texto foi escrito quando Fernão Dias morreu.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual filho de Helena Teixeira se casou na Bahia?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Francisco, como diz Fernão Dias no seu testamento.</span><span class=\"htSrcWhy\">Exatamente! O pai sabia onde os seus filhos moravam e quem tinha se casado.</span></li><li><span class=\"htSrcOption\">Antonio, como dizem Silva Leme e Pedro Taques.</span><span class=\"htSrcWhy\">O testamento diz que Antonio não foi para a Bahia. De fato, o inventário o registra morando em São Paulo.</span></li><li><span class=\"htSrcOption\">Os três filhos, porque todos foram para a Bahia.</span><span class=\"htSrcWhy\">O testamento diz que apenas Francisco e Vicente foram para a Bahia.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1605",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Da Madeira ou de Óbidos?</b></p><ul class=\"htSrcFacts\"><li>Silva Leme diz que Antão Leme se casou na ilha da Madeira e que o seu filho Pedro foi dessa ilha para São Vicente.</li><li>Uma escritura de venda de <htdate0>, guardada na Torre do Tombo, mostra Antão Leme em Lisboa prestes a ir para o Brasil, e o seu filho Pero Leme e Luzia Fernandes vendendo os seus bens em São Mamede, no termo de Óbidos.</li><li>No processo para a canonização de José de Anchieta, um testemunho diz que Leonor Leme, filha de Pero Leme, era natural de Óbidos.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Para o lugar onde a família morava antes de ir para o Brasil, qual fonte é primária?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">A escritura de venda, escrita em Portugal quando a família se preparava para partir.</span><span class=\"htSrcWhy\">Correto! A escritura foi escrita no tempo e no lugar dos fatos que registra.</span></li><li><span class=\"htSrcOption\">Silva Leme, porque ele escreveu um livro inteiro sobre a família.</span><span class=\"htSrcWhy\">Silva Leme escreveu séculos depois e não conhecia esta escritura. O tamanho de um livro não o torna uma fonte primária.</span></li><li><span class=\"htSrcOption\">Nenhuma, porque a escritura não menciona a Madeira.</span><span class=\"htSrcWhy\">Uma fonte primária não precisa mencionar a versão que ela contradiz. Ela registra onde a família realmente estava.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A escritura e o testemunho no processo de José de Anchieta foram escritos com finalidades diferentes. Por que é importante que eles concordem?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque duas fontes independentes, feitas por pessoas diferentes por motivos diferentes, apontam para a mesma região, Óbidos.</span><span class=\"htSrcWhy\">Exatamente! Fontes independentes que concordam são muito mais fortes do que livros tardios que se copiam.</span></li><li><span class=\"htSrcOption\">Porque as duas foram escritas por Pedro Taques.</span><span class=\"htSrcWhy\">Pedro Taques não escreveu nenhuma delas. Ele não conhecia a escritura e disse que a família veio da Madeira.</span></li><li><span class=\"htSrcOption\">Não é importante, porque uma venda e um testemunho não têm nada a ver com genealogia.</span><span class=\"htSrcWhy\">Muitos fatos genealógicos vêm de documentos feitos para outras finalidades, como vendas, inventários e testemunhos.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1542",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Os filhos naturais de Braz Esteves Leme</b></p><ul class=\"htSrcFacts\"><li>Pedro Taques diz que Braz Esteves Leme nunca se casou, mas teve catorze filhos naturais com várias mulheres indígenas, e que estes filhos foram excluídos da herança, pela condição nobre do pai, por uma sentença de <htdate1> a favor dos seus irmãos.</li><li>Américo de Moura diz que os filhos naturais foram deserdados pelos tios, que alegaram os seus privilégios de nobreza.</li><li>No inventário de Braz Esteves Leme, em <htdate0>, o juiz de órfãos declarou os filhos naturais herdeiros universais do pai.</li><li>O inventário da sua irmã, Lucrécia Leme, mostra os seus bens divididos entre Lucrécia e o irmão deles, Pedro Leme, como herdeiros.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que as fontes primárias mostram?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Que os filhos naturais foram primeiro declarados herdeiros, e que os bens passaram depois aos irmãos de Braz Esteves Leme.</span><span class=\"htSrcWhy\">Correto! Os dois inventários registram dois momentos da mesma disputa.</span></li><li><span class=\"htSrcOption\">Que os filhos naturais nunca tiveram direito à herança.</span><span class=\"htSrcWhy\">O inventário mostra que um juiz os declarou herdeiros. Os seus direitos só foram retirados depois.</span></li><li><span class=\"htSrcOption\">Que Braz Esteves Leme não teve filhos.</span><span class=\"htSrcWhy\">O inventário nomeia os seus filhos naturais e até dois netos.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que devemos ter cuidado quando um nobiliário destaca a condição nobre de uma família em um caso como este?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque o autor queria mostrar a nobreza da família, e os filhos de mães indígenas, que perderam a herança, podiam facilmente desaparecer da história.</span><span class=\"htSrcWhy\">Exatamente! Procurar as pessoas que ficaram fora de uma história faz parte de avaliar o seu autor.</span></li><li><span class=\"htSrcOption\">Porque a nobreza não existia no Brasil.</span><span class=\"htSrcWhy\">As pretensões de nobreza eram usadas no Brasil, e aqui foram usadas no juízo para decidir uma herança.</span></li><li><span class=\"htSrcOption\">Não devemos ter cuidado, porque a nobreza sempre é provada por documentos.</span><span class=\"htSrcWhy\">Uma pretensão de nobreza continua sendo uma afirmação, e pode servir aos interesses de quem a faz.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "1636",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "1640",
+               "month": "3",
+               "day": "3"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Um nobre dos Açores?</b></p><ul class=\"htSrcFacts\"><li>Pedro Taques diz que Maria Leite, esposa de Pedro Dias, era filha de Paschoal Leite Furtado, um nobre da ilha de Santa Maria, nos Açores, e baseia esta ascendência nobre em um brasão de armas que ele mesmo tinha registrado na câmara de São Paulo.</li><li>O inventário de Pedro Dias nomeia o pai de Maria Leite apenas como Paschoal Leite, já falecido.</li><li>Testemunhas do processo de canonização de José de Anchieta disseram que Paschoal Leite descendia de indígenas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Qual informação sobre Paschoal Leite está mais perto da sua vida?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">O inventário, escrito na época, e os testemunhos dados no processo de José de Anchieta.</span><span class=\"htSrcWhy\">Correto! Estas fontes foram escritas muito mais perto da vida de Paschoal Leite do que o livro de Pedro Taques.</span></li><li><span class=\"htSrcOption\">O relato de Pedro Taques, porque se baseia em um brasão de armas.</span><span class=\"htSrcWhy\">Pedro Taques não mostra que o brasão pertencia a Paschoal Leite, e escreveu muito depois dele.</span></li><li><span class=\"htSrcOption\">Os dois são igualmente confiáveis, porque todos são textos escritos.</span><span class=\"htSrcWhy\">Estar escrito não torna os textos igualmente confiáveis. Devemos perguntar quem os escreveu, quando e por quê.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Por que um nobiliário daquela época poderia mudar a ascendência de Paschoal Leite?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Porque o livro queria provar a nobreza das famílias, e uma ascendência indígena não combinava com os ideais de nobreza do seu tempo.</span><span class=\"htSrcWhy\">Exatamente! O desejo de mostrar uma origem nobre pode apagar pessoas da história de uma família. O History Tracers mostra as duas versões.</span></li><li><span class=\"htSrcOption\">Porque as testemunhas do processo queriam esconder a sua nobreza.</span><span class=\"htSrcWhy\">As testemunhas não tinham motivo para inventar uma ascendência indígena, que não trazia nenhuma vantagem naquela época.</span></li><li><span class=\"htSrcOption\">Porque Paschoal Leite e Paschoal Leite Furtado eram dois homens diferentes.</span><span class=\"htSrcWhy\">As duas versões descrevem o pai da mesma Maria Leite, então falam da mesma pessoa.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"bef0d876-1105-4eb7-902c-72129d0baeb0\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>De onde vem o nome Paes Leme?</b></p><ul class=\"htSrcFacts\"><li>Pedro Taques de Almeida Paes Leme, autor da <i>Nobiliarchia Paulistana</i>, diz que Lucrécia Leme se casou com o seu tio Fernando Dias Paes, natural de Abrantes, e Silva Leme o faz filho de Pero Leme e Isabel Paes.</li><li>Silva Leme chama os seus filhos de Fernão Dias Paes Leme e Pedro Dias Paes Leme.</li><li>O inventário de Fernão Dias nomeia o pai como Fernão Dias e os filhos como Fernão Dias e Pero Dias.</li><li>O inventário de Lucrécia Leme nomeia o seu filho Fernão Dias Leme, sem Paes.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O que os inventários mostram sobre o sobrenome duplo Paes Leme para estes homens?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Os documentos da época não o usam: o nome composto aparece nos livros posteriores.</span><span class=\"htSrcWhy\">Correto! Nos inventários, o pai e os seus filhos se chamam Fernão Dias, Pero Dias e Fernão Dias Leme.</span></li><li><span class=\"htSrcOption\">Que eles sempre se chamaram Paes Leme.</span><span class=\"htSrcWhy\">Nenhum dos inventários citados usa Paes Leme para o pai ou os seus filhos.</span></li><li><span class=\"htSrcOption\">Que Fernão Dias era filho de Isabel Paes.</span><span class=\"htSrcWhy\">Os inventários não nomeiam os pais de Fernão Dias, e o testamento de Pero Leme não o nomeia como filho.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">O próprio autor da <i>Nobiliarchia</i> tinha os sobrenomes Paes Leme. O que devemos perguntar sobre o seu relato?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Se ele tinha motivos para preferir uma versão que dá ao sobrenome Paes Leme uma origem mais antiga, e aceitar apenas o que os documentos confirmam.</span><span class=\"htSrcWhy\">Exatamente! Um autor pode ser honesto e ainda assim ser influenciado pela história que deseja para a sua própria família.</span></li><li><span class=\"htSrcOption\">Nada: um autor sempre conhece a sua própria família melhor do que ninguém.</span><span class=\"htSrcWhy\">Pedro Taques viveu muito depois destas pessoas, e o seu relato contradiz os próprios documentos delas em vários pontos.</span></li><li><span class=\"htSrcOption\">Se devemos apagar o livro inteiro.</span><span class=\"htSrcWhy\">O livro continua útil como fonte de hipóteses e como testemunha do que o seu autor acreditava.</span></li></ul></div></div>",
+         "date_time": null
       }
    ],
    "date_time": [

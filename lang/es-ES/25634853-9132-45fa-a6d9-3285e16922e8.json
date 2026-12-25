@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "25634853-9132-45fa-a6d9-3285e16922e8"
    ],
    "audio": [
@@ -28,7 +29,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1794016843"
+      "1798146217"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -1871,16 +1872,54 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "¿La dinastía de Awan mencionada en la <b>Lista de los Reyes Sumerios</b> es la mejor documentada?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "No existe ningún tipo de información confiable sobre esos supuestos reyes; por lo tanto, se trata de una de las dinastías peor documentadas."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"25634853-9132-45fa-a6d9-3285e16922e8\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Tres reyes de Awan sin nombre</b></p><ul class=\"htSrcFacts\"><li>La <i>Lista de los Reyes Sumerios</i> dice que tres reyes gobernaron en Awan, durante un total de 356 años.</li><li>Solo el nombre del tercer rey se conserva parcialmente: Ku-ul-..., que gobernó durante 36 años.</li><li>Una segunda lista, hallada en Susa, nombra doce reyes de Awan, y no se conoce ninguna conexión entre las dos listas.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Cómo debemos registrar a los dos primeros reyes?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Como “Desconocido”, indicando solo su posición en la lista.</span><span class=\"htSrcWhy\">¡Correcto! Registramos lo que dice la fuente y nada más.</span></li><li><span class=\"htSrcOption\">Con los nombres de los primeros reyes de la lista de Susa.</span><span class=\"htSrcWhy\">No se conoce ninguna conexión entre las dos listas, así que esto inventaría una identificación.</span></li><li><span class=\"htSrcOption\">No debemos registrarlos de ninguna manera.</span><span class=\"htSrcWhy\">La lista los menciona; podemos registrarlos mostrando lo poco que sabemos.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Los tres reyes de Awan de esta lista están emparentados entre sí?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No lo sabemos. La lista no da ninguna relación entre ellos.</span><span class=\"htSrcWhy\">¡Exactamente! Sin una relación declarada, cada rey queda sin padres en el árbol.</span></li><li><span class=\"htSrcOption\">Sí. Los reyes de la misma ciudad siempre son una familia.</span><span class=\"htSrcWhy\">Gobernar la misma ciudad no hace parientes a las personas.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "¿La dinastía de Awan mencionada en la lista de los <b>12 reyes de Awan</b> incluye reyes verificados?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "Según los documentos conocidos hasta el momento, al menos tres reyes son reconocidos como figuras históricas. Aun así, como vimos en el caso del último rey, es probable que la línea dinástica haya sido en gran parte una invención posterior."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"25634853-9132-45fa-a6d9-3285e16922e8\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Los doce reyes de Awan</b></p><ul class=\"htSrcFacts\"><li>La lista de doce reyes de Awan hallada en Susa probablemente se escribió entre <htdate0> y <htdate1>.</li><li>Los siete primeros reyes, de Peli a Kikku-siwe-tempt, no se mencionan en ninguna otra fuente conocida.</li><li>Una inscripción fechada en <htdate2> menciona a “Luh-ishshan”, el octavo rey, como vasallo de Sargón de Akkad.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Podemos aceptar a Luhishshan como una persona real?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sí. Una inscripción de su propia época lo menciona, independientemente de la lista.</span><span class=\"htSrcWhy\">¡Correcto! Es el primer rey de esta lista cuya existencia puede confirmarse.</span></li><li><span class=\"htSrcOption\">No. Nadie en una lista escrita tan tarde puede ser real.</span><span class=\"htSrcWhy\">Una lista tardía puede contener personas reales; lo que importa es la evidencia independiente.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Y los siete primeros reyes de la lista?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No pueden considerarse históricos, porque solo aparecen en esta lista.</span><span class=\"htSrcWhy\">¡Exactamente! Confirmar a un rey no confirma a los demás.</span></li><li><span class=\"htSrcOption\">Son reales, porque el octavo rey es real.</span><span class=\"htSrcWhy\">Cada persona necesita su propia evidencia.</span></li><li><span class=\"htSrcOption\">Eran los padres y abuelos de Luhishshan.</span><span class=\"htSrcWhy\">La lista no da ninguna relación entre estos reyes y Luhishshan.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-1800",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-1600",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2325",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"25634853-9132-45fa-a6d9-3285e16922e8\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>¿Kutik-Inshushinak o Puzur-Inshushinak?</b></p><ul class=\"htSrcFacts\"><li>El último rey de la lista de doce reyes de Awan, Kutik-Inshushinak, se identifica en algunas fuentes con Puzur-Inshushinak.</li><li>Puzur-Inshushinak está documentado en al menos doce inscripciones, primero como gobernador y después como rey (<i>lugal</i>).</li><li>El rey anterior, Hita, puede ser mencionado en un tratado de <htdate0>, mientras que Puzur-Inshushinak vivió hacia <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Qué fuente nos dice de forma más confiable quién fue Puzur-Inshushinak?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Sus propias inscripciones, hechas durante su vida.</span><span class=\"htSrcWhy\">¡Correcto! Son fuentes primarias, y también muestran cómo cambiaron sus títulos.</span></li><li><span class=\"htSrcOption\">La lista de doce reyes, porque muestra a sus antepasados.</span><span class=\"htSrcWhy\">La lista se escribió después y no afirma que los reyes anteriores fueran sus antepasados.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">¿Debemos dibujar a Puzur-Inshushinak como descendiente de Hita?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. Unos 180 años los separan, y Potts sugiere que puede no pertenecer al linaje real de Awan, o que la lista puede ser ficticia.</span><span class=\"htSrcWhy\">¡Exactamente! Estar a continuación en una lista no hace a alguien descendiente.</span></li><li><span class=\"htSrcOption\">Sí. La lista lo pone justo después de Hita.</span><span class=\"htSrcWhy\">Un orden de sucesión no es una declaración de filiación.</span></li><li><span class=\"htSrcOption\">Sí. Ambos tienen nombres que terminan en -Inshushinak.</span><span class=\"htSrcWhy\">El nombre de Hita no termina en -Inshushinak, y una parte común de un nombre no prueba una relación.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2100",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       }
    ],
    "date_time": null

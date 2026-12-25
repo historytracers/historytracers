@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "25634853-9132-45fa-a6d9-3285e16922e8"
    ],
    "audio": [
@@ -28,7 +29,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1794016842"
+      "1798146216"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -1871,16 +1872,54 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "Is the Awan dynasty mentioned in the <b>Sumerian King List</b> the best documented dynasty?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "There is no reliable information about these supposed kings; therefore, it is one of the least documented dynasties."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"25634853-9132-45fa-a6d9-3285e16922e8\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Three kings of Awan without names</b></p><ul class=\"htSrcFacts\"><li>The <i>Sumerian King List</i> says that three kings ruled in Awan, for a total of 356 years.</li><li>Only the name of the third king is partially preserved: Ku-ul-..., who ruled for 36 years.</li><li>A second list, found in Susa, names twelve kings of Awan, and there is no known connection between the two lists.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we record the first two kings?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As “Unknown”, stating only their position in the list.</span><span class=\"htSrcWhy\">Correct! We register what the source says and nothing more.</span></li><li><span class=\"htSrcOption\">With the names of the first kings of the Susa list.</span><span class=\"htSrcWhy\">No known connection exists between the two lists, so this would invent an identification.</span></li><li><span class=\"htSrcOption\">We should not record them at all.</span><span class=\"htSrcWhy\">The list mentions them; we can record them while showing how little we know.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Are the three kings of Awan in this list related to each other?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">We do not know. The list gives no relationship between them.</span><span class=\"htSrcWhy\">Exactly! Without a stated relationship, each king stays without parents in the tree.</span></li><li><span class=\"htSrcOption\">Yes. Kings of the same city are always one family.</span><span class=\"htSrcWhy\">Ruling the same city does not make people relatives.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Does the Awan dynasty mentioned in the list of the <b>12 Kings of Awan</b> include verified kings?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "According to the documents known so far, at least three kings are recognized as historical figures. Even so, as we saw with the last king, it is likely that the lineage was largely fabricated."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"25634853-9132-45fa-a6d9-3285e16922e8\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The twelve kings of Awan</b></p><ul class=\"htSrcFacts\"><li>The list of twelve kings of Awan found in Susa was probably written between <htdate0> and <htdate1>.</li><li>The first seven kings, from Peli to Kikku-siwe-tempt, are not mentioned in any other known source.</li><li>An inscription dated to <htdate2> mentions “Luh-ishshan”, the eighth king, as a vassal of Sargon of Akkad.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we accept Luhishshan as a real person?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. An inscription from his own time mentions him, independently of the list.</span><span class=\"htSrcWhy\">Correct! He is the first king of this list whose existence can be confirmed.</span></li><li><span class=\"htSrcOption\">No. Nobody in a list written so late can be real.</span><span class=\"htSrcWhy\">A late list can contain real people; what matters is the independent evidence.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">And the first seven kings of the list?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">They cannot be considered historical, because they appear only in this list.</span><span class=\"htSrcWhy\">Exactly! Confirming one king does not confirm the others.</span></li><li><span class=\"htSrcOption\">They are real, because the eighth king is real.</span><span class=\"htSrcWhy\">Each person needs evidence of their own.</span></li><li><span class=\"htSrcOption\">They were the fathers and grandfathers of Luhishshan.</span><span class=\"htSrcWhy\">The list gives no relationship between these kings and Luhishshan.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-1800",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-1600",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2325",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"25634853-9132-45fa-a6d9-3285e16922e8\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Kutik-Inshushinak or Puzur-Inshushinak?</b></p><ul class=\"htSrcFacts\"><li>The last king of the list of twelve kings of Awan, Kutik-Inshushinak, is identified in some sources with Puzur-Inshushinak.</li><li>Puzur-Inshushinak is documented in at least twelve inscriptions, first as governor and later as king (<i>lugal</i>).</li><li>The previous king, Hita, may be mentioned in a treaty of <htdate0>, while Puzur-Inshushinak lived around <htdate1>.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which source tells us most reliably who Puzur-Inshushinak was?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">His own inscriptions, made during his life.</span><span class=\"htSrcWhy\">Correct! They are primary sources, and they also show how his titles changed.</span></li><li><span class=\"htSrcOption\">The list of twelve kings, because it shows his ancestors.</span><span class=\"htSrcWhy\">The list was written later and does not state that the earlier kings were his ancestors.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Should we draw Puzur-Inshushinak as a descendant of Hita?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. About 180 years separate them, and Potts suggests that he may not belong to the royal lineage of Awan, or that the list may be fictitious.</span><span class=\"htSrcWhy\">Exactly! Being next in a list does not make someone a descendant.</span></li><li><span class=\"htSrcOption\">Yes. The list puts him right after Hita.</span><span class=\"htSrcWhy\">An order of succession is not a statement of filiation.</span></li><li><span class=\"htSrcOption\">Yes. Both have names ending in -Inshushinak.</span><span class=\"htSrcWhy\">Hita's name does not end in -Inshushinak, and a shared part of a name does not prove a relationship.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2280",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-2100",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       }
    ],
    "date_time": null

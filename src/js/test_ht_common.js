@@ -415,3 +415,156 @@ test('htFillWebPage joins array reviewers and substitutes Qodo', () => {
   assert.equal(reviewersOf('Qodo and Team'), QODO_LINK + ' and Team');
   assert.equal(reviewersOf(['Alice', 'CodeRabbit', 'Qodo']), 'Alice, ' + CODE_RABBIT_LINK + ', ' + QODO_LINK);
 });
+
+const TREE_FAMILIES = `[{ people: [
+  { id: 'a', fullname: 'A', is_real: true, marriages: [{ id: 'w', name: 'Wife', type: 'theory' }],
+    children: [{ id: 'b', name: 'b', marriage_id: 'w', type: 'theory' }, { id: 'leaf', name: 'Leaf', type: 'hypothesis' }] },
+  { id: 'b', fullname: 'B', is_real: true,
+    parents: [{ father_id: 'a', father_name: 'A', mother_id: 'w', mother_name: 'Wife', type: 'hypothesis' }],
+    children: [{ id: 'c', name: 'c', type: 'theory' }] },
+  { id: 'c', fullname: 'C', is_real: false,
+    parents: [{ father_id: 'c', father_name: 'C', mother_id: 'b', mother_name: 'B', type: 'theory' }] }
+] }]`;
+
+test('htBuildFamilyTree merges both sides of the relationships and the hypothetical type wins', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
+  assert.equal(run(`JSON.stringify([...t.children.get('a')])`), '[["b",false],["leaf",false]]');
+  assert.equal(run(`JSON.stringify([...t.parents.get('b')])`), '[["a",false],["w",false]]');
+  assert.equal(run(`t.people.get('b').name`), 'B');
+  // People without an entry are real only when a proved relationship says so.
+  assert.equal(run(`t.people.get('w').real`), true);
+  assert.equal(run(`t.people.get('leaf').real`), false);
+  assert.equal(run(`t.people.get('c').real`), false);
+});
+
+test('htFamilyTreeBranch follows both directions and stops on loops', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
+  // "c" is listed as their own father in the data.
+  assert.equal(run(`JSON.stringify(htFamilyTreeBranch(t, 'c', 'parents').map(n => n.id))`), '["b"]');
+  assert.equal(run(`htFamilyTreeBranch(t, 'c', 'parents')[0].branches.length`), 2);
+  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children').find(n => n.id === 'b').branches[0].id`), 'c');
+  run(`t.children.set('c', new Map([['a', true]]))`);
+  assert.equal(run(`htFamilyTreeBranch(t, 'a', 'children').find(n => n.id === 'b').branches[0].branches.length`), 0);
+});
+
+test('htFamilyTreeDepth respects the available columns and rows', () => {
+  const { run } = createSandbox();
+  run(`var b = htFamilyTreeBranch(htBuildFamilyTree(${TREE_FAMILIES}), 'c', 'parents')`);
+  assert.equal(run(`htFamilyTreeDepth(b, 1, 10)`), 1);
+  assert.equal(run(`htFamilyTreeDepth(b, 4, 10)`), 4);
+  assert.equal(run(`htFamilyTreeDepth(b, 4, 1)`), 1);
+  assert.equal(run(`htFamilyTreeDepth([], 3, 10)`), 3);
+});
+
+test('htFamilyTreeSpouses lists the spouses and children know their other parent', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree(${TREE_FAMILIES})`);
+  assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'a'))`), '[{"id":"w","name":"Wife","real":true,"haplogroups":[],"realRelation":true}]');
+  // The marriage is only listed by the husband, but the wife has it as well.
+  assert.equal(run(`htFamilyTreeSpouses(t, 'w')[0].id`), 'a');
+  // Children without a known mother come first and start from the person.
+  assert.equal(run(`JSON.stringify(htFamilyTreeBranch(t, 'a', 'children').map(n => [n.id, n.otherParent]))`), '[["leaf",null],["b","w"]]');
+  assert.equal(run(`htFamilyTreeSpouses(t, 'c').length`), 0);
+});
+
+test('htBuildFamilyTree shows parents of a child together without a marriage entry', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree([{ people: [{ id: 'k', fullname: 'K', is_real: true,
+    parents: [{ father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M', type: 'theory' }] }] }])`);
+  assert.equal(run(`JSON.stringify(htFamilyTreeSpouses(t, 'f').map(n => [n.id, n.realRelation]))`), '[["m",true]]');
+  assert.equal(run(`t.otherParent.get('m|k')`), 'f');
+});
+
+test('the family tree carries the haplogroups of the people who have them', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'm', fullname: 'M', is_real: true, haplogroup: [{ type: 'Y', haplogroup: 'E1b1a' }, { type: 'mtDNA', haplogroup: 'L0a' }],
+      children: [{ id: 'k', name: 'K', type: 'theory' }] },
+    { id: 'k', fullname: 'K', is_real: true, haplogroup: null }] }])`);
+  assert.equal(run(`htFamilyTreeBranch(t, 'k', 'parents')[0].haplogroups.map(h => h.type + ':' + h.haplogroup).join()`), 'Y:E1b1a,mtDNA:L0a');
+  assert.equal(run(`htFamilyTreeBranch(t, 'm', 'children')[0].haplogroups.length`), 0);
+});
+
+test('the family tree follows the links to other files, in both directions, only once', async () => {
+  const { sandbox, run } = createSandbox();
+  const files = {
+    f1: [{ people: [{ id: 'h', fullname: 'Helena', is_real: true, haplogroup: [{ type: 'mtDNA', haplogroup: 'A2' }],
+      marriages: [{ id: 'p', name: 'Pedro', type: 'theory', family_id: 'F2', external_family_file: true }] }] }],
+    f2: [{ people: [{ id: 'p', fullname: 'Pedro', is_real: true,
+      marriages: [{ id: 'h', name: 'Helena', type: 'theory', family_id: 'F1', external_family_file: true }],
+      children: [{ id: 'b', name: 'Braz', marriage_id: 'h', type: 'theory', family_id: 'BLOCK', external_family_file: false }] }] }]
+  };
+  const ids = { F1: '11111111-1111-1111-1111-111111111111', F2: '22222222-2222-2222-2222-222222222222', BLOCK: '33333333-3333-3333-3333-333333333333' };
+  const json = (name) => JSON.parse(JSON.stringify(files[name]).replace(/F1|F2|BLOCK/g, (m) => ids[m]));
+  const requested = [];
+  run(`htLoadPageMountURL = (id) => id`);
+  sandbox.$.ajax = (options) => { requested.push(options.url); return Promise.resolve({ families: json('f2') }); };
+  sandbox.f1 = json('f1');
+  const result = await run(`htLoadFamilyTreeFiles(f1, ['${ids.F1}'])`);
+  assert.deepEqual(requested, [ids.F2]);
+  assert.equal(result.complete, true);
+  sandbox.merged = result.families;
+  run(`var t = htBuildFamilyTree(merged)`);
+  assert.equal(run(`htFamilyTreeBranch(t, 'h', 'children')[0].id`), 'b');
+  assert.equal(run(`t.people.get('h').haplogroups[0].haplogroup`), 'A2');
+
+  // A file that cannot be loaded keeps the people of the current file.
+  sandbox.$.ajax = () => Promise.reject(new Error('404'));
+  const failed = await run(`htLoadFamilyTreeFiles(f1, ['${ids.F1}'])`);
+  assert.equal(failed.complete, false);
+  assert.equal(failed.families.length, 1);
+});
+
+test('the details of the tree tell what the person inherited from each parent', () => {
+  const { run } = createSandbox();
+  run(`keywords[163] = 'mt'; keywords[165] = 'Y chromosome'; keywords[167] = 'half';`);
+  run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'c', fullname: 'C', is_real: true, sex: 'masculino', haplogroup: [{ type: 'mtDNA', haplogroup: 'A2' }, { type: 'Y', haplogroup: 'R1b' }],
+      parents: [{ type: 'theory', father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M' }],
+      children: [{ id: 'k', name: 'K', type: 'theory' }] },
+    { id: 'd', fullname: 'D', is_real: true, sex: 'female' }] }, { treeFile: 'other', people: [{ id: 'k', fullname: 'K', sex: 'female', surname: 'Leme' }] }])`);
+  const dna = (id) => run(`htMountInheritedDNA(t.people.get('${id}'))`);
+  assert.match(dna('c'), /mt \(A2\).*Y chromosome \(R1b\).*half/);
+  assert.match(dna('f'), /Y chromosome \(R1b\)</);
+  assert.match(dna('m'), /mt \(A2\)</);
+  for (const id of ['m', 'd', 'k']) {
+    assert.match(dna(id), /mt.*half/);
+    assert.doesNotMatch(dna(id), /Y chromosome/);
+  }
+  // Without an own entry, the person is in the entry of a relative.
+  assert.equal(run(`t.people.get('f').place.personID`), 'c');
+  assert.equal(run(`t.people.get('f').details`), null);
+  // The own entry of the other file is better than a mention in this one.
+  assert.equal(run(`t.people.get('k').place.file + t.people.get('k').place.personID + t.people.get('k').details.surname`), 'otherkLeme');
+});
+
+test('haplogroups are deduced along the proved maternal and paternal lines', () => {
+  const { run } = createSandbox();
+  const tree = (children, extra) => run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'f', fullname: 'F', is_real: true, sex: 'male', haplogroup: [{ type: 'Y', haplogroup: 'Q1b' }, { type: 'mtDNA', haplogroup: 'B2' }],
+      children: ${children} }].concat(${extra || '[]'}) }])`);
+  const list = (id) => run(`t.people.get('${id}').haplogroups.map((h) => h.type + h.haplogroup + (h.deducedFrom ? '<' + h.deducedFrom : '')).join()`);
+  const kids = `[{ id: 's', name: 'S', type: 'theory', marriage_id: 'm' }, { id: 'd', name: 'D', type: 'theory', marriage_id: 'm' },
+    { id: 'x', name: 'X', type: 'theory', marriage_id: 'm' }, { id: 'h', name: 'H', type: 'hypothesis', marriage_id: 'm' }]`;
+  const mother = `{ father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M', type: 'theory' }`;
+  const people = (haplogroup) => `[{ id: 's', fullname: 'S', is_real: true, sex: 'masculino', parents: [${mother}], haplogroup: [{ type: 'mtDNA', haplogroup: 'C1b' }],
+      children: [{ id: 'g', name: 'G', type: 'theory' }] },
+    { id: 'd', fullname: 'D', is_real: true, sex: 'femenino', haplogroup: ${haplogroup}, children: [{ id: 'n', name: 'N', type: 'theory' }] }]`;
+
+  tree(kids, people('[]'));
+  assert.equal(list('m'), 'mtDNAC1b<S');        // from the son to the mother
+  assert.equal(list('d'), 'mtDNAC1b<S');        // to the sister, without the Y chromosome
+  assert.equal(list('n'), 'mtDNAC1b<S');        // to the children of the sister
+  assert.equal(list('x'), 'mtDNAC1b<S');        // unknown sex: no Y chromosome
+  assert.equal(list('s'), 'mtDNAC1b,YQ1b<F');   // the son has the Y chromosome of the father
+  assert.equal(list('f'), 'YQ1b,mtDNAB2');      // nothing passes between husband and wife
+  assert.equal(list('g'), '');                  // the mtDNA of a man is not inherited
+  assert.equal(list('h'), '');                  // hypothetical relationship
+
+  // Documented haplogroups that contradict each other: nothing is deduced.
+  tree(kids, people(`[{ type: 'mtDNA', haplogroup: 'A2' }]`));
+  assert.equal(list('m') + list('x') + list('n'), '');
+  assert.equal(list('d'), 'mtDNAA2');
+});

@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-var localAnswerVector = undefined;
-
 var slideIndexdf59310b = 0;
 
 function htPlusDivs(n) {
@@ -20,7 +18,7 @@ function htPlusDivs(n) {
     htShowSlideDivs(x, slideIndexdf59310b);
 }
 
-function htLoadExercise() {
+function htLoadContent() {
     htSetImageSrc("CEast", "images/Copan/CopanStelaC.jpg");
     htSetImageSrc("CWest", "images/Copan/CopanStelaCBeard.jpg");
     htSetImageSrc("imgCopanStelaA", "images/Copan/StelaACopan.jpg");
@@ -36,23 +34,9 @@ function htLoadExercise() {
     }
     htAddTreeReflection("#myFirstReflection", 55);
 
-    if (localAnswerVector == undefined) {
-        localAnswerVector = htLoadAnswersFromExercise();
-    } else {
-        htResetAnswers(localAnswerVector);
-    }
-
     htWriteNavigation();
+
+    htSrcInit();
 
     return false;
 }
-
-function htCheckAnswers()
-{
-    if (localAnswerVector != undefined) {
-        for (let i = 0; i < localAnswerVector.length; i++) {
-            htCheckExerciseAnswer("exercise"+i, localAnswerVector[i], "#answer"+i, "#explanation"+i);
-        }
-    }
-}
-
