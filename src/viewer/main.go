@@ -132,7 +132,11 @@ type optionsData struct {
 	// times-table page. It is stored server-side, like language and
 	// calendar, because browser storage does not necessarily survive a
 	// viewer restart.
-	MtObj           string `json:"mtobj"`
+	MtObj string `json:"mtobj"`
+	// TreeSexColors ("yes" or "no") is the option of the family tree that
+	// shows men in light blue and women in light red (see
+	// htEnableFamilyTreeSexColors in src/js/ht_common.js).
+	TreeSexColors   string `json:"tree_sex_colors"`
 	Port            string `json:"port"`
 	Home            string `json:"home"`
 	TLSCert         string `json:"tls_cert"`
@@ -816,6 +820,9 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 		if v := r.FormValue("mtobj"); v != "" && validMtObjs[v] {
 			data.MtObj = v
 		}
+		if v := r.FormValue("tree_sex_colors"); v == "yes" || v == "no" {
+			data.TreeSexColors = v
+		}
 		if v := r.FormValue("port"); v != "" {
 			if p, err := strconv.Atoi(v); err == nil && p >= 1 && p <= 65535 {
 				data.Port = v
@@ -1116,6 +1123,9 @@ func validateOptions(data *optionsData) {
 	}
 	if !validMtObjs[data.MtObj] {
 		data.MtObj = ""
+	}
+	if data.TreeSexColors != "yes" && data.TreeSexColors != "no" {
+		data.TreeSexColors = ""
 	}
 	if data.Port != "" {
 		if p, err := strconv.Atoi(data.Port); err != nil || p < 1 || p > 65535 {

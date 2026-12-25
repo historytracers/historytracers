@@ -2035,6 +2035,13 @@ function htFamilyTreeBox(person, isProved) {
     var box = document.createElement("div");
     box.className = "htTreeBox " + (person.real ? "htTreeReal" : "htTreeNotReal") + (isProved ? "" : " htTreeHypothetical");
     box.dataset.person = person.id;
+    // Used only when the reader selects the colors of men and women.
+    var known = htFamilyTreeData.people.get(person.id);
+    if (htIsMale(known)) {
+        box.classList.add("htTreeMale");
+    } else if (htIsFemale(known)) {
+        box.classList.add("htTreeFemale");
+    }
     var label = document.createElement("span");
     label.className = "htTreeName";
     label.innerHTML = person.name;
@@ -2483,6 +2490,63 @@ function htOpenFamilyTree(personID) {
     return false;
 }
 
+// Token of the viewer (src/viewer), or an empty string in a normal browser,
+// where /api/options does not exist.
+function htViewerToken() {
+    try {
+        return window.__ht_token || sessionStorage.getItem("__ht_token") || "";
+    } catch (e) {
+    }
+    return "";
+}
+
+// The viewer uses another port on each run, so its local storage starts empty:
+// the choice is also in the viewer options, that are read once for each page.
+var htFamilyTreeSexColorsLoaded = false;
+
+// Option to paint men with light blue and women with light red. The choice of
+// the reader is stored, and it is not selected in the first visit.
+function htEnableFamilyTreeSexColors(dialog) {
+    var option = dialog.querySelector("#htTreeSexColors");
+    var paint = function(isSelected) {
+        option.checked = isSelected;
+        dialog.classList.toggle("htTreeSexColors", isSelected);
+    };
+    paint(htPrefsRead(htPrefsKeys.treeSexColors) === "yes");
+
+    var token = htViewerToken();
+    if (token && !htFamilyTreeSexColorsLoaded) {
+        window.fetch("/api/options", { cache: "no-store", headers: { "X-HT-Token": token } }).then(function(response) {
+            return response.json();
+        }).then(function(options) {
+            // A choice made while the options were loading is newer.
+            if (htFamilyTreeSexColorsLoaded) {
+                return;
+            }
+            htFamilyTreeSexColorsLoaded = true;
+            if (options.tree_sex_colors) {
+                htPrefsWrite(htPrefsKeys.treeSexColors, options.tree_sex_colors);
+                paint(options.tree_sex_colors === "yes");
+            }
+        }).catch(function() {});
+    }
+
+    option.addEventListener("change", function() {
+        var value = option.checked ? "yes" : "no";
+        htFamilyTreeSexColorsLoaded = true;
+        paint(option.checked);
+        htPrefsWrite(htPrefsKeys.treeSexColors, value);
+        var currentToken = htViewerToken();
+        if (currentToken) {
+            window.fetch("/api/options", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded", "X-HT-Token": currentToken },
+                body: "tree_sex_colors=" + value
+            }).catch(function() {});
+        }
+    });
+}
+
 function htShowFamilyTree(personID) {
     var person = htFamilyTreeData.people.get(personID);
     if (!person) {
@@ -2497,10 +2561,12 @@ function htShowFamilyTree(personID) {
         "<div class=\"htTreeLegend\"><span class=\"htTreeReal\">" + keywords[151] + "</span><span class=\"htTreeNotReal\">" + keywords[152] + "</span>" +
         "<span>" + keywords[153] + "</span><span class=\"htTreeHypothetical\">" + keywords[154] + "</span>" +
         "<span class=\"htTreeLegendY\">" + keywords[165] + "</span><span class=\"htTreeLegendDNA\">" + keywords[163] + "</span>" +
+        "<label><input type=\"checkbox\" id=\"htTreeSexColors\"> " + keywords[170] + "</label>" +
         "<div>" + keywords[169] + "</div></div>" +
         "<div class=\"htTreeSides\"><b>\u2190 " + keywords[159] + "</b><b>" + keywords[160] + " \u2192</b></div>" +
         "<div class=\"htTreeScroll\" tabindex=\"0\"><div class=\"htTreeChart\"><svg aria-hidden=\"true\"></svg></div></div>";
     document.body.appendChild(dialog);
+    htEnableFamilyTreeSexColors(dialog);
     dialog.showModal();
 
     var scroll = dialog.querySelector(".htTreeScroll");
@@ -6034,7 +6100,8 @@ var htPrefsKeys = {
     lang: 'ht_lang',
     calendar: 'ht_calendar',
     recreio: 'ht_recreio',
-    font: 'ht_font_size'
+    font: 'ht_font_size',
+    treeSexColors: 'ht_tree_sex_colors'
 };
 
 function htPrefsRead(key) {
