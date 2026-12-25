@@ -1522,8 +1522,10 @@ function htAppendFamilyData(prefix, id, familyID, name, table, page) {
 // The tree opens on top of the page: the selected person is in the center,
 // descendants are on the left and ascendants on the right. Spouses are below
 // the person, and the lines of the children start from their other parent.
-// Haplogroups are listed below the name of the people who have them. An arrow
-// next to a box, only present while the next generation is not visible, opens it.
+// Haplogroups are listed below the name of the people who have them. The arrow
+// on the right opens the parents while they are not visible (the parents of a
+// spouse are in the tree of the spouse). The arrow on the left brings the person
+// into focus with all children.
 
 function htTreeRelationIsReal(type) {
     return typeof type === "string" && type.trim() === "theory";
@@ -1724,33 +1726,75 @@ function htFamilyTreeCouple(box, spouses) {
         var spouseBox = htFamilyTreeBox(spouse, spouse.real && spouse.realRelation);
         spouseBox.classList.add("htTreeSpouse");
         spouseBox.dataset.proved = spouse.realRelation;
+        htAddFamilyTreeFocus(spouseBox, spouse.id);
+        // The tree shows the ascendants of the person, not of the spouse.
+        if (htFamilyTreeData.parents.has(spouse.id)) {
+            htAddFamilyTreeArrow(spouseBox, false, function() {
+                htFocusFamilyTree(spouse.id);
+            });
+        }
         couple.treeOrigins.set(spouse.id, spouseBox);
         couple.appendChild(spouseBox);
     });
     return couple;
 }
 
-// Arrow that shows the next generation. It is removed when there is nothing
-// else to show.
-function htFamilyTreeArrow(box, next, direction) {
+function htAddFamilyTreeArrow(box, isLeft, onClick) {
     var button = document.createElement("button");
     button.type = "button";
-    button.className = "htTreeArrow";
-    button.textContent = (direction === "children") ? "\u2190" : "\u2192";
-    button.setAttribute("aria-label", keywords[(direction === "children") ? 159 : 160] + ": " + box.firstChild.textContent);
-    button.addEventListener("click", function() {
+    button.className = "htTreeArrow " + (isLeft ? "htTreeArrowLeft" : "htTreeArrowRight");
+    button.textContent = isLeft ? "\u2190" : "\u2192";
+    button.setAttribute("aria-label", keywords[isLeft ? 159 : 160] + ": " + box.firstChild.textContent);
+    button.addEventListener("click", onClick);
+    box.appendChild(button);
+}
+
+// Make another person the center of the tree.
+function htFocusFamilyTree(personID) {
+    htCloseFamilyTree();
+    htShowFamilyTree(personID);
+}
+
+// Arrow on the left side: everybody with children has one, except the person
+// in the center. When the children are hidden in this tree ("next"), they are
+// opened here. Otherwise the person becomes the center of the tree.
+function htAddFamilyTreeFocus(box, personID, next) {
+    if (!htFamilyTreeData.children.has(personID)) {
+        return;
+    }
+    htAddFamilyTreeArrow(box, true, function() {
+        if (!next || !next.hidden) {
+            htFocusFamilyTree(personID);
+            return;
+        }
+        next.hidden = false;
+        htCentralizeFamilyTree(box);
+    });
+}
+
+// Arrow on the right side, removed when the parents are visible.
+function htAddFamilyTreeParents(box, next) {
+    htAddFamilyTreeArrow(box, false, function(event) {
         // Keep the selected box in the same place of the screen.
         var scroll = box.closest(".htTreeScroll");
         var before = box.getBoundingClientRect();
         next.hidden = false;
-        button.remove();
+        event.currentTarget.remove();
         var after = box.getBoundingClientRect();
         scroll.scrollLeft += after.left - before.left;
         scroll.scrollTop += after.top - before.top;
         htDrawFamilyTreeLines();
         scroll.focus({ preventScroll: true });
     });
-    return button;
+}
+
+function htCentralizeFamilyTree(box) {
+    var scroll = box.closest(".htTreeScroll");
+    var view = scroll.getBoundingClientRect();
+    var rect = box.getBoundingClientRect();
+    scroll.scrollLeft += rect.left + rect.width / 2 - view.left - scroll.clientWidth / 2;
+    scroll.scrollTop += rect.top + rect.height / 2 - view.top - scroll.clientHeight / 2;
+    htDrawFamilyTreeLines();
 }
 
 function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
@@ -1767,11 +1811,12 @@ function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
         item.treeTo = box;
         item.treeFrom = parentCouple.treeOrigins.get(node.otherParent) || parentCouple.firstChild;
 
+        var next;
         if (node.branches.length) {
-            var next = htFamilyTreeGroup(node.branches, direction, depth - 1, couple);
+            next = htFamilyTreeGroup(node.branches, direction, depth - 1, couple);
             next.hidden = depth <= 1;
-            if (next.hidden) {
-                box.appendChild(htFamilyTreeArrow(box, next, direction));
+            if (next.hidden && direction === "parents") {
+                htAddFamilyTreeParents(box, next);
             }
             // Descendants grow to the left, ascendants to the right.
             if (direction === "children") {
@@ -1780,6 +1825,7 @@ function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
                 item.appendChild(next);
             }
         }
+        htAddFamilyTreeFocus(box, node.id, (direction === "children") ? next : undefined);
         group.appendChild(item);
     });
     return group;
@@ -2033,9 +2079,7 @@ function htShowFamilyTree(personID) {
     });
 
     var centralize = function() {
-        scroll.scrollLeft = center.offsetLeft + center.offsetWidth / 2 - scroll.clientWidth / 2;
-        scroll.scrollTop = center.offsetTop + center.offsetHeight / 2 - scroll.clientHeight / 2;
-        htDrawFamilyTreeLines();
+        htCentralizeFamilyTree(center);
     };
     centralize();
     var keepVisible = htKeepFamilyTreeVisible(scroll);

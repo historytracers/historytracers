@@ -2188,9 +2188,9 @@ body.ht-print-doc {
 /* Family tree opened on top of the page (htOpenFamilyTree): descendants on
    the left, the person in the center and ascendants on the right. */
 #htFamilyTree {
-  --ht-tree-box: 78px;
-  --ht-tree-gap: 19px;
-  --ht-tree-arrow: 18px;
+  --ht-tree-box: 76px;
+  --ht-tree-gap: 24px;
+  --ht-tree-arrow: 14px;
   box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
@@ -2387,7 +2387,7 @@ body.ht-print-doc {
   font-style: italic;
 }
 
-/* Outside the box, on the side where the next generation opens. */
+/* Outside the box: children on the left, parents on the right. */
 .htTreeArrow {
   position: absolute;
   top: 50%;
@@ -2404,18 +2404,18 @@ body.ht-print-doc {
   cursor: pointer;
 }
 
-.htTreeDescendants .htTreeArrow {
+.htTreeArrowLeft {
   right: 100%;
 }
 
-.htTreeAscendants .htTreeArrow {
+.htTreeArrowRight {
   left: 100%;
 }
 
 @media screen and (min-width: 600px) {
   #htFamilyTree {
     --ht-tree-box: 120px;
-    --ht-tree-gap: 36px;
+    --ht-tree-gap: 48px;
     --ht-tree-arrow: 26px;
     width: 96vw;
     height: 94vh;
@@ -2428,7 +2428,6 @@ body.ht-print-doc {
 @media screen and (min-width: 1200px) {
   #htFamilyTree {
     --ht-tree-box: 150px;
-    --ht-tree-gap: 44px;
   }
 }
 
