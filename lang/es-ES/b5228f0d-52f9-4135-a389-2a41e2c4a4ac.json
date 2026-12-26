@@ -17,7 +17,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798315215"
+      "1798319244"
    ],
    "authors": [],
    "reviewers": [],
@@ -40,7 +40,7 @@
    ],
    "common": [
       {
-         "text": "<p>Esta página presenta a la familia de Ribadouro, o Riba Douro, que vivió cerca del río Duero. José Pizarro dice que el <i>Livro Velho de Linhagens</i> la nombra entre los cinco linajes más venerables de la nobleza portuguesa (<htcite0>). Explica que la familia controlaba muchos monasterios cerca de los ríos que desembocan en el Duero, entre ellos Paço de Sousa, Vila Boa do Bispo y Pendorada (<htcite1>).</p><p>Su miembro más famoso fue Egas Moniz, ayo de Afonso Henriques, el primer rey de Portugal. Las familias de Lumiares, Alvarenga, Coelho, Magro y Fonseca, entre otras, vinieron de ella (<htcite2>).</p><p>La familia de Riba Douro está unida por matrimonio con la familia de Maia. Toda Hermigues, mujer de Egas Moniz, llamado <i>o Gasco</i>, era nieta de Aboazar Lovesendes, y sus antepasados están en la página sobre la familia de Maia (<htcite3>). Según la costumbre europea de seguir la familia por el padre, los hijos están en la entrada de su padre. Cuando personas de las dos familias se casaron, un enlace en la entrada de cada una lleva a la otra página.</p><p>Varios hombres de esta familia tienen los mismos nombres, como Egas Moniz, Mónio Viegas y Pedro Viegas. Cada entrada dice quiénes eran sus padres, para distinguirlos.</p>",
+         "text": "<p>Esta página presenta a la familia de Ribadouro, o Riba Douro, que vivió cerca del río Duero. José Pizarro dice que el <i>Livro Velho de Linhagens</i> la nombra entre los cinco linajes más venerables de la nobleza portuguesa (<htcite0>). Explica que la familia controlaba muchos monasterios cerca de los ríos que desembocan en el Duero, entre ellos Paço de Sousa, Vila Boa do Bispo y Pendorada (<htcite1>).</p><p>Su miembro más famoso fue Egas Moniz, ayo de Afonso Henriques, el primer rey de Portugal. Las familias de Lumiares, Alvarenga, Coelho, Magro y Fonseca, entre otras, vinieron de ella (<htcite2>).</p><p>La familia de Riba Douro está unida por matrimonio con la familia de Maia. Toda Hermigues, mujer de Egas Moniz, llamado <i>o Gasco</i>, era nieta de Aboazar Lovesendes, y sus antepasados están en la página sobre la familia de Maia (<htcite3>). También está unida a la familia de Baião, porque tres de sus mujeres se casaron con hombres de Baião (<htcite4>). Según la costumbre europea de seguir la familia por el padre, los hijos están en la entrada de su padre. Cuando personas de dos familias se casaron, un enlace en la entrada de cada una lleva a la otra página.</p><p>Varios hombres de esta familia tienen los mismos nombres, como Egas Moniz, Mónio Viegas y Pedro Viegas. Cada entrada dice quiénes eran sus padres, para distinguirlos.</p>",
          "source": [
             {
                "type": 1,
@@ -83,6 +83,18 @@
                "uuid": "58392272-a65f-4767-85ac-9da42748d4c2",
                "text": "History Tracers Team",
                "page": "Maia",
+               "date_time": {
+                  "type": "gregory",
+                  "year": "2026",
+                  "month": "12",
+                  "day": "26"
+               }
+            },
+            {
+               "type": 1,
+               "uuid": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+               "text": "History Tracers Team",
+               "page": "Baião",
                "date_time": {
                   "type": "gregory",
                   "year": "2026",
@@ -3490,26 +3502,13 @@
                      "id": "aab1411c-6788-4f5d-bc07-c24dc6e17c5e",
                      "marriage_id": "f6778dfe-c265-4d29-a3ef-263956c65c2c",
                      "name": "Unisco Viegas",
-                     "sex": "femenino",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
-                     "add_link": false,
+                     "add_link": true,
                      "history": [
                         {
-                           "text": "En <htdate0> Unisco, <i>\"unisco beniegas\"</i>, hija de un Egas, gobernaba Arouca con su marido, Egas Gondesendes (<htcite0>). Mattoso la identifica como hija de Egas Ermiges, que había gobernado la misma tierra, y la encuentra hasta <htdate1> (<htcite1>)",
+                           "text": "Mattoso identifica a Unisco como hija de Egas (<htcite0>)",
                            "source": [
-                              {
-                                 "type": 0,
-                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
-                                 "text": "Herculano, Alexandre",
-                                 "page": "Diplomata et Chartae, Vol. I, fasc. IV, doc. 931, p. 551",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1860",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
                               {
                                  "type": 1,
                                  "uuid": "f7a65165-8bec-41d5-8200-dc9e38f3786c",
@@ -3523,20 +3522,7 @@
                                  }
                               }
                            ],
-                           "date_time": [
-                              {
-                                 "type": "gregory",
-                                 "year": "1100",
-                                 "month": "-1",
-                                 "day": "-1"
-                              },
-                              {
-                                 "type": "gregory",
-                                 "year": "1103",
-                                 "month": "-1",
-                                 "day": "-1"
-                              }
-                           ],
+                           "date_time": null,
                            "isTable": false,
                            "imgdesc": "",
                            "format": "markdown",
@@ -3651,6 +3637,150 @@
                      "adopted_child": false
                   }
                ],
+               "death": null
+            },
+            {
+               "id": "aab1411c-6788-4f5d-bc07-c24dc6e17c5e",
+               "name": "Unisco Viegas",
+               "surname": "",
+               "patronymic": "Viegas",
+               "fullname": "Unisco Viegas",
+               "sex": "femenino",
+               "gender": "femenino",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "En <htdate0> Unisco, <i>\"unisco beniegas\"</i>, hija de un Egas, gobernaba Arouca con su marido, Egas Gondesendes (<htcite0>). Mattoso la identifica como hija de Egas Ermiges, que había gobernado la misma tierra, y la encuentra hasta <htdate1> (<htcite1>)",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                           "text": "Herculano, Alexandre",
+                           "page": "Diplomata et Chartae, Vol. I, fasc. IV, doc. 931, p. 551",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1860",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "f7a65165-8bec-41d5-8200-dc9e38f3786c",
+                           "text": "Mattoso, José",
+                           "page": "p. 483",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1969",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1100",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "1103",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "theory",
+                     "father_external_family_file": false,
+                     "father_family": "4365fd91-55bf-422f-838e-5e914895f617",
+                     "father_id": "349a9794-1055-4747-86fa-ebb67151dacd",
+                     "father_name": "Egas Hermigues",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "f6778dfe-c265-4d29-a3ef-263956c65c2c",
+                     "mother_name": "Godinha Eriz"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "a3b5157e-1e01-4779-b45f-caee7a9358a7",
+                     "gedcom_id": "F71b68af0-4acb-4311",
+                     "official": true,
+                     "family_id": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+                     "external_family_file": true,
+                     "name": "Egas Gondesendes (II)",
+                     "history": [
+                        {
+                           "text": "Egas pertenecía a la familia de Baião, y tiene su propia entrada en la página de ella, donde están los hijos de la pareja (<htcite0>). La carta de <htdate0> los nombra como marido y mujer (<htcite1>)",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+                                 "text": "History Tracers Team",
+                                 "page": "Baião",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2026",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. IV, doc. 931, p. 551",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1100",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": null,
                "death": null
             }
          ]
@@ -15157,81 +15287,12 @@
                      "id": "a2ed3870-db36-4929-b2c8-9a6d7bb2c52b",
                      "marriage_id": "f69b0698-7d88-47e2-8da6-4450fea5a052",
                      "name": "Urraca Afonso de Riba Douro",
-                     "sex": "femenino",
                      "family_id": "db72760c-b0b4-4e47-be9c-92344870732a",
                      "external_family_file": false,
-                     "add_link": false,
+                     "add_link": true,
                      "history": [
                         {
-                           "text": "Urraca fue la segunda mujer de Afonso Ermiges de Baião, y a través de ella el señorío de Resende pasó a la familia Baião. Pizarro llama sobrina suya a Aldara Viegas de Alvarenga, hija de Egas Afonso",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
-                                 "text": "Pizarro, José A. S.",
-                                 "page": "pp. 292 - 293",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1997",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        },
-                        {
-                           "text": "El Livro Velho llama a su marido hijo de Hermigo Viegas, hijo de un Egas Moniz <i>o Gasco</i> (<htcite0>), y Medieval Lands presenta el matrimonio en la familia de Riba Douro (<htcite1>). No se debe confundir a este Hermigo con Ermígio Viegas, hijo de Egas Moniz y Toda, que vivió más de un siglo antes: Pizarro sitúa al marido en la familia de Baião (<htcite2>)",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
-                                 "text": "Herculano, Alexandre",
-                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 163",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1860",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "624f9ec1-e86c-44b5-b96b-38093b014f5d",
-                                 "text": "Medieval Lands",
-                                 "page": "Portugal, Nobility, Chapter 3. Riba Douro",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "2025",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
-                                 "text": "Pizarro, José A. S.",
-                                 "page": "p. 293",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1997",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        },
-                        {
-                           "text": "Mattoso conoce esta relación solo por los libros de linajes, escritos en los siglos trece y catorce, por lo que es una hipótesis (<htcite0>)",
+                           "text": "Solo los libros de linajes nombran a Urraca como hija de Afonso, por lo que la relación es una hipótesis (<htcite0>)",
                            "source": [
                               {
                                  "type": 1,
@@ -15337,6 +15398,186 @@
                      "adopted_child": false
                   }
                ],
+               "death": null
+            },
+            {
+               "id": "a2ed3870-db36-4929-b2c8-9a6d7bb2c52b",
+               "name": "Urraca Afonso de Riba Douro",
+               "surname": "",
+               "patronymic": "Afonso",
+               "fullname": "Urraca Afonso de Riba Douro",
+               "sex": "femenino",
+               "gender": "femenino",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "Urraca fue la segunda mujer de Afonso Ermiges de Baião, y a través de ella el señorío de Resende pasó a la familia Baião. Pizarro llama sobrina suya a Aldara Viegas de Alvarenga, hija de Egas Afonso",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
+                           "text": "Pizarro, José A. S.",
+                           "page": "pp. 292 - 293",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1997",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "El Livro Velho llama a su marido hijo de Hermigo Viegas, hijo de un Egas Moniz <i>o Gasco</i> (<htcite0>), y Medieval Lands presenta el matrimonio en la familia de Riba Douro (<htcite1>). No se debe confundir a este Hermigo con Ermígio Viegas, hijo de Egas Moniz y Toda, que vivió más de un siglo antes: Pizarro sitúa al marido en la familia de Baião (<htcite2>)",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 163",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1860",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "624f9ec1-e86c-44b5-b96b-38093b014f5d",
+                           "text": "Medieval Lands",
+                           "page": "Portugal, Nobility, Chapter 3. Riba Douro",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2025",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
+                           "text": "Pizarro, José A. S.",
+                           "page": "p. 293",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1997",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "Mattoso conoce esta relación solo por los libros de linajes, escritos en los siglos trece y catorce, por lo que es una hipótesis (<htcite0>)",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "f7a65165-8bec-41d5-8200-dc9e38f3786c",
+                           "text": "Mattoso, José",
+                           "page": "p. 487",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1969",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "hypothesis",
+                     "father_external_family_file": false,
+                     "father_family": "db72760c-b0b4-4e47-be9c-92344870732a",
+                     "father_id": "3ef58fe8-ec07-42cd-bbf9-ea4eeeb04458",
+                     "father_name": "Afonso Viegas",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "f69b0698-7d88-47e2-8da6-4450fea5a052",
+                     "mother_name": "Aldara Peres"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "hypothesis",
+                     "id": "956f751c-96d6-4002-9f79-98289c44dc86",
+                     "gedcom_id": "F0ec97bf4-e334-4812",
+                     "official": true,
+                     "family_id": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+                     "external_family_file": true,
+                     "name": "Afonso Ermiges de Baião",
+                     "history": [
+                        {
+                           "text": "Afonso pertenecía a la familia de Baião, y tiene su propia entrada en la página de ella, donde están los hijos de la pareja (<htcite0>). Los señores de Resende descendían de este matrimonio (<htcite1>)",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+                                 "text": "History Tracers Team",
+                                 "page": "Baião",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2026",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
+                                 "text": "Pizarro, José A. S.",
+                                 "page": "p. 298",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1997",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": null,
                "death": null
             }
          ]
@@ -17352,35 +17593,12 @@
                      "id": "3bcefc1e-cac4-4863-b263-3592e9d4f541",
                      "marriage_id": "16fc5abd-e995-4cb7-a411-5020bf52e169",
                      "name": "Aldara Viegas de Alvarenga",
-                     "sex": "femenino",
                      "family_id": "8cf5e609-ad88-4819-a491-33e674492d32",
                      "external_family_file": false,
-                     "add_link": false,
+                     "add_link": true,
                      "history": [
                         {
-                           "text": "Aldara se casó con Lopo Afonso de Baião",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
-                                 "text": "Pizarro, José A. S.",
-                                 "page": "pp. 293; 465",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1997",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        },
-                        {
-                           "text": "Pizarro nombra esta relación, pero no cita un documento de la época que la pruebe, por lo que es una hipótesis (<htcite0>)",
+                           "text": "Pizarro nombra a Aldara como hija de Egas, pero no cita un documento que lo pruebe (<htcite0>)",
                            "source": [
                               {
                                  "type": 1,
@@ -18059,6 +18277,157 @@
                      "adopted_child": false
                   }
                ],
+               "death": null
+            },
+            {
+               "id": "3bcefc1e-cac4-4863-b263-3592e9d4f541",
+               "name": "Aldara Viegas de Alvarenga",
+               "surname": "",
+               "patronymic": "Viegas",
+               "fullname": "Aldara Viegas de Alvarenga",
+               "sex": "femenino",
+               "gender": "femenino",
+               "is_real": true,
+               "haplogroup": null,
+               "history": [
+                  {
+                     "text": "Aldara se casó con Lopo Afonso de Baião",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
+                           "text": "Pizarro, José A. S.",
+                           "page": "pp. 293; 465",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1997",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "Pizarro nombra esta relación, pero no cita un documento de la época que la pruebe, por lo que es una hipótesis (<htcite0>)",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "f1c459e5-8007-4554-a835-67c429a04a2e",
+                           "text": "Pizarro, José A. S.",
+                           "page": "p. 465",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1997",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "Las inquisiciones de <htdate0> nombran a <i>\"donna Aldara\"</i> como madre de Sancha Lopes, y dicen que compró bienes en Godim (<htcite0>)",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "ad8e2fbb-b159-4afd-891f-60976222680b",
+                           "text": "Academia das Ciências de Lisboa",
+                           "page": "Inquisitiones, Vol. I, fasc. VIII, p. 1182",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1961",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1258",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  }
+               ],
+               "parents": [
+                  {
+                     "type": "hypothesis",
+                     "father_external_family_file": false,
+                     "father_family": "8cf5e609-ad88-4819-a491-33e674492d32",
+                     "father_id": "dfaa61b0-c2a3-402c-8b5b-f50c146e6efd",
+                     "father_name": "Egas Afonso",
+                     "mother_external_family_file": false,
+                     "mother_family": "",
+                     "mother_id": "16fc5abd-e995-4cb7-a411-5020bf52e169",
+                     "mother_name": "Sancha Pais Curvo"
+                  }
+               ],
+               "birth": null,
+               "baptism": null,
+               "marriages": [
+                  {
+                     "type": "theory",
+                     "id": "02fade9c-680c-48a6-9854-e552bbebde4a",
+                     "gedcom_id": "Fe089acfb-b370-477b",
+                     "official": true,
+                     "family_id": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+                     "external_family_file": true,
+                     "name": "Lopo Afonso de Baião",
+                     "history": [
+                        {
+                           "text": "Lopo pertenecía a la familia de Baião, y tiene su propia entrada en la página de ella, donde están los hijos de la pareja (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "7b66ebed-9fed-4d34-8855-2f833a442b9d",
+                                 "text": "History Tracers Team",
+                                 "page": "Baião",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2026",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "date_time": {
+                        "date": null,
+                        "address": "",
+                        "city_id": "",
+                        "city": "",
+                        "state_id": "",
+                        "state": "",
+                        "pc": "",
+                        "country_id": "",
+                        "country": "",
+                        "sources": null
+                     }
+                  }
+               ],
+               "divorced": null,
+               "children": null,
                "death": null
             }
          ]
