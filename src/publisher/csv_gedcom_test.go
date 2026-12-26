@@ -3,6 +3,7 @@
 package main
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -256,5 +257,21 @@ func TestHTSetCSVPeopleUsesFirstDeathEntry(t *testing.T) {
 	}
 	if _, ok := addrMap[AddrKey{Place: "Zaragoza", Type: "City"}]; !ok {
 		t.Errorf("the place of a later death entry was not registered")
+	}
+}
+
+// The generator writes the language files again from these structures, so a
+// field that is missing here is deleted from the content.
+func TestHTFamilyChildKeepsSex(t *testing.T) {
+	var child FamilyPersonChild
+	if err := json.Unmarshal([]byte(`{"id": "`+testUUID1+`", "name": "John", "sex": "male"}`), &child); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := json.Marshal(child); err != nil || !strings.Contains(string(got), `"sex":"male"`) {
+		t.Errorf("sex of the child was lost: %s (%v)", got, err)
+	}
+	child.Sex = ""
+	if got, _ := json.Marshal(child); strings.Contains(string(got), `"sex"`) {
+		t.Errorf("unknown sex must be omitted: %s", got)
 	}
 }

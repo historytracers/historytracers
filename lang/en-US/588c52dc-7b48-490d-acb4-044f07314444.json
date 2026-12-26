@@ -30,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798146216"
+      "1798230308"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -1261,6 +1261,7 @@
                      "id": "b0428359-3ba6-4250-896b-a649d6246969",
                      "marriage_id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
                      "name": "Ordoño",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -1597,6 +1598,7 @@
                      "id": "77b97cad-f4a4-4c32-8208-390c7fb10f8f",
                      "marriage_id": "04121b89-d05b-4573-b1d4-8ef883a6ade2",
                      "name": "Garcia",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -2250,6 +2252,7 @@
                      "id": "99c0bb6f-1674-4545-ad49-f138312e60a7",
                      "marriage_id": "81e21fc8-0a04-4550-b4d8-9cc7553bb7c3",
                      "name": "Unknown",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -2284,6 +2287,7 @@
                      "id": "b96f481c-d988-40c5-aa17-aa3a28b55ef9",
                      "marriage_id": "81e21fc8-0a04-4550-b4d8-9cc7553bb7c3",
                      "name": "Unknown",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -2614,6 +2618,7 @@
                      "id": "26db971f-215c-4d42-bf2e-16639ed6f01f",
                      "marriage_id": "2815db8e-717a-48f7-a12c-de0641797502",
                      "name": "Odoario Díaz",
+                     "sex": "male",
                      "family_id": "735a3123-2fcd-498f-8a11-55c40940d580",
                      "external_family_file": false,
                      "add_link": false,
@@ -3306,6 +3311,7 @@
                      "id": "9cb137af-b2c3-4efc-bd26-e21b6a172f43",
                      "marriage_id": "b17d72c8-504a-4385-bb97-2599721f5e17",
                      "name": "Fruela",
+                     "sex": "male",
                      "family_id": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
                      "external_family_file": false,
                      "add_link": false,
@@ -3668,6 +3674,7 @@
                      "id": "47838841-0ea2-49da-9941-5dd25e65a7d6",
                      "marriage_id": "83fa8e52-5c2d-4882-b0d6-c3e9137fd8a4",
                      "name": "Unknown",
+                     "sex": "male",
                      "family_id": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
                      "external_family_file": false,
                      "add_link": false,
@@ -3714,6 +3721,7 @@
                      "id": "b66d4cf2-f5e5-4a68-ab41-70a1721f00df",
                      "marriage_id": "83fa8e52-5c2d-4882-b0d6-c3e9137fd8a4",
                      "name": "Unknown",
+                     "sex": "male",
                      "family_id": "3f9a8fcc-8a4a-4663-8c0e-9b7ed0a9d3da",
                      "external_family_file": false,
                      "add_link": false,
@@ -4035,10 +4043,10 @@
                            }
                         },
                         {
-                           "type": 0,
-                           "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                           "type": 1,
+                           "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
                            "text": "Herculano, Alexandre",
-                           "page": "Scriptores, pp. 180-181",
+                           "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, pp. 180 - 181",
                            "date_time": {
                               "type": "gregory",
                               "year": "1860",
@@ -4398,6 +4406,28 @@
                            "day": "-1"
                         }
                      ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "The Life of Saint Rudesind, written by Ordonius, a monk of Celanova, about two centuries after the events, calls Ramiro a son of King Ordoño and says that Count Gutierre, father of the saint, was reported to be with him on an expedition near Coimbra",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, S. Rudesindi vita et miracula, p. 35",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
                      "isTable": false,
                      "imgdesc": "",
                      "format": "markdown",
@@ -4917,10 +4947,10 @@
                            "text": "This marriage is reported in the lineage books.",
                            "source": [
                               {
-                                 "type": 0,
-                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
                                  "text": "Herculano, Alexandre",
-                                 "page": "Scriptores, pp. 180-181",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, pp. 180 - 181",
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1860",
@@ -5040,7 +5070,41 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Ramiro II married Artiga (<htcite0>)</li><li><b>Bernardo de Brito, following Count Pedro</b>: Artiga was probably the concubine of Ramiro II and not his wife (<htcite1>)</li><li><b>Gaio, title Coelhos</b>: the king carried her off after her brother refused her to him (<htcite2>)</li><li><b>Gaio, title Mayas</b>: the king married her after the death of his wife (<htcite3>)</li></ul></div></div>",
+                           "text": "The second Livro de Linhagens tells another version: the Moor Abencadão carried the wife of Ramiro, whom the book does not name, to his castle of Gaia. Ramiro destroyed Gaia, recovered his wife and threw her into the sea at Foz d'Âncora with a millstone tied to her neck, because she wept for the Moor. He then baptised her maid Ortiga, married her and gave her the name Aldara, and Albozar was their son. In the Livro de Linhagens of Count Pedro, Artiga is instead a sister of the Moor. The lineage books were written centuries after Ramiro and are not primary sources, so the story and the relationship remain a hypothesis",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, pp. 180 - 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens IV, pp. 274 - 277",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Ramiro II married Artiga (<htcite0>)</li><li><b>Bernardo de Brito, following Count Pedro</b>: Artiga was probably the concubine of Ramiro II and not his wife (<htcite1>)</li><li><b>Gaio, title Coelhos</b>: the king carried her off after her brother refused her to him (<htcite2>)</li><li><b>Gaio, title Mayas</b>: the king married her after the death of his wife (<htcite3>)</li><li><b>Livro de Linhagens II</b>: Ortiga was a maid of the queen, and received the name Aldara when she was baptised (<htcite4>)</li><li><b>Livro de Linhagens IV</b>: Artiga was a sister of the Moor who held Gaia (<htcite5>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -5086,6 +5150,30 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1939",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, pp. 180 - 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens IV, pp. 274 - 277",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -5173,6 +5261,7 @@
                      "id": "f69083f1-56fb-4d52-9cec-52e51c3deb1b",
                      "marriage_id": "f917bbed-7418-46d8-878e-5802a3b72005",
                      "name": "Vermudo",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -5560,6 +5649,7 @@
                      "id": "b6fddda2-34eb-4137-97b4-f57b1058f596",
                      "marriage_id": "9ee01ad2-4827-46aa-882b-9991bd7c61ee",
                      "name": "Audonio",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -5749,6 +5839,7 @@
                      "id": "13c43015-84de-45c4-ad57-396c7de2e4f9",
                      "marriage_id": "9ee01ad2-4827-46aa-882b-9991bd7c61ee",
                      "name": "Velasquita",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -5783,6 +5874,7 @@
                      "id": "64c42e48-089a-4283-bbe5-179631889331",
                      "marriage_id": "7a492e1e-3dc4-4cc6-9344-46885b482a6f",
                      "name": "Aldonça",
+                     "sex": "female",
                      "family_id": "",
                      "external_family_file": false,
                      "add_link": false,
@@ -5817,6 +5909,7 @@
                      "id": "f09a9fdd-e52e-4a43-bb51-5c8d91351ab5",
                      "marriage_id": "8b13ce67-cf44-4a85-97ef-aa9ad61546e3",
                      "name": "Ortiga Ramírez",
+                     "sex": "female",
                      "family_id": "",
                      "external_family_file": false,
                      "add_link": false,
@@ -6369,6 +6462,7 @@
                      "id": "d836d5f0-c2e1-4211-85a9-e3c9d36c79d5",
                      "marriage_id": "a2bd38aa-bf3f-4ff7-82f6-dbf2135de965",
                      "name": "Aboazar Lovesendes",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -6538,13 +6632,13 @@
                      "PostMention": "."
                   },
                   {
-                     "text": "The books of lineages, among them the Livro Velho and the Nobiliario of Count Pedro de Barcelos, call him Alboazar Ramires and make him a son of Ramiro II and Artiga. The documents call him Aboazar Lovesendes, which means son of a Lovesendo. We present both names as one person, and his descent from the king is a hypothesis",
+                     "text": "The books of lineages, among them the second Livro de Linhagens and the Nobiliario of Count Pedro de Barcelos, call him Alboazar Ramires and make him a son of Ramiro II and Artiga. The documents call him Aboazar Lovesendes, which means son of a Lovesendo. We present both names as one person, and his descent from the king is a hypothesis",
                      "source": [
                         {
-                           "type": 0,
-                           "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                           "type": 1,
+                           "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
                            "text": "Herculano, Alexandre",
-                           "page": "Scriptores, pp. 180-181",
+                           "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, pp. 180 - 181",
                            "date_time": {
                               "type": "gregory",
                               "year": "1860",
@@ -6930,6 +7024,28 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The second Livro de Linhagens calls the wife of Albozar Usco Godins, daughter of Count Godinho das Astúrias, and says that the couple founded the church of São Nicolau in the village of Moreira de Riba d'Ave, later called Santo Tirso. The book is a later reference, and the parentage that it gives her is a hypothesis",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "date_time": {
@@ -7090,6 +7206,7 @@
                      "id": "6d64eeb7-9b74-472b-8321-6b5c053230f8",
                      "marriage_id": "d32d50dd-0195-47de-b947-58ef95bd69ef",
                      "name": "Lovesendo Aboazar",
+                     "sex": "male",
                      "family_id": "bea76713-70e8-452c-bc57-525df0d11b90",
                      "external_family_file": false,
                      "add_link": false,
@@ -7444,6 +7561,7 @@
                      "id": "b945e530-8a13-4380-95fa-0cf03d1f6d96",
                      "marriage_id": "d32d50dd-0195-47de-b947-58ef95bd69ef",
                      "name": "Ausenda Aboazar",
+                     "sex": "female",
                      "family_id": "bea76713-70e8-452c-bc57-525df0d11b90",
                      "external_family_file": false,
                      "add_link": false,
@@ -7485,6 +7603,7 @@
                      "id": "7c990888-e124-49c3-a5a4-a91fd7d8f337",
                      "marriage_id": "d32d50dd-0195-47de-b947-58ef95bd69ef",
                      "name": "«Cid» Aboazar",
+                     "sex": "male",
                      "family_id": "bea76713-70e8-452c-bc57-525df0d11b90",
                      "external_family_file": false,
                      "add_link": false,
@@ -7845,7 +7964,41 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Dordia Osores was the second wife of Trastamiro, after Mendola (<htcite0>)</li><li><b>Livro Velho, according to Mattoso</b>: his wife was Dórdia Soares (<htcite1>)</li></ul></div></div>",
+                           "text": "The second Livro de Linhagens calls Dordia Soares a sister of Sarracim Soares and names three children of the couple: Gonçalo, Fernão and Ermezenda. The Livro de Linhagens of Count Pedro calls her Dordia Osores, sister of Sarrazinho Osores, and gives her only Fernão and Ermesenda, because it makes Gonçalo a son of the first wife",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens IV, p. 277",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Dordia Osores was the second wife of Trastamiro, after Mendola (<htcite0>)</li><li><b>Livro Velho, according to Mattoso</b>: his wife was Dórdia Soares (<htcite1>)</li><li><b>Livro de Linhagens II</b>: Dordia was the mother of Gonçalo, Fernão and Ermezenda (<htcite2>)</li><li><b>Livro de Linhagens IV</b>: she was the mother of Fernão and Ermesenda only (<htcite3>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -7867,6 +8020,30 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1969",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens IV, p. 277",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -8037,6 +8214,7 @@
                      "id": "022bf7a5-7b1d-43df-9539-c7f70de9c2f4",
                      "marriage_id": "e3af648f-a84e-4bb9-9d10-aae780142c75",
                      "name": "Uzenda (Orlanda) Trastamires",
+                     "sex": "female",
                      "family_id": "92c9013b-7b32-4851-9eb2-cc8c1676edb3",
                      "external_family_file": false,
                      "add_link": false,
@@ -8345,6 +8523,7 @@
                      "id": "303528f1-5dcc-403c-937e-445ff308cfae",
                      "marriage_id": "705f038f-09ab-45d9-8fb0-be1b8b6ae536",
                      "name": "Fernando Trastamires",
+                     "sex": "male",
                      "family_id": "92c9013b-7b32-4851-9eb2-cc8c1676edb3",
                      "external_family_file": false,
                      "add_link": false,
@@ -8425,6 +8604,7 @@
                      "id": "bc6e7f60-a87f-486e-ba19-6b22b28d7e94",
                      "marriage_id": "705f038f-09ab-45d9-8fb0-be1b8b6ae536",
                      "name": "Ermesenda Trastamires",
+                     "sex": "female",
                      "family_id": "92c9013b-7b32-4851-9eb2-cc8c1676edb3",
                      "external_family_file": false,
                      "add_link": false,
@@ -8505,6 +8685,7 @@
                      "id": "7016c726-f22a-4c4b-aea8-2fb6c3adf9ad",
                      "marriage_id": "edfa7244-c82d-43b1-bd31-dcb290be233b",
                      "name": "Unisco Trastemires",
+                     "sex": "female",
                      "family_id": "92c9013b-7b32-4851-9eb2-cc8c1676edb3",
                      "external_family_file": false,
                      "add_link": false,
@@ -8911,6 +9092,7 @@
                      "id": "376104b1-e50d-4c67-9b99-f9de6746a64f",
                      "marriage_id": "6d7a9aa9-c563-4a17-b819-041b142ffa5e",
                      "name": "Thedon Hermigues",
+                     "sex": "male",
                      "family_id": "aabc4c97-4d2f-4f4d-8b44-110db6639f01",
                      "external_family_file": false,
                      "add_link": false,
@@ -9317,12 +9499,47 @@
                      "PostMention": "."
                   },
                   {
-                     "text": "The Chronica Gothorum, printed by António Brandão, confirms these dates: Gonçalo took Montemor on <htdate0> and returned it to the Christians, and was killed at Avioso in <htdate1>",
+                     "text": "The Chronicon Conimbricense, preserved in a medieval manuscript of the monastery of Santa Cruz de Coimbra, records both events: Gonçalo Trastamires took Montemor in <htdate0>, and was killed at Avioso on <htdate1>",
                      "source": [
                         {
                            "type": 0,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, Chronicon Conimbricense, p. 4",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1034",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "1038",
+                           "month": "9",
+                           "day": "1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "António Brandão claims to have a copy of the Chronica Gothorum, but we could not check the original manuscript. The text that he prints gives the same dates as Mattoso: Gonçalo took Montemor on <htdate0> and returned it to the Christians, and was killed at Avioso in <htdate1>",
+                     "source": [
+                        {
+                           "type": 1,
                            "uuid": "48146763-dc50-48ea-8fa1-855061cb5bd2",
-                           "text": "Chronica Gothorum",
+                           "text": "Brandão, António",
                            "page": "Terceira parte da Monarchia Lusitana, Appendice, escritura I, fl. 270v",
                            "date_time": {
                               "type": "gregory",
@@ -9346,6 +9563,28 @@
                            "day": "-1"
                         }
                      ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "When Alexandre Herculano published the Chronica Gothorum, he could not find the old manuscript either, and printed the copy written by the hand of Brandão himself. His edition is therefore not an independent confirmation of the text of Brandão",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, Chronica Gothorum, pp. 5 - 9",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
                      "isTable": false,
                      "imgdesc": "",
                      "format": "markdown",
@@ -9490,7 +9729,29 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Mecia was the first wife of Gonçalo (<htcite0>)</li><li><b>Bernardo de Brito</b>: she was his second wife (<htcite1>)</li><li><b>Mattoso, A nobreza rural portuense</b>: the documents name only Unisco Sisnandes as his wife (<htcite2>)</li></ul></div></div>",
+                           "text": "The first Livro de Linhagens, known as the Livro Velho, calls her Mecia Godins, and not Rodrigues, and makes her the mother of Mem and Gontinha Gonçalves",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Mecia was the first wife of Gonçalo (<htcite0>)</li><li><b>Bernardo de Brito</b>: she was his second wife (<htcite1>)</li><li><b>Mattoso, A nobreza rural portuense</b>: the documents name only Unisco Sisnandes as his wife (<htcite2>)</li><li><b>Livro Velho</b>: her name was Mecia Godins (<htcite3>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -9524,6 +9785,18 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1969",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -9634,7 +9907,41 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Usco Soares was the second wife of Gonçalo, after Mecia Rodrigues (<htcite0>)</li><li><b>Gaio, title Mayas</b>: she was a daughter of Simão Dias (<htcite1>)</li><li><b>Mattoso, A nobreza rural portuense</b>: the only wife named in the documents is Unisco Sisnandes (<htcite2>)</li></ul></div></div>",
+                           "text": "The second Livro de Linhagens gives Gonçalo only one wife, Usco Fernandes, daughter of Fernão Dias, and makes her the mother of Mem and Ermezenda Gonçalves. The Livro de Linhagens of Count Pedro calls her Husoo Soares, daughter of Sesnam Dias, and makes her the mother of Ermesenda only",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens IV, p. 277",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Usco Soares was the second wife of Gonçalo, after Mecia Rodrigues (<htcite0>)</li><li><b>Gaio, title Mayas</b>: she was a daughter of Simão Dias (<htcite1>)</li><li><b>Mattoso, A nobreza rural portuense</b>: the only wife named in the documents is Unisco Sisnandes (<htcite2>)</li><li><b>Livro de Linhagens II</b>: the only wife of Gonçalo was Usco Fernandes, daughter of Fernão Dias (<htcite3>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -9668,6 +9975,18 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1969",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -9782,12 +10101,12 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "The Chronica Gothorum records the death, in <htdate0>, of \"Menendus Gunsalui\", an illustrious man of great power in all Portugal and son of Gonçalo Trastamires. Bernardo de Brito makes him a son of Mecia Ruiz; this last statement is a hypothesis without a reliable primary source",
+                           "text": "António Brandão claims to have a copy of the Chronica Gothorum, but we could not check the original manuscript. The text that he prints records the death, in <htdate0>, of \"Menendus Gunsalui\", an illustrious man of great power in all Portugal and son of Gonçalo Trastamires. Bernardo de Brito makes him a son of Mecia Ruiz; this last statement is a hypothesis without a reliable primary source",
                            "source": [
                               {
-                                 "type": 0,
+                                 "type": 1,
                                  "uuid": "48146763-dc50-48ea-8fa1-855061cb5bd2",
-                                 "text": "Chronica Gothorum",
+                                 "text": "Brandão, António",
                                  "page": "Terceira parte da Monarchia Lusitana, Appendice, escritura I, fl. 270v",
                                  "date_time": {
                                     "type": "gregory",
@@ -9823,7 +10142,41 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Mem was a son of Mecia Rodrigues (<htcite0>)</li><li><b>Mattoso, A nobreza rural portuense</b>: he was a son of Unisco Sisnandes (<htcite1>)</li><li><b>Bernardo de Brito</b>: he was a son of Mecia Ruiz, second wife of Gonçalo (<htcite2>)</li></ul></div></div>",
+                           "text": "The other lineage books do not agree about his mother: the Livro Velho names Mecia Godins, and the second Livro de Linhagens names Usco Fernandes",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Mem was a son of Mecia Rodrigues (<htcite0>)</li><li><b>Mattoso, A nobreza rural portuense</b>: he was a son of Unisco Sisnandes (<htcite1>)</li><li><b>Bernardo de Brito</b>: he was a son of Mecia Ruiz, second wife of Gonçalo (<htcite2>)</li><li><b>Livro Velho</b>: he was a son of Mecia Godins (<htcite3>)</li><li><b>Livro de Linhagens II</b>: he was a son of Usco Fernandes (<htcite4>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -9860,6 +10213,30 @@
                                     "month": "",
                                     "day": ""
                                  }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
                               }
                            ],
                            "date_time": null,
@@ -9876,6 +10253,7 @@
                      "id": "b559e9be-a4c8-4118-b835-dbaf9c8b3697",
                      "marriage_id": "7eb4b17c-1c7b-48dc-acf2-fdec92e2828d",
                      "name": "Flamula (Gontinha) Gomes",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -9949,7 +10327,65 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Gaio, Souzas volume</b>: the wife of Egas Gomes de Sousa was a daughter of Gonçalo Trastamires (<htcite0>)</li><li><b>Livro Velho, another passage cited by Mattoso</b>: she was a daughter of Mendo Gonçalves (<htcite1>)</li><li><b>Nobiliario of Count Pedro de Barcelos</b>: she was a daughter of Gonçalo Mendes (<htcite2>)</li></ul></div></div>",
+                           "text": "The editions of the lineage books confirm these three versions. The Livro Velho calls her Gontinha Gonçalves, daughter of Gonçalo Trastamires and Mecia Godins; the second Livro de Linhagens calls her Goyna, or Goinha, Mendes, daughter of Mem Gonçalves and Leogunda Soares; and the third and the fourth call her Gontinha Gonçalves, daughter of Gonçalo Mendes, the <i>Lidador</i>",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), pp. 143 - 144; 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, pp. 175; 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens III, p. 191",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "277540f3-f027-4d1a-bf90-f24567b031a8",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. III, Livros de Linhagens IV, p. 289",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1861",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Gaio, Souzas volume</b>: the wife of Egas Gomes de Sousa was a daughter of Gonçalo Trastamires (<htcite0>)</li><li><b>Livro Velho, another passage cited by Mattoso</b>: she was a daughter of Mendo Gonçalves (<htcite1>)</li><li><b>Nobiliario of Count Pedro de Barcelos</b>: she was a daughter of Gonçalo Mendes (<htcite2>)</li><li><b>Livro Velho</b>: she was a daughter of Gonçalo Trastamires and Mecia Godins (<htcite3>)</li><li><b>Livro de Linhagens II</b>: she was Goyna Mendes, daughter of Mem Gonçalves (<htcite4>)</li><li><b>Livro de Linhagens III</b>: she was a daughter of Gonçalo Mendes, the Lidador (<htcite5>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -9986,6 +10422,42 @@
                                     "month": "",
                                     "day": ""
                                  }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), pp. 143 - 144; 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens III, p. 191",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
                               }
                            ],
                            "date_time": null,
@@ -10002,6 +10474,7 @@
                      "id": "53da1b1d-5be6-4d20-86dd-ed06f3d3d999",
                      "marriage_id": "7eb4b17c-1c7b-48dc-acf2-fdec92e2828d",
                      "name": "Moninha da Maia",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10070,6 +10543,7 @@
                      "id": "fa03fff1-7f22-4769-96e0-849a8d156c66",
                      "marriage_id": "7eb4b17c-1c7b-48dc-acf2-fdec92e2828d",
                      "name": "Ruy Gonçalves da Maia",
+                     "sex": "male",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10150,6 +10624,7 @@
                      "id": "20991a14-4a0a-452d-ac6b-69c24d34ca36",
                      "marriage_id": "62edc1f7-5e5c-4dd4-ac7f-20eb9fb950a8",
                      "name": "Ermesenda Gonçalves",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10221,6 +10696,28 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The second Livro de Linhagens calls her Ermezenda Gonçalves de Fraestada and says that she did not marry and had no children, which contradicts the marriage given by Gaio",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -10230,6 +10727,7 @@
                      "id": "b185de05-58b2-4a6c-862e-b4194a76ec95",
                      "marriage_id": "62edc1f7-5e5c-4dd4-ac7f-20eb9fb950a8",
                      "name": "Elo Gonçalves",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10298,6 +10796,7 @@
                      "id": "b8434db4-e6c6-47b7-8355-8ed3edf8a688",
                      "marriage_id": "62edc1f7-5e5c-4dd4-ac7f-20eb9fb950a8",
                      "name": "Gontrode Gonçalves",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10528,6 +11027,7 @@
                      "id": "2c834de2-7958-4b3f-b1e1-d561a49f835c",
                      "marriage_id": "910203ac-2615-42b9-b15e-da2994cd7e75",
                      "name": "Gonçalo Mendes da Maia",
+                     "sex": "male",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10642,6 +11142,28 @@
                            "PostMention": "."
                         },
                         {
+                           "text": "The Livro Velho says that Urraca Teles had been the wife of Paio Aires de Córdova before she married Gonçalo, that their daughter Gontinha Gonçalves married Rodrigo Froiaz de Trastâmara, and that the Moors killed Gonçalo in a battle at Beja",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), pp. 157 - 158",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
                            "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Gonçalo, son of Mem Gonçalves, was the Lidador (<htcite0>)</li><li><b>Pizarro, Linhagens medievais portuguesas</b>: the Lidador was a son of Mendo Soares (<htcite1>)</li><li><b>Livro Velho, according to Mattoso</b>: the wife of Gonçalo was Urraca Teles (<htcite2>)</li><li><b>Nobiliario of Count Pedro de Barcelos</b>: his wife was Leonor Viegas (<htcite3>)</li><li><b>Bernardo de Brito and António Brandão</b>: the Lidador was Gonçalo, son of Mem Gonçalves and brother of Soeiro Mendes (<htcite4>; <htcite5>)</li></ul></div></div>",
                            "source": [
                               {
@@ -10731,6 +11253,7 @@
                      "id": "0add2c9b-5ddd-4c2f-b3e8-684e6ea3ca34",
                      "marriage_id": "910203ac-2615-42b9-b15e-da2994cd7e75",
                      "name": "Soeiro Mendes da Maia",
+                     "sex": "male",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10821,6 +11344,74 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The lineage books name his wives in different ways. The Livro Velho gives Urraca, daughter of Count Moninho, mother of Paio and Gueda Soares. The second Livro de Linhagens gives Gontrode Moniz, daughter of Count Monio of Biscay, mother of Paio, Goda and Godinha Soares, and then Dordia Nunes das Astúrias, mother of Mor, Tereja and Orraca Soares. These parentages and the second marriage are hypotheses without a reliable primary source",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Livro Velho</b>: the wife of Soeiro was Urraca, daughter of Count Moninho (<htcite0>)</li><li><b>Livro de Linhagens II</b>: he married Gontrode Moniz and then Dordia Nunes das Astúrias (<htcite1>)</li></ul></div></div>",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens I (Livro Velho), p. 153",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "html",
+                           "PostMention": ""
                         }
                      ],
                      "adopted_child": false
@@ -10830,6 +11421,7 @@
                      "id": "c629a5ac-304a-4367-9d4d-811cff957641",
                      "marriage_id": "910203ac-2615-42b9-b15e-da2994cd7e75",
                      "name": "Dórdia Mendes",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10862,6 +11454,28 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The second Livro de Linhagens adds that Dordia and Paio Guterres had a son, Mem Pais, who neither married nor had children",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -10871,6 +11485,7 @@
                      "id": "313929da-7708-44e9-b05e-6ac15b4f3ba0",
                      "marriage_id": "910203ac-2615-42b9-b15e-da2994cd7e75",
                      "name": "Maior Mendes",
+                     "sex": "female",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -10886,6 +11501,75 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1969",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "In the edition of Herculano, this daughter appears in the second Livro de Linhagens, with the name Mor Mendes. The book says that she was a nun at Santo Tirso and lady of Burgães, and that she left estates in Guimarães, Monte Córdova and Gavião to the church of Burgães in her will",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        }
+                     ],
+                     "adopted_child": false
+                  },
+                  {
+                     "type": "hypothesis",
+                     "id": "02231cbe-a91b-4677-afbf-3c3bb0f1f718",
+                     "marriage_id": "910203ac-2615-42b9-b15e-da2994cd7e75",
+                     "name": "Ouroana Mendes",
+                     "sex": "female",
+                     "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
+                     "external_family_file": false,
+                     "add_link": false,
+                     "history": [
+                        {
+                           "text": "Only the Livro de Linhagens of Count Pedro names Ouroana as a daughter of Mem Gonçalves and Leonguida Soares. The second Livro de Linhagens lists other daughters of the couple and does not mention her. This relationship is a hypothesis without a reliable primary source",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens IV, p. 277",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "533919ff-5981-4e0c-8d92-46be8057cdab",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. II, Livros de Linhagens II, p. 181",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -11052,6 +11736,7 @@
                      "id": "a3a1182c-f015-4b93-9a22-a6228250e885",
                      "marriage_id": "4682c9c6-341c-4c81-b58f-be2940aec8f2",
                      "name": "Gonçalo Pais",
+                     "sex": "male",
                      "family_id": "b9fa0567-d2ce-4fb8-a8cd-de2c0d74e30d",
                      "external_family_file": false,
                      "add_link": false,
@@ -11421,6 +12106,7 @@
                      "id": "d23056e2-92ec-43bc-a017-168d27db8f2b",
                      "marriage_id": "a6061b7a-2d73-48a5-8400-df9614606dc6",
                      "name": "Mónio Viegas",
+                     "sex": "male",
                      "family_id": "001feabb-94e3-4a15-91b7-271d7132642f",
                      "external_family_file": false,
                      "add_link": false,
@@ -11468,6 +12154,7 @@
                      "id": "1318cbf2-5a5c-4fee-acff-357479b7b8e5",
                      "marriage_id": "a6061b7a-2d73-48a5-8400-df9614606dc6",
                      "name": "Pedro Viegas",
+                     "sex": "male",
                      "family_id": "001feabb-94e3-4a15-91b7-271d7132642f",
                      "external_family_file": false,
                      "add_link": false,
@@ -11515,6 +12202,7 @@
                      "id": "7e91e63b-0af8-4331-8f5b-222649c40a4a",
                      "marriage_id": "a6061b7a-2d73-48a5-8400-df9614606dc6",
                      "name": "Enego Viegas",
+                     "sex": "male",
                      "family_id": "001feabb-94e3-4a15-91b7-271d7132642f",
                      "external_family_file": false,
                      "add_link": false,
@@ -11562,6 +12250,7 @@
                      "id": "2c9a256c-c0ec-4130-b804-7e594e362563",
                      "marriage_id": "a6061b7a-2d73-48a5-8400-df9614606dc6",
                      "name": "Gomes Viegas",
+                     "sex": "male",
                      "family_id": "001feabb-94e3-4a15-91b7-271d7132642f",
                      "external_family_file": false,
                      "add_link": false,
@@ -11609,6 +12298,7 @@
                      "id": "a5a3a234-d139-461a-82d3-a1810bb23e4e",
                      "marriage_id": "a6061b7a-2d73-48a5-8400-df9614606dc6",
                      "name": "Vivili Viegas",
+                     "sex": "female",
                      "family_id": "001feabb-94e3-4a15-91b7-271d7132642f",
                      "external_family_file": false,
                      "add_link": false,
@@ -11656,6 +12346,7 @@
                      "id": "43713e9c-b30e-4ea8-b7a1-0dac3d17136d",
                      "marriage_id": "95616422-0c8a-4dca-848a-7f5cdf45f1ab",
                      "name": "Paio Peres",
+                     "sex": "male",
                      "family_id": "001feabb-94e3-4a15-91b7-271d7132642f",
                      "external_family_file": false,
                      "add_link": false,
@@ -11852,6 +12543,7 @@
                      "id": "9eb69698-51d4-4275-acde-9050678408cb",
                      "marriage_id": "eda30679-3eca-4ff5-804b-33ca3373714f",
                      "name": "Vivili Ermiges",
+                     "sex": "female",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -11893,6 +12585,7 @@
                      "id": "654b4bee-2cb9-4c99-8558-4ed4805d37d9",
                      "marriage_id": "eda30679-3eca-4ff5-804b-33ca3373714f",
                      "name": "Emisu Ermiges",
+                     "sex": "female",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -11975,6 +12668,7 @@
                      "id": "349a9794-1055-4747-86fa-ebb67151dacd",
                      "marriage_id": "eda30679-3eca-4ff5-804b-33ca3373714f",
                      "name": "Egas Hermigues",
+                     "sex": "male",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -12155,6 +12849,7 @@
                      "id": "3fdcb0f3-0a14-47c2-82ed-ee63a3b64f39",
                      "marriage_id": "eda30679-3eca-4ff5-804b-33ca3373714f",
                      "name": "Onega Ermiges",
+                     "sex": "female",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -12202,6 +12897,7 @@
                      "id": "49d5227c-8554-4426-ad52-c308b91aa7d2",
                      "marriage_id": "eda30679-3eca-4ff5-804b-33ca3373714f",
                      "name": "Ausenda Ermiges",
+                     "sex": "female",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -12345,6 +13041,62 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The Livro de Linhagens of Count Pedro names the wife of Mónio Ouroana, preceded by the title of courtesy <i>minhana dona</i>, which the same book also uses for other ladies. The name Minanha given by Brito is therefore probably a misreading of this title, although we could not confirm it",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "277540f3-f027-4d1a-bf90-f24567b031a8",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. III, Livros de Linhagens IV, p. 316",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1861",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Bernardo de Brito</b>: the wife of Mónio was Minanha (<htcite0>)</li><li><b>Livro de Linhagens IV</b>: she was called Ouroana (<htcite1>)</li></ul></div></div>",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "432d15ee-d90c-4139-9048-d328a1a1a900",
+                                 "text": "Brito, Bernardo de",
+                                 "page": "Segunda parte da Monarchia Lusitana, fl. 354r",
+                                 "date_time": {
+                                    "type": "",
+                                    "year": "",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "277540f3-f027-4d1a-bf90-f24567b031a8",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. III, Livros de Linhagens IV, p. 316",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1861",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "html",
+                           "PostMention": ""
                         }
                      ],
                      "date_time": {
@@ -12368,6 +13120,7 @@
                      "id": "a431eef8-23b7-4c7b-a3b5-0f4fc282d47a",
                      "marriage_id": "af880ece-7791-46a5-8160-bac53deeb118",
                      "name": "Egas Moniz",
+                     "sex": "male",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -12443,6 +13196,7 @@
                      "id": "62c53bae-83b5-4150-8ffd-ad5f0644aabf",
                      "marriage_id": "af880ece-7791-46a5-8160-bac53deeb118",
                      "name": "Mem Moniz",
+                     "sex": "male",
                      "family_id": "4365fd91-55bf-422f-838e-5e914895f617",
                      "external_family_file": false,
                      "add_link": false,
@@ -12721,6 +13475,7 @@
                      "id": "461a8fc7-7ba6-4bef-9c17-8ee9366f9443",
                      "marriage_id": "32c07e26-25a6-467a-bab7-dd8a35f8bf00",
                      "name": "Thedon Rozendo",
+                     "sex": "male",
                      "family_id": "62c3f29f-266a-4fb2-a27b-81af81665ed1",
                      "external_family_file": false,
                      "add_link": false,
@@ -12767,6 +13522,7 @@
                      "id": "c5206987-5c02-4557-bac3-ebb8e3e882eb",
                      "marriage_id": "32c07e26-25a6-467a-bab7-dd8a35f8bf00",
                      "name": "Tharon Rozendo",
+                     "sex": "male",
                      "family_id": "62c3f29f-266a-4fb2-a27b-81af81665ed1",
                      "external_family_file": false,
                      "add_link": false,
@@ -12801,6 +13557,7 @@
                      "id": "606b3c4b-75f4-40ce-8807-2ef797455186",
                      "marriage_id": "32c07e26-25a6-467a-bab7-dd8a35f8bf00",
                      "name": "Pedro Rozendo",
+                     "sex": "male",
                      "family_id": "62c3f29f-266a-4fb2-a27b-81af81665ed1",
                      "external_family_file": false,
                      "add_link": false,
@@ -12835,6 +13592,7 @@
                      "id": "577ca7fc-ae2b-42ee-bb79-46d258088f48",
                      "marriage_id": "32c07e26-25a6-467a-bab7-dd8a35f8bf00",
                      "name": "Elvira Rozendo",
+                     "sex": "female",
                      "family_id": "62c3f29f-266a-4fb2-a27b-81af81665ed1",
                      "external_family_file": false,
                      "add_link": false,
@@ -13250,6 +14008,7 @@
                      "id": "cbc94958-6ffb-43fb-afcf-b1af464cd856",
                      "marriage_id": "b1cdf974-7414-4004-a3eb-233768048224",
                      "name": "Pedro Ramires",
+                     "sex": "male",
                      "family_id": "55750e7d-2f2b-44ec-91e7-4fed1bd320aa",
                      "external_family_file": false,
                      "add_link": false,
@@ -13284,6 +14043,7 @@
                      "id": "1bfbb798-1e2a-451b-bf14-01e8bde02a04",
                      "marriage_id": "b1cdf974-7414-4004-a3eb-233768048224",
                      "name": "João Ramires",
+                     "sex": "male",
                      "family_id": "55750e7d-2f2b-44ec-91e7-4fed1bd320aa",
                      "external_family_file": false,
                      "add_link": false,
@@ -13578,6 +14338,28 @@
                      "imgdesc": "",
                      "format": "html",
                      "PostMention": " "
+                  },
+                  {
+                     "text": "The Life of Saint Rudesind, written by Ordonius, a monk of Celanova, about two centuries later, calls Ordoño a son of King Ramiro",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, S. Rudesindi vita et miracula, p. 36",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
                   }
                ],
                "parents": [
@@ -14370,6 +15152,28 @@
                      "imgdesc": "",
                      "format": "markdown",
                      "PostMention": "."
+                  },
+                  {
+                     "text": "The Life of Saint Rudesind, written by Ordonius, a monk of Celanova, about two centuries later, calls Sancho a brother of King Ordoño and says that he persuaded Rudesind to accept the see of Iria. It adds that, while Sancho was laying waste to the vineyards and crops of the region of Toledo, the Normans invaded Galicia and the Muslims attacked Portugal, and Rudesind, acting in place of the king, repelled both",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, S. Rudesindi vita et miracula, p. 37",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
                   }
                ],
                "parents": [
@@ -14592,6 +15396,7 @@
                      "id": "fc53dc95-f3ee-4257-93e3-5072a200f644",
                      "marriage_id": "45ae9ec2-683b-40a4-a9dd-79c78a42f314",
                      "name": "Ermesenda",
+                     "sex": "female",
                      "family_id": "680c3cec-1498-4287-8fc7-bc0fb88ec723",
                      "external_family_file": false,
                      "add_link": false,
@@ -15283,6 +16088,7 @@
                      "id": "d02be922-18dd-4e19-97cd-e05c263c57de",
                      "marriage_id": "c4c991d9-f487-4d5a-b181-a32f4341a388",
                      "name": "Velloso",
+                     "sex": "male",
                      "family_id": "7d3acd52-ec72-443e-97f7-f1958cfe4568",
                      "external_family_file": false,
                      "add_link": false,
@@ -15965,6 +16771,7 @@
                      "id": "41c89a0f-a5ad-48d2-b137-de411a0c3a46",
                      "marriage_id": "13c43015-84de-45c4-ad57-396c7de2e4f9",
                      "name": "Cristina",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16149,6 +16956,7 @@
                      "id": "6c5b30a4-ccd0-4486-88a5-3f40c9493fa0",
                      "marriage_id": "1837d205-abfe-4037-aac0-aac3a5450a57",
                      "name": "Sancha",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16229,6 +17037,7 @@
                      "id": "74a4245a-c2af-45e4-ba4e-69dfa25a7de2",
                      "marriage_id": "1837d205-abfe-4037-aac0-aac3a5450a57",
                      "name": "Tereza",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16401,6 +17210,7 @@
                      "id": "44cb5ea7-b910-4429-a79c-508838486933",
                      "marriage_id": "1837d205-abfe-4037-aac0-aac3a5450a57",
                      "name": "Elvira",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16447,6 +17257,7 @@
                      "id": "a840a252-f572-4ce8-9c39-baa0d4a41320",
                      "marriage_id": "3e43aaf0-f390-4a64-a24b-16cd70dd583f",
                      "name": "Pelayo Vermúdez",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16597,6 +17408,7 @@
                      "id": "955d7605-3bba-44d1-be52-42dcc7cf24b1",
                      "marriage_id": "3e43aaf0-f390-4a64-a24b-16cd70dd583f",
                      "name": "Vermudo Vermúdez",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16631,6 +17443,7 @@
                      "id": "cef9133a-c013-408e-861a-a5dce6f25b96",
                      "marriage_id": "3e43aaf0-f390-4a64-a24b-16cd70dd583f",
                      "name": "Piñolo Vermúdez",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16665,6 +17478,7 @@
                      "id": "e8abc435-174e-4cbb-8916-ab3955c4093b",
                      "marriage_id": "3e43aaf0-f390-4a64-a24b-16cd70dd583f",
                      "name": "Elvira Vermúdez",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16752,6 +17566,7 @@
                      "id": "0f92a548-fb2c-430f-aab7-04af24cfd50f",
                      "marriage_id": "3e43aaf0-f390-4a64-a24b-16cd70dd583f",
                      "name": "Sancha Vermúdez",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -16786,6 +17601,7 @@
                      "id": "3ec15539-0bdb-4b81-b424-65c707e05ad5",
                      "marriage_id": "3e43aaf0-f390-4a64-a24b-16cd70dd583f",
                      "name": "Muma Dona",
+                     "sex": "female",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -17345,6 +18161,7 @@
                      "id": "2e0f410a-d789-4d82-91aa-4dba2580a813",
                      "marriage_id": "41c89a0f-a5ad-48d2-b137-de411a0c3a46",
                      "name": "Sancha Ordóñez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17391,6 +18208,7 @@
                      "id": "708f5739-0f7c-4883-ab6e-ac61c8ccc621",
                      "marriage_id": "41c89a0f-a5ad-48d2-b137-de411a0c3a46",
                      "name": "Pelaya Ordóñez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17639,6 +18457,7 @@
                      "id": "679a6aeb-fd57-4a2a-b0c8-cf41ed3a2a0a",
                      "marriage_id": "61aff66a-e1ed-4371-9df5-b85f7f00700d",
                      "name": "Cristina Alfonso",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17680,6 +18499,7 @@
                      "id": "b4516b1b-d35c-4776-a212-c5ca8b9ccb0a",
                      "marriage_id": "61aff66a-e1ed-4371-9df5-b85f7f00700d",
                      "name": "Enderquina Alfonso",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17842,6 +18662,7 @@
                      "id": "ed552ad4-a3bc-46e8-8f84-693170527e0e",
                      "marriage_id": "da5f7b07-c81a-49e2-97d3-21f417256a22",
                      "name": "García Ordóñez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17883,6 +18704,7 @@
                      "id": "adbb60c3-ed46-4daf-824a-b9df5bdc0adc",
                      "marriage_id": "da5f7b07-c81a-49e2-97d3-21f417256a22",
                      "name": "Teresa Ordóñez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17930,6 +18752,7 @@
                      "id": "e0483a5f-7995-4e55-ba78-4c45e5ef3bd1",
                      "marriage_id": "da5f7b07-c81a-49e2-97d3-21f417256a22",
                      "name": "Rodrigo Ordóñez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -17983,6 +18806,7 @@
                      "id": "e2fe9a6c-09aa-4432-b360-fb8017cd4812",
                      "marriage_id": "da5f7b07-c81a-49e2-97d3-21f417256a22",
                      "name": "Diego Ordóñez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18024,6 +18848,7 @@
                      "id": "e1a20312-2ffd-4571-93dd-6dd308adfe54",
                      "marriage_id": "da5f7b07-c81a-49e2-97d3-21f417256a22",
                      "name": "Argilo Ordóñez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18065,6 +18890,7 @@
                      "id": "c609ff7a-72f2-4ed0-adae-0edbe187f9b5",
                      "marriage_id": "da5f7b07-c81a-49e2-97d3-21f417256a22",
                      "name": "Urraca Ordóñez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18212,6 +19038,7 @@
                      "id": "922f307d-914d-4f90-90df-17bad9abb80a",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Jimena Peláez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18246,6 +19073,7 @@
                      "id": "9ab4e71f-43e5-499e-a78e-cab31250de46",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Elvira Peláez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18280,6 +19108,7 @@
                      "id": "92a6f02d-0ff8-4448-8c9e-ace13498f4e5",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Teresa Peláez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18327,6 +19156,7 @@
                      "id": "c75b8163-94be-41e0-8bac-f002a606e2c3",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "María Peláez",
+                     "sex": "female",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18368,6 +19198,7 @@
                      "id": "1dddeee5-a972-41ff-96d3-f1230b80db32",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Munio Peláez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18415,6 +19246,7 @@
                      "id": "ac1d2879-d1b9-4497-aea3-989121065de1",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Ordoño Peláez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18468,6 +19300,7 @@
                      "id": "ab82bfb6-d703-4758-b23d-b183c42290b8",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Pedro Peláez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18527,6 +19360,7 @@
                      "id": "b4388594-afa5-4de2-b83e-ff1da41e77d4",
                      "marriage_id": "a90e952b-7311-41b0-8c50-31db8b5239d5",
                      "name": "Pelayo Peláez",
+                     "sex": "male",
                      "family_id": "12bda8e8-2a94-4650-ac24-38caa6c5d288",
                      "external_family_file": false,
                      "add_link": false,
@@ -18884,7 +19718,7 @@
                      "PostMention": " "
                   },
                   {
-                     "text": "The sources do not agree on the year of his death. Bernardo de Brito prints the epitaph of León with the date <i>Era MLXV, III Non. Maii</i>, that is, <htdate0>. The Chronica Gothorum, printed by António Brandão, records the death of King Alfonso at Viseu in <htdate1>, while José María Fernández del Pozo gives <htdate2>",
+                     "text": "The sources do not agree on the year of his death. Bernardo de Brito prints the epitaph of León with the date <i>Era MLXV, III Non. Maii</i>, that is, <htdate0>. António Brandão claims to have a copy of the Chronica Gothorum, whose original manuscript we could not check, and the text that he prints records the death of King Alfonso at Viseu in <htdate1>. José María Fernández del Pozo gives <htdate2>",
                      "source": [
                         {
                            "type": 1,
@@ -18899,9 +19733,9 @@
                            }
                         },
                         {
-                           "type": 0,
+                           "type": 1,
                            "uuid": "48146763-dc50-48ea-8fa1-855061cb5bd2",
-                           "text": "Chronica Gothorum",
+                           "text": "Brandão, António",
                            "page": "Terceira parte da Monarchia Lusitana, Appendice, escritura I, fl. 270v",
                            "date_time": {
                               "type": "gregory",
@@ -18949,7 +19783,36 @@
                      "PostMention": "."
                   },
                   {
-                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Epitaph of León, printed by Bernardo de Brito</b>: Alfonso died in <htdate0> (<htcite0>)</li><li><b>Chronica Gothorum</b>: he died at Viseu in <htdate1> (<htcite1>)</li><li><b>José María Fernández del Pozo</b>: he died in <htdate2> (<htcite2>)</li></ul></div></div>",
+                     "text": "Alexandre Herculano printed the same date of the Chronica Gothorum, <htdate0>, and in the same year the death of Count Nuno Alvites, but his edition depends on the copy written by Brandão, because the old manuscript was already lost. The chronicle must therefore be read as a reference and not as an independent primary source",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, Chronica Gothorum, pp. 5 - 9",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1018",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Epitaph of León, printed by Bernardo de Brito</b>: Alfonso died in <htdate0> (<htcite0>)</li><li><b>António Brandão, who claims to have a copy of the Chronica Gothorum</b>: he died at Viseu in <htdate1> (<htcite1>)</li><li><b>José María Fernández del Pozo</b>: he died in <htdate2> (<htcite2>)</li></ul></div></div>",
                      "source": [
                         {
                            "type": 1,
@@ -18964,9 +19827,9 @@
                            }
                         },
                         {
-                           "type": 0,
+                           "type": 1,
                            "uuid": "48146763-dc50-48ea-8fa1-855061cb5bd2",
-                           "text": "Chronica Gothorum",
+                           "text": "Brandão, António",
                            "page": "Terceira parte da Monarchia Lusitana, Appendice, escritura I, fl. 270v",
                            "date_time": {
                               "type": "gregory",
@@ -19787,7 +20650,7 @@
                      "PostMention": "."
                   },
                   {
-                     "text": "Bernardo de Brito says that Vermudo was killed in the battle of Tamara when his horse, Pelayuelo, carried him into the enemy ranks, where he met his brother-in-law Fernando and García of Navarre. The Chronica Gothorum dates his death to <htdate0>, after a victory over the Moors at the village of Cesari, in the land of Santa Maria, in <htdate1>. These dates do not agree with <htdate2>, the year given by Medieval Lands for his defeat by Fernando",
+                     "text": "Bernardo de Brito says that Vermudo was killed in the battle of Tamara when his horse, Pelayuelo, carried him into the enemy ranks, where he met his brother-in-law Fernando and García of Navarre. António Brandão claims to have a copy of the Chronica Gothorum, whose original manuscript we could not check, and the text that he prints dates the death of Vermudo to <htdate0>, after a victory over the Moors at the village of Cesari, in the land of Santa Maria, in <htdate1>. These dates do not agree with <htdate2>, the year given by Medieval Lands for his defeat by Fernando",
                      "source": [
                         {
                            "type": 1,
@@ -19802,9 +20665,9 @@
                            }
                         },
                         {
-                           "type": 0,
+                           "type": 1,
                            "uuid": "48146763-dc50-48ea-8fa1-855061cb5bd2",
-                           "text": "Chronica Gothorum",
+                           "text": "Brandão, António",
                            "page": "Terceira parte da Monarchia Lusitana, Appendice, escritura I, fl. 270v",
                            "date_time": {
                               "type": "gregory",
@@ -19852,12 +20715,34 @@
                      "PostMention": "."
                   },
                   {
-                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Chronica Gothorum</b>: Vermudo III died in <htdate0> (<htcite0>)</li><li><b>Medieval Lands</b>: he was defeated by Fernando in <htdate1> (<htcite1>)</li></ul></div></div>",
+                     "text": "The Chronicon Conimbricense, preserved in a medieval manuscript of the monastery of Santa Cruz de Coimbra, confirms the victory: King Vermudo defeated the Moors and captured their king, Cimeia, at the village of Cesari, in the territory of the castle of Santa Maria. It also records the death of Vermudo, but the years of these two entries are corrupt in the manuscript, so it does not solve the disagreement about the dates",
                      "source": [
                         {
                            "type": 0,
+                           "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                           "text": "Herculano, Alexandre",
+                           "page": "Scriptores, Vol. I, fasc. I, Chronicon Conimbricense, p. 4",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1856",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>António Brandão, who claims to have a copy of the Chronica Gothorum</b>: Vermudo III died in <htdate0> (<htcite0>)</li><li><b>Medieval Lands</b>: he was defeated by Fernando in <htdate1> (<htcite1>)</li></ul></div></div>",
+                     "source": [
+                        {
+                           "type": 1,
                            "uuid": "48146763-dc50-48ea-8fa1-855061cb5bd2",
-                           "text": "Chronica Gothorum",
+                           "text": "Brandão, António",
                            "page": "Terceira parte da Monarchia Lusitana, Appendice, escritura I, fl. 270v",
                            "date_time": {
                               "type": "gregory",
@@ -20138,6 +21023,7 @@
                      "id": "8b2fa283-2c43-43e9-9642-7ea7e2e8ebd3",
                      "marriage_id": "869201d8-cb43-4f2e-8655-1fa928348401",
                      "name": "Alfonso",
+                     "sex": "male",
                      "family_id": "588c52dc-7b48-490d-acb4-044f07314444",
                      "external_family_file": false,
                      "add_link": false,
@@ -20479,6 +21365,47 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The Chronicon Conimbricense and the Chronicon Laurbanense, preserved in medieval manuscripts of the monasteries of Santa Cruz de Coimbra and Lorvão, record that King Fernando took Coimbra in <htdate0>, at the feast of Saint Christopher, in July",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. I, Chronicon Conimbricense, p. 4",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1856",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. I, Chronicon Laurbanense, p. 20",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1856",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1064",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "date_time": {
@@ -20502,6 +21429,7 @@
                      "id": "704ed626-bc20-4c55-b96a-2bf985f55c74",
                      "marriage_id": "30e57d6b-3565-4e78-895a-85798c41eca9",
                      "name": "Sancho II",
+                     "sex": "male",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -20546,6 +21474,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The Chronicon Conimbricense calls Sancho a son of King Fernando and records that he was killed before Zamora on <htdate0>",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. I, Chronicon Conimbricense, p. 4",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1856",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1072",
+                                 "month": "10",
+                                 "day": "7"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -20555,6 +21512,7 @@
                      "id": "2efcaa8c-8f2b-49e7-abab-2c15e20865b3",
                      "marriage_id": "30e57d6b-3565-4e78-895a-85798c41eca9",
                      "name": "Alfonso VI",
+                     "sex": "male",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -20599,6 +21557,47 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The Chronicon Conimbricense says that Alfonso, brother of Sancho, received the kingdom after the death of Sancho and fought the Muslims for many years. The Chronicon Laurbanense dates the death of King Alfonso to <htdate0>",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. I, Chronicon Conimbricense, p. 4",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1856",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. I, Chronicon Laurbanense, p. 20",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1856",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1109",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -20608,6 +21607,7 @@
                      "id": "5df6a2c0-a302-44e3-a0f1-aa096179d79e",
                      "marriage_id": "30e57d6b-3565-4e78-895a-85798c41eca9",
                      "name": "García",
+                     "sex": "male",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -20652,6 +21652,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "The Chronica Gothorum, known only through later copies, says that the Portuguese, led by Count Nuno Mendes, fought King García in <htdate0> between Braga and the river Cávado, and that the count was killed and the king won. The text printed by Alexandre Herculano calls García a brother of Fernando, but the charter of Santiago de Compostela shows that he was his son",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "0bb554ca-fb72-4d03-87a5-f041bd9eea74",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Scriptores, Vol. I, fasc. I, Chronica Gothorum, p. 10",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1856",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1071",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -20661,6 +21690,7 @@
                      "id": "8a876cd2-f046-4ddf-8c4e-34ab38ed9e53",
                      "marriage_id": "30e57d6b-3565-4e78-895a-85798c41eca9",
                      "name": "Urraca",
+                     "sex": "female",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -20714,6 +21744,7 @@
                      "id": "bddbe121-2b7f-4801-96bb-1850c96808cd",
                      "marriage_id": "30e57d6b-3565-4e78-895a-85798c41eca9",
                      "name": "Elvira",
+                     "sex": "female",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -20767,6 +21798,7 @@
                      "id": "10a39d88-1a3a-4466-a5b3-60429279e63b",
                      "marriage_id": "30e57d6b-3565-4e78-895a-85798c41eca9",
                      "name": "Tegridia",
+                     "sex": "female",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -21076,12 +22108,12 @@
                      "id": "37ec6eb8-866d-4595-8d76-e4d2b9b29609",
                      "marriage_id": "6e20e7eb-ffad-43b4-88d4-773f438969ff",
                      "name": "Jimena Díaz",
-                     "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
-                     "external_family_file": false,
-                     "add_link": false,
+                     "family_id": "57a492ba-8ee0-4a94-9674-6133644f6b44",
+                     "external_family_file": true,
+                     "add_link": true,
                      "history": [
                         {
-                           "text": "Lavanha makes Jimena Díaz, wife of El Cid, a daughter of Diego Rodríguez and Jimena. The charter of her marriage, in <htdate0>, calls her a daughter of Diego, duke of Asturias, and does not name her mother",
+                           "text": "Juan Bautista Lavanha makes Jimena Díaz, wife of El Cid, a daughter of Diego Rodríguez and Jimena. This relationship is a hypothesis without a reliable primary source",
                            "source": [
                               {
                                  "type": 1,
@@ -21094,59 +22126,6 @@
                                     "month": "",
                                     "day": ""
                                  }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "c7d7a8de-964a-474a-b727-8829cd6107ba",
-                                 "text": "Medieval Lands",
-                                 "page": "Asturias & Leon Nobility",
-                                 "date_time": {
-                                    "type": "",
-                                    "year": "",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": [
-                              {
-                                 "type": "gregory",
-                                 "year": "1074",
-                                 "month": "-1",
-                                 "day": "-1"
-                              }
-                           ],
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        },
-                        {
-                           "text": "Medieval Lands identifies her father as Count Diego Fernández. Menéndez Pidal supposed that her mother was Cristina, daughter of Fernando Gundemáriz and Jimena, which would make her a great-granddaughter of Alfonso V. Both descents are hypotheses without a reliable primary source",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "c7d7a8de-964a-474a-b727-8829cd6107ba",
-                                 "text": "Medieval Lands",
-                                 "page": "Asturias & Leon Nobility",
-                                 "date_time": {
-                                    "type": "",
-                                    "year": "",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
-                                 "text": "Medieval Lands",
-                                 "page": "",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "2019",
-                                    "month": "",
-                                    "day": ""
-                                 }
                               }
                            ],
                            "date_time": null,
@@ -21154,40 +22133,6 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
-                        },
-                        {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Notes by Juan Bautista Lavanha</b>: Jimena Díaz was a granddaughter of Alfonso V, through her mother Jimena (<htcite0>)</li><li><b>Menéndez Pidal, cited by Medieval Lands</b>: she was his great-granddaughter, through her mother Cristina (<htcite1>)</li></ul></div></div>",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 404 - 405",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "c7d7a8de-964a-474a-b727-8829cd6107ba",
-                                 "text": "Medieval Lands",
-                                 "page": "Asturias & Leon Nobility",
-                                 "date_time": {
-                                    "type": "",
-                                    "year": "",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "html",
-                           "PostMention": ""
                         }
                      ],
                      "adopted_child": false
@@ -21197,6 +22142,7 @@
                      "id": "07357651-38e8-4fa6-8df5-3c26b57c2338",
                      "marriage_id": "6e20e7eb-ffad-43b4-88d4-773f438969ff",
                      "name": "Bernardo Díaz",
+                     "sex": "male",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -21238,6 +22184,7 @@
                      "id": "7a5ef95f-aba0-42ee-8380-99461d4c3162",
                      "marriage_id": "5160604b-8987-4f12-9e5a-a2d9ccd63732",
                      "name": "Cristina Fernández",
+                     "sex": "female",
                      "family_id": "6ca75bd3-09be-4f6b-a0b8-695244ad1a49",
                      "external_family_file": false,
                      "add_link": false,
@@ -21289,8 +22236,21 @@
          "name": "Descendants of Nuño Alfonso",
          "history": [
             {
-               "text": "This section presents Nuño Alfonso and those of his children who have their own entry but no recorded descendants. Children whose lineage continues are presented in their own sections",
-               "source": null,
+               "text": "This section presents Nuño Alfonso. His daughters, who according to a lineage book married into the family of El Cid, are presented on the page about that family (<htcite0>)",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "57a492ba-8ee0-4a94-9674-6133644f6b44",
+                     "text": "History Tracers Team",
+                     "page": "Díaz (Spain)",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2026",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
@@ -21426,8 +22386,8 @@
                      "id": "42ef852d-64a1-4f72-8202-a26eced2f174",
                      "marriage_id": "227a5f68-fdc0-4a19-8afd-4d82bd69aebb",
                      "name": "Jimena Núñez",
-                     "family_id": "ba19b169-cc6c-4450-a100-cb7b1c479492",
-                     "external_family_file": false,
+                     "family_id": "57a492ba-8ee0-4a94-9674-6133644f6b44",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
@@ -21484,8 +22444,8 @@
                      "id": "e5868467-919a-40a3-b9a5-cdbc7dd191f1",
                      "marriage_id": "227a5f68-fdc0-4a19-8afd-4d82bd69aebb",
                      "name": "Teresa Núñez",
-                     "family_id": "ba19b169-cc6c-4450-a100-cb7b1c479492",
-                     "external_family_file": false,
+                     "family_id": "57a492ba-8ee0-4a94-9674-6133644f6b44",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
@@ -21521,428 +22481,6 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
-                        }
-                     ],
-                     "adopted_child": false
-                  }
-               ],
-               "death": null
-            },
-            {
-               "id": "42ef852d-64a1-4f72-8202-a26eced2f174",
-               "name": "Jimena Núñez",
-               "surname": "",
-               "patronymic": "",
-               "fullname": "Jimena Núñez",
-               "sex": "female",
-               "gender": "female",
-               "is_real": false,
-               "haplogroup": null,
-               "history": [
-                  {
-                     "text": "Cristóvão Alão de Morais, following Pardo, makes Jimena the wife of another Fernando Laínez, son of Laín Calvo, who lived much earlier, while Count Pedro de Barcelos gives her as husband a brother of Diego Laínez, father of El Cid",
-                     "source": [
-                        {
-                           "type": 1,
-                           "uuid": "eaad4069-345f-422e-877a-05dc27e8bef0",
-                           "text": "Morais, Cristóvão Alão de",
-                           "page": "Tomo 2, Vol. 2, Castros, pp. 72 - 73",
-                           "date_time": {
-                              "type": "",
-                              "year": "",
-                              "month": "",
-                              "day": ""
-                           }
-                        },
-                        {
-                           "type": 1,
-                           "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                           "text": "Sousa, Manuel. et al.",
-                           "page": "Dom Pedro, pp. 66",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "1646",
-                              "month": "",
-                              "day": ""
-                           }
-                        }
-                     ],
-                     "date_time": null,
-                     "isTable": false,
-                     "imgdesc": "",
-                     "format": "markdown",
-                     "PostMention": "."
-                  }
-               ],
-               "parents": [
-                  {
-                     "type": "hypothesis",
-                     "father_external_family_file": false,
-                     "father_family": "ba19b169-cc6c-4450-a100-cb7b1c479492",
-                     "father_id": "ff7b1b09-c101-454b-8585-507186f15aa5",
-                     "father_name": "Nuño Alfonso",
-                     "mother_external_family_file": false,
-                     "mother_family": "",
-                     "mother_id": "227a5f68-fdc0-4a19-8afd-4d82bd69aebb",
-                     "mother_name": "Gontrodo Gutiérrez"
-                  }
-               ],
-               "birth": null,
-               "baptism": null,
-               "marriages": [
-                  {
-                     "type": "hypothesis",
-                     "id": "49ffc10c-0964-4420-ae6b-d0b82a4b2b88",
-                     "gedcom_id": "F2a351d66-42e7-4597",
-                     "official": false,
-                     "family_id": "",
-                     "external_family_file": false,
-                     "name": "Fernando Laínez",
-                     "history": [
-                        {
-                           "text": "Count Pedro de Barcelos calls Fernando a son of Laín Núñez and brother of Diego Laínez. This relationship is a hypothesis without a reliable primary source",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 66",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 68",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        }
-                     ],
-                     "date_time": {
-                        "date": null,
-                        "address": "",
-                        "city_id": "",
-                        "city": "",
-                        "state_id": "",
-                        "state": "",
-                        "pc": "",
-                        "country_id": "",
-                        "country": "",
-                        "sources": null
-                     }
-                  }
-               ],
-               "divorced": null,
-               "children": [
-                  {
-                     "type": "hypothesis",
-                     "id": "d6fa98e5-78b4-4d08-9478-ddde93cb9a08",
-                     "marriage_id": "49ffc10c-0964-4420-ae6b-d0b82a4b2b88",
-                     "name": "Álvaro Fernández Minaya",
-                     "family_id": "ba19b169-cc6c-4450-a100-cb7b1c479492",
-                     "external_family_file": false,
-                     "add_link": false,
-                     "history": [
-                        {
-                           "text": "Count Pedro de Barcelos names Count Álvaro Fernández Minaya, who held Castrojeriz from the king, as a son of Fernando Laínez and Jimena Núñez. This relationship is a hypothesis without a reliable primary source",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 68",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "617ba86a-a889-40ee-bed1-f89e4cc0644d",
-                                 "text": "Medieval Lands",
-                                 "page": "Nobility of Castile",
-                                 "date_time": {
-                                    "type": "",
-                                    "year": "",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        }
-                     ],
-                     "adopted_child": false
-                  }
-               ],
-               "death": null
-            },
-            {
-               "id": "e5868467-919a-40a3-b9a5-cdbc7dd191f1",
-               "name": "Teresa Núñez",
-               "surname": "",
-               "patronymic": "",
-               "fullname": "Teresa Núñez",
-               "sex": "female",
-               "gender": "female",
-               "is_real": false,
-               "haplogroup": null,
-               "history": [
-                  {
-                     "text": "Medieval Lands identifies this Teresa with the wife of Laín Calvo and dismisses her, because the dates are impossible. Count Pedro de Barcelos, however, has two women called Teresa Núñez: the wife of Laín Calvo was a daughter of Nuño Rasura, and the daughter of Nuño Álvarez de Maya married Diego Laínez, with whom she had El Cid",
-                     "source": [
-                        {
-                           "type": 1,
-                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
-                           "text": "Medieval Lands",
-                           "page": "",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "2019",
-                              "month": "",
-                              "day": ""
-                           }
-                        },
-                        {
-                           "type": 1,
-                           "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                           "text": "Sousa, Manuel. et al.",
-                           "page": "Dom Pedro, pp. 4",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "1646",
-                              "month": "",
-                              "day": ""
-                           }
-                        },
-                        {
-                           "type": 1,
-                           "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                           "text": "Sousa, Manuel. et al.",
-                           "page": "Dom Pedro, pp. 66",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "1646",
-                              "month": "",
-                              "day": ""
-                           }
-                        }
-                     ],
-                     "date_time": null,
-                     "isTable": false,
-                     "imgdesc": "",
-                     "format": "markdown",
-                     "PostMention": "."
-                  },
-                  {
-                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: Teresa, daughter of Nuño Álvarez de Maya, married Diego Laínez (<htcite0>)</li><li><b>Medieval Lands</b>: this Teresa would be the wife of Laín Calvo, which is chronologically impossible (<htcite1>)</li></ul></div></div>",
-                     "source": [
-                        {
-                           "type": 1,
-                           "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                           "text": "Sousa, Manuel. et al.",
-                           "page": "Dom Pedro, pp. 66",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "1646",
-                              "month": "",
-                              "day": ""
-                           }
-                        },
-                        {
-                           "type": 1,
-                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
-                           "text": "Medieval Lands",
-                           "page": "",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "2019",
-                              "month": "",
-                              "day": ""
-                           }
-                        }
-                     ],
-                     "date_time": null,
-                     "isTable": false,
-                     "imgdesc": "",
-                     "format": "html",
-                     "PostMention": ""
-                  }
-               ],
-               "parents": [
-                  {
-                     "type": "hypothesis",
-                     "father_external_family_file": false,
-                     "father_family": "ba19b169-cc6c-4450-a100-cb7b1c479492",
-                     "father_id": "ff7b1b09-c101-454b-8585-507186f15aa5",
-                     "father_name": "Nuño Alfonso",
-                     "mother_external_family_file": false,
-                     "mother_family": "",
-                     "mother_id": "227a5f68-fdc0-4a19-8afd-4d82bd69aebb",
-                     "mother_name": "Gontrodo Gutiérrez"
-                  }
-               ],
-               "birth": null,
-               "baptism": null,
-               "marriages": [
-                  {
-                     "type": "hypothesis",
-                     "id": "284c589e-625f-47c5-babb-c1015d13f59f",
-                     "gedcom_id": "F6f3f240b-e36a-4c8f",
-                     "official": false,
-                     "family_id": "",
-                     "external_family_file": false,
-                     "name": "Diego Laínez",
-                     "history": [
-                        {
-                           "text": "Count Pedro de Barcelos and Felgueiras Gaio say that Diego Laínez married Teresa Núñez. This relationship is a hypothesis without a reliable primary source",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 66",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "d5863482-48a0-4ee6-ba5c-062d0ce1eaa4",
-                                 "text": "Felgueiras Gaio, Manuel J. da C.",
-                                 "page": "Tomo 11, Castros, p. 84",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1939",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        }
-                     ],
-                     "date_time": {
-                        "date": null,
-                        "address": "",
-                        "city_id": "",
-                        "city": "",
-                        "state_id": "",
-                        "state": "",
-                        "pc": "",
-                        "country_id": "",
-                        "country": "",
-                        "sources": null
-                     }
-                  }
-               ],
-               "divorced": null,
-               "children": [
-                  {
-                     "type": "hypothesis",
-                     "id": "415f968a-aea8-4dec-a619-cecb3bad9d15",
-                     "marriage_id": "284c589e-625f-47c5-babb-c1015d13f59f",
-                     "name": "Rodrigo Díaz, El Cid",
-                     "family_id": "ba19b169-cc6c-4450-a100-cb7b1c479492",
-                     "external_family_file": false,
-                     "add_link": false,
-                     "history": [
-                        {
-                           "text": "Count Pedro de Barcelos makes El Cid a son of Diego Laínez and Teresa Núñez. The Historia Roderici, quoted by Medieval Lands, says instead that his mother was a daughter of Rodrigo Álvarez, so his descent from Alfonso V is a hypothesis without a reliable primary source",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 66",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "617ba86a-a889-40ee-bed1-f89e4cc0644d",
-                                 "text": "Medieval Lands",
-                                 "page": "Nobility of Castile",
-                                 "date_time": {
-                                    "type": "",
-                                    "year": "",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "markdown",
-                           "PostMention": "."
-                        },
-                        {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Nobiliario of Count Pedro de Barcelos</b>: the mother of El Cid was Teresa Núñez (<htcite0>)</li><li><b>Historia Roderici, quoted by Medieval Lands</b>: his mother was a daughter of Rodrigo Álvarez (<htcite1>)</li></ul></div></div>",
-                           "source": [
-                              {
-                                 "type": 1,
-                                 "uuid": "94cddc67-cec8-414a-9885-6d3e7ee952ba",
-                                 "text": "Sousa, Manuel. et al.",
-                                 "page": "Dom Pedro, pp. 66",
-                                 "date_time": {
-                                    "type": "gregory",
-                                    "year": "1646",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              },
-                              {
-                                 "type": 1,
-                                 "uuid": "617ba86a-a889-40ee-bed1-f89e4cc0644d",
-                                 "text": "Medieval Lands",
-                                 "page": "Nobility of Castile",
-                                 "date_time": {
-                                    "type": "",
-                                    "year": "",
-                                    "month": "",
-                                    "day": ""
-                                 }
-                              }
-                           ],
-                           "date_time": null,
-                           "isTable": false,
-                           "imgdesc": "",
-                           "format": "html",
-                           "PostMention": ""
                         }
                      ],
                      "adopted_child": false
@@ -22379,6 +22917,7 @@
                      "id": "ee234968-2146-425e-9b1d-5961de69b7b7",
                      "marriage_id": "b2829765-1726-4d39-9e52-50054c762941",
                      "name": "Oveco Ordóñez",
+                     "sex": "male",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -22642,6 +23181,7 @@
                      "id": "3c618121-306c-4276-923d-3f96d84a5fc4",
                      "marriage_id": "00ad796d-31cf-4cc9-ac9f-f374929e1ba2",
                      "name": "Cristina Alfonso",
+                     "sex": "female",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -22796,6 +23336,7 @@
                      "id": "62625c49-c47a-408f-a9e3-03b8b1a4b5ff",
                      "marriage_id": "25f37983-188d-4992-bc54-aaf70969e556",
                      "name": "Oneca Gómez",
+                     "sex": "female",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -22952,6 +23493,7 @@
                      "id": "07741759-4392-49c9-8d07-bc12c2345eec",
                      "marriage_id": "f88b8f93-325d-444b-965c-3e6534c32503",
                      "name": "Rodrigo Muñoz",
+                     "sex": "male",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -22993,6 +23535,7 @@
                      "id": "ce83a69b-5ee0-49f0-9708-ea1e57f6e319",
                      "marriage_id": "f88b8f93-325d-444b-965c-3e6534c32503",
                      "name": "Suero Muñoz",
+                     "sex": "male",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -23034,6 +23577,7 @@
                      "id": "93f1d394-fd49-48ae-8147-601e4a8ec81c",
                      "marriage_id": "f88b8f93-325d-444b-965c-3e6534c32503",
                      "name": "Munio Muñoz",
+                     "sex": "male",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -23075,6 +23619,7 @@
                      "id": "6c520f3f-23cb-4f66-9d0e-1e3adede8c22",
                      "marriage_id": "f88b8f93-325d-444b-965c-3e6534c32503",
                      "name": "Fernando Muñoz",
+                     "sex": "male",
                      "family_id": "46699139-9787-4fe6-bd87-e531bc74fdba",
                      "external_family_file": false,
                      "add_link": false,
@@ -23486,6 +24031,7 @@
                      "id": "adf093a7-bf32-45ef-aa09-391196da2d9f",
                      "marriage_id": "8e79b06b-aa24-4dc1-86c6-9be8e1660efe",
                      "name": "Jimena Peláez",
+                     "sex": "female",
                      "family_id": "17dc795e-d50e-454a-9902-074ad3ee9117",
                      "external_family_file": false,
                      "add_link": false,
@@ -23648,6 +24194,7 @@
                      "id": "e23a670b-70d9-4df3-bf43-3c7e5d49679a",
                      "marriage_id": "993f7416-1fae-44b9-b34f-6ae003697469",
                      "name": "Munio Pérez",
+                     "sex": "male",
                      "family_id": "17dc795e-d50e-454a-9902-074ad3ee9117",
                      "external_family_file": false,
                      "add_link": false,
@@ -23689,6 +24236,7 @@
                      "id": "e6c47c1f-5bbb-43b4-ac92-f8d1ede056f6",
                      "marriage_id": "993f7416-1fae-44b9-b34f-6ae003697469",
                      "name": "Auro Pérez",
+                     "sex": "female",
                      "family_id": "17dc795e-d50e-454a-9902-074ad3ee9117",
                      "external_family_file": false,
                      "add_link": false,
@@ -24083,6 +24631,7 @@
                      "id": "90741eca-129a-4cbf-8ea8-cb46d5c49580",
                      "marriage_id": "67273ca2-d32f-435d-b7d7-dc482d233c55",
                      "name": "Elvira Fernández",
+                     "sex": "female",
                      "family_id": "6f116607-1c6f-4fd7-b4ae-67bebfe8a374",
                      "external_family_file": false,
                      "add_link": false,
@@ -24124,6 +24673,7 @@
                      "id": "d69a2c1f-37fd-4ce7-a9c2-8cf55f05e6aa",
                      "marriage_id": "67273ca2-d32f-435d-b7d7-dc482d233c55",
                      "name": "Sancha Fernández",
+                     "sex": "female",
                      "family_id": "6f116607-1c6f-4fd7-b4ae-67bebfe8a374",
                      "external_family_file": false,
                      "add_link": false,
@@ -24349,6 +24899,7 @@
                      "id": "d38cb283-d31e-46f2-9109-3d678d67387e",
                      "marriage_id": "271f41c5-6e23-4ee1-8ec8-263ae37185bd",
                      "name": "Vela Sánchez",
+                     "sex": "male",
                      "family_id": "67efc495-178c-4a50-a89a-f33e03b5b852",
                      "external_family_file": false,
                      "add_link": false,
@@ -24419,6 +24970,7 @@
                      "id": "20e61446-9079-4549-b7d8-754812269f61",
                      "marriage_id": "271f41c5-6e23-4ee1-8ec8-263ae37185bd",
                      "name": "Vermudo Sánchez",
+                     "sex": "male",
                      "family_id": "67efc495-178c-4a50-a89a-f33e03b5b852",
                      "external_family_file": false,
                      "add_link": false,
@@ -24453,6 +25005,7 @@
                      "id": "f0d644e3-9387-4ea9-b5df-5a95305cb5db",
                      "marriage_id": "271f41c5-6e23-4ee1-8ec8-263ae37185bd",
                      "name": "Fronilde Sánchez",
+                     "sex": "female",
                      "family_id": "67efc495-178c-4a50-a89a-f33e03b5b852",
                      "external_family_file": false,
                      "add_link": false,
@@ -24494,6 +25047,7 @@
                      "id": "e0cb4bea-fe00-4d3a-a861-41d7e86dac77",
                      "marriage_id": "271f41c5-6e23-4ee1-8ec8-263ae37185bd",
                      "name": "Jimena Sánchez",
+                     "sex": "female",
                      "family_id": "67efc495-178c-4a50-a89a-f33e03b5b852",
                      "external_family_file": false,
                      "add_link": false,
@@ -24732,6 +25286,7 @@
                      "id": "5638cc77-74b5-424a-b41a-d78d446d097b",
                      "marriage_id": "31331cee-b49c-43c3-9223-0bd6a44b93c6",
                      "name": "Urraca Ovéquiz",
+                     "sex": "female",
                      "family_id": "9633346d-ecd2-4425-b3df-148243c4fc19",
                      "external_family_file": false,
                      "add_link": false,
@@ -24888,6 +25443,7 @@
                      "id": "97e87869-b002-4e30-92f9-4ea855df5cb8",
                      "marriage_id": "9d642103-ff1f-494a-82f8-037b43c89499",
                      "name": "Sancho Sánchez",
+                     "sex": "male",
                      "family_id": "9633346d-ecd2-4425-b3df-148243c4fc19",
                      "external_family_file": false,
                      "add_link": false,
@@ -25161,6 +25717,7 @@
                      "id": "ab753d00-e165-4ff0-99e0-f1a2b75dae2b",
                      "marriage_id": "3019c0f5-670e-4362-bd2c-ce1ce4f717e3",
                      "name": "Munio Fernández",
+                     "sex": "male",
                      "family_id": "61969c64-91eb-48ff-ae28-f01342fea329",
                      "external_family_file": false,
                      "add_link": false,
@@ -25310,6 +25867,7 @@
                      "id": "50091f5a-021c-4c51-904f-0522f2228ece",
                      "marriage_id": "8cf72f39-e3b5-42f2-82b5-50a1840dc25e",
                      "name": "Fernando Núñez",
+                     "sex": "male",
                      "family_id": "61969c64-91eb-48ff-ae28-f01342fea329",
                      "external_family_file": false,
                      "add_link": false,
@@ -25459,6 +26017,7 @@
                      "id": "b2ac46f1-7da8-4807-8892-51cea779e8cd",
                      "marriage_id": "a664ad4e-5722-4cb5-b1aa-d1e5e9c34780",
                      "name": "Pelayo Vermúdez",
+                     "sex": "male",
                      "family_id": "61969c64-91eb-48ff-ae28-f01342fea329",
                      "external_family_file": false,
                      "add_link": false,

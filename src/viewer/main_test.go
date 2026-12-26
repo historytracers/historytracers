@@ -1088,6 +1088,43 @@ func TestOptionsHandlerMtObjPartialUpdate(t *testing.T) {
 	}
 }
 
+func TestOptionsHandlerTreeSexColors(t *testing.T) {
+	oldOptionsFile, oldOptions := optionsFile, savedOptions
+	optionsFile = filepath.Join(t.TempDir(), "options.gob")
+	defer func() { optionsFile, savedOptions = oldOptionsFile, oldOptions }()
+
+	if err := writeOptionsLocked(optionsData{Lang: "pt-BR", MtObj: "1"}); err != nil {
+		t.Fatalf("cannot seed options: %v", err)
+	}
+	rotateToken()
+	// Invalid values and updates of other options keep the stored choice.
+	for _, step := range []struct{ body, want string }{
+		{"mtobj=2", ""}, {"tree_sex_colors=yes", "yes"}, {"tree_sex_colors=banana", "yes"},
+		{"mtobj=1", "yes"}, {"tree_sex_colors=no", "no"},
+	} {
+		req := httptest.NewRequest(http.MethodPost, "/api/options", strings.NewReader(step.body))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("X-HT-Token", currentToken())
+		rec := httptest.NewRecorder()
+		optionsHandler(rec, req)
+		if rec.Code != http.StatusNoContent {
+			t.Fatalf("%s: status=%d", step.body, rec.Code)
+		}
+		data, err := readOptions()
+		if err != nil {
+			t.Fatalf("cannot read options: %v", err)
+		}
+		if data.TreeSexColors != step.want || data.Lang != "pt-BR" {
+			t.Fatalf("%s: unexpected options %+v", step.body, data)
+		}
+	}
+	rec := httptest.NewRecorder()
+	optionsHandler(rec, httptest.NewRequest(http.MethodGet, "/api/options", nil))
+	if !strings.Contains(rec.Body.String(), `"tree_sex_colors":"no"`) {
+		t.Fatalf("GET does not return the choice: %s", rec.Body.String())
+	}
+}
+
 // Tree links (Father/Mother in another family block) use target="_blank" with
 // onclick="htLoadPage(...); return false;": the page navigates in place. The
 // viewer's _blank handlers must skip clicks the page already cancelled, or the
