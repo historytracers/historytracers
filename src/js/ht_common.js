@@ -2558,7 +2558,7 @@ function htShowFamilyTree(personID) {
     dialog.setAttribute("aria-labelledby", "htFamilyTreeTitle");
     dialog.innerHTML = "<div class=\"htTreeHeader\"><b id=\"htFamilyTreeTitle\">" + keywords[157] + ": " + person.name + "</b>" +
         "<a href=\"javascript:void(0);\" onclick=\"return htCloseFamilyTree();\">" + keywords[158] + "</a></div>" +
-        "<div class=\"htTreeLegend\"><span class=\"htTreeReal\">" + keywords[151] + "</span><span class=\"htTreeNotReal\">" + keywords[152] + "</span>" +
+        "<div class=\"htTreeLegend\"><div class=\"htTreeHint\">" + keywords[171] + "</div><span class=\"htTreeReal\">" + keywords[151] + "</span><span class=\"htTreeNotReal\">" + keywords[152] + "</span>" +
         "<span>" + keywords[153] + "</span><span class=\"htTreeHypothetical\">" + keywords[154] + "</span>" +
         "<span class=\"htTreeLegendY\">" + keywords[165] + "</span><span class=\"htTreeLegendDNA\">" + keywords[163] + "</span>" +
         "<label><input type=\"checkbox\" id=\"htTreeSexColors\"> " + keywords[170] + "</label>" +
