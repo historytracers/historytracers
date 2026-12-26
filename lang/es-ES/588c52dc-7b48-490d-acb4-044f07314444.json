@@ -30,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798293209"
+      "1798310683"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -583,7 +583,7 @@
                "baptism": null,
                "marriages": [
                   {
-                     "type": "theory",
+                     "type": "hypothesis",
                      "id": "49ebc7ed-1f3b-49e6-b21b-0891f6e86b5a",
                      "gedcom_id": "F9829cec0-37d1-45f2",
                      "official": false,
@@ -592,13 +592,13 @@
                      "name": "Desconocida",
                      "history": [
                         {
-                           "text": "Esta unión se menciona en un documento del <htdate0>; Medieval Lands plantea la hipótesis de que el documento fue escrito después de la fecha propuesta.",
+                           "text": "Ningún documento nombra a esta mujer. Una carta de <i>Gondesindus prolis Erus et Adosinda</i>, fechada el <htdate0>, llama a la reina Elvira madre de Ramiro y no menciona a Sancho ni a Alfonso (<htcite0>). Por eso, Medieval Lands sugiere que estos dos hijos nacieron de un matrimonio anterior, pero también que la carta pudo escribirse después de la fecha que lleva (<htcite1>)",
                            "source": [
                               {
                                  "type": 0,
                                  "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
                                  "text": "Herculano, Alexandre",
-                                 "page": "Diplomata et Chartae, Volumen I, Fascicvlvs I, pp. 7 - 8",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 12, pp. 7 - 8",
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1860",
@@ -631,6 +631,52 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradicciones</b></div><div class=\"ht_contradictions_text\"><p>Las fuentes presentan versiones que se contradicen:</p><ul><li><b>Medieval Lands</b>: Sancho y Alfonso pudieron nacer de un matrimonio anterior al de Elvira (<htcite0>)</li><li><b>César Álvarez Álvarez</b>: los cinco hijos de Ordoño II nacieron de Elvira Menéndez (<htcite1>)</li><li><b>Bernardo de Brito</b>: Elvira fue madre de Sancho, Alfonso, Ramiro, García y Jimena (<htcite2>)</li></ul></div></div>",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "058e1525-a91c-4d92-9215-3cbe29061cb0",
+                                 "text": "Álvarez Álvarez, César",
+                                 "page": "Real Academia de la Historia, Historia Hispánica",
+                                 "date_time": {
+                                    "type": "",
+                                    "year": "",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre.",
+                                 "page": "Diplomata et Chartae, Volumen I, Fascicvlvs I, pp. 7 - 8",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "html",
+                           "PostMention": ""
                         }
                      ],
                      "date_time": {
@@ -713,6 +759,69 @@
                                  "year": "897",
                                  "month": "2",
                                  "day": "21"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "En la carta, un original que se conservaba en el archivo del monasterio de Pedroso, Gondesindo Eriz dice que su mujer Enderquina, llamada Pala, era hija del duque Menendo Gutiérrez y de Ermesinda, y hermana de <i>\"domna geluira regina que fuit mulier de ordonius rex mater ranemirus principe\"</i>, es decir, de la reina Elvira, mujer del rey Ordoño y madre del príncipe Ramiro (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 12, pp. 7 - 8",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "En <htdate0>, dos cartas para la iglesia de Santiago, conservadas en una copia posterior, muestran a la pareja como <i>Hordonius Princeps et Geluira Regina</i>. En una de ellas, Ordoño nombra a sus padres, el rey Alfonso y la reina Jimena (<htcite0>). En la otra nombra también a su hermano y predecesor, García (<htcite1>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 19, p. 13",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 18, pp. 12 - 13",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "915",
+                                 "month": "-1",
+                                 "day": "-1"
                               }
                            ],
                            "isTable": false,
@@ -818,7 +927,7 @@
                            "PostMention": "."
                         },
                         {
-                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradicciones</b></div><div class=\"ht_contradictions_text\"><p>Las fuentes presentan versiones que se contradicen:</p><ul><li><b>Gaio, título Coelhos</b>: Elvira fue la primera mujer de Ordoño II y no tuvo hijos (<htcite0>)</li><li><b>Documentos citados en esta página</b>: Elvira fue madre de Ramiro II, Jimena y García</li><li><b>Gaio, título Araujos</b>: Elvira era hija de Vermudo Agatões (<htcite1>)</li><li><b>Gaio, título Azevedos</b>: Elvira era hija del duque Mendo Guterres (<htcite2>)</li><li><b>César Álvarez Álvarez</b>: Elvira era hija de Hermenegildo Gutiérrez y de Hermesinda Gatóniz</li></ul></div></div>",
+                           "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradicciones</b></div><div class=\"ht_contradictions_text\"><p>Las fuentes presentan versiones que se contradicen:</p><ul><li><b>Gaio, título Coelhos</b>: Elvira fue la primera mujer de Ordoño II y no tuvo hijos (<htcite0>)</li><li><b>Carta de Gondesindo Eriz</b>: Elvira fue madre de Ramiro II (<htcite1>)</li><li><b>Gaio, título Araujos</b>: Elvira era hija de Vermudo Agatões (<htcite2>)</li><li><b>Gaio, título Azevedos</b>: Elvira era hija del duque Mendo Guterres (<htcite3>)</li><li><b>Carta de Gondesindo Eriz</b>: Elvira era hija del duque Menendo Gutiérrez y de Ermesinda (<htcite4>)</li><li><b>César Álvarez Álvarez</b>: Elvira era hija de Hermenegildo Gutiérrez y de Hermesinda Gatóniz (<htcite5>)</li></ul></div></div>",
                            "source": [
                               {
                                  "type": 1,
@@ -828,6 +937,18 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1939",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 12, pp. 7 - 8",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -852,6 +973,30 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1939",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 12, pp. 7 - 8",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 1,
+                                 "uuid": "058e1525-a91c-4d92-9215-3cbe29061cb0",
+                                 "text": "Álvarez Álvarez, César",
+                                 "page": "Real Academia de la Historia, Historia Hispánica",
+                                 "date_time": {
+                                    "type": "",
+                                    "year": "",
                                     "month": "",
                                     "day": ""
                                  }
@@ -1189,13 +1334,25 @@
                      "add_link": true,
                      "history": [
                         {
-                           "text": "Este hijo se menciona en un documento del <htdate0>; Medieval Lands sugiere que el documento fue escrito después de la fecha mencionada.",
+                           "text": "En <htdate0>, dos cartas de Ordoño y Elvira para la iglesia de Santiago fueron confirmadas por <i>Sancius</i>, justo después del rey y la reina, pero sin indicar el parentesco (<htcite0>; <htcite1>). Medieval Lands lo acepta como hijo de Ordoño II (<htcite2>), al igual que el Nobiliario del conde Pedro de Barcelos (<htcite3>) y Bernardo de Brito (<htcite4>)",
                            "source": [
                               {
                                  "type": 0,
                                  "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
-                                 "text": "Herculano, Alexandre.",
-                                 "page": "Diplomata et Chartae, Volumen I, Fascicvlvs I, pp. 7 - 8",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 18, pp. 12 - 13",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 19, p. 13",
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1860",
@@ -1243,9 +1400,9 @@
                            "date_time": [
                               {
                                  "type": "gregory",
-                                 "year": "897",
-                                 "month": "2",
-                                 "day": "21"
+                                 "year": "915",
+                                 "month": "-1",
+                                 "day": "-1"
                               }
                            ],
                            "isTable": false,
@@ -1308,13 +1465,25 @@
                      "add_link": true,
                      "history": [
                         {
-                           "text": "Este hijo se menciona en un documento del <htdate0>; Medieval Lands sugiere que el documento fue escrito después de la fecha mencionada.",
+                           "text": "En <htdate0>, dos cartas de Ordoño y Elvira para la iglesia de Santiago fueron confirmadas por <i>Adeffonsus</i>, justo después del rey y la reina, pero sin indicar el parentesco (<htcite0>; <htcite1>). Medieval Lands lo acepta como hijo de Ordoño II (<htcite2>), al igual que el Nobiliario del conde Pedro de Barcelos (<htcite3>) y Bernardo de Brito (<htcite4>)",
                            "source": [
                               {
                                  "type": 0,
                                  "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
-                                 "text": "Herculano, Alexandre.",
-                                 "page": "Diplomata et Chartae, Volumen I, Fascicvlvs I, pp. 7 - 8",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 18, pp. 12 - 13",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 19, p. 13",
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1860",
@@ -1362,9 +1531,9 @@
                            "date_time": [
                               {
                                  "type": "gregory",
-                                 "year": "897",
-                                 "month": "2",
-                                 "day": "21"
+                                 "year": "915",
+                                 "month": "-1",
+                                 "day": "-1"
                               }
                            ],
                            "isTable": false,
@@ -1437,6 +1606,65 @@
                               }
                            ],
                            "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "La carta de Gondesindo Eriz, fechada el <htdate0>, llama a la reina Elvira, mujer del rey Ordoño, madre del príncipe Ramiro (<htcite0>). Ramiro también confirma dos cartas de sus padres para la iglesia de Santiago en <htdate1> (<htcite1>; <htcite2>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 12, pp. 7 - 8",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 18, pp. 12 - 13",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 19, p. 13",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "897",
+                                 "month": "2",
+                                 "day": "21"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "915",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
                            "isTable": false,
                            "imgdesc": "",
                            "format": "markdown",
@@ -4434,6 +4662,35 @@
                      "PostMention": "."
                   },
                   {
+                     "text": "Una carta de <htdate0>, copiada en el <i>Livro de D. Mumadona</i>, cuenta que Mumadona Dias construyó el monasterio de Guimarães por orden y con el consentimiento de Ramiro, que le dio varios distritos entre los ríos Ave y Vizela. Su hijo Ordoño, que reinó después de él, confirmó la donación y añadió otras (<htcite0>)",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                           "text": "Herculano, Alexandre",
+                           "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 223, pp. 138 - 139",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1860",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1014",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
                      "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradicciones</b></div><div class=\"ht_contradictions_text\"><p>Las fuentes presentan versiones que se contradicen:</p><ul><li><b>Gaio, título Araujos</b>: Ramiro II murió en <htdate0> (<htcite0>)</li><li><b>Gaio, título Coelhos</b>: Ramiro II murió en <htdate1> (<htcite1>)</li><li><b>Otras fuentes citadas en esta página</b>: Ramiro II murió en <htdate2></li><li><b>Gaio, título Coelhos</b>: el rey mandó arrojar al río a su primera mujer y después se casó con Ortiga (<htcite2>)</li><li><b>Gaio, título Mayas</b>: el rey se casó con Ortiga después de la muerte de su mujer (<htcite3>)</li><li><b>Gaio, título Coelhos</b>: Alboazar Ramires era hijo de la segunda mujer del rey (<htcite4>)</li><li><b>Gaio, título Araujos</b>: Alboazar Ramires era hijo de la tercera mujer del rey (<htcite5>)</li><li><b>Gaio, títulos Araujos y Coelhos</b>: la primera mujer de Ramiro II fue Aldara o Urraca (<htcite6>)</li><li><b>Documentos citados en esta página</b>: la primera mujer de Ramiro II fue Adosinda</li><li><b>Nobiliario del conde Pedro de Barcelos</b>: Sancho era hijo de Adosinda (Aldara), y se omite el matrimonio con Urraca (<htcite7>)</li><li><b>Códice de Roda</b>: Sancho era hijo de Urraca</li></ul></div></div>",
                      "source": [
                         {
@@ -5387,6 +5644,35 @@
                               }
                            ],
                            "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "La carta de <htdate0> sobre el monasterio de Guimarães también llama al rey Ordoño hijo y sucesor del rey Ramiro (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 223, pp. 138 - 139",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1014",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
                            "isTable": false,
                            "imgdesc": "",
                            "format": "markdown",
@@ -6915,6 +7201,35 @@
                               }
                            ],
                            "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "Una donación al monasterio de Lorvão, fechada el <htdate0> y copiada en su <i>Liber Testamentorum</i>, está confirmada por <i>\"Veremudus rex. Prolix domni ordonii\"</i>, es decir, el rey Vermudo, hijo del señor Ordoño (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 132, pp. 81 - 82",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "981",
+                                 "month": "12",
+                                 "day": "22"
+                              }
+                           ],
                            "isTable": false,
                            "imgdesc": "",
                            "format": "markdown",
@@ -9357,6 +9672,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "La carta de <htdate0> sobre el monasterio de Guimarães, copiada en el <i>Livro de D. Mumadona</i>, dice que Alfonso reinó después de Vermudo, a quien llama su padre, y que la reina Elvira (<i>Geloyre regine</i>), su madre, oyó el caso con él (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 223, pp. 138 - 139",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1014",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -10039,6 +10383,47 @@
                      "imgdesc": "",
                      "format": "html",
                      "PostMention": " "
+                  },
+                  {
+                     "text": "No debe confundirse con otro hombre del mismo nombre. Una carta de <htdate0>, copiada en el <i>Livro de D. Mumadona</i>, nombra a un Ordoño Ramírez cuya mujer era Elvira y cuya hija Mumadona se casó con Fernando Gundemáriz (<htcite0>). Medieval Lands lo presenta separado del infante (<htcite1>)",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                           "text": "Herculano, Alexandre",
+                           "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 340, pp. 207 - 208",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1860",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "c7d7a8de-964a-474a-b727-8829cd6107ba",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "",
+                              "year": "",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1045",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
                   },
                   {
                      "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradicciones</b></div><div class=\"ht_contradictions_text\"><p>Las fuentes presentan versiones que se contradicen:</p><ul><li><b>Chronicon Mundi de Lucas de Tuy</b>: los hijos fueron Alfonso, Ordoño, Pelaya y Aldonza (<htcite0>)</li><li><b>Chronicon Regum Legionensium</b>: los hijos fueron Alfonso, Sancha y Aldonza (<htcite1>)</li></ul></div></div>",
@@ -12335,6 +12720,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "En <htdate0>, cuando ella y el rey Fernando visitaron el monasterio de Guimarães, una carta copiada en el <i>Livro de D. Mumadona</i> la llamó hija del rey Alfonso y de la reina Elvira (<i>Adefonsi regis et Geloyre regina</i>) (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 372, pp. 226 - 227",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1049",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -12383,6 +12797,28 @@
                                  "date_time": {
                                     "type": "gregory",
                                     "year": "1646",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "El testamento de Unisco y su hijo Osoredo al monasterio de Vacariça está confirmado por <i>\"Veremudus rex prolix adefonso princibis\"</i>, el rey Vermudo, hijo del príncipe Alfonso. Los editores dudan de su fecha y sospechan que el pergamino, aunque antiguo, no es auténtico, por lo que es una prueba débil (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. I, doc. 222, pp. 135 - 137",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
                                     "month": "",
                                     "day": ""
                                  }
@@ -13562,6 +13998,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "La carta de Guimarães de <htdate0> llama a Fernando hijo del rey Sancho y de la reina Mumadona, y a Sancha su mujer (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 372, pp. 226 - 227",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1049",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "date_time": {
@@ -13590,6 +14055,35 @@
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
+                        {
+                           "text": "En <htdate0>, confirmó como <i>Sanchius filius regis</i> una carta de Fernando I y Sancha copiada en el <i>Livro Preto</i> de la catedral de Coímbra (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 436, p. 273",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1063",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
                         {
                            "text": "En <htdate0> confirmó un documento de Fernando I y Sancha para la iglesia de Santiago de Compostela como <i>Sancius filius regis</i> (hijo del rey)",
                            "source": [
@@ -13674,6 +14168,35 @@
                      "add_link": false,
                      "history": [
                         {
+                           "text": "En <htdate0>, confirmó como <i>Adefonsus filius regis</i> una carta de Fernando I y Sancha copiada en el <i>Livro Preto</i> de la catedral de Coímbra (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 436, p. 273",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1063",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
                            "text": "En <htdate0> confirmó un documento de Fernando I y Sancha para la iglesia de Santiago de Compostela como <i>Adefonsus filius regis</i> (hijo del rey)",
                            "source": [
                               {
@@ -13754,6 +14277,71 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "Una carta original de Arouca, de <htdate0>, dice que <i>adefonsus filius fredenandi regis</i> reinaba en Toledo, Galicia y España (<htcite0>). Dos de sus hijas aparecen en otras cartas con sus maridos: Urraca, hija del emperador Alfonso, con el conde Raimundo, el <htdate1> (<htcite1>), y Teresa, con el conde Enrique, el <htdate2> (<htcite2>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. III, doc. 773, p. 460",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. IV, doc. 813, pp. 484 - 485",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              },
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. IV, doc. 864, pp. 512 - 514",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1092",
+                                 "month": "-1",
+                                 "day": "-1"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "1094",
+                                 "month": "11",
+                                 "day": "13"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "1097",
+                                 "month": "11",
+                                 "day": "24"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -13768,6 +14356,35 @@
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
+                        {
+                           "text": "En <htdate0>, confirmó como <i>Garsea filius regis</i> una carta de Fernando I y Sancha copiada en el <i>Livro Preto</i> de la catedral de Coímbra (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 436, p. 273",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1063",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
                         {
                            "text": "En <htdate0> confirmó un documento de Fernando I y Sancha para la iglesia de Santiago de Compostela como <i>Garsea filius regis</i> (hijo del rey)",
                            "source": [
@@ -13837,6 +14454,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "En <htdate0>, como <i>garsia gratia dei rex filii fredenandi inperatoris</i>, dio a uno de sus fieles bienes que habían pertenecido a Garcia Moniz. La carta es un original del monasterio de Pendorada (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 491, p. 304",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1070",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -13851,6 +14497,35 @@
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
+                        {
+                           "text": "En <htdate0>, confirmó como <i>Vrracha filia regis</i> una carta de Fernando I y Sancha copiada en el <i>Livro Preto</i> de la catedral de Coímbra (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 436, p. 273",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1063",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
                         {
                            "text": "En <htdate0> confirmó un documento de Fernando I y Sancha para la iglesia de Santiago de Compostela como <i>Urraca filia regis</i> (hija del rey)",
                            "source": [
@@ -13905,6 +14580,35 @@
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
+                        {
+                           "text": "En <htdate0>, confirmó como <i>Geloira filia regis</i> una carta de Fernando I y Sancha copiada en el <i>Livro Preto</i> de la catedral de Coímbra (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 436, p. 273",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1063",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
                         {
                            "text": "En <htdate0> confirmó un documento de Fernando I y Sancha para la iglesia de Santiago de Compostela como <i>Geloira filia regis</i> (hija del rey)",
                            "source": [
@@ -14237,6 +14941,28 @@
                                  "day": "-1"
                               }
                            ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "La carta está copiada en el <i>Livro de D. Mumadona</i> de Guimarães. En ella, Menendo Folienz dice que Ordoño Ramírez y su mujer Elvira tomaron por la fuerza la aldea de Tabuadelo y la dieron a su yerno, Fernando Gundemáriz, y a su mujer, <i>mummadomna ordoniz</i> (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 0,
+                                 "uuid": "f5b801c9-ffbe-47f0-ab89-10e5ede4816d",
+                                 "text": "Herculano, Alexandre",
+                                 "page": "Diplomata et Chartae, Vol. I, fasc. II, doc. 340, pp. 207 - 208",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "1860",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
                            "isTable": false,
                            "imgdesc": "",
                            "format": "markdown",
