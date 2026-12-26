@@ -2329,7 +2329,9 @@ body.ht-print-doc {
   gap: 8px;
 }
 
-.htTreeGroup[hidden] {
+.htTreeGroup[hidden],
+.htTreeNode[hidden],
+.htTreeArrow[hidden] {
   display: none;
 }
 
@@ -2341,6 +2343,20 @@ body.ht-print-doc {
 .htTreeAscendants,
 .htTreeAscendants .htTreeGroup {
   align-items: flex-start;
+}
+
+/* A couple and, below it, the brothers and sisters opened by the reader. Their
+   descendants grow to the left. */
+.htTreeColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.htTreeColumn .htTreeGroup {
+  align-items: flex-end;
 }
 
 .htTreeNode {

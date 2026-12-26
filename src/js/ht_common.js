@@ -2074,7 +2074,6 @@ function htFamilyTreeCouple(box, spouses) {
         var spouseBox = htFamilyTreeBox(spouse, spouse.real && spouse.realRelation);
         spouseBox.classList.add("htTreeSpouse");
         spouseBox.dataset.proved = spouse.realRelation;
-        htAddFamilyTreeFocus(spouseBox, spouse.id);
         // The tree shows the ascendants of the person, not of the spouse.
         if (htFamilyTreeData.parents.has(spouse.id)) {
             htAddFamilyTreeArrow(spouseBox, false, function() {
@@ -2103,21 +2102,112 @@ function htFocusFamilyTree(personID) {
     htShowFamilyTree(personID);
 }
 
-// Arrow on the left side: everybody with children has one, except the person
-// in the center. When the children are hidden in this tree ("next"), they are
-// opened here. Otherwise the person becomes the center of the tree.
-function htAddFamilyTreeFocus(box, personID, next) {
-    if (!htFamilyTreeData.children.has(personID)) {
+// Arrow on the left side: it shows only the children of the person, or of the
+// couple when it is in the box of a spouse, and hides the other people on the left
+// of the box. The ascendants, and the people between them and the center of the
+// tree, are always kept: only an arrow on the right side changes the ascendants.
+function htAddFamilyTreeChildren(box, generation, show) {
+    htAddFamilyTreeArrow(box, true, function(event) {
+        var chart = box.closest(".htTreeChart");
+        chart.querySelectorAll(".htTreeCouple").forEach(function(couple) {
+            if (couple.treeChildren && couple.treeGeneration <= generation) {
+                htFilterFamilyTreeChildren(couple.treeChildren, []);
+            }
+            // Brothers and sisters opened from the arrow of an ascendant.
+            var column = couple.parentElement;
+            if (column.classList.contains("htTreeColumn") && couple.treeGeneration < generation) {
+                htFilterFamilyTreeChildren(column, []);
+            }
+        });
+        show();
+        htSelectFamilyTreeArrow(chart, event.currentTarget);
+        htPaintFamilyTree(chart, chart.dataset.center);
+        htCentralizeFamilyTree(box);
+        box.closest(".htTreeScroll").focus({ preventScroll: true });
+    });
+}
+
+// The last selected arrow has nothing else to show, so it is hidden.
+function htSelectFamilyTreeArrow(chart, arrow) {
+    chart.querySelectorAll(".htTreeArrowLeft[hidden]").forEach(function(other) {
+        other.hidden = false;
+    });
+    if (arrow) {
+        arrow.hidden = true;
+    }
+}
+
+// Show only these children. The side of the center is never hidden, because it
+// keeps the center in its place.
+function htFilterFamilyTreeChildren(group, ids) {
+    group.querySelectorAll(":scope > .htTreeNode").forEach(function(item) {
+        item.hidden = ids.indexOf(item.treeTo.dataset.person) < 0;
+    });
+    if (!group.classList.contains("htTreeColumn") && !group.classList.contains("htTreeDescendants")) {
+        group.hidden = ids.length === 0;
+    }
+}
+
+// Children of a person or, with the second parameter, of a couple.
+function htFamilyTreeChildrenIDs(personID, spouseID) {
+    var children = htFamilyTreeData.children;
+    return Array.from((children.get(personID) || new Map()).keys()).filter(function(id) {
+        return id !== personID && htFamilyTreeData.people.has(id) &&
+               (spouseID === undefined || (children.has(spouseID) && children.get(spouseID).has(id)));
+    });
+}
+
+// Arrows of a person and of the spouses, to show the children in this group.
+function htAddFamilyTreeCoupleArrows(couple, group) {
+    var box = couple.firstChild;
+    var personID = box.dataset.person;
+    couple.treeChildren = group;
+    var addArrow = function(target, ids) {
+        if (ids.length) {
+            htAddFamilyTreeChildren(target, couple.treeGeneration, function() {
+                htFilterFamilyTreeChildren(group, ids);
+            });
+        }
+    };
+    addArrow(box, htFamilyTreeChildrenIDs(personID));
+    couple.treeOrigins.forEach(function(spouseBox, spouseID) {
+        addArrow(spouseBox, htFamilyTreeChildrenIDs(personID, spouseID));
+    });
+}
+
+// Arrow of an ascendant: the other children are shown below the child that is
+// already in the tree.
+function htAddFamilyTreeSiblings(box, generation, column) {
+    var personID = box.dataset.person;
+    var ids = htFamilyTreeChildrenIDs(personID).filter(function(id) {
+        return id !== column.firstChild.firstChild.dataset.person;
+    });
+    if (!ids.length) {
         return;
     }
-    htAddFamilyTreeArrow(box, true, function() {
-        if (!next || !next.hidden) {
-            htFocusFamilyTree(personID);
-            return;
-        }
-        next.hidden = false;
-        htPaintFamilyTree(box.closest(".htTreeChart"), box.closest(".htTreeChart").dataset.center);
-        htCentralizeFamilyTree(box);
+    htAddFamilyTreeChildren(box, generation, function() {
+        var shown = Array.from(column.querySelectorAll(":scope > .htTreeNode")).map(function(item) {
+            return item.treeTo.dataset.person;
+        });
+        var missing = htFamilyTreeBranch(htFamilyTreeData, personID, "children").filter(function(node) {
+            return ids.indexOf(node.id) >= 0 && shown.indexOf(node.id) < 0;
+        });
+        var parentBoxes = Array.from(box.closest(".htTreeGroup").children).map(function(item) {
+            return item.treeTo;
+        });
+        htAddFamilyTreeNodes(column, missing, "children", 1, generation - 1, function(node, item) {
+            item.treeFrom = box;
+            item.treeOther = parentBoxes.find(function(parentBox) {
+                return parentBox.dataset.person === node.otherParent;
+            });
+            // The other parent is not in the tree.
+            if (!item.treeOther && htFamilyTreeData.people.has(node.otherParent)) {
+                htAddFamilyTreeArrow(item.treeTo, false, function() {
+                    htFocusFamilyTree(node.id);
+                });
+            }
+        });
+        htFilterFamilyTreeChildren(column, ids);
     });
 }
 
@@ -2150,16 +2240,38 @@ function htCentralizeFamilyTree(box) {
 function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
     var group = document.createElement("div");
     group.className = "htTreeGroup";
+    var generation = parentCouple.treeGeneration + ((direction === "children") ? -1 : 1);
+    htAddFamilyTreeNodes(group, branches, direction, depth, generation, function(node, item) {
+        item.treeFrom = parentCouple.treeOrigins.get(node.otherParent) || parentCouple.firstChild;
+        if (direction === "parents") {
+            htAddFamilyTreeSiblings(item.treeTo, generation, parentCouple.parentElement);
+        }
+    });
+    return group;
+}
+
+// Column with a couple, that can receive the brothers and sisters of the person.
+function htFamilyTreeColumn(couple) {
+    var column = document.createElement("div");
+    column.className = "htTreeColumn";
+    column.appendChild(couple);
+    return column;
+}
+
+// "connect" selects the boxes connected by the line of each person. The center of
+// the tree is the generation 0, and the descendants have negative numbers.
+function htAddFamilyTreeNodes(group, branches, direction, depth, generation, connect) {
     branches.forEach(function(node) {
         var item = document.createElement("div");
         item.className = "htTreeNode";
         item.dataset.proved = node.realRelation;
         var box = htFamilyTreeBox(node, node.real && node.realRelation);
         var couple = htFamilyTreeCouple(box, node.spouses);
-        item.appendChild(couple);
-        // Boxes connected by the line of this person.
+        couple.treeGeneration = generation;
+        var main = (direction === "parents") ? htFamilyTreeColumn(couple) : couple;
+        item.appendChild(main);
         item.treeTo = box;
-        item.treeFrom = parentCouple.treeOrigins.get(node.otherParent) || parentCouple.firstChild;
+        connect(node, item);
 
         var next;
         if (node.branches.length) {
@@ -2170,15 +2282,14 @@ function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
             }
             // Descendants grow to the left, ascendants to the right.
             if (direction === "children") {
-                item.insertBefore(next, couple);
+                item.insertBefore(next, main);
+                htAddFamilyTreeCoupleArrows(couple, next);
             } else {
                 item.appendChild(next);
             }
         }
-        htAddFamilyTreeFocus(box, node.id, (direction === "children") ? next : undefined);
         group.appendChild(item);
     });
-    return group;
 }
 
 function htDrawFamilyTreeLines() {
@@ -2205,15 +2316,20 @@ function htDrawFamilyTreeLines() {
         if (item.offsetParent === null) {
             return;
         }
-        var from = item.treeFrom.getBoundingClientRect();
         var to = item.treeTo.getBoundingClientRect();
-        var toLeft = to.left < from.left;
-        var x1 = (toLeft ? from.left : from.right) - origin.left;
-        var x2 = (toLeft ? to.right : to.left) - origin.left;
-        var y1 = from.top + from.height / 2 - origin.top;
-        var y2 = to.top + to.height / 2 - origin.top;
-        var middle = (x1 + x2) / 2;
-        addLine("M" + x1 + " " + y1 + " C" + middle + " " + y1 + " " + middle + " " + y2 + " " + x2 + " " + y2, item.dataset.proved === "true");
+        [item.treeFrom, item.treeOther].forEach(function(parentBox) {
+            if (!parentBox) {
+                return;
+            }
+            var from = parentBox.getBoundingClientRect();
+            var toLeft = to.left < from.left;
+            var x1 = (toLeft ? from.left : from.right) - origin.left;
+            var x2 = (toLeft ? to.right : to.left) - origin.left;
+            var y1 = from.top + from.height / 2 - origin.top;
+            var y2 = to.top + to.height / 2 - origin.top;
+            var middle = (x1 + x2) / 2;
+            addLine("M" + x1 + " " + y1 + " C" + middle + " " + y1 + " " + middle + " " + y2 + " " + x2 + " " + y2, item.dataset.proved === "true");
+        });
     });
 
     // Marriages: from the person down to each spouse, on the free side of the boxes.
@@ -2575,7 +2691,9 @@ function htShowFamilyTree(personID) {
     center.classList.add("htTreeCenter");
     var couple = htFamilyTreeCouple(center, htFamilyTreeSpouses(htFamilyTreeData, personID));
     couple.classList.add("htTreeCenterCouple");
-    chart.appendChild(couple);
+    couple.treeGeneration = 0;
+    var column = htFamilyTreeColumn(couple);
+    chart.appendChild(column);
     // The same space above keeps the person, not the couple, in the center.
     couple.style.paddingTop = (couple.offsetHeight - center.offsetHeight) + "px";
 
@@ -2588,8 +2706,13 @@ function htShowFamilyTree(personID) {
         var branches = htFamilyTreeBranch(htFamilyTreeData, personID, direction);
         var side = htFamilyTreeGroup(branches, direction, htFamilyTreeDepth(branches, maxDepth, maxRows), couple);
         side.classList.add((direction === "children") ? "htTreeDescendants" : "htTreeAscendants");
-        chart.insertBefore(side, (direction === "children") ? couple : null);
+        chart.insertBefore(side, (direction === "children") ? column : null);
+        if (direction === "children") {
+            htAddFamilyTreeCoupleArrows(couple, side);
+        }
     });
+    // The tree opens with the descendants of the center.
+    htSelectFamilyTreeArrow(chart, center.querySelector(".htTreeArrowLeft"));
 
     chart.dataset.center = personID;
     htPaintFamilyTree(chart, personID);
