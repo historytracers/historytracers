@@ -2499,6 +2499,11 @@ body.ht-print-doc {
   cursor: pointer;
 }
 
+.htTreeLegend select {
+  max-width: 100%;
+  font: inherit;
+}
+
 .htTreeLegend input {
   margin: 0;
   vertical-align: middle;
