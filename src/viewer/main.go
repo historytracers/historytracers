@@ -135,8 +135,11 @@ type optionsData struct {
 	MtObj string `json:"mtobj"`
 	// TreeSexColors ("yes" or "no") is the option of the family tree that
 	// shows men in light blue and women in light red (see
-	// htEnableFamilyTreeSexColors in src/js/ht_common.js).
-	TreeSexColors   string `json:"tree_sex_colors"`
+	// htEnableFamilyTreeOption in src/js/ht_common.js).
+	TreeSexColors string `json:"tree_sex_colors"`
+	// TreeDates ("yes" or "no") is the option of the family tree that
+	// shows the known dates of the people inside their boxes.
+	TreeDates       string `json:"tree_dates"`
 	Port            string `json:"port"`
 	Home            string `json:"home"`
 	TLSCert         string `json:"tls_cert"`
@@ -823,6 +826,9 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 		if v := r.FormValue("tree_sex_colors"); v == "yes" || v == "no" {
 			data.TreeSexColors = v
 		}
+		if v := r.FormValue("tree_dates"); v == "yes" || v == "no" {
+			data.TreeDates = v
+		}
 		if v := r.FormValue("port"); v != "" {
 			if p, err := strconv.Atoi(v); err == nil && p >= 1 && p <= 65535 {
 				data.Port = v
@@ -1126,6 +1132,9 @@ func validateOptions(data *optionsData) {
 	}
 	if data.TreeSexColors != "yes" && data.TreeSexColors != "no" {
 		data.TreeSexColors = ""
+	}
+	if data.TreeDates != "yes" && data.TreeDates != "no" {
+		data.TreeDates = ""
 	}
 	if data.Port != "" {
 		if p, err := strconv.Atoi(data.Port); err != nil || p < 1 || p > 65535 {

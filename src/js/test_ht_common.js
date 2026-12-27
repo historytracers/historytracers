@@ -540,7 +540,63 @@ test('the details of the tree tell what the person inherited from each parent', 
   assert.equal(run(`t.people.get('k').place.file + t.people.get('k').place.personID + t.people.get('k').details.surname`), 'otherkLeme');
 });
 
-test('the borders of the tree follow the maternal and paternal lines', () => {
+test('the boxes of the tree have the known dates of real people', () => {
+  const { run } = createSandbox();
+  run(`keywords[91] = 'or'; htMountSpecificDate = (date) => date.year;
+    var event = (...years) => years.map((year) => ({ date: [{ type: 'gregory', year: year, month: '-1', day: '-1' }] }));
+    var t = htBuildFamilyTree([{ people: [
+      { id: 'a', fullname: 'A', is_real: true, birth: event('1500'), baptism: [{ date: [] }], death: event('1560', '1561', '1560') },
+      { id: 'h', fullname: 'H', is_real: false, birth: event('1500') },
+      { id: 'n', fullname: 'N', is_real: true, children: [{ id: 'k', name: 'K', type: 'theory' }] }] }])`);
+  const dates = (id) => run(`htFamilyTreeDates(t.people.get('${id}')).map((e) => e.label + e.text).join('; ')`);
+  assert.equal(dates('a'), 'kw921500; kw941560 or 1561');
+  for (const id of ['h', 'n', 'k']) {
+    assert.equal(dates(id), '');
+  }
+});
+
+test('the tree knows the date of a marriage from any of the spouses', () => {
+  const { run } = createSandbox();
+  run(`htMountSpecificDate = (date) => date.year;
+    var t = htBuildFamilyTree([{ people: [
+      { id: 'h', fullname: 'H', is_real: true, marriages: [{ id: 'w', name: 'W', type: 'theory', date_time: { date: null, sources: null } }, { id: 'x', name: 'X', type: 'theory' }] },
+      { id: 'w', fullname: 'W', is_real: true, marriages: [{ id: 'h', name: 'H', type: 'theory', date_time: { date: [{ type: 'gregory', year: '922' }] } }] }] }])`);
+  assert.equal(run(`[...t.marriages.keys()].join()`), 'h|w');
+  assert.equal(run(`htFamilyTreeDateText(t.marriages.get('h|w'))`), '922');
+  assert.equal(run(`htFamilyTreeDateText(t.marriages.get('h|x'))`), '');
+});
+
+test('the options of the tree are stored in the browser and in the viewer', async () => {
+  const { run } = createSandbox();
+  // Each call of open() is a new tree; store is the browser, saved is the viewer.
+  run(`var store = {}, saved = {}, posts = [], changes = 0, token = '';
+    htPrefsRead = (key) => store[key] || ''; htPrefsWrite = (key, value) => { store[key] = value; };
+    htViewerToken = () => token;
+    window.fetch = (url, request) => { if (request.method === 'POST') { posts.push(request.body); }
+      return Promise.resolve({ json: () => Promise.resolve(saved) }); };
+    var open = (selected) => {
+      var box = { addEventListener: (name, run) => { box.click = () => { box.checked = !box.checked; run(); }; } };
+      htEnableFamilyTreeOption({ isConnected: true, querySelector: () => box, classList: { toggle: () => {} } },
+        { id: 'o' + selected, pref: 'p' + selected, viewer: 'v' + selected, selected: selected, onChange: () => { changes++; } });
+      return box;
+    };`);
+  const wait = () => new Promise((resolve) => setTimeout(resolve, 5));
+  assert.equal(run(`open(true).checked + ' ' + open(false).checked`), 'true false');
+  run(`open(false).click()`);
+  assert.equal(run(`open(false).checked + ' ' + store.pfalse + ' ' + changes + ' ' + posts.length`), 'true yes 1 0');
+  // A new run of the viewer: the browser is empty, the options are not.
+  run(`store = {}; changes = 0; token = 'T'; htFamilyTreeOptionsLoaded.clear(); saved = { vtrue: 'no', vfalse: 'yes' }; var a = open(true), b = open(false);`);
+  await wait();
+  assert.equal(run(`a.checked + ' ' + b.checked + ' ' + changes`), 'false true 2');
+  run(`b.click()`);
+  assert.equal(run(`posts.join() + ' ' + store.pfalse`), 'vfalse=no no');
+  // A choice made while the options are loading wins.
+  run(`store = {}; htFamilyTreeOptionsLoaded.clear(); saved = { vfalse: 'no' }; b = open(false); b.click();`);
+  await wait();
+  assert.equal(run(`b.checked + ' ' + store.pfalse`), 'true yes');
+});
+
+test('the symbols of the tree follow the maternal and paternal lines', () => {
   const { run } = createSandbox();
   run(`var t = htBuildFamilyTree([{ people: [
     { id: 'f', fullname: 'F', is_real: true, sex: 'male', marriages: [{ id: 'm', name: 'M', type: 'theory' }, { id: 'w', name: 'W', type: 'theory' }], children: [
@@ -552,21 +608,21 @@ test('the borders of the tree follow the maternal and paternal lines', () => {
     { id: 'g', fullname: 'G', is_real: true, sex: 'male' },
     { id: 'h', fullname: 'H', is_real: false, sex: 'male', children: [{ id: 'k', name: 'K', type: 'theory' }] },
     { id: 'k', fullname: 'K', is_real: true, sex: 'male' }] }]); var painted = htSetFamilyTreeColors(t, [...t.people.keys()]);`);
-  const border = (id) => run(`htFamilyTreeBorder(t, '${id}')`);
+  const marks = (id) => run(`htFamilyTreeMarkColors(t, '${id}')`);
   // Y chromosome: father, sons and grandson. A proved father is preferred.
   for (const id of ['s', 'o', 'g']) {
-    assert.equal(border(id).top, border('f').top);
+    assert.equal(marks(id).Y, marks('f').Y);
   }
   // Mitochondrial DNA: the mother and her children, but not the grandchildren.
-  assert.equal(border('s').bottom, border('m').bottom);
-  assert.notEqual(border('d').bottom, border('m').bottom); // hypothetical relationship
-  assert.equal(border('g').bottom, border('e').bottom);
-  assert.equal(border('o').bottom, border('w').bottom);
-  assert.equal(new Set(['f', 'm', 'w', 'e'].map((id) => border(id).bottom)).size, 4);
-  assert.equal(border('d').top, border('d').bottom);   // women have only one color
-  assert.equal(border('x').top, undefined);            // unknown sex
-  assert.equal(border('h'), null);                     // hypothetical person
-  assert.notEqual(border('k').top, border('f').top);
+  assert.equal(marks('s').mtDNA, marks('m').mtDNA);
+  assert.notEqual(marks('d').mtDNA, marks('m').mtDNA); // hypothetical relationship
+  assert.equal(marks('g').mtDNA, marks('e').mtDNA);
+  assert.equal(marks('o').mtDNA, marks('w').mtDNA);
+  assert.equal(new Set(['f', 'm', 'w', 'e'].map((id) => marks(id).mtDNA)).size, 4);
+  assert.equal(marks('d').Y, undefined);            // women have no Y chromosome
+  assert.equal(marks('x').Y, undefined);            // unknown sex
+  assert.equal(marks('h'), null);                     // hypothetical person
+  assert.notEqual(marks('k').Y, marks('f').Y);
   // Different lines never look the same, and the next screen keeps the colors.
   const colors = run(`JSON.stringify([...t.colors.values()])`);
   assert.ok(run(`[...t.colors.values()].every((c, i, all) => htColorDistance(c, all.filter((o, k) => k !== i)) >= 0.15)`));
@@ -574,14 +630,14 @@ test('the borders of the tree follow the maternal and paternal lines', () => {
   assert.equal(run(`JSON.stringify([...t.colors.values()])`), colors);
   // Two lines that look the same get different colors when they meet on a screen.
   run(`t.colors.set(t.people.get('k').lines.Y, '#257de0'); t.colors.set(t.people.get('f').lines.Y, '#2a80e2'); htSetFamilyTreeColors(t, ['f', 'k'])`);
-  assert.ok(run(`htColorDistance(htFamilyTreeBorder(t, 'f').top, [htFamilyTreeBorder(t, 'k').top])`) >= 0.15);
+  assert.ok(run(`htColorDistance(htFamilyTreeMarkColors(t, 'f').Y, [htFamilyTreeMarkColors(t, 'k').Y])`) >= 0.15);
 
   // The same haplogroup has the same color; different ones never have.
   run(`t = htBuildFamilyTree([{ people: ['A2', 'A2', 'B2'].map((name, i) => (
     { id: 'p' + i, fullname: 'P', is_real: true, sex: 'female', haplogroup: [{ type: 'mtDNA', haplogroup: name }] })) }]);
     htSetFamilyTreeColors(t, ['p0', 'p1', 'p2']);`);
-  assert.equal(border('p0').bottom, border('p1').bottom);
-  assert.notEqual(border('p0').bottom, border('p2').bottom);
+  assert.equal(marks('p0').mtDNA, marks('p1').mtDNA);
+  assert.notEqual(marks('p0').mtDNA, marks('p2').mtDNA);
 });
 
 test('children without an entry use the sex of the list, and adoptions do not pass DNA', () => {
@@ -592,18 +648,19 @@ test('children without an entry use the sex of the list, and adoptions do not pa
       { id: 's', name: 'S', type: 'theory', marriage_id: 'm', sex: 'masculino' },
       { id: 'd', name: 'D', type: 'theory', marriage_id: 'm', sex: 'female' },
       { id: 'a', name: 'A', type: 'theory', marriage_id: 'm', sex: 'male', adopted_child: true }] }] }]); htSetFamilyTreeColors(t, [...t.people.keys()])`);
-  const border = (id) => run(`htFamilyTreeBorder(t, '${id}')`);
-  assert.equal(border('s').top, border('f').top);
-  assert.equal(border('s').bottom, border('m').bottom);
-  assert.equal(border('d').top, border('m').bottom);
-  assert.notEqual(border('a').top, border('f').top);
-  assert.notEqual(border('a').bottom, border('m').bottom);
+  const marks = (id) => run(`htFamilyTreeMarkColors(t, '${id}')`);
+  assert.equal(marks('s').Y, marks('f').Y);
+  assert.equal(marks('s').mtDNA, marks('m').mtDNA);
+  assert.equal(marks('d').Y, undefined);
+  assert.equal(marks('d').mtDNA, marks('m').mtDNA);
+  assert.notEqual(marks('a').Y, marks('f').Y);
+  assert.notEqual(marks('a').mtDNA, marks('m').mtDNA);
   assert.equal(run(`t.people.get('s').haplogroups[0].haplogroup + t.people.get('a').haplogroups.length`), 'Q1b0');
   // A spouse without children and without an own entry has only one color.
   run(`t = htBuildFamilyTree([{ people: [{ id: 'f', fullname: 'F', is_real: true, sex: 'male', marriages: [{ id: 'w', name: 'W', type: 'theory' }] }] }]);
     htSetFamilyTreeColors(t, [...t.people.keys()])`);
-  assert.equal(border('w').top, border('w').bottom);
-  assert.notEqual(border('w').top, border('f').bottom);
+  assert.equal(marks('w').Y, undefined);
+  assert.notEqual(marks('w').mtDNA, marks('f').mtDNA);
 });
 
 test('haplogroups are deduced along the proved maternal and paternal lines', () => {

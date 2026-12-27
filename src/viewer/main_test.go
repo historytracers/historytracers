@@ -1088,7 +1088,7 @@ func TestOptionsHandlerMtObjPartialUpdate(t *testing.T) {
 	}
 }
 
-func TestOptionsHandlerTreeSexColors(t *testing.T) {
+func TestOptionsHandlerFamilyTree(t *testing.T) {
 	oldOptionsFile, oldOptions := optionsFile, savedOptions
 	optionsFile = filepath.Join(t.TempDir(), "options.gob")
 	defer func() { optionsFile, savedOptions = oldOptionsFile, oldOptions }()
@@ -1098,9 +1098,10 @@ func TestOptionsHandlerTreeSexColors(t *testing.T) {
 	}
 	rotateToken()
 	// Invalid values and updates of other options keep the stored choice.
-	for _, step := range []struct{ body, want string }{
-		{"mtobj=2", ""}, {"tree_sex_colors=yes", "yes"}, {"tree_sex_colors=banana", "yes"},
-		{"mtobj=1", "yes"}, {"tree_sex_colors=no", "no"},
+	for _, step := range []struct{ body, colors, dates string }{
+		{"mtobj=2", "", ""}, {"tree_sex_colors=yes", "yes", ""}, {"tree_sex_colors=banana", "yes", ""},
+		{"tree_dates=yes", "yes", "yes"}, {"tree_dates=banana", "yes", "yes"}, {"mtobj=1", "yes", "yes"},
+		{"tree_sex_colors=no", "no", "yes"}, {"tree_dates=no", "no", "no"}, {"tree_dates=yes", "no", "yes"},
 	} {
 		req := httptest.NewRequest(http.MethodPost, "/api/options", strings.NewReader(step.body))
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
@@ -1114,13 +1115,13 @@ func TestOptionsHandlerTreeSexColors(t *testing.T) {
 		if err != nil {
 			t.Fatalf("cannot read options: %v", err)
 		}
-		if data.TreeSexColors != step.want || data.Lang != "pt-BR" {
+		if data.TreeSexColors != step.colors || data.TreeDates != step.dates || data.Lang != "pt-BR" {
 			t.Fatalf("%s: unexpected options %+v", step.body, data)
 		}
 	}
 	rec := httptest.NewRecorder()
 	optionsHandler(rec, httptest.NewRequest(http.MethodGet, "/api/options", nil))
-	if !strings.Contains(rec.Body.String(), `"tree_sex_colors":"no"`) {
+	if body := rec.Body.String(); !strings.Contains(body, `"tree_sex_colors":"no"`) || !strings.Contains(body, `"tree_dates":"yes"`) {
 		t.Fatalf("GET does not return the choice: %s", rec.Body.String())
 	}
 }
