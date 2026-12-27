@@ -659,6 +659,26 @@ test('the symbols of the tree follow the maternal and paternal lines', () => {
   assert.notEqual(marks('p0').mtDNA, marks('p2').mtDNA);
 });
 
+test('in-laws have different colors also when the tree has more lines than colors', () => {
+  const { run } = createSandbox();
+  // Thirty couples: each son marries a woman from another family.
+  run(`var people = []; for (var i = 0; i < 30; i++) {
+      people.push({ id: 'f' + i, fullname: 'F', is_real: true, sex: 'male', marriages: [{ id: 'm' + i, name: 'M', type: 'theory' }],
+        children: [{ id: 'f' + (i + 1), name: 'S', type: 'theory', marriage_id: 'm' + i }] }); }
+    var t = htBuildFamilyTree([{ people: people }]); htSetFamilyTreeColors(t, [...t.people.keys()]);`);
+  assert.ok(run(`t.colors.size`) >= 31);
+  for (let i = 0; i < 29; i++) {
+    const distance = run(`htColorDistance(htFamilyTreeMarkColors(t, 'm${i}').mtDNA, [htFamilyTreeMarkColors(t, 'm${i + 1}').mtDNA])`);
+    assert.ok(distance >= 0.15, `m${i} and her daughter-in-law: ${distance}`);
+  }
+  // Two sisters who married a father and his son are relatives: one color.
+  run(`t = htBuildFamilyTree([{ people: [
+    { id: 'g', fullname: 'G', is_real: true, sex: 'female', children: [{ id: 'a', name: 'A', type: 'theory', sex: 'female' }, { id: 'b', name: 'B', type: 'theory', sex: 'female' }] },
+    { id: 'f', fullname: 'F', is_real: true, sex: 'male', marriages: [{ id: 'a', name: 'A', type: 'theory' }], children: [{ id: 's', name: 'S', type: 'theory', marriage_id: 'a' }] },
+    { id: 's', fullname: 'S', is_real: true, sex: 'male', marriages: [{ id: 'b', name: 'B', type: 'theory' }] }] }]); htSetFamilyTreeColors(t, [...t.people.keys()]);`);
+  assert.equal(run(`htFamilyTreeMarkColors(t, 'a').mtDNA`), run(`htFamilyTreeMarkColors(t, 'b').mtDNA`));
+});
+
 test('children without an entry use the sex of the list, and adoptions do not pass DNA', () => {
   const { run } = createSandbox();
   run(`var t = htBuildFamilyTree([{ people: [

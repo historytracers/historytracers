@@ -1888,13 +1888,48 @@ function htFamilyTreeColorOptions() {
     return ret;
 }
 
+// Lines that marriages put side by side: those of a person and of their parents
+// with those of the spouse and of the parents of the spouse. The same color would
+// say that they are relatives (e.g. a woman and the mother of her husband).
+function htFamilyTreeInLawLines(tree) {
+    var linesOf = function(id) {
+        var ret = new Set();
+        [id].concat(Array.from((tree.parents.get(id) || new Map()).keys())).forEach(function(personID) {
+            var person = tree.people.get(personID);
+            Object.values((person && person.lines) || {}).forEach(function(line) {
+                ret.add(line);
+            });
+        });
+        return ret;
+    };
+    var ret = new Map();
+    tree.spouses.forEach(function(spouses, id) {
+        var own = linesOf(id);
+        spouses.forEach(function(ignore, spouseID) {
+            linesOf(spouseID).forEach(function(other) {
+                own.forEach(function(line) {
+                    // Relatives who married have the same line, and the same color.
+                    if (line !== other) {
+                        ret.set(line, (ret.get(line) || new Set()).add(other));
+                        ret.set(other, (ret.get(other) || new Set()).add(line));
+                    }
+                });
+            });
+        });
+    });
+    return ret;
+}
+
 // Give a color to the lines of the people on the screen ("visible"), who are
 // sorted by their distance to the person in the center. Two different lines on
 // the screen must never look the same: a line keeps the color it already has
-// only when it is different enough from the others. "painted" has the lines
-// that cannot change, because the reader is already looking at them.
+// only when it is different enough from the others. There are not enough
+// different colors for a large tree, so there similar colors are given only to
+// lines that are not side by side (see htFamilyTreeInLawLines). "painted" has the
+// lines that cannot change, because the reader is already looking at them.
 function htSetFamilyTreeColors(tree, visible, painted) {
     tree.colors = tree.colors || new Map();
+    tree.inLawLines = tree.inLawLines || htFamilyTreeInLawLines(tree);
     painted = painted || new Set();
     var enough = 0.15;
     var options = htFamilyTreeColorOptions();
@@ -1914,11 +1949,19 @@ function htSetFamilyTreeColors(tree, visible, painted) {
                 // lines had before lose points, so that the reader does not
                 // relate people of different screens.
                 var before = Array.from(tree.colors.values());
+                var inLaws = Array.from(tree.inLawLines.get(line) || []).filter(function(other) {
+                    return painted.has(other);
+                }).map(function(other) {
+                    return tree.colors.get(other);
+                });
                 var best = -1;
                 options.forEach(function(option, index) {
                     var distance = htColorDistance(option, used);
                     var isPalette = index < htFamilyTreePalette.length;
                     var score = (distance >= enough) ? 1 + Math.min(distance, 0.3) + Math.min(htColorDistance(option, before), enough) / 3 + (isPalette ? 0.02 : 0) : distance;
+                    // The colors of the in-laws are more important than all the others.
+                    var inLawDistance = htColorDistance(option, inLaws);
+                    score += 2 * Math.min(inLawDistance, 0.25) + (inLawDistance >= enough ? 10 : 0);
                     if (score > best) {
                         best = score;
                         color = option;
