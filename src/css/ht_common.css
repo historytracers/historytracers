@@ -2191,7 +2191,11 @@ body.ht-print-doc {
   --ht-tree-box: 76px;
   --ht-tree-gap: 24px;
   --ht-tree-arrow: 14px;
-  --ht-tree-no-line: black;
+  /* lightblue, #ffc9c9 and lightyellow with 50% alpha on white. They are solid, so that the
+     dark design and the lines behind the boxes do not change them. */
+  --ht-tree-male: #d6ecf3;
+  --ht-tree-female: #ffe4e4;
+  --ht-tree-unknown: #fffff0;
   box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
@@ -2244,21 +2248,18 @@ body.ht-print-doc {
   border-radius: 6px;
 }
 
-#htFamilyTree .htTreeLegend .htTreeReal {
-  border-color: transparent;
-}
-
-/* Several colors, because each line has its own. */
-.htTreeLegend .htTreeLegendY,
-.htTreeLegend .htTreeLegendDNA {
-  border: none;
-  padding: 4px 6px;
+/* Relationships are lines, not boxes. */
+.htTreeLegend .htTreeLegendLine {
+  border-width: 0 0 2px;
   border-radius: 0;
-  background: linear-gradient(to right, #257de0 33%, #e0601c 33% 66%, #00a07f 66%) top / 100% 4px no-repeat;
 }
 
-.htTreeLegend .htTreeLegendDNA {
-  background-position: bottom;
+.htTreeLegend .htTreeLegendLine.htTreeHypothetical {
+  border-bottom-style: dashed;
+}
+
+.htTreeLegend .htTreeLegendMark {
+  border-color: transparent;
 }
 
 .htTreeScroll {
@@ -2329,7 +2330,9 @@ body.ht-print-doc {
   gap: 8px;
 }
 
-.htTreeGroup[hidden] {
+.htTreeGroup[hidden],
+.htTreeNode[hidden],
+.htTreeArrow[hidden] {
   display: none;
 }
 
@@ -2341,6 +2344,20 @@ body.ht-print-doc {
 .htTreeAscendants,
 .htTreeAscendants .htTreeGroup {
   align-items: flex-start;
+}
+
+/* A couple and, below it, the brothers and sisters opened by the reader. Their
+   descendants grow to the left. */
+.htTreeColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.htTreeColumn .htTreeGroup {
+  align-items: flex-end;
 }
 
 .htTreeNode {
@@ -2370,54 +2387,53 @@ body.ht-print-doc {
   width: var(--ht-tree-box);
 }
 
-/* Border with the colors of the lines (htFamilyTreeBorder): the Y chromosome on
-   the top half and the mitochondrial DNA on the bottom half. */
-#htFamilyTree .htTreeLineage {
-  border-color: transparent;
+.htTreeDate {
+  display: none;
+  margin-top: 2px;
+  font-size: 0.9em;
+  font-weight: normal;
 }
 
-.htTreeLineage::before,
-.htTreeLineage::after {
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  border: 4px solid;
-  border-style: inherit;
-  pointer-events: none;
+.htTreeShowDates .htTreeDate {
+  display: block;
 }
 
-.htTreeLineage::before {
-  top: -2px;
-  bottom: 50%;
-  border-color: var(--ht-tree-top, var(--ht-tree-no-line));
-  border-bottom: none;
-  border-radius: 6px 6px 0 0;
+/* Between two boxes. The free space on the right is used by the line of the
+   marriage. */
+.htTreeMarriage {
+  width: calc(100% - 5px);
+  margin-top: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.htTreeLineage::after {
-  top: 50%;
-  bottom: -2px;
-  border-color: var(--ht-tree-bottom);
-  border-top: none;
-  border-radius: 0 0 6px 6px;
+/* Bottom left of the box: symbols with the colors of the lines
+   (htFamilyTreeMarkColors). */
+.htTreeMarks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 14px;
+  margin: 2px 0 -2px 3px;
 }
 
-.htTreeCenter.htTreeLineage::before,
-.htTreeCenter.htTreeLineage::after {
-  left: -3px;
-  right: -3px;
-  border-width: 5px;
+.htTreeMark {
+  color: #257de0;
 }
 
-.htTreeCenter.htTreeLineage::before {
-  top: -3px;
-  border-bottom: none;
+.htTreeMarkDNA {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 1px solid black;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
 }
 
-.htTreeCenter.htTreeLineage::after {
-  bottom: -3px;
-  border-top: none;
+.htTreeMarkY {
+  font: bold 15px/14px sans-serif;
 }
 
 /* The free space on the right is used by the line of the marriage. */
@@ -2434,23 +2450,48 @@ body.ht-print-doc {
 }
 
 .htTreeReal {
-  background: lightyellow;
+  background: var(--ht-tree-unknown);
   color: black;
 }
 
-.htTreeNotReal {
+.htTreeBox.htTreeNotReal,
+.htTreeLegend .htTreeNotReal {
+  border-style: dashed;
   background: lightgray;
   color: black;
 }
 
-/* Option of the reader (htEnableFamilyTreeSexColors). Hypothetical
+/* Selected by default (htEnableFamilyTreeOption). Hypothetical
    people are always gray, and people whose sex is unknown keep their color. */
+.htTreeSexColors .htTreeLegend .htTreeReal {
+  background: linear-gradient(to right, var(--ht-tree-male) 50%, var(--ht-tree-female) 50%);
+}
+
 .htTreeSexColors .htTreeReal.htTreeMale {
-  background: lightblue;
+  background: var(--ht-tree-male);
 }
 
 .htTreeSexColors .htTreeReal.htTreeFemale {
-  background: #ffc9c9;
+  background: var(--ht-tree-female);
+}
+
+.htTreeLegend .htTreeHint {
+  flex-basis: 100%;
+  font-weight: bold;
+}
+
+/* The same look of .htTreeInfoButton. */
+.htTreeHintIcon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid gray;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
 }
 
 .htTreeLegend label {
@@ -2458,14 +2499,14 @@ body.ht-print-doc {
   cursor: pointer;
 }
 
+.htTreeLegend select {
+  max-width: 100%;
+  font: inherit;
+}
+
 .htTreeLegend input {
   margin: 0;
   vertical-align: middle;
-}
-
-.htTreeBox.htTreeHypothetical,
-.htTreeLegend .htTreeHypothetical {
-  border-style: dashed;
 }
 
 .htTreeHaplogroup {
@@ -2607,5 +2648,4 @@ body.ht-print-doc {
 }
 
 .design-dark #htFamilyTree,.design-dark #htFamilyTreeInfo{background:#1e272e;color:#eceff1}
-.design-dark #htFamilyTree{--ht-tree-no-line:#90a4ae}
-.design-dark .htTreeLegend span,.design-dark .htTreeBox{border-color:#90a4ae}
+.design-dark .htTreeLegend .htTreeLegendLine{border-color:#90a4ae}
