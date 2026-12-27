@@ -577,7 +577,7 @@ test('the options of the tree are stored in the browser and in the viewer', asyn
     var open = (selected) => {
       var box = { addEventListener: (name, run) => { box.click = () => { box.checked = !box.checked; run(); }; } };
       htEnableFamilyTreeOption({ isConnected: true, querySelector: () => box, classList: { toggle: () => {} } },
-        { id: 'o' + selected, pref: 'p' + selected, viewer: 'v' + selected, selected: selected, onChange: () => { changes++; } });
+        { id: 'o' + selected, pref: 'p' + selected, viewer: 'v' + selected, value: selected ? 'yes' : 'no', onChange: () => { changes++; } });
       return box;
     };`);
   const wait = () => new Promise((resolve) => setTimeout(resolve, 5));
@@ -594,6 +594,25 @@ test('the options of the tree are stored in the browser and in the viewer', asyn
   run(`store = {}; htFamilyTreeOptionsLoaded.clear(); saved = { vfalse: 'no' }; b = open(false); b.click();`);
   await wait();
   assert.equal(run(`b.checked + ' ' + store.pfalse`), 'true yes');
+  // A select has its own values, and an unknown one is ignored.
+  assert.equal(run(`['men', 'banana', ''].map((value) => { store.s = value; var field = { addEventListener: () => {} };
+    htEnableFamilyTreeOption({ querySelector: () => field }, { id: 's', pref: 's', viewer: 's', values: ['lineage', 'men'], value: 'lineage' });
+    return field.value; }).join()`), 'men,lineage,lineage');
+});
+
+test('women or men are on the top of the couples when the reader selects it', () => {
+  const { run } = createSandbox();
+  run(`var t = htBuildFamilyTree([{ people: [
+    { id: 'c', fullname: 'C', is_real: true, parents: [{ father_id: 'f', father_name: 'F', mother_id: 'm', mother_name: 'M', type: 'theory' },
+      { father_id: 'g', father_name: 'G', mother_id: 'n', mother_name: 'N', type: 'hypothesis' }, { father_id: 'f', father_name: 'F', mother_id: 'o', mother_name: 'O', type: 'hypothesis' }] }] }])`);
+  const parents = (order, ids) => run(`htFamilyTreeParentsOrder(t, '${ids}'.split(''), '${order}').join('')`);
+  assert.equal(parents('lineage', 'fmgno'), 'fmgno');
+  assert.equal(parents('men', 'fmgno'), 'fmgno');
+  assert.equal(parents('men', 'mofng'), 'fmogn');
+  assert.equal(parents('women', 'fmgno'), 'mofng');
+  // The child has no known sex, and never goes above a woman.
+  const isOnTop = (order, person, spouse) => run(`htFamilyTreeIsOnTop('${order}', t.people.get('${person}'), t.people.get('${spouse}'))`);
+  assert.deepEqual([isOnTop('women', 'm', 'c'), isOnTop('women', 'c', 'm'), isOnTop('women', 'c', 'f'), isOnTop('lineage', 'm', 'f')], [true, false, false, false]);
 });
 
 test('the symbols of the tree follow the maternal and paternal lines', () => {

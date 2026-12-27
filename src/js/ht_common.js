@@ -1524,7 +1524,7 @@ function htAppendFamilyData(prefix, id, familyID, name, table, page) {
 //
 // The tree opens on top of the page: the selected person is in the center,
 // descendants are on the left and ascendants on the right. Spouses are below
-// the person, and the lines of the children start from their other parent.
+// the person (or above, when the reader selects who is on the top of the couples), and the lines of the children start from their other parent.
 // Haplogroups are listed below the name of the people who have them. The arrow
 // on the right opens the parents while they are not visible (the parents of a
 // spouse are in the tree of the spouse). The arrow on the left brings the person
@@ -2126,11 +2126,62 @@ function htFamilyTreeBox(person) {
     return box;
 }
 
-// Box of a person with the boxes of the spouses below it.
+// How the reader wants to see the couples: "lineage" (the person who follows the
+// lineage is above the spouses), "women" or "men" (always on the top).
+function htFamilyTreeOrder() {
+    var select = document.querySelector("#htFamilyTree #htTreeOrder");
+    return (select && select.value) || "lineage";
+}
+
+// People whose sex is not known stay below the one who has to be on the top.
+function htFamilyTreeIsOnTop(order, person, spouse) {
+    var isSelected = { women: htIsFemale, men: htIsMale }[order];
+    return Boolean(isSelected) && isSelected(person) && !isSelected(spouse);
+}
+
+// The parents of a person are not in the same box group of a couple: move only
+// the ones that have to be above their spouse.
+function htFamilyTreeParentsOrder(tree, ids, order) {
+    return ids.reduce(function(ret, id) {
+        var position = ret.findIndex(function(other) {
+            return (tree.spouses.get(id) || new Map()).has(other) && htFamilyTreeIsOnTop(order, tree.people.get(id), tree.people.get(other));
+        });
+        ret.splice((position < 0) ? ret.length : position, 0, id);
+        return ret;
+    }, []);
+}
+
+function htArrangeFamilyTreeCouple(couple) {
+    var order = htFamilyTreeOrder();
+    var people = htFamilyTreeData.people;
+    var above = [];
+    var below = [];
+    couple.treeOrigins.forEach(function(spouseBox, spouseID) {
+        // The date of the marriage is always between the boxes.
+        var date = spouseBox.treeMarriage || [];
+        if (htFamilyTreeIsOnTop(order, people.get(spouseID), people.get(couple.treeBox.dataset.person))) {
+            above = above.concat(spouseBox, date);
+        } else {
+            below = below.concat(date, spouseBox);
+        }
+    });
+    couple.replaceChildren(...above, couple.treeBox, ...below);
+}
+
+function htArrangeFamilyTreeParents(group) {
+    var ids = group.treeParents.map(function(item) {
+        return item.treeTo.dataset.person;
+    });
+    group.replaceChildren(...htFamilyTreeParentsOrder(htFamilyTreeData, ids, htFamilyTreeOrder()).map(function(id) {
+        return group.treeParents[ids.indexOf(id)];
+    }));
+}
+
+// Box of a person with the boxes of the spouses.
 function htFamilyTreeCouple(box, spouses) {
     var couple = document.createElement("div");
     couple.className = "htTreeCouple";
-    couple.appendChild(box);
+    couple.treeBox = box;
     couple.treeOrigins = new Map();
     spouses.forEach(function(spouse) {
         var spouseBox = htFamilyTreeBox(spouse);
@@ -2143,15 +2194,14 @@ function htFamilyTreeCouple(box, spouses) {
             });
         }
         couple.treeOrigins.set(spouse.id, spouseBox);
-        // The date of the marriage is between the boxes, above the spouse.
         var marriage = htFamilyTreeDateText(htFamilyTreeData.marriages.get([box.dataset.person, spouse.id].sort().join("|")));
         if (marriage) {
             var line = htFamilyTreeDateLine(keywords[173], marriage);
             line.classList.add("htTreeMarriage");
-            couple.appendChild(line);
+            spouseBox.treeMarriage = line;
         }
-        couple.appendChild(spouseBox);
     });
+    htArrangeFamilyTreeCouple(couple);
     return couple;
 }
 
@@ -2228,7 +2278,7 @@ function htFamilyTreeChildrenIDs(personID, spouseID) {
 
 // Arrows of a person and of the spouses, to show the children in this group.
 function htAddFamilyTreeCoupleArrows(couple, group) {
-    var box = couple.firstChild;
+    var box = couple.treeBox;
     var personID = box.dataset.person;
     couple.treeChildren = group;
     var addArrow = function(target, ids) {
@@ -2249,7 +2299,7 @@ function htAddFamilyTreeCoupleArrows(couple, group) {
 function htAddFamilyTreeSiblings(box, generation, column) {
     var personID = box.dataset.person;
     var ids = htFamilyTreeChildrenIDs(personID).filter(function(id) {
-        return id !== column.firstChild.firstChild.dataset.person;
+        return id !== column.firstChild.treeBox.dataset.person;
     });
     if (!ids.length) {
         return;
@@ -2311,11 +2361,15 @@ function htFamilyTreeGroup(branches, direction, depth, parentCouple) {
     group.className = "htTreeGroup";
     var generation = parentCouple.treeGeneration + ((direction === "children") ? -1 : 1);
     htAddFamilyTreeNodes(group, branches, direction, depth, generation, function(node, item) {
-        item.treeFrom = parentCouple.treeOrigins.get(node.otherParent) || parentCouple.firstChild;
+        item.treeFrom = parentCouple.treeOrigins.get(node.otherParent) || parentCouple.treeBox;
         if (direction === "parents") {
             htAddFamilyTreeSiblings(item.treeTo, generation, parentCouple.parentElement);
         }
     });
+    if (direction === "parents") {
+        group.treeParents = Array.from(group.children);
+        htArrangeFamilyTreeParents(group);
+    }
     return group;
 }
 
@@ -2401,15 +2455,15 @@ function htDrawFamilyTreeLines() {
         });
     });
 
-    // Marriages: from the person down to each spouse, on the free side of the boxes.
+    // Marriages: from the person down (or up) to each spouse, on the free side of the boxes.
     chart.querySelectorAll(".htTreeSpouse").forEach(function(spouse) {
         if (spouse.offsetParent === null) {
             return;
         }
-        var person = spouse.parentElement.firstChild.getBoundingClientRect();
+        var person = spouse.parentElement.treeBox.getBoundingClientRect();
         var box = spouse.getBoundingClientRect();
         var x = (person.right + box.right) / 2 - origin.left;
-        addLine("M" + x + " " + (person.bottom - origin.top) + " V" + (box.top + box.height / 2 - origin.top) + " H" + (box.right - origin.left), spouse.dataset.proved === "true");
+        addLine("M" + x + " " + ((box.top < person.top ? person.top : person.bottom) - origin.top) + " V" + (box.top + box.height / 2 - origin.top) + " H" + (box.right - origin.left), spouse.dataset.proved === "true");
     });
 }
 
@@ -2690,26 +2744,35 @@ function htViewerToken() {
 // once for each page.
 var htFamilyTreeOptionsLoaded = new Set();
 
-// Checkbox of the family tree whose choice is stored. "option" has its id (also
-// the class of the tree while it is selected), the keys of the choice in the
-// browser (pref) and in the viewer (viewer), the value of the first visit
-// (selected) and, optionally, what to do after a change (onChange).
+// Field of the family tree whose choice is stored: a checkbox ("yes" or "no") or
+// a select, that has "values". "option" has its id (also the class of the tree
+// while a checkbox is selected), the keys of the choice in the browser (pref) and
+// in the viewer (viewer), the value of the first visit (value) and, optionally,
+// what to do after a change (onChange).
 function htEnableFamilyTreeOption(dialog, option) {
-    var checkbox = dialog.querySelector("#" + option.id);
-    var show = function(isSelected) {
-        checkbox.checked = isSelected;
-        dialog.classList.toggle(option.id, isSelected);
+    var field = dialog.querySelector("#" + option.id);
+    var selected = function() {
+        return option.values ? field.value : (field.checked ? "yes" : "no");
     };
-    var isStored = function() {
-        return (htPrefsRead(option.pref) || (option.selected ? "yes" : "no")) === "yes";
+    var show = function(value) {
+        if (option.values) {
+            field.value = value;
+        } else {
+            field.checked = value === "yes";
+            dialog.classList.toggle(option.id, field.checked);
+        }
     };
-    var update = function(isSelected) {
-        show(isSelected);
+    var stored = function() {
+        var value = htPrefsRead(option.pref);
+        return ((option.values || ["yes", "no"]).indexOf(value) >= 0) ? value : option.value;
+    };
+    var update = function(value) {
+        show(value);
         if (option.onChange) {
             option.onChange();
         }
     };
-    show(isStored());
+    show(stored());
 
     var token = htViewerToken();
     if (token && !htFamilyTreeOptionsLoaded.has(option.id)) {
@@ -2723,17 +2786,17 @@ function htEnableFamilyTreeOption(dialog, option) {
                     htPrefsWrite(option.pref, options[option.viewer]);
                 }
             }
-            if (dialog.isConnected && checkbox.checked !== isStored()) {
-                update(isStored());
+            if (dialog.isConnected && selected() !== stored()) {
+                update(stored());
             }
         }).catch(function() {});
     }
 
-    checkbox.addEventListener("change", function() {
-        var value = checkbox.checked ? "yes" : "no";
+    field.addEventListener("change", function() {
+        var value = selected();
         htFamilyTreeOptionsLoaded.add(option.id);
         htPrefsWrite(option.pref, value);
-        update(checkbox.checked);
+        update(value);
         var currentToken = htViewerToken();
         if (currentToken) {
             window.fetch("/api/options", {
@@ -2756,7 +2819,9 @@ function htShowFamilyTree(personID) {
     dialog.setAttribute("aria-labelledby", "htFamilyTreeTitle");
     dialog.innerHTML = "<div class=\"htTreeHeader\"><b id=\"htFamilyTreeTitle\">" + keywords[157] + ": " + person.name + "</b>" +
         "<a href=\"javascript:void(0);\" onclick=\"return htCloseFamilyTree();\">" + keywords[158] + "</a></div>" +
-        "<div class=\"htTreeLegend\"><div class=\"htTreeHint\">" + keywords[171] + "</div><span class=\"htTreeReal\">" + keywords[151] + "</span><span class=\"htTreeNotReal\">" + keywords[152] + "</span>" +
+        "<div class=\"htTreeLegend\"><label>" + keywords[174] + " <select id=\"htTreeOrder\"><option value=\"lineage\">" + keywords[175] + "</option>" +
+        "<option value=\"women\">" + keywords[176] + "</option><option value=\"men\">" + keywords[177] + "</option></select></label>" +
+        "<div class=\"htTreeHint\">" + keywords[171] + "</div><span class=\"htTreeReal\">" + keywords[151] + "</span><span class=\"htTreeNotReal\">" + keywords[152] + "</span>" +
         "<span class=\"htTreeLegendLine\">" + keywords[153] + "</span><span class=\"htTreeLegendLine htTreeHypothetical\">" + keywords[154] + "</span>" +
         "<span class=\"htTreeLegendMark\"><i class=\"htTreeMark htTreeMarkDNA\"></i> " + keywords[163] + "</span>" +
         "<span class=\"htTreeLegendMark\"><i class=\"htTreeMark htTreeMarkY\" aria-hidden=\"true\">Y</i> " + keywords[165] + "</span>" +
@@ -2767,11 +2832,23 @@ function htShowFamilyTree(personID) {
         "<div class=\"htTreeScroll\" tabindex=\"0\"><div class=\"htTreeChart\"><svg aria-hidden=\"true\"></svg></div></div>";
     document.body.appendChild(dialog);
     // Men in light blue and women in light red.
-    htEnableFamilyTreeOption(dialog, { id: "htTreeSexColors", pref: htPrefsKeys.treeSexColors, viewer: "tree_sex_colors", selected: true });
+    htEnableFamilyTreeOption(dialog, { id: "htTreeSexColors", pref: htPrefsKeys.treeSexColors, viewer: "tree_sex_colors", value: "yes" });
     dialog.showModal();
 
     var scroll = dialog.querySelector(".htTreeScroll");
     var chart = dialog.querySelector(".htTreeChart");
+    // Before the boxes, because they use it. The branches opened by the reader stay
+    // open after a change.
+    htEnableFamilyTreeOption(dialog, { id: "htTreeOrder", pref: htPrefsKeys.treeOrder, viewer: "tree_order", values: ["lineage", "women", "men"], value: "lineage", onChange: function() {
+        chart.querySelectorAll(".htTreeCouple").forEach(htArrangeFamilyTreeCouple);
+        chart.querySelectorAll(".htTreeGroup").forEach(function(group) {
+            if (group.treeParents) {
+                htArrangeFamilyTreeParents(group);
+            }
+        });
+        alignCouple();
+        htCentralizeFamilyTree(center);
+    } });
     var center = htFamilyTreeBox(person);
     center.classList.add("htTreeCenter");
     var couple = htFamilyTreeCouple(center, htFamilyTreeSpouses(htFamilyTreeData, personID));
@@ -2779,13 +2856,17 @@ function htShowFamilyTree(personID) {
     couple.treeGeneration = 0;
     var column = htFamilyTreeColumn(couple);
     chart.appendChild(column);
-    // The same space above keeps the person, not the couple, in the center.
+    // The same space on both sides keeps the person, not the couple, in the center.
     var alignCouple = function() {
-        couple.style.paddingTop = "";
-        couple.style.paddingTop = (couple.offsetHeight - center.offsetHeight) + "px";
+        couple.style.paddingTop = couple.style.paddingBottom = "";
+        var all = couple.getBoundingClientRect();
+        var box = center.getBoundingClientRect();
+        var difference = (all.bottom - box.bottom) - (box.top - all.top);
+        couple.style.paddingTop = Math.max(0, difference) + "px";
+        couple.style.paddingBottom = Math.max(0, -difference) + "px";
     };
     // The dates change the height of the boxes, so they are placed again.
-    htEnableFamilyTreeOption(dialog, { id: "htTreeShowDates", pref: htPrefsKeys.treeDates, viewer: "tree_dates", selected: false, onChange: function() {
+    htEnableFamilyTreeOption(dialog, { id: "htTreeShowDates", pref: htPrefsKeys.treeDates, viewer: "tree_dates", value: "no", onChange: function() {
         alignCouple();
         htCentralizeFamilyTree(center);
     } });
@@ -6319,7 +6400,8 @@ var htPrefsKeys = {
     recreio: 'ht_recreio',
     font: 'ht_font_size',
     treeSexColors: 'ht_tree_sex_colors',
-    treeDates: 'ht_tree_dates'
+    treeDates: 'ht_tree_dates',
+    treeOrder: 'ht_tree_order'
 };
 
 function htPrefsRead(key) {

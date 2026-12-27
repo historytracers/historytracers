@@ -139,7 +139,10 @@ type optionsData struct {
 	TreeSexColors string `json:"tree_sex_colors"`
 	// TreeDates ("yes" or "no") is the option of the family tree that
 	// shows the known dates of the people inside their boxes.
-	TreeDates       string `json:"tree_dates"`
+	TreeDates string `json:"tree_dates"`
+	// TreeOrder (see validTreeOrders) is the option of the family tree that
+	// selects who is on the top of the couples.
+	TreeOrder       string `json:"tree_order"`
 	Port            string `json:"port"`
 	Home            string `json:"home"`
 	TLSCert         string `json:"tls_cert"`
@@ -195,6 +198,10 @@ var validFonts = map[string]bool{
 	"default": true,
 	"large":   true,
 }
+
+// validTreeOrders mirrors the values of the select htTreeOrder in
+// src/js/ht_common.js.
+var validTreeOrders = map[string]bool{"lineage": true, "women": true, "men": true}
 
 // validMtObjs mirrors the size of htMultiplicationTableObjects in
 // src/js/ht_math.js: one entry per drawing-object selector option.
@@ -829,6 +836,9 @@ func optionsHandler(w http.ResponseWriter, r *http.Request) {
 		if v := r.FormValue("tree_dates"); v == "yes" || v == "no" {
 			data.TreeDates = v
 		}
+		if v := r.FormValue("tree_order"); validTreeOrders[v] {
+			data.TreeOrder = v
+		}
 		if v := r.FormValue("port"); v != "" {
 			if p, err := strconv.Atoi(v); err == nil && p >= 1 && p <= 65535 {
 				data.Port = v
@@ -1135,6 +1145,9 @@ func validateOptions(data *optionsData) {
 	}
 	if data.TreeDates != "yes" && data.TreeDates != "no" {
 		data.TreeDates = ""
+	}
+	if !validTreeOrders[data.TreeOrder] {
+		data.TreeOrder = ""
 	}
 	if data.Port != "" {
 		if p, err := strconv.Atoi(data.Port); err != nil || p < 1 || p > 65535 {
