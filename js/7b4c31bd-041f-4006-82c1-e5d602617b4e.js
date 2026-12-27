@@ -3,5 +3,7 @@
 function htLoadContent() {
     htWriteNavigation();
 
+    htSrcInit();
+
     return false;
 }
