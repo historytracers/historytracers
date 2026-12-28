@@ -7,6 +7,21 @@
 - No AI is allowed to do direct commits. All AI-generated changes must be submitted via pull request / branch and receive review and approval from human developers before merging. Do not run `git commit`, `git push`, or `gh pr merge` directly.
 - All files must use Unix/Linux line endings (LF, `\n`). Never use Windows line endings (CRLF, `\r\n`). When writing or editing files, ensure the content uses LF only. After writing a file, verify with a binary check that no `\r\n` sequences are present.
 - Everything added in this project (content HTML/tables, CSS, JS-generated markup, games) must be responsive: it must render without horizontal overflow on small screens (down to ~320px width). Reuse existing responsive classes and patterns (e.g. `tableTen` with its `@media (max-width: 600px)` rules in `src/css/ht_math.css`); put any new CSS in the **source** `src/css/` files, never in the compiled counterparts. Verify by rendering the added markup with headless Chromium using the real site CSS at desktop/tablet/phone widths and checking `scrollWidth <= clientWidth` before finishing.
+- Every addition to any area of the project (Families, First Steps, History, Mathematics, Literature, Sciences, games, galleries, smartphone files, etc.) must be written in a didactic way, for readers between 12 and 80 years old. Follow the "Didactic writing" section below.
+
+## Didactic writing
+
+This applies to every text shown to the reader, in the three languages and in every area of the project: lessons, histories of families and people, captions, exercises, game levels, reflections and descriptions in index files. It applies to new texts and to the texts added to existing pages; do not rewrite existing texts unless the developer asks for it.
+
+1. **Write simply**: use short sentences, common words and one idea per sentence. Split long paragraphs.
+2. **Explain what the reader may not know** where it first appears: old or technical words, offices, units, places and customs (e.g. "a homem bom (a respected man of the town)"). Translate quotations in Latin or in old languages, and keep the original quotation.
+3. **Guide the reader**: say who the person is or what the subject is before the details, follow the order of the events, and use a question to open a difficult point (e.g. "Who was the father of Antão?"), mainly when the sources disagree.
+4. **Use lists** for many children, steps or versions. When a `text` ends with a list, set `"PostMention": ""`; otherwise a lonely "." appears below it.
+5. **In exercises and games**, explain the words and the context needed to answer, and use examples close to daily life.
+6. **Simple does not mean less precise**: keep every citation, `<htciteN>`/`<htdateN>` marker, quotation and degree of certainty ("probably", "hypothesis"). Never add a claim, a feeling or a detail that the source does not give to make the text more lively. Do not use childish language: adults read the same text.
+7. **Before finishing**, compare each text with its sources (or with the original text, when rewriting) to find claims that they do not support, and check that the three languages say the same.
+
+Reference: the family pages `bef0d876-1105-4eb7-902c-72129d0baeb0` (Lem/Leme) and `7b66ebed-9fed-4d34-8855-2f833a442b9d` (Baião), and the game `d13c692c-e678-4c06-bf8b-00e23a51ade9`.
 
 ## Adding new content (a new UUID group of files)
 
