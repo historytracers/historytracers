@@ -30,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798322305"
+      "1798470465"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -1309,7 +1309,14 @@
                         }
                      ],
                      "date_time": {
-                        "date": null,
+                        "date": [
+                           {
+                              "type": "gregory",
+                              "year": "923",
+                              "month": "-1",
+                              "day": "-1"
+                           }
+                        ],
                         "address": "",
                         "city_id": "",
                         "city": "",
@@ -1318,7 +1325,20 @@
                         "pc": "",
                         "country_id": "",
                         "country": "",
-                        "sources": null
+                        "sources": [
+                           {
+                              "type": 1,
+                              "uuid": "058e1525-a91c-4d92-9215-3cbe29061cb0",
+                              "text": "Álvarez Álvarez, César",
+                              "page": "Real Academia de la Historia, Historia Hispánica",
+                              "date_time": {
+                                 "type": "",
+                                 "year": "",
+                                 "month": "",
+                                 "day": ""
+                              }
+                           }
+                        ]
                      }
                   }
                ],
@@ -2363,7 +2383,40 @@
                ],
                "divorced": null,
                "children": [],
-               "death": null
+               "death": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "929",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "0d1f1269-196a-4051-9b1b-2ac31bbb68c6",
+                           "text": "Salazar y Acha, Jaime de",
+                           "page": "Real Academia de la Historia, Historia Hispánica",
+                           "date_time": {
+                              "type": "",
+                              "year": "",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ]
+                  }
+               ]
             },
             {
                "id": "83e39a77-f66c-416c-abf4-89f2aaa112f2",
@@ -3589,6 +3642,38 @@
                         {
                            "type": "gregory",
                            "year": "933",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  },
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "934",
                            "month": "-1",
                            "day": "-1"
                         }
@@ -8175,6 +8260,53 @@
                      "imgdesc": "",
                      "format": "markdown",
                      "PostMention": "."
+                  },
+                  {
+                     "text": "Nenhuma fonte dá a data de seu nascimento. A crônica de Sampiro diz que ele tinha cinco anos quando sucedeu a seu pai (<htcite0>), que morreu em <htdate0>, portanto nasceu por volta de <htdate1>, o ano que Medieval Lands também propõe (<htcite1>)",
+                     "source": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "966",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "961",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
                   }
                ],
                "parents": [
@@ -8190,7 +8322,52 @@
                      "mother_name": "Teresa Ansúrez"
                   }
                ],
-               "birth": null,
+               "birth": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "961",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 0,
+                           "uuid": "57058ed9-8177-47fc-9bca-f96cfc2acb28",
+                           "text": "Santos, Francisco C. et al.",
+                           "page": "pp. 56",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "1921",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  }
+               ],
                "baptism": null,
                "marriages": [
                   {
@@ -9152,10 +9329,52 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "Medieval Lands data este casamento de <htdate0> e cita o Chronicon del Salterio, que registra a morte de Elvira em <htdate1> (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "991",
+                                 "month": "-1",
+                                 "day": "-1"
+                              },
+                              {
+                                 "type": "gregory",
+                                 "year": "1017",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "date_time": {
-                        "date": null,
+                        "date": [
+                           {
+                              "type": "gregory",
+                              "year": "991",
+                              "month": "-1",
+                              "day": "-1"
+                           }
+                        ],
                         "address": "",
                         "city_id": "",
                         "city": "",
@@ -9164,7 +9383,20 @@
                         "pc": "",
                         "country_id": "",
                         "country": "",
-                        "sources": null
+                        "sources": [
+                           {
+                              "type": 1,
+                              "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                              "text": "Medieval Lands",
+                              "page": "",
+                              "date_time": {
+                                 "type": "gregory",
+                                 "year": "2019",
+                                 "month": "10",
+                                 "day": "27"
+                              }
+                           }
+                        ]
                      }
                   },
                   {
@@ -9380,6 +9612,35 @@
                               }
                            ],
                            "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "Um documento da catedral de Oviedo, citado por Medieval Lands, mostra que Cristina já havia morrido em <htdate0> (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1051",
+                                 "month": "-1",
+                                 "day": "-1"
+                              }
+                           ],
                            "isTable": false,
                            "imgdesc": "",
                            "format": "markdown",
@@ -9602,6 +9863,35 @@
                            "imgdesc": "",
                            "format": "markdown",
                            "PostMention": "."
+                        },
+                        {
+                           "text": "Seu epitáfio, citado por Medieval Lands, diz que ela morreu no convento de Oviedo em <htdate0> (<htcite0>)",
+                           "source": [
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": [
+                              {
+                                 "type": "gregory",
+                                 "year": "1039",
+                                 "month": "4",
+                                 "day": "25"
+                              }
+                           ],
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
                         }
                      ],
                      "adopted_child": false
@@ -9777,6 +10067,28 @@
                                     "day": ""
                                  }
                               },
+                              {
+                                 "type": 1,
+                                 "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                                 "text": "Medieval Lands",
+                                 "page": "",
+                                 "date_time": {
+                                    "type": "gregory",
+                                    "year": "2019",
+                                    "month": "",
+                                    "day": ""
+                                 }
+                              }
+                           ],
+                           "date_time": null,
+                           "isTable": false,
+                           "imgdesc": "",
+                           "format": "markdown",
+                           "PostMention": "."
+                        },
+                        {
+                           "text": "O necrológio da catedral de Leão, citado por Medieval Lands, registra a morte de <i>\"Pelagius filius Ueremudi principis\"</i> no dia <i>\"VII Id Aug\"</i>, sem dar o ano (<htcite0>)",
+                           "source": [
                               {
                                  "type": 1,
                                  "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
@@ -10228,8 +10540,8 @@
                         {
                            "type": "gregory",
                            "year": "999",
-                           "month": "-1",
-                           "day": "-1"
+                           "month": "9",
+                           "day": "4"
                         }
                      ],
                      "address": "",
@@ -10258,6 +10570,18 @@
                            "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
                            "text": "Medieval Lands",
                            "page": "",
+                           "date_time": {
+                              "type": "",
+                              "year": "",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "997c4f72-19fb-4013-8187-94ebb86ef8df",
+                           "text": "Torres Sevilla, Margarita",
+                           "page": "Real Academia de la Historia, Historia Hispánica",
                            "date_time": {
                               "type": "",
                               "year": "",
@@ -12353,7 +12677,60 @@
                      "PostMention": "."
                   },
                   {
-                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradições</b></div><div class=\"ht_contradictions_text\"><p>As fontes apresentam versões que se contradizem:</p><ul><li><b>Epitáfio de Leão, impresso por Bernardo de Brito</b>: Alfonso morreu em <htdate0> (<htcite0>)</li><li><b>António Brandão, que afirma ter uma cópia da Chronica Gothorum</b>: ele morreu em Viseu em <htdate1> (<htcite1>)</li><li><b>José María Fernández del Pozo</b>: ele morreu em <htdate2> (<htcite2>)</li></ul></div></div>",
+                     "text": "O ano de seu nascimento é calculado a partir da idade que tinha quando seu pai morreu, em <htdate0>. A crônica de Pelayo, bispo de Oviedo, diz que ele tinha cinco anos, e a Historia Silense que tinha três, ambas citadas por Medieval Lands (<htcite0>). Portanto, nasceu por volta de <htdate1> ou de <htdate2>. Fernández del Pozo aceita a idade de cinco anos (<htcite1>)",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "549d42b1-1e2a-4eda-af4c-a5344d146a07",
+                           "text": "Fernández del Pozo, José María",
+                           "page": "Real Academia de la Historia, Historia Hispánica",
+                           "date_time": {
+                              "type": "",
+                              "year": "",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "999",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "994",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "996",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
+                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradições</b></div><div class=\"ht_contradictions_text\"><p>As fontes apresentam versões que se contradizem:</p><ul><li><b>Epitáfio de Leão, impresso por Bernardo de Brito</b>: Alfonso morreu em <htdate0> (<htcite0>)</li><li><b>António Brandão, que afirma ter uma cópia da Chronica Gothorum</b>: ele morreu em Viseu em <htdate1> (<htcite1>)</li><li><b>José María Fernández del Pozo</b>: ele morreu em <htdate2> (<htcite2>)</li><li><b>Crônica de Pelayo de Oviedo, citada por Medieval Lands</b>: Alfonso tinha cinco anos quando seu pai morreu (<htcite3>)</li><li><b>Historia Silense, citada por Medieval Lands</b>: tinha três anos (<htcite4>)</li></ul></div></div>",
                      "source": [
                         {
                            "type": 1,
@@ -12387,6 +12764,30 @@
                            "date_time": {
                               "type": "",
                               "year": "",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
                               "month": "",
                               "day": ""
                            }
@@ -12478,7 +12879,84 @@
                      "mother_name": "Elvira Garcia"
                   }
                ],
-               "birth": null,
+               "birth": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "994",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "549d42b1-1e2a-4eda-af4c-a5344d146a07",
+                           "text": "Fernández del Pozo, José María",
+                           "page": "Real Academia de la Historia, Historia Hispánica",
+                           "date_time": {
+                              "type": "",
+                              "year": "",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  },
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "996",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  }
+               ],
                "baptism": null,
                "marriages": [
                   {
@@ -12607,7 +13085,14 @@
                         }
                      ],
                      "date_time": {
-                        "date": null,
+                        "date": [
+                           {
+                              "type": "gregory",
+                              "year": "1023",
+                              "month": "-1",
+                              "day": "-1"
+                           }
+                        ],
                         "address": "",
                         "city_id": "",
                         "city": "",
@@ -12616,7 +13101,32 @@
                         "pc": "",
                         "country_id": "",
                         "country": "",
-                        "sources": null
+                        "sources": [
+                           {
+                              "type": 1,
+                              "uuid": "549d42b1-1e2a-4eda-af4c-a5344d146a07",
+                              "text": "Fernández del Pozo, José María",
+                              "page": "Real Academia de la Historia, Historia Hispánica",
+                              "date_time": {
+                                 "type": "",
+                                 "year": "",
+                                 "month": "",
+                                 "day": ""
+                              }
+                           },
+                           {
+                              "type": 1,
+                              "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                              "text": "Medieval Lands",
+                              "page": "",
+                              "date_time": {
+                                 "type": "gregory",
+                                 "year": "2019",
+                                 "month": "10",
+                                 "day": "27"
+                              }
+                           }
+                        ]
                      }
                   },
                   {
@@ -13329,6 +13839,47 @@
                      "PostMention": "."
                   },
                   {
+                     "text": "Em uma doação ao mosteiro de Sahagún, datada de <htdate0> e citada por Medieval Lands, Vermudo declarou que tinha dezoito anos. Portanto, nasceu em <htdate1> ou nos primeiros dias de <htdate2> (<htcite0>)",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": [
+                        {
+                           "type": "gregory",
+                           "year": "1036",
+                           "month": "1",
+                           "day": "20"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "1017",
+                           "month": "-1",
+                           "day": "-1"
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "1018",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "markdown",
+                     "PostMention": "."
+                  },
+                  {
                      "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradições</b></div><div class=\"ht_contradictions_text\"><p>As fontes apresentam versões que se contradizem:</p><ul><li><b>António Brandão, que afirma ter uma cópia da Chronica Gothorum</b>: Vermudo III morreu em <htdate0> (<htcite0>)</li><li><b>Medieval Lands</b>: ele foi derrotado por Fernando em <htdate1> (<htcite1>)</li></ul></div></div>",
                      "source": [
                         {
@@ -13389,7 +13940,72 @@
                      "mother_name": "Elvira"
                   }
                ],
-               "birth": null,
+               "birth": [
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "1017",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  },
+                  {
+                     "date": [
+                        {
+                           "type": "gregory",
+                           "year": "1018",
+                           "month": "-1",
+                           "day": "-1"
+                        }
+                     ],
+                     "address": "",
+                     "city_id": "",
+                     "city": "",
+                     "state_id": "",
+                     "state": "",
+                     "pc": "",
+                     "country_id": "",
+                     "country": "",
+                     "sources": [
+                        {
+                           "type": 1,
+                           "uuid": "755c42c6-3be9-41fd-8655-22f8a6877215",
+                           "text": "Medieval Lands",
+                           "page": "",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2019",
+                              "month": "10",
+                              "day": "27"
+                           }
+                        }
+                     ]
+                  }
+               ],
                "baptism": null,
                "marriages": [
                   {
