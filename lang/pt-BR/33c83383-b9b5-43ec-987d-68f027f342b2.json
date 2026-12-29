@@ -30,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798559538"
+      "1798566254"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -691,6 +691,49 @@
          "PostMention": ""
       },
       {
+         "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Grupo</th><th>Elefante</th><th>Chimpanzé</th><th><i>Australopithecus</i></th><th><i>Homo neanderthalensis</i></th><th class=\"ht_species_focus\"><i>Homo sapiens</i> (nós)</th></tr><tr><td>Mamíferos</td><td>X</td><td>X</td><td>X</td><td>X</td><td class=\"ht_species_focus\">X</td></tr><tr><td>Primatas</td><td>–</td><td>X</td><td>X</td><td>X</td><td class=\"ht_species_focus\">X</td></tr><tr><td>Hominídeos</td><td>–</td><td>X</td><td>X</td><td>X</td><td class=\"ht_species_focus\">X</td></tr><tr><td>Hominínios</td><td>–</td><td>–</td><td>X</td><td>X</td><td class=\"ht_species_focus\">X</td></tr><tr><td>Humanos</td><td>–</td><td>–</td><td>–</td><td>X</td><td class=\"ht_species_focus\">X</td></tr></table></div><p class=\"desc\"><b>Tabela 1</b>: Os grupos de seres vivos, do maior ao menor. <b>X</b>: pertence a este grupo. <b>–</b>: não pertence. Preparada com o livro <i>Systema naturæ</i>, de Lineu (<htcite0>), e com a página de Beth Blaxland, do Museu Australiano (<htcite1>). Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+         "source": [
+            {
+               "type": 1,
+               "uuid": "8e1d53ee-6dc5-4f96-a04a-b119477ba0dd",
+               "text": "Linné, Carl von",
+               "page": "pp. 12, 20 - 77",
+               "date_time": {
+                  "type": "gregory",
+                  "year": "1758",
+                  "month": "-1",
+                  "day": "-1"
+               }
+            },
+            {
+               "type": 1,
+               "uuid": "62cb4fe2-90ca-40a6-8510-0bcffb5b1bb0",
+               "text": "Blaxland, Beth",
+               "page": "Hominino e hominídeo - Qual a diferença?",
+               "date_time": {
+                  "type": "gregory",
+                  "year": "2020",
+                  "month": "10",
+                  "day": "2"
+               }
+            }
+         ],
+         "date_time": null,
+         "isTable": false,
+         "imgdesc": "",
+         "format": "html",
+         "PostMention": " "
+      },
+      {
+         "text": "**O que a Tabela 1 mostra?** Cada grupo está dentro do que aparece acima, como as frações que vimos antes. Quanto mais grupos dois seres vivos têm em comum, mais próximos eles são:\n\n- com o elefante, temos em comum um só grupo: os mamíferos;\n- com o chimpanzé, temos três;\n- com *Australopithecus*, temos quatro;\n- com os neandertais, temos os cinco.\n\nEsta é uma primeira maneira de ver quem é parente de quem. Nas páginas das espécies, você encontrará outras tabelas, com as características dos seus corpos.",
+         "source": null,
+         "date_time": null,
+         "isTable": false,
+         "imgdesc": "",
+         "format": "markdown",
+         "PostMention": " "
+      },
+      {
          "text": "#### Filogenia\n\nTemos os fósseis e conhecemos a idade deles. O que vem depois? É preciso descobrir quem é parente de quem, e quais ancestrais as espécies compartilharam. Essa \"árvore genealógica\" das espécies se chama **filogenia**.\n\nO **Gráfico 2** é um exemplo (<htcite0>). Ele mostra espécies encontradas nos últimos séculos, todas possivelmente aparentadas. Para lê-lo, comece por baixo, onde estão os ancestrais mais antigos, e siga as linhas para cima. Cada ponto em que uma linha se divide é um ancestral comum.",
          "source": [
             {
@@ -1063,7 +1106,7 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 2: <i>Homo rudolfensis</i> e <i>Homo sapiens</i></b><br /><br />1. Pegue uma folha de papel ou abra um documento separado em um aplicativo de texto.<br /><br />2. Agora, crie uma tabela que conterá, na primeira coluna, as características e, nas demais colunas, as espécies. Liste todas as características comuns que você observa entre os crânios das duas espécies, marcando um X na coluna da espécie que possui a característica. Veja um exemplo na <b>Tabela 1</b>.<br /><br />A <b>Tabela 1</b> inclui mais espécies do que as estudadas até o momento, pois a prática será continuada ao longo do texto.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 2: <i>Homo rudolfensis</i> e <i>Homo sapiens</i></b><br /><br />1. Pegue uma folha de papel ou abra um documento separado em um aplicativo de texto.<br /><br />2. Agora, crie uma tabela que conterá, na primeira coluna, as características e, nas demais colunas, as espécies. Liste todas as características comuns que você observa entre os crânios das duas espécies, marcando um X na coluna da espécie que possui a característica. <br /><br />3. Quando terminar, compare a sua tabela com a <b>Tabela 2</b>, abaixo. Guarde a sua tabela: você vai adicionar mais espécies a ela nas próximas práticas.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
@@ -1072,12 +1115,95 @@
                "PostMention": " "
             },
             {
-               "text": "<style>.localtable {width: 100%;display: block;overflow-x: auto;max-width: 100%;margin-left: auto;margin-right: auto;text-align: center; border-collapse: separate; border-spacing: 2px;} .localtable th {border-collapse: collapse;background-color:lightgrey; border: 1px solid black;} .localtable td:nth-child(-n+1) {background-color:lightblue;width: 36.36%;} .localtable td {background-color:white;width: 6.36%; border-collapse: collapse; border: 1px solid black;}</style><p><table class=\"localtable\"><tr><th>Característica</th><th><i>Homo sapiens</i></th><th><i>Homo rudolfensis</i></th><th><i>Homo habilis</i></th><th><i>Homo erectus</i></th><th><i>Homo ergaster</i></th><th><i>Homo heidelbergensis</i></th><th><i>Homo naledi</i></th><th><i>Homo neanderthalensis</i></th><th><i>Homo floresiensis</i></th><th><i>Homo sapiens</i></th></tr> <tr><td>Dois olhos</td><td><i>X</i></td><td><i>X</i></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr> <tr><td>Grande volume cerebral (maior que 1300 ml)</td><td><i>X</i></td><td><i>&nbsp;</i></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr> <tr><td>&nbsp</td><td><i>&nbsp;</i></td><td><i>&nbsp;</i></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table></p><p class=\"desc\"><b>Tabela 1</b>: Exemplo de tabela de comparação.</p>",
-               "source": null,
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th class=\"ht_species_focus\"><i>Homo rudolfensis</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td class=\"ht_species_focus\">750 ml (56% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td class=\"ht_species_focus\">Provavelmente andava sobre dois pés. Não se conhece o comprimento das suas pernas</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td class=\"ht_species_focus\">Saliência de osso leve acima dos olhos. A forma do rosto está em discussão</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td class=\"ht_species_focus\">Dentes de trás grandes</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td class=\"ht_species_focus\">Nenhuma ferramenta foi encontrada com os seus ossos</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td class=\"ht_species_focus\">Incerto</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 2</b>: <i>Homo rudolfensis</i> ao nosso lado. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2f0df73b-ad00-4e0f-b81d-f394cd9c0b70",
+                     "text": "Dorey, Fran",
+                     "page": "Homo rudolfensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2018",
+                        "month": "11",
+                        "day": "4"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 2 mostra?** *Homo rudolfensis* provavelmente andava sobre dois pés, como nós. Mas o seu cérebro tinha só um pouco mais da metade do tamanho do nosso, e os seus dentes de trás eram grandes. Faltam algumas respostas, porque os ossos das pernas não foram encontrados junto com os crânios (<htcite0>). Por isso, os cientistas ainda não têm certeza do seu lugar na nossa árvore.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2f0df73b-ad00-4e0f-b81d-f394cd9c0b70",
+                     "text": "Dorey, Fran",
+                     "page": "Homo rudolfensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2018",
+                        "month": "11",
+                        "day": "4"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -1477,12 +1603,116 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 3: <i>Homo rudolfensis</i>, <i>Homo habilis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo habilis</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 3: <i>Homo rudolfensis</i>, <i>Homo habilis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo habilis</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 3</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo rudolfensis</i></th><th class=\"ht_species_focus\"><i>Homo habilis</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>750 ml (56% do nosso)</td><td class=\"ht_species_focus\">610 ml (45% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Provavelmente andava sobre dois pés. Não se conhece o comprimento das suas pernas</td><td class=\"ht_species_focus\">Andava sobre dois pés, mas tinha pernas curtas e braços longos, como as espécies mais antigas</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Saliência de osso leve acima dos olhos. A forma do rosto está em discussão</td><td class=\"ht_species_focus\">Saliência de osso pequena acima dos olhos. Uma testa começava a aparecer</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Dentes de trás grandes</td><td class=\"ht_species_focus\">Menores e mais parecidos com os nossos que em espécies mais antigas, mas os dentes da frente ainda eram grandes</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Nenhuma ferramenta foi encontrada com os seus ossos</td><td class=\"ht_species_focus\">Ferramentas simples de pedra. Talvez tenha sido o primeiro a fazê-las</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Incerto</td><td class=\"ht_species_focus\">Incerto. Muitos cientistas já não o veem como nosso antepassado direto</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 3</b>: <i>Homo habilis</i>, seu vizinho <i>Homo rudolfensis</i> e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>; <htcite5>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2f0df73b-ad00-4e0f-b81d-f394cd9c0b70",
+                     "text": "Dorey, Fran",
+                     "page": "Homo rudolfensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2018",
+                        "month": "11",
+                        "day": "4"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "a27bf40a-6cf8-4c9a-8b53-efcd80864c83",
+                     "text": "Dorey, Fran.",
+                     "page": "Homo habilis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "10",
+                        "day": "2"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 3 mostra?** Cada uma das duas espécies estava mais perto de nós de uma maneira diferente. *Homo rudolfensis* tinha o cérebro maior. *Homo habilis* tinha dentes menores, mais parecidos com os nossos. Mas as suas pernas eram curtas e os seus braços eram longos, como os de espécies mais antigas. Por isso, muitos cientistas já não o veem como nosso antepassado direto (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "a27bf40a-6cf8-4c9a-8b53-efcd80864c83",
+                     "text": "Dorey, Fran.",
+                     "page": "Homo habilis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "10",
+                        "day": "2"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -1860,12 +2090,140 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 4: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo erectus</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 4: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo erectus</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 4</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo habilis</i></th><th class=\"ht_species_focus\"><i>Homo erectus</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>610 ml (45% do nosso)</td><td class=\"ht_species_focus\">1050 ml (78% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Andava sobre dois pés, mas tinha pernas curtas e braços longos, como as espécies mais antigas</td><td class=\"ht_species_focus\">Braços e pernas como os nossos, com ossos mais grossos. Corpo mais baixo e robusto</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Saliência de osso pequena acima dos olhos. Uma testa começava a aparecer</td><td class=\"ht_species_focus\">Testa baixa e inclinada. Saliência de osso muito forte acima dos olhos. Nariz largo e achatado</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Menores e mais parecidos com os nossos que em espécies mais antigas, mas os dentes da frente ainda eram grandes</td><td class=\"ht_species_focus\">Mandíbula grande e grossa. Os dentes de trás se aproximavam do tamanho dos nossos</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Ferramentas simples de pedra. Talvez tenha sido o primeiro a fazê-las</td><td class=\"ht_species_focus\">Ferramentas simples de pedra. Talvez tenha usado o fogo</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Incerto. Muitos cientistas já não o veem como nosso antepassado direto</td><td class=\"ht_species_focus\">Um ramo lateral da nossa árvore, para muitos cientistas</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 4</b>: <i>Homo erectus</i>, uma espécie mais antiga e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>; <htcite5>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "a27bf40a-6cf8-4c9a-8b53-efcd80864c83",
+                     "text": "Dorey, Fran.",
+                     "page": "Homo habilis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "10",
+                        "day": "2"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 4 mostra?** O esqueleto de *Homo erectus* era em geral parecido com o nosso, com braços e pernas como os nossos. Mas o seu crânio era bem diferente: a testa baixa e uma saliência muito forte acima dos olhos. Então, as características do nosso corpo não apareceram todas ao mesmo tempo (<htcite0>).\n\n**Qual era o tamanho do seu cérebro?** A tabela usa a média dada por Fran Dorey, cerca de 1050 ml (<htcite1>). Tattersall e Schwartz dão cerca de 900 ml (<htcite2>). Nos dois casos, era maior que o de *Homo habilis* e menor que o nosso.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "75d196c9-1c1e-4106-bef5-ce8558d00d31",
+                     "text": "Tattersall, I., & Schwartz, J. H.",
+                     "page": "pp. 70 - 71",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -1888,6 +2246,40 @@
                "isTable": false,
                "imgdesc": "",
                "format": "markdown",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradições</b></div><div class=\"ht_contradictions_text\"><p>As fontes apresentam versões que se contradizem:</p><ul><li><b>Tattersall e Schwartz, Evolution of the Genus Homo</b>: o cérebro de <i>Homo erectus</i> tinha cerca de 900 ml (<htcite0>)</li><li><b>Fran Dorey, Homo erectus</b>: a média era de cerca de 1050 ml (<htcite1>)</li></ul></div></div>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "75d196c9-1c1e-4106-bef5-ce8558d00d31",
+                     "text": "Tattersall, I., & Schwartz, J. H.",
+                     "page": "pp. 70 - 71",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2009",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
                "PostMention": " "
             }
          ],
@@ -2182,12 +2574,104 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 5: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo ergaster</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 5: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo ergaster</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 5</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo erectus</i></th><th class=\"ht_species_focus\"><i>Homo ergaster</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>1050 ml (78% do nosso)</td><td class=\"ht_species_focus\">860 ml (64% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Braços e pernas como os nossos, com ossos mais grossos. Corpo mais baixo e robusto</td><td class=\"ht_species_focus\">Alto, com pernas longas. Proporções parecidas com as nossas. Provavelmente podia correr</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Testa baixa e inclinada. Saliência de osso muito forte acima dos olhos. Nariz largo e achatado</td><td class=\"ht_species_focus\">Crânio mais alto e arredondado que em espécies mais antigas. Saliência de osso marcada acima dos olhos. O primeiro nariz como o nosso</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Mandíbula grande e grossa. Os dentes de trás se aproximavam do tamanho dos nossos</td><td class=\"ht_species_focus\">Mandíbula mais curta e leve. Caninos como os nossos. Dentes de trás mais parecidos com os nossos que em espécies mais antigas</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Ferramentas simples de pedra. Talvez tenha usado o fogo</td><td class=\"ht_species_focus\">Ferramentas grandes de pedra, como machados de mão. Talvez tenha usado o fogo</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Um ramo lateral da nossa árvore, para muitos cientistas</td><td class=\"ht_species_focus\">Um dos nossos antepassados diretos, para quem aceita esta espécie</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 5</b>: <i>Homo ergaster</i>, o <i>Homo erectus</i> da Ásia e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 5 mostra?** O cérebro de *Homo ergaster* era menor que o do *Homo erectus* da Ásia. Mesmo assim, outras características estavam mais perto das nossas: um corpo alto com pernas longas, um nariz que se projetava para fora e uma mandíbula mais leve. O Museu Australiano diz que esta espécie já tinha avançado bastante no caminho que levou aos humanos modernos. Para quem aceita o nome *Homo ergaster*, ela é o antepassado comum de *Homo erectus* e da linha que, muito depois, se tornou nós (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -2654,6 +3138,86 @@
                "PostMention": " "
             },
             {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo ergaster</i></th><th class=\"ht_species_focus\"><i>Homo antecessor</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>860 ml (64% do nosso)</td><td class=\"ht_species_focus\">1000 ml (74% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Alto, com pernas longas. Proporções parecidas com as nossas. Provavelmente podia correr</td><td class=\"ht_species_focus\">Parecido com o nosso, mas mais robusto</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Crânio mais alto e arredondado que em espécies mais antigas. Saliência de osso marcada acima dos olhos. O primeiro nariz como o nosso</td><td class=\"ht_species_focus\">Testa baixa e saliência de osso forte acima dos olhos. Mas a parte média do rosto e o nariz já eram parecidos com os nossos</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Mandíbula mais curta e leve. Caninos como os nossos. Dentes de trás mais parecidos com os nossos que em espécies mais antigas</td><td class=\"ht_species_focus\">Dentes fortes, mas os caninos e alguns dentes da frente já eram menores</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">Inclinado para trás</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Ferramentas grandes de pedra, como machados de mão. Talvez tenha usado o fogo</td><td class=\"ht_species_focus\">Ferramentas simples de pedra</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Um dos nossos antepassados diretos, para quem aceita esta espécie</td><td class=\"ht_species_focus\">Em discussão</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 6</b>: <i>Homo antecessor</i>, <i>Homo ergaster</i> e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 6 mostra?** *Homo antecessor* é uma mistura. A sua testa baixa e a saliência acima dos seus olhos são como as de espécies mais antigas. Mas o seu cérebro era maior que o de *Homo ergaster*, e a parte média do seu rosto já era parecida com a nossa (<htcite0>). Essa mistura nos ajuda a entender por que os cientistas não concordam sobre o seu lugar na nossa árvore.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": " "
+            },
+            {
                "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradições</b></div><div class=\"ht_contradictions_text\"><p>As fontes apresentam versões que se contradizem:</p><ul><li><b>Descobridores dos fósseis, citados por Fran Dorey</b>: é o último ancestral comum dos neandertais e do <i>Homo sapiens</i> (<htcite0>)</li><li><b>Welker e equipe, The dental proteome of Homo antecessor</b>: é uma linhagem-irmã, um parente próximo (<htcite1>)</li><li><b>A maioria dos pesquisadores, segundo Fran Dorey</b>: os fósseis pertencem ao <i>Homo heidelbergensis</i> (<htcite2>)</li></ul></div></div>",
                "source": [
                   {
@@ -3038,12 +3602,104 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 6: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo heidelbergensis</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 6: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo heidelbergensis</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 7</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo ergaster</i></th><th><i>Homo antecessor</i></th><th class=\"ht_species_focus\"><i>Homo heidelbergensis</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>860 ml (64% do nosso)</td><td>1000 ml (74% do nosso)</td><td class=\"ht_species_focus\">1250 ml (93% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Alto, com pernas longas. Proporções parecidas com as nossas. Provavelmente podia correr</td><td>Parecido com o nosso, mas mais robusto</td><td class=\"ht_species_focus\">Alto, cerca de 1,80 metro. As proporções das pernas eram parecidas com as nossas, com ossos mais fortes</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Crânio mais alto e arredondado que em espécies mais antigas. Saliência de osso marcada acima dos olhos. O primeiro nariz como o nosso</td><td>Testa baixa e saliência de osso forte acima dos olhos. Mas a parte média do rosto e o nariz já eram parecidos com os nossos</td><td class=\"ht_species_focus\">Testa curta e inclinada. Saliência de osso moderada acima dos olhos. O rosto se projetava só um pouco</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Mandíbula mais curta e leve. Caninos como os nossos. Dentes de trás mais parecidos com os nossos que em espécies mais antigas</td><td>Dentes fortes, mas os caninos e alguns dentes da frente já eram menores</td><td class=\"ht_species_focus\">Dentes menores que em espécies mais antigas, mas maiores que os nossos. Mandíbula curta e forte</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td>Inclinado para trás</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Ferramentas grandes de pedra, como machados de mão. Talvez tenha usado o fogo</td><td>Ferramentas simples de pedra</td><td class=\"ht_species_focus\">Machados de mão e lanças de madeira para arremessar. Usou o fogo</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Um dos nossos antepassados diretos, para quem aceita esta espécie</td><td>Em discussão</td><td class=\"ht_species_focus\">Nosso antepassado direto, para o Museu Australiano. Um ramo ao lado do nosso, para Wood e Collard</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 7</b>: <i>Homo heidelbergensis</i>, duas espécies mais antigas e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; e com o estudo de Wood e Collard: <htcite4>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "7fa66cfd-dca8-4a17-bead-e79954ba684a",
+                     "text": "Wood, B., & Collard, M.",
+                     "page": "pp. 68",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "1999",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 7 mostra?** *Homo heidelbergensis* já estava muito perto de nós. O seu cérebro tinha cerca de 93% do tamanho do nosso, as proporções das suas pernas eram parecidas com as nossas e o seu rosto se projetava só um pouco. Ele também conservava algumas características mais antigas: a testa inclinada, uma saliência moderada acima dos olhos e nenhum queixo pontudo.\n\nO Museu Australiano diz que os seus fósseis estão entre *Homo ergaster*, de um lado, e os neandertais ou *Homo sapiens*, do outro. É isso que esperamos de um antepassado. Para o Museu, os grupos de *Homo heidelbergensis* que viviam na África deram origem à nossa própria espécie (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -3421,12 +4077,116 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 7: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i>, <i>Homo naledi</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo naledi</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 7: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i>, <i>Homo naledi</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo naledi</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 8</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo habilis</i></th><th class=\"ht_species_focus\"><i>Homo naledi</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>610 ml (45% do nosso)</td><td class=\"ht_species_focus\">465 a 560 ml (34% a 41% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Andava sobre dois pés, mas tinha pernas curtas e braços longos, como as espécies mais antigas</td><td class=\"ht_species_focus\">Pernas longas e finas. Pés parecidos com os nossos. Ombros e tronco como os de espécies muito mais antigas</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Saliência de osso pequena acima dos olhos. Uma testa começava a aparecer</td><td class=\"ht_species_focus\">Saliência de osso marcada acima dos olhos. A parte de trás do crânio era curva, parecida com a nossa</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Menores e mais parecidos com os nossos que em espécies mais antigas, mas os dentes da frente ainda eram grandes</td><td class=\"ht_species_focus\">Dentes pequenos, de tamanho parecido com o dos nossos</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">A página do Museu não o descreve</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Ferramentas simples de pedra. Talvez tenha sido o primeiro a fazê-las</td><td class=\"ht_species_focus\">Não foram encontrados na caverna</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Incerto. Muitos cientistas já não o veem como nosso antepassado direto</td><td class=\"ht_species_focus\">Não é nosso antepassado direto. O seu lugar na árvore é incerto</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 8</b>: <i>Homo naledi</i>, uma espécie muito mais antiga e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>; <htcite5>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "a27bf40a-6cf8-4c9a-8b53-efcd80864c83",
+                     "text": "Dorey, Fran.",
+                     "page": "Homo habilis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "10",
+                        "day": "2"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "e889ed80-991a-48e3-ba79-2de2c35fec55",
+                     "text": "Dorey, Fran",
+                     "page": "Homo naledi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "13"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 8 mostra?** *Homo naledi* é uma mistura. O seu cérebro era ainda menor que o de *Homo habilis*, e os seus ombros eram como os de espécies muito mais antigas. Mas os seus dentes, pernas e pés eram parecidos com os nossos. E lembre-se: *Homo naledi* viveu muito depois de *Homo habilis*. Então, uma espécie mais recente nem sempre está mais perto de nós em tudo. A evolução não é uma linha reta (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "e889ed80-991a-48e3-ba79-2de2c35fec55",
+                     "text": "Dorey, Fran",
+                     "page": "Homo naledi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "13"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -3866,12 +4626,135 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 8: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i>, <i>Homo naledi</i>, <i>Homo neanderthalensis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo neanderthalensis</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 8: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i>, <i>Homo naledi</i>, <i>Homo neanderthalensis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo neanderthalensis</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 9</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo heidelbergensis</i></th><th class=\"ht_species_focus\"><i>Homo neanderthalensis</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>1250 ml (93% do nosso)</td><td class=\"ht_species_focus\">1500 ml (111% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Alto, cerca de 1,80 metro. As proporções das pernas eram parecidas com as nossas, com ossos mais fortes</td><td class=\"ht_species_focus\">Mais baixo e musculoso que o nosso. Antebraços e parte de baixo das pernas mais curtos</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Testa curta e inclinada. Saliência de osso moderada acima dos olhos. O rosto se projetava só um pouco</td><td class=\"ht_species_focus\">Testa baixa. Saliência de osso grossa acima dos olhos. Nariz muito grande</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Dentes menores que em espécies mais antigas, mas maiores que os nossos. Mandíbula curta e forte</td><td class=\"ht_species_focus\">Dentes e mandíbula maiores que os nossos</td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Machados de mão e lanças de madeira para arremessar. Usou o fogo</td><td class=\"ht_species_focus\">Ferramentas avançadas de pedra, também usadas pelos primeiros <i>Homo sapiens</i>. Controlava o fogo</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Nosso antepassado direto, para o Museu Australiano. Um ramo ao lado do nosso, para Wood e Collard</td><td class=\"ht_species_focus\">Parente muito próximo, mas não nosso antepassado direto. Teve filhos com a nossa espécie</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 9</b>: <i>Homo neanderthalensis</i>, <i>Homo heidelbergensis</i> e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; e com o estudo de Wood e Collard: <htcite4>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "7fa66cfd-dca8-4a17-bead-e79954ba684a",
+                     "text": "Wood, B., & Collard, M.",
+                     "page": "pp. 68",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "1999",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 9 mostra?** Os neandertais estavam muito perto de nós. Tinham um cérebro grande, faziam ferramentas avançadas, controlavam o fogo e tiveram filhos com a nossa espécie. As principais diferenças estavam na forma do corpo e da cabeça: eram mais baixos e fortes, com a testa baixa, uma saliência grossa acima dos olhos e nenhum queixo pontudo. Muitas dessas características os ajudavam a viver em lugares frios (<htcite0>).\n\nEles não são nossos antepassados diretos. São mais como primos. Quão próximos somos? Aqui o DNA pode nos ajudar, porque podemos contar as diferenças.",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Quem é comparado?</th><th>Diferenças no mtDNA</th><th>Parentesco</th></tr><tr><td>Dois humanos de hoje</td><td>8</td><td>A mesma espécie</td></tr><tr><td>Um humano e um neandertal</td><td>26</td><td>Parentes próximos</td></tr><tr><td>Um humano e um chimpanzé</td><td>55</td><td>Parentes mais distantes</td></tr></table></div><p class=\"desc\"><b>Tabela 10</b>: Número médio de diferenças na mesma pequena parte do mtDNA. Preparada com o estudo de Matthias Krings e sua equipe (<htcite0>). Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "816397c6-244f-46c8-8fc4-f52f98a08196",
+                     "text": "Krings, M. et al.",
+                     "page": "pp. 5582",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "1999",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 10 mostra?** Quanto menos diferenças, mais próximo é o parentesco. Entre nós e um neandertal há cerca de três vezes mais diferenças do que entre dois humanos de hoje, mas só cerca da metade das que existem entre nós e um chimpanzé. O DNA e os ossos são tipos diferentes de evidência, e os dois contam a mesma história: somos parentes.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -4201,6 +5084,110 @@
                "imgdesc": "",
                "format": "markdown",
                "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo neanderthalensis</i></th><th class=\"ht_species_focus\">Denisovanos</th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>1500 ml (111% do nosso)</td><td class=\"ht_species_focus\">Desconhecido</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Mais baixo e musculoso que o nosso. Antebraços e parte de baixo das pernas mais curtos</td><td class=\"ht_species_focus\">Desconhecido</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Testa baixa. Saliência de osso grossa acima dos olhos. Nariz muito grande</td><td class=\"ht_species_focus\">Desconhecido</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Dentes e mandíbula maiores que os nossos</td><td class=\"ht_species_focus\">Dentes de trás grandes, diferentes dos nossos e dos dentes dos neandertais. Mandíbula forte</td><td>Dentes pequenos</td></tr><tr><td>O seu DNA foi estudado?</td><td>Sim</td><td class=\"ht_species_focus\">Sim</td><td>Sim</td></tr><tr><td>Parte do seu DNA em pessoas de hoje</td><td>1% a 4%, em europeus e asiáticos</td><td class=\"ht_species_focus\">3% a 5%, em tibetanos, melanésios e aborígenes australianos</td><td>Somos nós</td></tr><tr><td>Quando a sua linha se separou da nossa?</td><td colspan=\"2\">Por volta de <htdate0>, ainda como uma só linha</td><td>Somos nós</td></tr><tr><td>Quando as duas linhas se separaram uma da outra?</td><td colspan=\"2\">Por volta de <htdate1></td><td>–</td></tr></table></div><p class=\"desc\"><b>Tabela 11</b>: O que os ossos e o DNA dizem sobre três parentes próximos. Preparada com as páginas do Museu Australiano (<htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>) e, para as datas das separações, com o estudo de Qin e Stoneking (<htcite5>). Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "beca7289-931c-4767-97b0-b97102df6a3c",
+                     "text": "Dorey, Fran",
+                     "page": "Denisovan",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "4",
+                        "day": "20"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "7b983709-7b26-4566-bc41-7982454fd16a",
+                     "text": "Qin, P., & Stoneking, M.",
+                     "page": "pp. 2671, 2673",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2015",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": [
+                  {
+                     "type": "gregory",
+                     "year": "-558000",
+                     "month": "-1",
+                     "day": "-1"
+                  },
+                  {
+                     "type": "gregory",
+                     "year": "-378000",
+                     "month": "-1",
+                     "day": "-1"
+                  }
+               ],
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 11 mostra?** Olhe a coluna dos denisovanos. Nas linhas sobre o corpo, a maioria das respostas é desconhecida, porque muito poucos ossos foram encontrados. Nas linhas sobre o DNA, temos respostas. É o contrário das espécies mais antigas desta página, que conhecemos só pelos ossos. Os dois tipos de evidência se completam.",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": " "
             }
          ],
          "people": [
@@ -4494,12 +5481,128 @@
                "PostMention": " "
             },
             {
-               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 9: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i>, <i>Homo naledi</i>, <i>Homo neanderthalensis</i>, <i>Homo floresiensis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo floresiensis</i> à <b>Tabela 1</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui.</div></div></center></p>",
+               "text": "<p><center><div class=\"first_steps_lab_parent\"><div class=\"first_steps_lab question_mark\"><i class=\"fa-solid fa-microscope\"></i></div><div class=\"first_steps_lab\"><b>Prática 9: <i>Homo rudolfensis</i>, <i>Homo habilis</i>, <i>Homo erectus</i>, <i>Homo ergaster</i>, <i>Homo heidelbergensis</i>, <i>Homo naledi</i>, <i>Homo neanderthalensis</i>, <i>Homo floresiensis</i> e <i>Homo sapiens</i></b><br /><br />Dando continuidade à Prática 2, adicione as características do <i>Homo floresiensis</i> à <b>sua tabela</b>. Além disso, marque com <b>X</b> as características que já foram listadas para outras espécies e que ele também possui. Quando terminar, compare as suas respostas com a <b>Tabela 12</b>, abaixo.</div></div></center></p>",
                "source": null,
                "date_time": null,
                "isTable": false,
                "imgdesc": "",
                "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Característica</th><th><i>Homo habilis</i></th><th><i>Homo erectus</i></th><th class=\"ht_species_focus\"><i>Homo floresiensis</i></th><th><i>Homo sapiens</i> (nós)</th></tr><tr><td>Tamanho médio do cérebro</td><td>610 ml (45% do nosso)</td><td>1050 ml (78% do nosso)</td><td class=\"ht_species_focus\">380 ml (28% do nosso)</td><td>1350 ml</td></tr><tr><td>Corpo e pernas</td><td>Andava sobre dois pés, mas tinha pernas curtas e braços longos, como as espécies mais antigas</td><td>Braços e pernas como os nossos, com ossos mais grossos. Corpo mais baixo e robusto</td><td class=\"ht_species_focus\">Cerca de 1 metro de altura. Andava sobre dois pés, mas os seus braços, pernas e pés longos e chatos eram mais próximos dos primeiros humanos</td><td>Pernas muito mais longas que os braços</td></tr><tr><td>Testa e rosto</td><td>Saliência de osso pequena acima dos olhos. Uma testa começava a aparecer</td><td>Testa baixa e inclinada. Saliência de osso muito forte acima dos olhos. Nariz largo e achatado</td><td class=\"ht_species_focus\">Testa pequena, inclinada para trás. Uma saliência de osso acima de cada olho. Rosto achatado</td><td>Testa alta e vertical</td></tr><tr><td>Dentes e mandíbula</td><td>Menores e mais parecidos com os nossos que em espécies mais antigas, mas os dentes da frente ainda eram grandes</td><td>Mandíbula grande e grossa. Os dentes de trás se aproximavam do tamanho dos nossos</td><td class=\"ht_species_focus\">Mandíbula e dentes relativamente grandes, parecidos com os de <i>Homo erectus</i></td><td>Dentes pequenos</td></tr><tr><td>Queixo</td><td>Sem queixo pontudo</td><td>Sem queixo pontudo</td><td class=\"ht_species_focus\">Sem queixo pontudo</td><td>Queixo pontudo</td></tr><tr><td>Ferramentas e fogo</td><td>Ferramentas simples de pedra. Talvez tenha sido o primeiro a fazê-las</td><td>Ferramentas simples de pedra. Talvez tenha usado o fogo</td><td class=\"ht_species_focus\">Ferramentas simples de pedra. Talvez controlasse o fogo</td><td>Muitos tipos de ferramentas, e também pinturas, arte e joias</td></tr><tr><td>Parentesco conosco</td><td>Incerto. Muitos cientistas já não o veem como nosso antepassado direto</td><td>Um ramo lateral da nossa árvore, para muitos cientistas</td><td class=\"ht_species_focus\">Não é nosso antepassado</td><td>Somos nós</td></tr></table></div><p class=\"desc\"><b>Tabela 12</b>: <i>Homo floresiensis</i>, duas espécies mais antigas e nós. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>; <htcite5>; <htcite6>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "a27bf40a-6cf8-4c9a-8b53-efcd80864c83",
+                     "text": "Dorey, Fran.",
+                     "page": "Homo habilis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "10",
+                        "day": "2"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d2e23ebe-5590-4bfa-adc3-3f3d77f9499d",
+                     "text": "Dorey, Fran",
+                     "page": "Homo floresiensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "23"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 12 mostra?** *Homo floresiensis* tinha o menor cérebro da tabela. O seu crânio, a sua mandíbula e os seus dentes eram parecidos com os de *Homo erectus*. Mas os seus braços, pernas e pés eram mais próximos dos de espécies mais antigas, como *Homo habilis*. Por essa razão, a maioria dos cientistas que aceitam esta espécie pensa hoje que ela não descende de *Homo erectus*, mas de um humano mais antigo que saiu cedo da África (<htcite0>).",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "d2e23ebe-5590-4bfa-adc3-3f3d77f9499d",
+                     "text": "Dorey, Fran",
+                     "page": "Homo floresiensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "23"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
                "PostMention": " "
             },
             {
@@ -4831,6 +5934,157 @@
                "PostMention": " "
             },
             {
+               "text": "<div class=\"ht_species_table_box\"><table class=\"ht_species_table\"><tr><th>Espécie</th><th>Cérebro</th><th>Já parecido conosco</th><th>Ainda diferente de nós</th><th>Parentesco conosco</th></tr><tr><td><i>Homo rudolfensis</i></td><td>56% do nosso</td><td>Provavelmente andava sobre dois pés</td><td>Dentes de trás grandes, sem queixo pontudo</td><td>Incerto</td></tr><tr><td><i>Homo habilis</i></td><td>45% do nosso</td><td>Andava sobre dois pés, e os seus dentes ficavam menores</td><td>Pernas curtas, braços longos, sem queixo pontudo</td><td>Incerto. Muitos cientistas já não o veem como nosso antepassado direto</td></tr><tr><td><i>Homo erectus</i></td><td>78% do nosso</td><td>Braços e pernas, e a estrutura do cérebro</td><td>Testa baixa, saliência muito forte acima dos olhos, sem queixo pontudo</td><td>Um ramo lateral da nossa árvore, para muitos cientistas</td></tr><tr><td><i>Homo ergaster</i></td><td>64% do nosso</td><td>Proporções do corpo, nariz e caninos</td><td>Cérebro menor, saliência marcada acima dos olhos, sem queixo pontudo</td><td>Um dos nossos antepassados diretos, para quem aceita esta espécie</td></tr><tr><td><i>Homo antecessor</i></td><td>74% do nosso</td><td>Corpo, parte média do rosto e nariz</td><td>Testa baixa, saliência forte acima dos olhos, queixo inclinado para trás</td><td>Em discussão</td></tr><tr><td><i>Homo heidelbergensis</i></td><td>93% do nosso</td><td>Tamanho do cérebro, proporções das pernas e um rosto que se projetava só um pouco</td><td>Testa inclinada, saliência moderada acima dos olhos, dentes maiores, sem queixo pontudo</td><td>Nosso antepassado direto, para o Museu Australiano. Um ramo ao lado do nosso, para Wood e Collard</td></tr><tr><td><i>Homo naledi</i></td><td>34% a 41% do nosso</td><td>Tamanho dos dentes, pernas, pés e a forma do cérebro</td><td>Cérebro muito pequeno, dedos curvos, ombros de escalador</td><td>Não é nosso antepassado direto. O seu lugar na árvore é incerto</td></tr><tr><td><i>Homo neanderthalensis</i></td><td>111% do nosso</td><td>Cérebro grande, controle do fogo e um gene ligado à linguagem</td><td>Testa baixa, saliência grossa acima dos olhos, dentes maiores, sem queixo pontudo</td><td>Parente muito próximo, mas não nosso antepassado direto. Teve filhos com a nossa espécie</td></tr><tr><td>Denisovanos</td><td>Desconhecido</td><td>Uma parte do seu DNA está em pessoas de hoje</td><td>Dentes de trás grandes, diferentes dos nossos. Poucos ossos foram encontrados</td><td>Parente muito próximo. Teve filhos com a nossa espécie</td></tr><tr><td><i>Homo floresiensis</i></td><td>28% do nosso</td><td>Andava sobre dois pés e provavelmente fazia ferramentas simples de pedra</td><td>Cérebro e corpo muito pequenos, punho diferente, sem queixo pontudo</td><td>Não é nosso antepassado</td></tr></table></div><p class=\"desc\"><b>Tabela 13</b>: O que cada espécie tinha em comum conosco e o que era diferente. Preparada com estas páginas do Museu Australiano: <htcite0>; <htcite1>; <htcite2>; <htcite3>; <htcite4>; <htcite5>; <htcite6>; <htcite7>; <htcite8>; <htcite9>; e com o estudo de Wood e Collard: <htcite10>. Se a tabela não couber na sua tela, deslize-a para o lado.</p>",
+               "source": [
+                  {
+                     "type": 1,
+                     "uuid": "2f0df73b-ad00-4e0f-b81d-f394cd9c0b70",
+                     "text": "Dorey, Fran",
+                     "page": "Homo rudolfensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2018",
+                        "month": "11",
+                        "day": "4"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "a27bf40a-6cf8-4c9a-8b53-efcd80864c83",
+                     "text": "Dorey, Fran.",
+                     "page": "Homo habilis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "10",
+                        "day": "2"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "4a3de4c9-f79d-4426-a447-e1272ff3a6f7",
+                     "text": "Dorey, Fran",
+                     "page": "Homo erectus",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "5474652d-2bb7-453e-a8fa-193b1d31a3e2",
+                     "text": "Blaxland, Beth",
+                     "page": "Homo ergaster",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2022",
+                        "month": "1",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "b9a2c951-1dc6-4d9a-bd56-77a44923a946",
+                     "text": "Dorey, Fran",
+                     "page": "Homo antecessor",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "17"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "344b68b3-9002-4857-8e6f-21f2114ae462",
+                     "text": "Dorey, Fran",
+                     "page": "Homo heidelbergensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "e889ed80-991a-48e3-ba79-2de2c35fec55",
+                     "text": "Dorey, Fran",
+                     "page": "Homo naledi",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "13"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "6280467d-0047-4a19-874e-b4e51d3a55e5",
+                     "text": "Dorey, Fran",
+                     "page": "Homo neanderthalensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "6",
+                        "day": "28"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "beca7289-931c-4767-97b0-b97102df6a3c",
+                     "text": "Dorey, Fran",
+                     "page": "Denisovan",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2021",
+                        "month": "4",
+                        "day": "20"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "d2e23ebe-5590-4bfa-adc3-3f3d77f9499d",
+                     "text": "Dorey, Fran",
+                     "page": "Homo floresiensis",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "2019",
+                        "month": "12",
+                        "day": "23"
+                     }
+                  },
+                  {
+                     "type": 1,
+                     "uuid": "7fa66cfd-dca8-4a17-bead-e79954ba684a",
+                     "text": "Wood, B., & Collard, M.",
+                     "page": "pp. 68",
+                     "date_time": {
+                        "type": "gregory",
+                        "year": "1999",
+                        "month": "-1",
+                        "day": "-1"
+                     }
+                  }
+               ],
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "html",
+               "PostMention": " "
+            },
+            {
+               "text": "**O que a Tabela 13 mostra?** Aqui estão todas as espécies juntas:\n\n- **As características vieram aos poucos.** Primeiro veio andar sobre dois pés. Mais tarde vieram as pernas longas e, depois, um cérebro quase tão grande quanto o nosso;\n- **Os mais próximos de nós** são *Homo heidelbergensis*, os neandertais e os denisovanos. *Homo heidelbergensis* pode ser nosso antepassado, e os outros dois tiveram filhos com a nossa espécie;\n- **A linha não é reta.** *Homo naledi* e *Homo floresiensis* viveram muito depois de *Homo habilis*, mas os seus cérebros eram menores;\n- **Algumas respostas ainda são incertas.** Novos fósseis e novos estudos podem mudar esta tabela.\n\nCompare esta tabela com a que você fez nas práticas. Você viu características que não estão aqui?",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": " "
+            },
+            {
                "text": "<p><center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflexão 15: Filosofia na evolução</b><br /><br />No começo deste texto, vimos uma frase de Sócrates: \"só sei que nada sei\" (<htcite0>; <htcite1>). Ela nos lembra que o conhecimento não tem fim.<br /><br />Você percebeu que cada fóssil novo pode mudar a nossa árvore filogenética? E que isso também muda a nossa árvore genealógica?<br /><br />Você percebeu que o DNA dos denisovanos chegou à América (<i>Abya Yala</i>), mas que a descrição deles ainda está incompleta porque se conhecem pouquíssimos dos seus ossos (<htcite2>; <htcite3>)?<br /><br />Alguma vez você deixou de aprender sobre algo porque achava que já sabia o bastante?<br /><br />Esse limite poderia levar você a uma má decisão?</div></div></center></p>",
                "source": [
                   {
@@ -5072,7 +6326,7 @@
                "PostMention": " "
             },
             {
-               "text": "Esta última reflexão mostra como é difícil entender o passado com os olhos de hoje.\n\n**Existem raças entre nós?** Muitas pessoas acham que sim, mas a genética não apoia essa ideia. Alan R. Templeton estudou o quanto os grupos humanos são diferentes entre si. Viver longe uns dos outros criou algumas diferenças, mas elas são muito pequenas: menos de 5%. São muito menores que as diferenças entre as raças dos chimpanzés, a espécie viva mais próxima de nós. Então, não faz sentido falar de raças no *Homo sapiens* (<htcite0>; <htcite1>).\n\n**Este é o fim da história?** Não. Como vimos, os humanos não são só os *Homo sapiens*, e o que mostramos aqui é só uma pequena parte do que se sabe. Quando você ler este texto, provavelmente haverá novas descobertas.\n\nEntão, não pare aqui, e não use uma fonte só: com uma fonte só, nunca vemos o quadro completo. Deixamos a **Tabela 1** sem terminar para que você a complete. Para continuar, sugerimos as páginas do Museu Australiano e de Don Hitchcock (<htcite2>; <htcite3>).",
+               "text": "Esta última reflexão mostra como é difícil entender o passado com os olhos de hoje.\n\n**Existem raças entre nós?** Muitas pessoas acham que sim, mas a genética não apoia essa ideia. Alan R. Templeton estudou o quanto os grupos humanos são diferentes entre si. Viver longe uns dos outros criou algumas diferenças, mas elas são muito pequenas: menos de 5%. São muito menores que as diferenças entre as raças dos chimpanzés, a espécie viva mais próxima de nós. Então, não faz sentido falar de raças no *Homo sapiens* (<htcite0>; <htcite1>).\n\n**Este é o fim da história?** Não. Como vimos, os humanos não são só os *Homo sapiens*, e o que mostramos aqui é só uma pequena parte do que se sabe. Quando você ler este texto, provavelmente haverá novas descobertas.\n\nEntão, não pare aqui, e não use uma fonte só: com uma fonte só, nunca vemos o quadro completo. Olhe de novo as respostas incertas da **Tabela 13**: elas esperam novos fósseis e novos estudos, e você também pode procurar essas respostas. Para continuar, sugerimos as páginas do Museu Australiano e de Don Hitchcock (<htcite2>; <htcite3>).",
                "source": [
                   {
                      "type": 1,
