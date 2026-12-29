@@ -2870,10 +2870,13 @@ function htShowFamilyTree(personID) {
         "<span class=\"htTreeLegendMark\"><i class=\"htTreeMark htTreeMarkY\" aria-hidden=\"true\">Y</i> " + keywords[165] + "</span>" +
         "<label><input type=\"checkbox\" id=\"htTreeSexColors\"> " + keywords[170] + "</label>" +
         "<label><input type=\"checkbox\" id=\"htTreeShowDates\"> " + keywords[172] + "</label>" +
-        "<div>" + keywords[169] + "</div></div>" +
+        "<details class=\"htTreeExplanation\"><summary>" + keywords[178] + "</summary>" + keywords[169] + "</details></div>" +
         "<div class=\"htTreeSides\"><b>\u2190 " + keywords[159] + "</b><b>" + keywords[160] + " \u2192</b></div>" +
         "<div class=\"htTreeScroll\" tabindex=\"0\"><div class=\"htTreeChart\"><svg aria-hidden=\"true\"></svg></div></div>";
     document.body.appendChild(dialog);
+    // The explanation starts closed on small screens (also a phone on its side),
+    // where the tree needs the space.
+    dialog.querySelector(".htTreeExplanation").open = window.matchMedia("(min-width: 601px) and (min-height: 501px)").matches;
     // Men in light blue and women in light red.
     htEnableFamilyTreeOption(dialog, { id: "htTreeSexColors", pref: htPrefsKeys.treeSexColors, viewer: "tree_sex_colors", value: "yes" });
     dialog.showModal();
@@ -2935,10 +2938,19 @@ function htShowFamilyTree(personID) {
     chart.dataset.center = personID;
     htPaintFamilyTree(chart, personID);
 
+    var lastHeight = scroll.clientHeight;
     var centralize = function() {
         htCentralizeFamilyTree(center);
+        lastHeight = scroll.clientHeight;
     };
     centralize();
+    // The explanation takes space from the tree: keep the same people in the
+    // middle of the screen when the reader opens or closes it.
+    dialog.querySelector(".htTreeExplanation").addEventListener("toggle", function() {
+        htDrawFamilyTreeLines();
+        scroll.scrollTop += (lastHeight - scroll.clientHeight) / 2;
+        lastHeight = scroll.clientHeight;
+    });
     var keepVisible = htKeepFamilyTreeVisible(scroll);
     scroll.addEventListener("scroll", keepVisible);
     // Opening a branch changes the size of the tree.

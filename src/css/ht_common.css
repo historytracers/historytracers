@@ -2494,6 +2494,16 @@ body.ht-print-doc {
   text-align: center;
 }
 
+.htTreeExplanation {
+  flex-basis: 100%;
+}
+
+.htTreeExplanation summary {
+  padding: 4px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 .htTreeLegend label {
   flex-basis: 100%;
   cursor: pointer;
