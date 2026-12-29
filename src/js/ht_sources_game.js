@@ -13,8 +13,10 @@
 var htSrcLevels = {};
 var htSrcGame = [];
 var htSrcDraw = 5;
-// Families with many contradictions draw more levels in each game.
-var htSrcDrawFamily = {"bef0d876-1105-4eb7-902c-72129d0baeb0": 10};
+// Families with many contradictions draw more levels in each game. The Humans
+// have five drawn levels, followed by five fixed levels that compare species.
+var htSrcDrawFamily = {"bef0d876-1105-4eb7-902c-72129d0baeb0": 10,
+                       "33c83383-b9b5-43ec-987d-68f027f342b2": 10};
 var htSrcFamily = null;
 var htSrcLevel = 0;
 var htSrcStep = 0;
