@@ -6,7 +6,7 @@
 // htSrcDraw of them at random (or the number given in
 // htSrcDrawFamily for that family). Their imageDesc holds the localized level as HTML, with
 // the dates already converted to the calendar chosen by the reader:
-//   .htSrcLevel[data-family][data-kind]
+//   .htSrcLevel[data-family][data-kind][data-fixed]
 //                             > .htSrcLevelTitle, .htSrcFacts > li
 //                             > .htSrcStep[data-answer] > .htSrcQuestion,
 //                               .htSrcOptions > li > .htSrcOption, .htSrcWhy
@@ -60,6 +60,7 @@ function htSrcParseLevels() {
         }
         htSrcLevels[family].push({
             "kind": level.attr("data-kind"),
+            "fixed": level.attr("data-fixed") === "1",
             "title": level.children(".htSrcLevelTitle").html(),
             "facts": facts,
             "steps": steps
@@ -133,7 +134,8 @@ function htSrcOptionOrder(step, position) {
 // the kinds that exist in its pool.
 var htSrcMinKinds = {"primary": 1, "book": 2, "validate": 2, "wish": 2};
 
-// Draws the levels of one game: first the minimum of every kind, then the
+// Draws the levels of one game: first the levels with data-fixed="1", which are
+// in every game, then the minimum of every kind (the fixed levels count), and the
 // other levels are drawn from the rest of the pool, until the game has total
 // levels. The levels keep the order of the pool.
 function htSrcDrawLevels(pool, total) {
@@ -146,6 +148,11 @@ function htSrcDrawLevels(pool, total) {
     }
 
     var chosen = [];
+    for (var f = 0; f < pool.length; f++) {
+        if (pool[f].fixed) {
+            chosen.push(f);
+        }
+    }
     var pick = function(list, total) {
         var order = htSrcShuffle(list.length);
         for (var j = 0; j < order.length && total > 0; j++) {
@@ -158,7 +165,13 @@ function htSrcDrawLevels(pool, total) {
     };
     for (var kind in htSrcMinKinds) {
         if (kind in kinds) {
-            pick(kinds[kind], htSrcMinKinds[kind]);
+            var have = 0;
+            for (var c = 0; c < chosen.length; c++) {
+                if (pool[chosen[c]].kind == kind) {
+                    have++;
+                }
+            }
+            pick(kinds[kind], htSrcMinKinds[kind] - have);
         }
     }
     var all = [];

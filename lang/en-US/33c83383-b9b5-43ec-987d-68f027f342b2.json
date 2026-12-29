@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "33c83383-b9b5-43ec-987d-68f027f342b2"
    ],
    "audio": [
@@ -29,7 +30,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798554101"
+      "1798559538"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -5273,36 +5274,128 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "Is the genus <i>Homo</i> defined by more than one characteristic?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "We share some features with other primates: a big brain, eyes that work together to see distance, and hands made for grabbing. Other features help to define the genus <i>Homo</i>, such as an even larger brain. So one feature alone is not enough."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\" data-fixed=\"1\"><p class=\"htSrcLevelTitle\"><b>The family story in our DNA</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> In our cells there is a kind of book of instructions, the DNA. Parents pass it to their children, with a few small changes. Can this book show who our relatives are?</li><li>Ingo Ebersberger and his team compared the DNA of humans and chimpanzees. The difference is only about 1.24%.</li><li>Matthias Krings and his team compared a small part of the mitochondrial DNA. Between two humans of today they counted about 8 differences. Between a human and a Neanderthal there were 26, and between a human and a chimpanzee, 55.</li><li><b>Words to know:</b><br /><b>DNA</b>: the material inside the cells that carries the features passed from parents to children.<br /><b>Mitochondrial DNA</b>: a small part of the DNA that passes from mothers to their children.<br /><b>Evolution</b>: the change of living beings over many generations.<br /><b>Neanderthals</b>: an extinct human species, very similar to us.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What do these numbers show?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That we are relatives of the Neanderthals and of the chimpanzees, and that the Neanderthals are closer to us.</span><span class=\"htSrcWhy\">Correct! Fewer differences mean closer relatives. All of us descend from common ancestors, and the DNA keeps the signs of this history.</span></li><li><span class=\"htSrcOption\">That we are descendants of the chimpanzees of today.</span><span class=\"htSrcWhy\">No. The chimpanzees of today are like cousins. They and we descend from an older ancestor, which was neither a human nor a chimpanzee of today.</span></li><li><span class=\"htSrcOption\">That humans have no relationship with other living beings.</span><span class=\"htSrcWhy\">The numbers show the opposite. Our DNA and that of the chimpanzees are almost the same.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">A friend says: “Evolution is only an opinion.” What is the best answer?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Evolution is a fact. The changes in the DNA can be measured, and other scientists can repeat the test.</span><span class=\"htSrcWhy\">Exactly! DNA passes from parents to children and changes a little in each generation. These changes, added over a very long time, produce new species.</span></li><li><span class=\"htSrcOption\">Your friend is right, because nobody lived long enough to see it.</span><span class=\"htSrcWhy\">We do not need to see an event to prove it. It left signs in the DNA, and we can compare them today.</span></li><li><span class=\"htSrcOption\">Evolution was true only in the past, and it has stopped.</span><span class=\"htSrcWhy\">DNA continues to change a little from generation to generation, so evolution continues.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "In <b>Chart 2</b>, is <i>Homo habilis</i> a direct ancestor of <i>Homo sapiens</i>?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "In the past, scientists thought that it was. New fossils and new studies changed the opinion of many of them, although the question is still discussed. In Chart 2, <i>Homo habilis</i> is on another branch, but we and this species share a common ancestor."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\" data-fixed=\"1\"><p class=\"htSrcLevelTitle\"><b>The bones tell the same story</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Many human species disappeared long before anyone could write. Their bones stayed in the ground. What do we see when we put them in order, from the oldest to the most recent?</li><li><i>Homo rudolfensis</i> may have lived from around <htdate0>. Its brain had about 750 ml on average.</li><li><i>Homo erectus</i> began around <htdate1>, according to the first estimates. Its brain had about 900 ml, and its thigh bone was very similar to ours.</li><li><i>Homo heidelbergensis</i> may have lived from around <htdate2>. Its brain had between 1120 and 1285 ml.</li><li>The brain of the Neanderthals, who lived later, was about the same size as ours.</li><li><b>Words to know:</b><br /><b>Fossil</b>: remains of a living being of the past, such as bones and teeth.<br /><b>ml (millilitre)</b>: a measure of volume. A large bottle of water has 1000 ml or more.<br /><b>Theory, in science</b>: an explanation that was tested many times. It is not a guess.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What do these bones show?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the bodies of humans changed over time. This is evolution, and we can see it and measure it in the bones.</span><span class=\"htSrcWhy\">Correct! Older fossils are more different from us, and later ones are more similar. The bones are a proof that anyone can examine.</span></li><li><span class=\"htSrcOption\">That all human species had the same body as ours.</span><span class=\"htSrcWhy\">Look at the numbers again. The size of the brain is different from one species to another.</span></li><li><span class=\"htSrcOption\">That each species always became the next one, in a straight line.</span><span class=\"htSrcWhy\">Evolution is like a tree with many branches, and not like a straight line. Some species lived at the same time, and some branches ended.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Scientists still discuss which species was the ancestor of another. Does this put evolution in doubt?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. The bones and the DNA are different kinds of evidence, and both show that evolution happened. Only details are discussed.</span><span class=\"htSrcWhy\">Exactly! It is like a family: we can be sure that two people are relatives, and still not know which great-grandparent they share.</span></li><li><span class=\"htSrcOption\">Yes. If scientists discuss, nothing is proven.</span><span class=\"htSrcWhy\">They discuss the place of each species in the tree. They do not discuss whether the tree exists.</span></li><li><span class=\"htSrcOption\">Yes, because it is called the “theory” of evolution.</span><span class=\"htSrcWhy\">In science, a theory is an explanation tested many times. Evolution is a fact, and the theory explains how it happens.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-2500000",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-1900000",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-600000",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "Is <i>Homo naledi</i> a species of the genus <i>Homo</i>?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "It also has features of another genus, <i>Australopithecus</i>, such as a small brain. But scientists look at the whole body, and not at only one feature. For this reason, they placed it in the genus <i>Homo</i>, like us."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>When did we separate from the chimpanzees?</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Long ago, one group of ancestors divided in two. One branch led to us, and the other led to the chimpanzees. When did it happen? Two studies used different dates.</li><li>Matthias Krings and his team used, in their calculations, a separation about 4 to 5 million years ago.</li><li>Years later, Ingo Ebersberger and his team compared more DNA and calculated about 7 to 8 million years.</li><li><b>Words to know:</b><br /><b>Common ancestor</b>: an ancestor shared by two or more people, or by two or more species.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we affirm?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the two lines separated millions of years ago. The exact date is still being calculated.</span><span class=\"htSrcWhy\">Correct! The two studies agree on the fact, the separation, and disagree on the detail, the date.</span></li><li><span class=\"htSrcOption\">That the separation never happened, because the dates are different.</span><span class=\"htSrcWhy\">Two different dates for an event do not erase the event. Both studies say that it happened.</span></li><li><span class=\"htSrcOption\">That it was 4 million years ago, because this study is older.</span><span class=\"htSrcWhy\">The age of a study does not make it better. We must look at the data and at the method.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">If we came from a common ancestor, why do chimpanzees still exist?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because we do not descend from them. They are another branch of the same tree.</span><span class=\"htSrcWhy\">Exactly! You and your cousin have the same grandparents, and both of you exist at the same time.</span></li><li><span class=\"htSrcOption\">Because they did not have time to become humans.</span><span class=\"htSrcWhy\">Evolution does not have humans as its goal. The chimpanzees also evolved, in their own way.</span></li><li><span class=\"htSrcOption\">Because evolution did not happen to them.</span><span class=\"htSrcWhy\">All living beings evolve. The line of the chimpanzees also changed during these millions of years.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Did our species already have, when it appeared, the same cognition (the way the mind learns and uses information) that we have today?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "With the objects found so far, it is estimated that we developed the cognition of today only in the last 100,000 years. Our species is older than that."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The skilful human</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> The name <i>Homo habilis</i> means “skilful human”, because stone tools were found near its fossils. For a long time, many people called it our ancestor. Is it?</li><li>In the past, scientists thought that <i>Homo habilis</i> was our direct ancestor.</li><li>Later, new fossils showed that it had long arms and short legs, like the apes.</li><li>Today many scientists place it on a side branch of our tree. The question is still discussed, as Fran Dorey, from the Australian Museum, explains.</li><li><b>Words to know:</b><br /><b>Ape</b>: an animal of the group of the chimpanzees, gorillas and orangutans.<br /><b>Side branch</b>: a line of relatives that is not the line of our direct ancestors, like an uncle or an aunt in a family.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How should we show <i>Homo habilis</i> in our tree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">As a relative, explaining that its exact place is still discussed.</span><span class=\"htSrcWhy\">Correct! We say what is known, and we also say what is not known yet.</span></li><li><span class=\"htSrcOption\">As our direct ancestor, because this is the oldest opinion.</span><span class=\"htSrcWhy\">An opinion is not better because it is older. The new fossils must be considered.</span></li><li><span class=\"htSrcOption\">Outside our tree, because it had long arms.</span><span class=\"htSrcWhy\">The long arms do not remove it from the family. It has a common ancestor with us.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Scientists changed their minds about this species. What does it show?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That science works: when new data appear, the ideas are tested again.</span><span class=\"htSrcWhy\">Exactly! Changing an idea because of new evidence is a strength, and not a weakness.</span></li><li><span class=\"htSrcOption\">That scientists invent everything.</span><span class=\"htSrcWhy\">They changed the idea because of real bones, which other people can examine.</span></li><li><span class=\"htSrcOption\">That evolution is false.</span><span class=\"htSrcWhy\">The discussion is about the place of one species in the tree. The new fossils are also evidence of evolution.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Does DNA show that <i>Homo sapiens</i> has no relationship with other species?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "It shows the opposite. When we compare our DNA with that of other animals, we find the links between us."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The teeth of the first Europeans</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Who were the first humans of Europe? Some scientists call them <i>Homo antecessor</i>. They lived hundreds of thousands of years ago, and there are three opinions about them.</li><li>The discoverers think that this species is the last common ancestor of the Neanderthals and of us.</li><li>The team of Frido Welker studied proteins of its teeth. For them, it is a sister lineage: a close relative, but not our ancestor.</li><li>Many researchers think that these fossils belong to another species, <i>Homo heidelbergensis</i>.</li><li><b>Words to know:</b><br /><b>Protein</b>: one of the materials that form the body. The body makes it by following the DNA.<br /><b>Sister lineage</b>: a branch very close to ours, that came from the same ancestors.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should we write about this species?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The three opinions, saying who defends each one, because the question is open.</span><span class=\"htSrcWhy\">Correct! When good studies disagree, we show the versions and do not choose without proof.</span></li><li><span class=\"htSrcOption\">Only the opinion of the discoverers, because they found the bones.</span><span class=\"htSrcWhy\">Finding a fossil is important, but it does not decide its meaning. Other studies must be heard.</span></li><li><span class=\"htSrcOption\">Nothing, because there is no agreement.</span><span class=\"htSrcWhy\">The disagreement is also information. The reader should know what is being studied.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">On which point do the three opinions agree?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That ancient humans lived in Europe, and that they are part of our wider family.</span><span class=\"htSrcWhy\">Exactly! The fossils are real. The discussion is only about their exact place in the tree.</span></li><li><span class=\"htSrcOption\">That these fossils are false.</span><span class=\"htSrcWhy\">Nobody says this. All of them study the same real fossils.</span></li><li><span class=\"htSrcOption\">That humans have no ancestors.</span><span class=\"htSrcWhy\">The three opinions speak of ancestors and relatives. They only disagree about which ones.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Are chimpanzees the living beings closest to us, <i>Homo sapiens</i>, today?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "Our DNA and that of chimpanzees are very similar. But they were not always our closest relatives. Thousands of years ago, <i>Homo neanderthalensis</i> and the Denisovans were still alive, and they were closer to us. Today they are extinct."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The star of the cave</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> In <htdate0>, bones of an unknown human species were found in a deep cave in South Africa. It received the name <i>Homo naledi</i>. In the Sotho language, <i>naledi</i> means “star”.</li><li>Its body had a size similar to that of humans, but its brain was small, like that of an <i>Australopithecus</i>.</li><li>Its teeth are close to those of the first species of <i>Homo</i>.</li><li>The fossils were dated to between <htdate1> and <htdate2>. Our species, <i>Homo sapiens</i>, appeared about 300,000 years ago.</li><li><b>Words to know:</b><br /><b><i>Australopithecus</i></b>: a group of extinct relatives of ours, with a small brain.<br /><b><i>Homo</i></b>: the group (genus) of all human species, living and extinct.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">It had a small brain. Why did scientists place it in the genus <i>Homo</i>?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because they looked at the whole body, and not at only one feature.</span><span class=\"htSrcWhy\">Correct! A species is a set of features. One of them alone is not enough.</span></li><li><span class=\"htSrcOption\">Because the size of the brain is never important.</span><span class=\"htSrcWhy\">It is important, but it is studied together with the teeth, the hands, the feet and the other bones.</span></li><li><span class=\"htSrcOption\">Because it was found in Africa.</span><span class=\"htSrcWhy\">The place alone does not decide the group. Other animals also lived in Africa.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What do the dates of these fossils show?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That different human species could live at the same time.</span><span class=\"htSrcWhy\">Exactly! For a part of its history, our species was not the only human species on the planet.</span></li><li><span class=\"htSrcOption\">That <i>Homo naledi</i> became <i>Homo sapiens</i>.</span><span class=\"htSrcWhy\">No study presented here says this. Living at the same time is not the same as being an ancestor.</span></li><li><span class=\"htSrcOption\">That evolution is a straight line, with one species after the other.</span><span class=\"htSrcWhy\">It is the opposite: several branches of the tree existed together.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2013",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-333000",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-234000",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The boy of Turkana</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Near Lake Turkana, in Kenya, almost 90% of the skeleton of a child was found. The child was about 8 to 10 years old. Scientists place this child in the species <i>Homo ergaster</i>.</li><li>This species may have lived between <htdate0> and <htdate1>.</li><li>Jeffrey Bada and his team calculated how long DNA lasts: about 10,000 years at room temperature, and about 100,000 years when frozen.</li><li><b>Words to know:</b><br /><b>Room temperature</b>: the temperature of a place that is neither very cold nor very hot.<br /><b>Skeleton</b>: all the bones of a body.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Can we expect to read the DNA of this boy?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. He lived much longer ago than the time that DNA lasts.</span><span class=\"htSrcWhy\">Correct! For this reason, scientists use other evidence to study the older species.</span></li><li><span class=\"htSrcOption\">Yes, because almost the whole skeleton was found.</span><span class=\"htSrcWhy\">The number of bones does not matter here. DNA breaks down with time, even inside the bones.</span></li><li><span class=\"htSrcOption\">Yes, because every fossil keeps its DNA forever.</span><span class=\"htSrcWhy\">DNA does not last forever. It is preserved only for some time, mainly in cold places.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Without DNA, how do we know that he was a relative of ours?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">By comparing his bones with ours and with those of other species.</span><span class=\"htSrcWhy\">Exactly! The DNA helped to form these bones, so their shape also shows the relationship.</span></li><li><span class=\"htSrcOption\">We cannot know anything without DNA.</span><span class=\"htSrcWhy\">Bones were studied long before DNA was understood, and they already showed evolution.</span></li><li><span class=\"htSrcOption\">By imagining how he lived.</span><span class=\"htSrcWhy\">Imagination can help us to ask questions, but only evidence can answer them.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-1900000",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-1500000",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The Neanderthals inside us</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> The Neanderthals disappeared thousands of years ago. But did they disappear completely? Some people of today carry a surprise in their DNA.</li><li>Europeans and Asians have about 1% to 4% of DNA in common with Neanderthals.</li><li>Modern humans and Neanderthals lived at the same time for about 40,000 years.</li><li>Some researchers thought that a variant of a gene linked to the brain, <i>microcephalin</i>, also came from the Neanderthals. The team of Martina Lari studied a Neanderthal fossil from Italy and did not find this variant.</li><li><b>Words to know:</b><br /><b>Gene</b>: a part of the DNA with one of its instructions.<br /><b>Variant</b>: one of the different forms of the same gene.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does the DNA in common suggest?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the two species met and had children together.</span><span class=\"htSrcWhy\">Correct! These children had descendants, and a small part of the DNA arrived in people of today.</span></li><li><span class=\"htSrcOption\">That the Neanderthals are still living hidden in Europe.</span><span class=\"htSrcWhy\">No. The species is extinct. Only a part of its DNA continues in people of today.</span></li><li><span class=\"htSrcOption\">That Europeans and Asians are not <i>Homo sapiens</i>.</span><span class=\"htSrcWhy\">All humans of today are <i>Homo sapiens</i>. A small part of DNA from a relative does not change this.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">And the gene <i>microcephalin</i>? What should we say about it?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the idea was tested, and that the fossil did not support it.</span><span class=\"htSrcWhy\">Exactly! A good idea must be tested. When the test does not support it, we say so.</span></li><li><span class=\"htSrcOption\">That it came from the Neanderthals, because a scientist said so.</span><span class=\"htSrcWhy\">The name of a person is not a proof. The fossil that was studied did not have this variant.</span></li><li><span class=\"htSrcOption\">That, if one idea was not supported, all the DNA in common is also false.</span><span class=\"htSrcWhy\">They are two different questions. Each one has its own evidence.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>The people known by their DNA</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> In the Denisova Cave, in Russia, very few bones were found. Nobody knew that these humans existed. How was it possible to discover them?</li><li>The Denisovans were the first ancient humans discovered through their DNA, and not through the shape of their bones.</li><li>The DNA indicates that our line separated from the line of the Denisovans and Neanderthals around <htdate0>.</li><li>Later, around <htdate1>, the Denisovans separated from the Neanderthals.</li><li><b>Words to know:</b><br /><b>Denisovans</b>: an extinct human group. Its name comes from the cave where the first fossils were found.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who are the closest relatives of the Denisovans?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The Neanderthals, because these two lines were the last to separate.</span><span class=\"htSrcWhy\">Correct! They are like brothers and sisters, and we are like cousins of both.</span></li><li><span class=\"htSrcOption\">We are, because we are alive today.</span><span class=\"htSrcWhy\">Being alive does not make us closer. What matters is when the lines separated.</span></li><li><span class=\"htSrcOption\">The chimpanzees, because few bones were found.</span><span class=\"htSrcWhy\">The number of bones does not show the relationship. The DNA shows that the Denisovans were humans.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The Denisovans still have no scientific name accepted by all. Why?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Because very few bones were found, and the whole body is still unknown.</span><span class=\"htSrcWhy\">Exactly! We can be sure that they existed, and still wait for more evidence to describe them.</span></li><li><span class=\"htSrcOption\">Because they never existed.</span><span class=\"htSrcWhy\">They existed. A part of their DNA is still in people of today, such as Tibetans and Papuans.</span></li><li><span class=\"htSrcOption\">Because the DNA is not a proof.</span><span class=\"htSrcWhy\">The DNA is a strong proof. It showed a human group that the bones alone did not reveal.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "-558000",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "-378000",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"33c83383-b9b5-43ec-987d-68f027f342b2\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>The small humans of Flores</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> In <htdate0>, the skeleton of a very small human was found on the island of Flores, in Indonesia. This adult was only about 1 metre tall. Was it a sick person or a new species?</li><li>Some researchers thought that it was a human with a disease or a physical disorder.</li><li>Later, the remains of other individuals were found, and their bodies were similar. Many scientists call this species <i>Homo floresiensis</i>.</li><li>On Madagascar, a large island near Africa, hippopotamuses became smaller, and so did their brains, as E. M. Weston and A. M. Lister showed.</li><li><b>Words to know:</b><br /><b>Species</b>: a group of living beings of the same kind. The living <i>Homo sapiens</i> are one species.<br /><b>Isolated</b>: separated from others, for example on an island.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which fact helped more to answer the question?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Other individuals with similar bodies were found.</span><span class=\"htSrcWhy\">Correct! One small person could be a special case. Several similar people make a species more probable.</span></li><li><span class=\"htSrcOption\">The skeleton was found on an island.</span><span class=\"htSrcWhy\">The place alone does not say if the person was sick or belonged to a new species.</span></li><li><span class=\"htSrcOption\">The first opinion is always the right one.</span><span class=\"htSrcWhy\">The first opinion must be tested again when new fossils appear.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The brain of this species was small. Can evolution make a brain or a body smaller?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Yes. Evolution is change, and it does not always go towards something bigger.</span><span class=\"htSrcWhy\">Exactly! The hippopotamuses of Madagascar show that this can happen on islands.</span></li><li><span class=\"htSrcOption\">No. Evolution always makes living beings bigger and more intelligent.</span><span class=\"htSrcWhy\">Evolution has no final goal. Living beings change in different ways, in different places.</span></li><li><span class=\"htSrcOption\">No. If the brain became smaller, evolution did not happen.</span><span class=\"htSrcWhy\">A change to a smaller size is also a change. It is one more example of evolution.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "2003",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       }
    ],
    "date_time": null
