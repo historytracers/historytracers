@@ -1,28 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-var localAnswerVector = undefined;
-
-function htLoadExercise() {
-    if (localAnswerVector == undefined) {
-        localAnswerVector = htLoadAnswersFromExercise();
-    } else {
-        htResetAnswers(localAnswerVector);
-    }
-
-    return false;
-}
-
-function htCheckAnswers()
-{
-    if (localAnswerVector != undefined) {
-        for (let i = 0; i < localAnswerVector.length; i++) {
-            htCheckExerciseAnswer("exercise"+i, localAnswerVector[i], "#answer"+i, "#explanation"+i);
-        }
-    }
-}
-
 function htLoadContent() {
     htWriteNavigation();
+    htSrcInit();
     htAddTreeReflection("#myFirstReflection", 55);
 
     htSetImageSrc("catsCirusUrraca", "images/HistoryTracers/CatsCirusUrraca.jpg");
@@ -54,6 +34,7 @@ function htLoadContent() {
     htSetImageSrc("imgPb", "images/DonsMaps/img_6709boisei406.jpg");
     htSetImageSrc("imgRH", "images/HistoryTracers/Right_Hand.png");
     
-    htSetImageSrc("imgHer", "images/DonsMaps/1590b.jpg")
+    htSetImageSrc("imgHer", "images/DonsMaps/1590b.jpg");
+    htSetImageSrc("imgHerg", "images/DonsMaps/1594.jpg");
     return false;
 }

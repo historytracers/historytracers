@@ -1041,6 +1041,70 @@ ul {
   margin: 0.5em 0;
 }
 
+/* Tables that compare species (page Humans). The box scrolls to the side when
+   the table is wider than the screen, and the first column stays in place. */
+.ht_species_table_box {
+  margin: 15px auto;
+  width: 95%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.ht_species_table {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.ht_species_table th,
+.ht_species_table td {
+  width: auto;
+  min-width: 90px;
+  padding: 5px;
+  border: 1px solid black;
+  background-color: white;
+  font-weight: normal;
+}
+
+.ht_species_table th {
+  background-color: lightgrey;
+  font-weight: bold;
+}
+
+.ht_species_table td.ht_species_focus,
+.ht_species_table th.ht_species_focus {
+  background-color: lightyellow;
+}
+
+.ht_species_table th:first-child,
+.ht_species_table td:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 90px;
+  background-color: lightblue;
+  text-align: left;
+}
+
+@media screen and (max-width: 600px) {
+  .ht_species_table {
+    font-size: 0.75em;
+  }
+
+  .ht_species_table th,
+  .ht_species_table td {
+    min-width: 75px;
+    padding: 3px;
+  }
+
+  .ht_species_table th:first-child,
+  .ht_species_table td:first-child {
+    min-width: 65px;
+  }
+}
+
 .first_steps_lab_parent {
   margin-left: auto;
   border-radius: 25px;
@@ -2046,6 +2110,9 @@ div[id^="paper-family-"] .book_navigation tr:nth-child(2) td {
 .design-dark .first_steps_reflection{background:#37474f!important;color:#eceff1}
 .design-dark .ht_around_world{background:#2c3e50!important;color:#eceff1}
 .design-dark .ht_contradictions{background:#4e4a2e!important;color:#eceff1}
+.design-dark .ht_species_table th,.design-dark .ht_species_table td{background:#37474f!important;color:#eceff1!important;border-color:#546e7a}
+.design-dark .ht_species_table th.ht_species_focus,.design-dark .ht_species_table td.ht_species_focus{background:#4e4a2e!important}
+.design-dark .ht_species_table th:first-child,.design-dark .ht_species_table td:first-child{background:#2c3e50!important}
 .design-dark .first_steps_lab_parent{background:#37474f!important;color:#eceff1}
 .design-dark .first_steps_lab{background:#37474f!important;color:#eceff1}
 .design-dark .personal_events_class{background:#37474f;color:#eceff1}

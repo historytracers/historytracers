@@ -3350,6 +3350,13 @@ function htFillFamilies(page, table) {
     genealogicalStats.families = validFamilies.length;
     var totalPeople = 0;
 
+    var introLabel = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Introdu\u00e7\u00e3o"; if(lang.startsWith("es")) return "Introducci\u00f3n"; return "Introduction";})();
+    var introPages = htIntroductionPages(table.common, introLabel);
+    var hasIntroSections = introPages.length > 0 && introPages[0].id !== "introduction";
+    var bookPageLink = function(id, name) {
+        return "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+id+"');\">"+name+"</a>";
+    };
+
     // Clear previous family data to avoid cross-file contamination when
     // navigating from one tree (e.g. bef0d876...) to another (376a5f3c...).
     // Without this, personNameMap/htFamilyTreeData retain entries from the previous
@@ -3374,7 +3381,7 @@ function htFillFamilies(page, table) {
             } catch(e) {}
             return page;
         })();
-        try { if (familyId !== 'index' && familyId !== 'introduction' && familyId !== 'geography') htSetCurrentLinkBasis(curFileId, familyId); } catch(e) {}
+        try { if (familyId !== 'index' && familyId.indexOf('introduction') !== 0 && familyId !== 'geography') htSetCurrentLinkBasis(curFileId, familyId); } catch(e) {}
         // scroll to selected page
         try { htScrollToID("#paper-family-"+familyId); } catch(e) {}
     };
@@ -3440,10 +3447,9 @@ function htFillFamilies(page, table) {
             if (lang.startsWith("es")) return "Prerrequisitos";
             return "Prerequisites";
         })();
-        var introLabelForPrereq = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Introdu\u00e7\u00e3o"; if(lang.startsWith("es")) return "Introducci\u00f3n"; return "Introduction";})();
         $("#index_list").prepend("<li id=\"lnk-prerequisites\"><a href=\"javascript:void(0);\" onclick=\"htShowFamily('prerequisites');\">"+prereqLabel+"</a></li>");
         var prereqPrev = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('index');\">"+keywords[135]+"</a>";
-        var prereqNext = hasGeography ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('geography');\">"+(keywords[79]||"Geography")+"</a>" : (hasIntroductionForPrereq ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabelForPrereq+"</a>" : (validFamilies.length>0 ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+validFamilies[0].id+"');\">"+validFamilies[0].name+"</a>" : "&nbsp;"));
+        var prereqNext = hasGeography ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('geography');\">"+(keywords[79]||"Geography")+"</a>" : (hasIntroductionForPrereq ? bookPageLink(introPages[0].id, introPages[0].name) : (validFamilies.length>0 ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+validFamilies[0].id+"');\">"+validFamilies[0].name+"</a>" : "&nbsp;"));
         var prereqMiddle = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('index');\">"+keywords[135]+"</a>";
         var prereqNav = "<p><table class=\"book_navigation\" style=\"width:100%;margin-top:20px;\"><tr><td style=\"width:33%;text-align:left;\">"+keywords[56]+"</td><td style=\"width:34%;text-align:center;\">"+keywords[57]+"</td><td style=\"width:33%;text-align:right;\">"+keywords[58]+"</td></tr><tr><td style=\"width:33%;text-align:left;\">"+prereqPrev+"</td><td style=\"width:34%;text-align:center;\">"+prereqMiddle+"</td><td style=\"width:33%;text-align:right;\">"+prereqNext+"</td></tr></table></p>";
         $("#paper-family-prerequisites").prepend(prereqNav);
@@ -3465,9 +3471,8 @@ function htFillFamilies(page, table) {
         }
         // navigation for geography page
         var prereqLabelForGeo = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Pr\u00e9-requisitos"; if(lang.startsWith("es")) return "Prerrequisitos"; return "Prerequisites";})();
-        var introLabelForGeo = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Introdu\u00e7\u00e3o"; if(lang.startsWith("es")) return "Introducci\u00f3n"; return "Introduction";})();
         var geoPrev = hasPrerequisites ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('prerequisites');\">"+prereqLabelForGeo+"</a>" : "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('index');\">"+keywords[135]+"</a>";
-        var geoNext = hasIntroduction ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabelForGeo+"</a>" : (validFamilies.length>0 ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+validFamilies[0].id+"');\">"+validFamilies[0].name+"</a>" : "&nbsp;");
+        var geoNext = hasIntroduction ? bookPageLink(introPages[0].id, introPages[0].name) : (validFamilies.length>0 ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+validFamilies[0].id+"');\">"+validFamilies[0].name+"</a>" : "&nbsp;");
         var geoMiddle = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('index');\">"+keywords[135]+"</a>";
         var geoNav = "<p><table class=\"book_navigation\" style=\"width:100%;margin-top:20px;\"><tr><td style=\"width:33%;text-align:left;\">"+keywords[56]+"</td><td style=\"width:34%;text-align:center;\">"+keywords[57]+"</td><td style=\"width:33%;text-align:right;\">"+keywords[58]+"</td></tr><tr><td style=\"width:33%;text-align:left;\">"+geoPrev+"</td><td style=\"width:34%;text-align:center;\">"+geoMiddle+"</td><td style=\"width:33%;text-align:right;\">"+geoNext+"</td></tr></table></p>";
         $("#paper-family-geography").prepend(geoNav);
@@ -3476,44 +3481,59 @@ function htFillFamilies(page, table) {
 
     // --- Introduction page: common vector on top of families ---
     if (hasIntroduction) {
-        htAddPaperDivs("#paper", "family-introduction", "", "", "", paperIdx++);
         var $commonBlock = $("#common");
-        if ($commonBlock.length && $commonBlock.children().length > 0) {
-            $("#paper-family-introduction").append($commonBlock.detach());
-            $commonBlock.show();
-        } else {
-            // fallback render common directly (if #common was empty due to earlier detach or not yet filled)
-            var localLangIntro = $("#site_language").val();
-            var localCalIntro = $("#site_calendar").val();
-            var introHtml = "";
-            for (var ci = 0; ci < table.common.length; ci++) {
-                var cobj = table.common[ci];
-                var txt = (typeof cobj === "string") ? cobj : htParagraphFromObject(cobj, localLangIntro, localCalIntro);
-                introHtml += txt;
-            }
-            $("#paper-family-introduction").html("<div id=\"common\">"+introHtml+"</div>");
+        if (hasIntroSections) {
+            // each section is rendered in its own page of the book
+            $commonBlock.empty();
         }
-        var introLabel = (function(){
-            var lang = $("#site_language").val() || "en-US";
-            if (lang.startsWith("pt")) return "Introdução";
-            if (lang.startsWith("es")) return "Introducción";
-            return "Introduction";
-        })();
+        var localLangIntro = $("#site_language").val();
+        var localCalIntro = $("#site_calendar").val();
+        for (var ip = 0; ip < introPages.length; ip++) {
+            htAddPaperDivs("#paper", "family-"+introPages[ip].id, "", "", "", paperIdx++);
+            var $introPage = $("#paper-family-"+introPages[ip].id);
+            if (!hasIntroSections && $commonBlock.length && $commonBlock.children().length > 0) {
+                $introPage.append($commonBlock.detach());
+                $commonBlock.show();
+            } else {
+                // sections, or #common was empty due to earlier detach or not yet filled
+                var introHtml = "";
+                for (var ci = 0; ci < introPages[ip].entries.length; ci++) {
+                    introHtml += htCommonEntryHtml(introPages[ip].entries[ci], localLangIntro, localCalIntro);
+                }
+                $introPage.html(hasIntroSections ? introHtml : "<div id=\"common\">"+introHtml+"</div>");
+            }
+        }
+
+        var introItem = "<li id=\"lnk-introduction\">";
+        if (hasIntroSections) {
+            introItem += introLabel+"<ol>";
+            introPages.forEach(function(introPage) {
+                introItem += "<li id=\"lnk-"+introPage.id+"\">"+bookPageLink(introPage.id, introPage.name)+"</li>";
+            });
+            introItem += "</ol>";
+        } else {
+            introItem += bookPageLink("introduction", introLabel);
+        }
+        introItem += "</li>";
         var prereqLabelForIntro = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Pr\u00e9-requisitos"; if(lang.startsWith("es")) return "Prerrequisitos"; return "Prerequisites";})();
         if ($("#lnk-geography").length) {
-            $("#lnk-geography").after("<li id=\"lnk-introduction\"><a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabel+"</a></li>");
+            $("#lnk-geography").after(introItem);
         } else if (hasPrerequisites) {
-            $("#lnk-prerequisites").after("<li id=\"lnk-introduction\"><a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabel+"</a></li>");
+            $("#lnk-prerequisites").after(introItem);
         } else {
-            $("#index_list").prepend("<li id=\"lnk-introduction\"><a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabel+"</a></li>");
+            $("#index_list").prepend(introItem);
         }
-        // navigation for introduction page (prev goes to Geography if exists, next to first family)
-        var introPrev = hasGeography ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('geography');\">"+(keywords[79]||"Geography")+"</a>" : (hasPrerequisites ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('prerequisites');\">"+prereqLabelForIntro+"</a>" : "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('index');\">"+keywords[135]+"</a>");
-        var introNext = validFamilies.length>0 ? "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+validFamilies[0].id+"');\">"+validFamilies[0].name+"</a>" : "&nbsp;";
-        var introMiddle = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('index');\">"+keywords[135]+"</a>";
-        var introNav = "<p><table class=\"book_navigation\" style=\"width:100%;margin-top:20px;\"><tr><td style=\"width:33%;text-align:left;\">"+keywords[56]+"</td><td style=\"width:34%;text-align:center;\">"+keywords[57]+"</td><td style=\"width:33%;text-align:right;\">"+keywords[58]+"</td></tr><tr><td style=\"width:33%;text-align:left;\">"+introPrev+"</td><td style=\"width:34%;text-align:center;\">"+introMiddle+"</td><td style=\"width:33%;text-align:right;\">"+introNext+"</td></tr></table></p>";
-        $("#paper-family-introduction").prepend(introNav);
-        $("#paper-family-introduction").append(introNav);
+        // navigation for introduction pages (the first one goes back to Geography if exists, the last one goes to the first family)
+        var beforeIntro = hasGeography ? bookPageLink("geography", keywords[79]||"Geography") : (hasPrerequisites ? bookPageLink("prerequisites", prereqLabelForIntro) : bookPageLink("index", keywords[135]));
+        var afterIntro = validFamilies.length>0 ? bookPageLink(validFamilies[0].id, validFamilies[0].name) : "&nbsp;";
+        var introMiddle = bookPageLink("index", keywords[135]);
+        introPages.forEach(function(introPage, pos) {
+            var introPrev = (pos > 0) ? bookPageLink(introPages[pos-1].id, introPages[pos-1].name) : beforeIntro;
+            var introNext = (pos < introPages.length-1) ? bookPageLink(introPages[pos+1].id, introPages[pos+1].name) : afterIntro;
+            var introNav = "<p><table class=\"book_navigation\" style=\"width:100%;margin-top:20px;\"><tr><td style=\"width:33%;text-align:left;\">"+keywords[56]+"</td><td style=\"width:34%;text-align:center;\">"+keywords[57]+"</td><td style=\"width:33%;text-align:right;\">"+keywords[58]+"</td></tr><tr><td style=\"width:33%;text-align:left;\">"+introPrev+"</td><td style=\"width:34%;text-align:center;\">"+introMiddle+"</td><td style=\"width:33%;text-align:right;\">"+introNext+"</td></tr></table></p>";
+            $("#paper-family-"+introPage.id).prepend(introNav);
+            $("#paper-family-"+introPage.id).append(introNav);
+        });
     }
 
 
@@ -3528,8 +3548,7 @@ function htFillFamilies(page, table) {
         } else if (hasGeography) {
             idxNext = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('geography');\">"+(keywords[79]||"Geography")+"</a>";
         } else if (hasIntroduction) {
-            var introLabelIdx = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Introdu\u00e7\u00e3o"; if(lang.startsWith("es")) return "Introducci\u00f3n"; return "Introduction";})();
-            idxNext = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabelIdx+"</a>";
+            idxNext = bookPageLink(introPages[0].id, introPages[0].name);
         } else if (validFamilies.length>0) {
             idxNext = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+validFamilies[0].id+"');\">"+validFamilies[0].name+"</a>";
         } else {
@@ -3588,8 +3607,7 @@ function htFillFamilies(page, table) {
             var prevF = validFamilies[fi-1];
             prevLink = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('"+prevF.id+"');\">"+prevF.name+"</a>";
         } else if (hasIntroduction) {
-            var introLabelPrev = (function(){ var lang=$("#site_language").val()||"en-US"; if(lang.startsWith("pt")) return "Introdução"; if(lang.startsWith("es")) return "Introducción"; return "Introduction"; })();
-            prevLink = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('introduction');\">"+introLabelPrev+"</a>";
+            prevLink = bookPageLink(introPages[introPages.length-1].id, introPages[introPages.length-1].name);
         } else if (hasGeography) {
             var geoLabelPrev = keywords[79] || "Geography";
             prevLink = "<a href=\"javascript:void(0);\" onclick=\"htShowFamily('geography');\">"+geoLabelPrev+"</a>";
@@ -4504,6 +4522,41 @@ function htParagraphFromObject(localObj, localLang, localCalendar) {
     text += (localObj.PostMention) ? localObj.PostMention : "";
     text += "</p>";
     return text;
+}
+
+// HTML of one entry of the vector "common" (introduction of a family tree)
+function htCommonEntryHtml(commonObj, localLang, localCalendar) {
+    const commonText = (typeof commonObj === "string") ? commonObj : htParagraphFromObject(commonObj, localLang, localCalendar);
+
+    if (commonText.indexOf("<math") >= 0) {
+        return "<table style=\"margin: 0 auto;\"><tr><td>" + commonText + "</td></tr></table>";
+    }
+    return commonText;
+}
+
+// Pages of the introduction in the book of a family tree. An entry of "common"
+// with the optional field "section" (name of the link) starts a new page, which
+// goes on until the next entry with this field. Entries before the first one
+// belong to the first page. Without the field, the introduction is one page.
+function htIntroductionPages(common, introLabel) {
+    if (!Array.isArray(common) || common.length === 0) {
+        return [];
+    }
+
+    var pages = [];
+    var before = [];
+    common.forEach(function(entry) {
+        if (entry && entry.section) {
+            pages.push({ id: "introduction-" + (pages.length + 1), name: entry.section, entries: before.concat([entry]) });
+            before = [];
+        } else if (pages.length > 0) {
+            pages[pages.length - 1].entries.push(entry);
+        } else {
+            before.push(entry);
+        }
+    });
+
+    return (pages.length > 0) ? pages : [{ id: "introduction", name: introLabel, entries: common }];
 }
 
 //
@@ -5433,16 +5486,7 @@ function htFillWebPage(page, data)
         const localCalendar = $("#site_calendar").val();
 
         data.common.forEach(commonObj => {
-            const commonText =
-                (typeof commonObj === "string")
-                    ? commonObj
-                    : htParagraphFromObject(commonObj, localLang, localCalendar);
-
-            if (typeof commonText === "string" && commonText.indexOf("<math") >= 0) {
-                $("#common").append("<table style=\"margin: 0 auto;\"><tr><td>" + commonText + "</td></tr></table>");
-            } else {
-                $("#common").append(commonText);
-            }
+            $("#common").append(htCommonEntryHtml(commonObj, localLang, localCalendar));
         });
     }
 
