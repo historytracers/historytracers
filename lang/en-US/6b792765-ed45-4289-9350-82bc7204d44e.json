@@ -6,6 +6,7 @@
       "tree"
    ],
    "scripts": [
+      "ht_sources_game",
       "6b792765-ed45-4289-9350-82bc7204d44e"
    ],
    "audio": [
@@ -28,7 +29,7 @@
       "CC BY-NC 4.0 DEED"
    ],
    "last_update": [
-      "1798230308"
+      "1798645709"
    ],
    "authors": "",
    "reviewers": "CodeRabbit",
@@ -79,7 +80,7 @@
          "PostMention": ""
       },
       {
-         "text": "### Tang Dynasty (唐代)\n\n#### Golden Years\n\nAccording to various researchers, the period of the Tang Dynasty (唐代) could be considered the *\"golden age of Chinese culture,\"* a title justified by the intense production of poetry, art, and music. Additionally noteworthy is the legal system that came into effect in the year <htdate0> and remained in force until <htdate1> (<htcite0>; <htcite1>).\n\n#### Climate Problem\n\nThe Tang Dynasty (唐代) period is also marked by intense climatic events, such as strong winter monsoons, which, among their consequences, may have contributed to the end of the Tang Dynasty (唐代) (<htcite2>).",
+         "text": "### Tang Dynasty (唐代)\n\n#### Golden Years\n\nA dynasty is a series of rulers who usually belong to the same family. The Tang Dynasty (唐代) was the dynasty of the Li family.\n\nWhy do so many people still study it? Researchers say that this period could be called the *\"golden age of Chinese culture\"*. They give reasons such as these:\n\n- **Arts**: many poems, works of art and pieces of music were created;\n- **Laws**: a system of laws came into effect in <htdate0> and remained in force until <htdate1>, long after the end of the dynasty (<htcite0>; <htcite1>).",
          "source": [
             {
                "type": 1,
@@ -104,18 +105,6 @@
                   "month": "10",
                   "day": "11"
                }
-            },
-            {
-               "type": 1,
-               "uuid": "379b1abd-cb30-43f7-bcdb-0bea3558e45c",
-               "text": "Lin, Z., & Xie, Y.",
-               "page": "pp. 1 - 2, 6 - 8",
-               "date_time": {
-                  "type": "gregory",
-                  "year": "2025",
-                  "month": "-1",
-                  "day": "-1"
-               }
             }
          ],
          "date_time": [
@@ -135,7 +124,31 @@
          "isTable": false,
          "imgdesc": "",
          "format": "markdown",
-         "PostMention": ""
+         "PostMention": "",
+         "section": "Golden Years"
+      },
+      {
+         "text": "#### Climate Problems\n\nThe people of the Tang period (唐代) also lived through difficult changes in the climate. One example was the strong winter monsoons. A monsoon is a wind that changes direction with the seasons, and it can bring rain or dry weather. These changes may have contributed to the end of the dynasty (<htcite0>).",
+         "source": [
+            {
+               "type": 1,
+               "uuid": "379b1abd-cb30-43f7-bcdb-0bea3558e45c",
+               "text": "Lin, Z., & Xie, Y.",
+               "page": "pp. 1 - 2, 6 - 8",
+               "date_time": {
+                  "type": "gregory",
+                  "year": "2025",
+                  "month": "-1",
+                  "day": "-1"
+               }
+            }
+         ],
+         "date_time": null,
+         "isTable": false,
+         "imgdesc": "",
+         "format": "markdown",
+         "PostMention": "",
+         "section": "The climate"
       },
       {
          "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 1: And Now</b><br /><br />You are a ruler facing great difficulties due to climate changes. As a result, your people are suffering intensely and could revolt at any moment.<br /><br />What actions would you take in these difficult times to help your people and ensure your political survival?</div></div></center>",
@@ -147,7 +160,7 @@
          "PostMention": ""
       },
       {
-         "text": "The scenario between <htdate0> and <htdate1> was far from ideal, due to climatic events. As a consequence, the Tang Dynasty (唐代) even faced a situation where 70% to 80% of the population was forced to flee or resort to banditry. The chaotic situation reached the point of a major rebellion in the year <htdate2>, known as the An‑Shi Rebellion (<htcite0>).\n\nViolent repression in situations like those described could generate even more violence. Faced with this scenario, the Tang Dynasty (唐代) apparently chose a path that sought pacification, encouraging the population to venerate their local gods. This intensified devotion to local deities, leading to the performance of various rituals and sacrifices that, as poems from the time demonstrate, *\"saved them from drought by sending rains\"* (<htcite1>).\n\nIt should be emphasized that this devotion to local gods (<htcite2>) also produced concrete results, beyond the religious rituals themselves:",
+         "text": "#### How did the climate affect people?\n\nBetween <htdate0> and <htdate1>, strong winter monsoons brought a series of droughts to the southeast of China (Zhongguo 中國). A drought is a long period with little or no rain. Without water, the harvests failed.\n\nIn <htdate2>, a severe drought hit a large part of the southeast. Between 70% and 80% of the people there had to flee or became bandits, that is, robbers who attacked in groups.\n\nNature was not the only problem. In <htdate3>, a great revolt had begun: the An‑Shi Rebellion, also called the Rebellion of An Lushan. Millions of people died, and the emperors lost much of their authority (<htcite0>).\n\n#### Prayers and work\n\nWhat could the rulers do? Violent repression could have created even more violence. They encouraged the local officials to look for other ways to calm the people. One of them was to honour the local gods, with rituals and sacrifices. Poems of that time say that the gods *\"saved them from drought by sending rains\"* (<htcite1>).\n\nThese ceremonies also had a practical result (<htcite2>). A study explains it:",
          "source": [
             {
                "type": 1,
@@ -201,6 +214,12 @@
             },
             {
                "type": "gregory",
+               "year": "771",
+               "month": "",
+               "day": ""
+            },
+            {
+               "type": "gregory",
                "year": "755",
                "month": "",
                "day": ""
@@ -221,7 +240,7 @@
          "PostMention": ""
       },
       {
-         "text": "In other words, when water is conserved, it becomes possible to maintain the water cycle (**Figure 2**).",
+         "text": "In other words, the ceremonies brought people and money together, and part of this help was used to repair works that store and distribute water. When people take care of the water, they help to maintain the water cycle, the path of the water between the land, the sea and the sky (**Figure 2**).",
          "source": null,
          "date_time": null,
          "isTable": false,
@@ -245,14 +264,7 @@
                }
             }
          ],
-         "date_time": [
-            {
-               "type": "gregory",
-               "year": "2013",
-               "month": "10",
-               "day": "13"
-            }
-         ],
+         "date_time": null,
          "isTable": false,
          "imgdesc": "",
          "format": "html",
@@ -268,7 +280,7 @@
          "PostMention": ""
       },
       {
-         "text": "#### Trade\n\nAnother notable fact of the Tang Dynasty (唐代) is that coins minted during the Kaiyuan reign have been found in East Africa. Although it is not possible to ensure that these coins reached the continent through direct trade with China (Zhongguo 中國)—since Chinese coins were also used in other regions of East Asia—the fact that they were found in Africa indicates that these coins were used in commercial exchanges — whether during the Tang Dynasty (唐代) period itself or later (<htcite0>).",
+         "text": "#### Trade\n\nChinese coins of the type called Kaiyuan (開元) were found in East Africa. How did they travel so far?\n\nWe cannot be sure that Chinese merchants took them there. People in other regions of Asia also used Chinese coins, and any of them could have carried the coins to Africa.\n\nEven so, the coins tell us something: they were used in trade, during the Tang Dynasty (唐代) or later (<htcite0>).",
          "source": [
             {
                "type": 1,
@@ -287,10 +299,11 @@
          "isTable": false,
          "imgdesc": "",
          "format": "markdown",
-         "PostMention": ""
+         "PostMention": "",
+         "section": "Trade"
       },
       {
-         "text": "#### Names\n\nWhen studying ancient Chinese documents, it is possible to observe that emperors are referenced in different ways. At birth, just like us today, they have a given name and a surname, but the surname always appears first in writing.\n\nIn addition to their name, they can also be found mentioned by their “temple names” (廟號), which are names attributed to them after their death, written on ancestral tablets in a great temple. The way these posthumous names are applied is not uniform over time, but in the Tang dynasty (唐代), as there were many emperors from the same dynasty, the convention of using generic terms like “zong” was adopted (<htcite0>).\n\nIn this text, we follow the tradition of the Qin dynasty (秦代) of using the person's name out of respect for ancestors (<htcite1>). We also use the posthumous temple names listed by Sun Jianqiang (<htcite2>).",
+         "text": "#### Names\n\nThe same emperor can appear with different names in old Chinese documents. This can confuse us, so let us see two of them:\n\n- **Personal name**: the name received at birth. It has a surname and a given name, like ours, but the surname comes first. In Li Yuan (李淵), *Li* is the surname;\n- **Temple name** (廟號): a name given after death and written on a tablet in a great temple, where the ancestors were honoured.\n\nThe rules for the temple names changed over time. The Tang Dynasty (唐代) had many emperors, and so it became common to use general words such as “zong” in their names (<htcite0>).\n\n#### Which names do we use?\n\nOn this page, we use the personal name. In this, we follow a tradition of the Qin Dynasty (秦代), to show respect for the ancestors (<htcite1>). We also give the temple names listed by Sun Jianqiang (<htcite2>).",
          "source": [
             {
                "type": 1,
@@ -333,7 +346,8 @@
          "isTable": false,
          "imgdesc": "",
          "format": "markdown",
-         "PostMention": ""
+         "PostMention": "",
+         "section": "The names of the emperors"
       }
    ],
    "prerequisites": null,
@@ -348,7 +362,7 @@
          "name": "Tang Dynasty (唐代) (Li Family)",
          "history": [
             {
-               "text": "The Tang Dynasty (唐代) began immediately after the fall of the Sui Dynasty (隋代), which ruled China (Zhongguo 中國) between <htdate0> and <htdate1> (<htcite0>). The rise of this dynasty, which lasted nearly 300 years (<htdate2>-<htdate3>), ushered in a new golden age in China (Zhongguo 中國) (<htcite2>; <htcite3>).\n\nAlthough we are speaking of a Chinese dynasty, there is genetic evidence that helps in understanding the origin of the Tang (唐) and that needs to be made explicit. Studies of individuals from the Tang Dynasty (唐代) buried in the Fudamen (傅大门) cemetery in Shandong province indicate that they belonged to the Hu (胡人) — ethnic minorities living in northwest China (Zhongguo 中國), Central Asia, and western Eurasia. This suggests there was a process of sinicization of the Hu people (胡人)—a process by which non-Han cultures absorb elements of Han culture—through intermarriage (<htcite4>).\n\nThese intermarriages were, in a way, expected: during the Sui (隋) and Tang (唐) dynasties, there was significant development of the Silk Road. Consequently, there was a continuous process of population mixing, with the ancestors of the Tang Dynasty (唐代) possibly being descendants of Sogdians from the Bukhara (安国) region in present-day Uzbekistan (<htcite5>).",
+               "text": "The Tang Dynasty (唐代) began right after the fall of the Sui Dynasty (隋代), whose emperors ruled China (Zhongguo 中國) between <htdate0> and <htdate1> (<htcite0>). The Tang emperors ruled for almost 300 years, from <htdate2> to <htdate3> (<htcite1>). This period is remembered as a golden age (<htcite2>; <htcite3>).\n\n#### People of many origins\n\nWho lived in China at that time? A cemetery helps us to answer. In Fudamen (傅大门), in the province of Shandong, researchers studied the DNA of 17 people who lived in the Tang period. DNA is the material inside our cells that we receive from our parents.\n\nMost of them had the same origins as the older population of the region. Two of them also had a small part of their ancestry, about 5%, from Central Asia or western Eurasia. The researchers link this part to the Hu (胡人), the name used at that time for several peoples of northwest China, Central Asia and western Eurasia. It suggests that Hu and Han Chinese families were joined by marriage (<htcite4>).\n\nOne of these two people had the surname An (安). Some families with this surname descended from the Sogdians of Bukhara (安国), in what is now Uzbekistan. The Sogdians were a people of Central Asia, and many of them came to China to trade along the Silk Road, the routes that linked China with the west (<htcite5>).\n\nBe careful: this study is about people who lived during the Tang Dynasty. It does not tell us the origin of the Li family, the family of the emperors.\n\n#### How to read this family\n\nThe history of the family is divided into sections, and each one opens on its own page. Here you will meet Li Yuan (李淵), the first emperor, and his children. To continue the story, click on the name of his son Li Shimin (李世民)",
                "source": [
                   {
                      "type": 1,
@@ -468,7 +482,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Following the death of Yang Guang, marking the end of the Sui Dynasty (隋代), it was observed that the main regions came to be ruled by *\"strongmen, bandits, or elites from earlier dynasties further south\"* (<htcite0>).\n\nIt is in this scenario that the Tang Dynasty emerged. It began in the Taiyuan (太原) region, a frontier stronghold whose function was defense against attacks by the Turks. It was precisely this contact with foreign peoples that allowed the Tang Dynasty to emerge within a political sphere centered on a Turkic confederation (<htcite1>).\n\nDuring his reign, Li Yuan had to face various rivals and rebels, consolidating complete control of the northern and southern regions of China (Zhongguo 中國) around <htdate0> (<htcite2>).\n\nLi Yuan (李淵) adopted the land distribution and taxation system of the Sui Dynasty (隋代). Among his most notable achievements was the introduction of copper coins (**Figure 3**), which continued to be used in later dynasties (<htcite3>; <htcite4>).",
+                     "text": "Li Yuan (李淵) was the first emperor of the Tang Dynasty (唐代).\n\n#### A country without a ruler\n\nThe emperor Yang Guang died, and the Sui Dynasty (隋代) came to its end. Who ruled the country then? The main regions were in the hands of *\"strongmen, bandits, or elites from earlier dynasties further south\"* (<htcite0>).\n\n#### The beginning in Taiyuan\n\nThe story of the Tang began in Taiyuan (太原), a fortress on the border. The soldiers there defended the country against the attacks of the Turks, peoples who lived to the north. But the Turks were not only enemies. The contact with them helped Li Yuan and his family to rise, in a political world that had a Turkic confederation, an alliance of Turkic peoples, at its centre (<htcite1>).\n\n#### Li Yuan as emperor\n\nLi Yuan had to face many rivals and rebels. Around <htdate0>, he controlled the north and the south of China (Zhongguo 中國) (<htcite2>).\n\nHe also kept and created important things:\n\n- he kept the system of the Sui to distribute land and collect taxes;\n- he introduced copper coins (**Figure 3**), and people continued to use them in later dynasties (<htcite3>; <htcite4>).",
                      "source": [
                         {
                            "type": 1,
@@ -574,7 +588,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "In addition to his personal name, Li Yuan (李淵) is also known by his posthumous name Gaozu (高祖) (<htcite0>).",
+                     "text": "Li Yuan (李淵) is also known as Gaozu (高祖), a name that he received after his death (<htcite0>).",
                      "source": [
                         {
                            "type": 1,
@@ -717,7 +731,7 @@
                "baptism": null,
                "marriages": [
                   {
-                     "type": "",
+                     "type": "theory",
                      "id": "0beeb712-a15e-4b5c-bbba-4b8c6f14f65e",
                      "gedcom_id": "F4f802211-0f1b-4942",
                      "official": true,
@@ -726,7 +740,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "In the analyzed works, there is no mention of marriages. Nor can it be ruled out that Li Yuan (李淵) had more than one relationship.",
+                           "text": "Who was his wife? The works that we studied do not mention his marriages. He may also have had more than one relationship.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -762,7 +776,7 @@
                      "add_link": false,
                      "history": [
                         {
-                           "text": "Li Jiancheng (李建成), eldest son of Li Yuan (李淵) (<htcite0>; <htcite1>).",
+                           "text": "Li Jiancheng (李建成) was the eldest son of Li Yuan (李淵) (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -803,12 +817,12 @@
                      "id": "90c89de9-a504-4528-8adc-fde5c6327b63",
                      "marriage_id": "0beeb712-a15e-4b5c-bbba-4b8c6f14f65e",
                      "name": "Li Shimin (李世民)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "Li Shimin (李世民) was the second emperor of the dynasty, assuming the throne after his father's death. According to Wong Weng Pok, he was the emperor's second son (<htcite0>; <htcite1>).",
+                           "text": "Li Shimin (李世民) was the second emperor of the dynasty. He took the throne while his father was still alive. According to Wong Weng Pok, he was the second son (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -855,7 +869,7 @@
                      "add_link": false,
                      "history": [
                         {
-                           "text": "Li Yuanji (李元吉), youngest son of Li Yuan (李淵) (<htcite0>).",
+                           "text": "Li Yuanji (李元吉) was the youngest son of Li Yuan (李淵) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -885,7 +899,7 @@
                      "date": [
                         {
                            "type": "gregory",
-                           "year": "626",
+                           "year": "635",
                            "month": "",
                            "day": ""
                         }
@@ -914,7 +928,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "3ae243ac-aa98-4b27-ae8a-ac029629daaa",
+         "name": "Descendants of Li Shimin (李世民)",
+         "history": [
+            {
+               "text": "Here you will meet Li Shimin (李世民), the second emperor of the Tang Dynasty (唐代), and his closest family: parents, marriages and children. His son Li Zhi (李治) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "90c89de9-a504-4528-8adc-fde5c6327b63",
                "name": "Li Shimin (李世民)",
@@ -927,7 +958,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Although not the firstborn son, he managed to thwart some plans by his brother Li Jiancheng (李建成) to seize power from their father, Li Yuan (李淵). After foiling a coup attempt by his brother, he himself ended up taking over his father's rule (<htcite0>).\n\nThe success of Li Shimin's (李世民) rise to power can be credited to his qualities as a military leader. As highlighted by W. P. Wong, Li Shimin (李世民) maintained a good personal relationship with his military personnel, regardless of whether they were of Chinese origin or not (<htcite1>). Another example of these good relationships is his connection with Turkish nobles. According to Chen Yinke (陳寅恪), thanks to a blood oath with a Turkish noble, Li Shimin (李世民) was accepted by the Turks as one of their own (<htcite2>).\n\nLi Shimin (李世民) died of dysentery in the year <htdate0>. His legacy can be observed in the fact that various subsequent emperors followed his examples (<htcite3>).\n\nKnown as Taizong (太宗), Li Shimin (李世民) received other titles after his death, with the last one adopted being *\"The Great Civil and Martial, Vast and Bright, Filially Extensive Emperor\"* (Wenwu Dasheng Daguangxiao Huangdi 文武大聖大廣孝皇帝) (<htcite4>; <htcite5>).",
+                     "text": "Li Shimin (李世民) was the second emperor of the Tang Dynasty (唐代). He is also known as Taizong (太宗).\n\n#### How did he reach the throne?\n\nHe was not the eldest son. His brother Li Jiancheng (李建成) made plans to take power from their father, Li Yuan (李淵). Li Shimin stopped these plans, and then he himself took his father's place (<htcite0>).\n\n#### Why did soldiers follow him?\n\nLi Shimin was a good military leader. W. P. Wong explains that he had a good personal relationship with his soldiers, Chinese or not (<htcite1>).\n\nHe was also close to Turkic nobles. According to Chen Yinke (陳寅恪), he made a blood oath with one of them, a promise that made two people like brothers. For this reason, the Turks accepted him as one of their own (<htcite2>).\n\n#### Death and legacy\n\nLi Shimin died in <htdate0>. The cause was dysentery, a serious disease of the intestines. Several later emperors followed his example (<htcite3>).\n\nAfter his death, he received other titles. The last one was *\"The Great Civil and Martial, Vast and Bright, Filially Extensive Emperor\"* (Wenwu Dasheng Daguangxiao Huangdi 文武大聖大廣孝皇帝) (<htcite4>; <htcite5>).",
                      "source": [
                         {
                            "type": 1,
@@ -1072,8 +1103,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "0d0c7d52-e67d-4e1b-b473-141e68129965",
                      "father_name": "Li Yuan (李淵)",
                      "mother_external_family_file": false,
@@ -1128,7 +1159,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "In the analyzed works, there is no mention of marriages. Nor can it be ruled out that Li Shimin (李世民) had more than one relationship.",
+                           "text": "Who was his wife? The works that we studied do not mention his marriages. He may also have had more than one relationship.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -1158,12 +1189,12 @@
                      "id": "61312414-3632-4a70-b19f-5093c8026a42",
                      "marriage_id": "fe810c29-c9ad-4681-8892-77f8ec9ac528",
                      "name": "Li Zhi (李治)",
-                     "family_id": "",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "Information mentioned in the studied sources (<htcite0>; <htcite1>).",
+                           "text": "Li Zhi (李治) was the third emperor of the dynasty. The sources that we studied name him as a son of Li Shimin (李世民) (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1234,7 +1265,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "b9b186c5-c4d9-4800-a2ea-b43ced7a306a",
+         "name": "Descendants of Li Zhi (李治)",
+         "history": [
+            {
+               "text": "Here you will meet Li Zhi (李治), the third emperor, and his closest family: parents, marriages and children. His sons Li Xian (李顯) and Li Dan (李旦) have their own sections. To continue the story, click on their names",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "61312414-3632-4a70-b19f-5093c8026a42",
                "name": "Li Zhi (李治)",
@@ -1247,8 +1295,20 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "During his 34-year reign (<htdate0> - <htdate1>), he expanded the domains of the Tang dynasty (唐代) to the Korean peninsula, making that region a vassal state in <htdate2> (<htcite0>).\n\nDespite the lengthy reign, the emperor was not the most prominent figure of his rule. In some works, the monarch is portrayed as a weak character, with effective governance exercised by Wu Zetian (武則天), a former concubine of his father who became his consort (<htcite0>; <htcite1>; <htcite2>).\n\nLi Zhi (李治) is also known by his name Gaozong (高宗), his temple name (<htcite3>).",
+                     "text": "Li Zhi (李治) was the third emperor of the Tang Dynasty (唐代). He is also known by his temple name, Gaozong (高宗) (<htcite0>).\n\n#### A long reign\n\nHe ruled for 34 years, from <htdate0> to <htdate1>. In <htdate2>, his armies extended his power to the Korean peninsula, which became a vassal state, that is, a state whose rulers had to obey a stronger ruler (<htcite1>).\n\n#### Who really ruled?\n\nLi Zhi is not the most famous person of his own reign. Some works describe him as a weak emperor. According to them, the person who really governed was Wu Zetian (武則天). She had been a concubine of his father, and later she became the wife of Li Zhi. A concubine was a woman who lived with the emperor, with a lower position than his wife (<htcite2>; <htcite3>).",
                      "source": [
+                        {
+                           "type": 1,
+                           "uuid": "9720c1b3-d258-4959-a129-c1d909d983b5",
+                           "text": "Britannica Editors",
+                           "page": "Gaozong (高宗)",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2026",
+                              "month": "01",
+                              "day": "01"
+                           }
+                        },
                         {
                            "type": 1,
                            "uuid": "9720c1b3-d258-4959-a129-c1d909d983b5",
@@ -1275,18 +1335,6 @@
                         },
                         {
                            "type": 1,
-                           "uuid": "9720c1b3-d258-4959-a129-c1d909d983b5",
-                           "text": "Britannica Editors",
-                           "page": "Gaozong (高宗)",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "2026",
-                              "month": "01",
-                              "day": "01"
-                           }
-                        },
-                        {
-                           "type": 1,
                            "uuid": "7dd52a21-ac55-4e25-8ff9-e9ea7af0416b",
                            "text": "Mark, E.",
                            "page": "Tang Dynasty",
@@ -1295,18 +1343,6 @@
                               "year": "2016",
                               "month": "02",
                               "day": "28"
-                           }
-                        },
-                        {
-                           "type": 1,
-                           "uuid": "9720c1b3-d258-4959-a129-c1d909d983b5",
-                           "text": "Britannica Editors",
-                           "page": "Gaozong (高宗)",
-                           "date_time": {
-                              "type": "gregory",
-                              "year": "2026",
-                              "month": "01",
-                              "day": "01"
                            }
                         }
                      ],
@@ -1392,8 +1428,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "90c89de9-a504-4528-8adc-fde5c6327b63",
                      "father_name": "Li Shimin (李世民)",
                      "mother_external_family_file": false,
@@ -1448,7 +1484,7 @@
                      "name": "Wang (王后)",
                      "history": [
                         {
-                           "text": "Empress of noble origin, deposed by Wu Zetian (武則天) (<htcite0>; <htcite1>).",
+                           "text": "Empress Wang came from a noble family. Wu Zetian (武則天) removed her from her position (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1505,7 +1541,7 @@
                      "name": "Xiao Shufei",
                      "history": [
                         {
-                           "text": "First concubine (<htcite0>).",
+                           "text": "Xiao Shufei was his first concubine (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1550,7 +1586,7 @@
                      "name": "Wu Zetian (武則天)",
                      "history": [
                         {
-                           "text": "According to the sources studied (<htcite0>; <htcite1>).",
+                           "text": "Wu Zetian (武則天) had been a concubine of his father, and later became the wife of Li Zhi (李治) (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1606,12 +1642,12 @@
                      "marriage_id": "7fd55d12-3a92-4ec2-a47f-4a76adb467f5",
                      "name": "Unknown",
                      "sex": "male",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "b9b186c5-c4d9-4800-a2ea-b43ced7a306a",
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
                         {
-                           "text": "Name not provided in the *World History Encyclopedia* (<htcite0>).",
+                           "text": "The *World History Encyclopedia* mentions this son, but does not give his name (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1641,12 +1677,12 @@
                      "marriage_id": "7fd55d12-3a92-4ec2-a47f-4a76adb467f5",
                      "name": "Unknown",
                      "sex": "female",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "b9b186c5-c4d9-4800-a2ea-b43ced7a306a",
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
                         {
-                           "text": "Name not provided in the *World History Encyclopedia* (<htcite0>).",
+                           "text": "The *World History Encyclopedia* mentions this daughter, but does not give her name (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1676,12 +1712,12 @@
                      "marriage_id": "7fd55d12-3a92-4ec2-a47f-4a76adb467f5",
                      "name": "Unknown",
                      "sex": "female",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "b9b186c5-c4d9-4800-a2ea-b43ced7a306a",
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
                         {
-                           "text": "Name not provided in the *World History Encyclopedia* (<htcite0>).",
+                           "text": "The *World History Encyclopedia* mentions this daughter, but does not give her name (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1710,12 +1746,12 @@
                      "id": "19ba71c0-4cf2-4092-9316-6eba39da7ed9",
                      "marriage_id": "ff76cad8-9368-4a23-ad62-71335abc2595",
                      "name": "Li Xian (李顯)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to information from the *World History Encyclopedia* (<htcite0>).",
+                           "text": "Li Xian (李顯) became emperor twice. The *World History Encyclopedia* names him as a son of Li Zhi (李治) and Wu Zetian (武則天) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1745,12 +1781,12 @@
                      "marriage_id": "ff76cad8-9368-4a23-ad62-71335abc2595",
                      "name": "Li Hong (李弘)",
                      "sex": "male",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "b9b186c5-c4d9-4800-a2ea-b43ced7a306a",
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
                         {
-                           "text": "According to information from the *World History Encyclopedia* (<htcite0>).",
+                           "text": "The *World History Encyclopedia* names Li Hong (李弘) as a son of Li Zhi (李治) and Wu Zetian (武則天) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1779,12 +1815,12 @@
                      "id": "92c8ee7a-557d-4dae-95fa-525ee302fcdf",
                      "marriage_id": "ff76cad8-9368-4a23-ad62-71335abc2595",
                      "name": "Li Dan (李旦)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to *Encyclopedia Britannica* (<htcite0>).",
+                           "text": "Li Dan (李旦) also became emperor twice. The *Encyclopedia Britannica* tells his history (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1814,12 +1850,12 @@
                      "marriage_id": "ff76cad8-9368-4a23-ad62-71335abc2595",
                      "name": "Taiping (太平)",
                      "sex": "female",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "b9b186c5-c4d9-4800-a2ea-b43ced7a306a",
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
                         {
-                           "text": "According to J. W. Jay (<htcite0>).",
+                           "text": "Princess Taiping (太平) took part in the struggles for power in her family. J. W. Jay writes about her (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -1878,7 +1914,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "020ab9de-1f05-4e6b-b9d2-3a86dca2eebf",
+         "name": "Descendants of Li Xian (李顯)",
+         "history": [
+            {
+               "text": "Here you will meet Li Xian (李顯), who was emperor twice, and his closest family: parents, marriages and children. His son Li Chongmao (李重茂), who ruled for a very short time, is also here. The story continues with Li Dan (李旦), brother of Li Xian",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "19ba71c0-4cf2-4092-9316-6eba39da7ed9",
                "name": "Li Xian (李顯)",
@@ -1891,7 +1944,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Xian (李顯), also known by his name Zhongzong (中宗), ruled in two distinct periods. The first lasted less than a month, between <htdate0> and <htdate1>. His mother deposed him once she realized that his wife, Empress Wei (韋), exercised strong influence over him — contrary to her own plans. Li Xian (李顯) was thus removed from the throne and exiled by his own mother, Wu Zetian (武則天) (<htcite0>; <htcite1>; <htcite2>).\n\nUpon returning from exile, he reassumed the throne for a second reign, between <htdate2> and <htdate3>. Shortly after his return, he transferred the capital from Luoyang to Chang'an (<htcite3>).\n\nHis government was not long — and, according to some accounts, not fully effective either. During this short period, power was largely exercised by Empress Wei (韋), who would also have been responsible for his death, by poisoning him. Subsequently, she placed her son, Li Chongmao (李重茂), on the throne, acting as regent (<htcite4>; <htcite5>; <htcite6>).",
+                     "text": "Li Xian (李顯) was emperor twice. He is also known as Zhongzong (中宗).\n\n#### The first reign: less than a month\n\nHis first reign lasted only from <htdate0> to <htdate1>. Why was it so short? His mother, Wu Zetian (武則天), saw that he was strongly influenced by his wife, Empress Wei (韋). This was against her own plans. So she took the throne from her son and sent him into exile, that is, far from the court (<htcite0>; <htcite1>; <htcite2>).\n\n#### The second reign\n\nLi Xian came back from exile and ruled again from <htdate2> to <htdate3>. Soon after his return, he moved the capital from Luoyang to Chang'an (<htcite3>).\n\nThis reign was not long either and, according to some accounts, he did not govern well. Empress Wei held most of the power. These accounts also say that she poisoned her husband. Then she put her son, Li Chongmao (李重茂), on the throne and ruled for him as regent, the person who governs in the name of the ruler (<htcite4>; <htcite5>; <htcite6>).",
                      "source": [
                         {
                            "type": 1,
@@ -2013,8 +2066,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "61312414-3632-4a70-b19f-5093c8026a42",
                      "father_name": "Li Zhi (李治)",
                      "mother_external_family_file": true,
@@ -2069,7 +2122,7 @@
                      "name": "Wei (韋)",
                      "history": [
                         {
-                           "text": "According to different sources (<htcite0>; <htcite1>).",
+                           "text": "Empress Wei (韋) had great influence over her husband, and power was in her hands during much of his second reign (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -2124,12 +2177,12 @@
                      "id": "c26d7ab6-28fb-45ac-a829-61e6282fb160",
                      "marriage_id": "efef5f13-894e-4642-9ee7-c6231d109c61",
                      "name": "Li Chongmao (李重茂)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "020ab9de-1f05-4e6b-b9d2-3a86dca2eebf",
                      "external_family_file": false,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to different sources (<htcite0>; <htcite1>).",
+                           "text": "Li Chongmao (李重茂) took the throne after the death of his father, with his mother as regent (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -2213,7 +2266,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "After the death of his father, Li Chongmao (李重茂) was placed on the throne on <htdate0>, having his mother, Empress Wei (韋), as regent. His reign was even briefer, as a revolt led by his uncle Li Dan (李旦) and Princess Taiping (太平) forced him to abdicate in favor of Li Dan (李旦) (<htcite0>).\n\nAfter his death, he was recognized by the posthumous name Shangdi (殤帝) (<htcite1>).",
+                     "text": "Li Chongmao (李重茂) was emperor for a very short time.\n\nAfter the death of his father, he was placed on the throne on <htdate0>. His mother, Empress Wei (韋), governed for him as regent. Soon his uncle Li Dan (李旦) and his aunt, Princess Taiping (太平), led a revolt. They forced him to abdicate, that is, to give up the throne, and Li Dan became emperor (<htcite0>).\n\nAfter his death, he received the name Shangdi (殤帝) (<htcite1>).",
                      "source": [
                         {
                            "type": 1,
@@ -2258,7 +2311,7 @@
                   {
                      "type": "theory",
                      "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_family": "020ab9de-1f05-4e6b-b9d2-3a86dca2eebf",
                      "father_id": "19ba71c0-4cf2-4092-9316-6eba39da7ed9",
                      "father_name": "Li Xian (李顯)",
                      "mother_external_family_file": false,
@@ -2306,7 +2359,24 @@
                "divorced": null,
                "children": null,
                "death": null
-            },
+            }
+         ]
+      },
+      {
+         "id": "21981a4b-4fa0-4049-8755-0dd0d71cdc7f",
+         "name": "Descendants of Li Dan (李旦)",
+         "history": [
+            {
+               "text": "Here you will meet Li Dan (李旦), who was also emperor twice, and his closest family: parents, marriages and children. His son Li Longji (李隆基) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "92c8ee7a-557d-4dae-95fa-525ee302fcdf",
                "name": "Li Dan (李旦)",
@@ -2319,7 +2389,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Like his brother, Li Xian (李顯), he ruled on two separate occasions, both of them tied to the power struggles within the imperial family. After his brother was deposed for the first time, his mother, Wu Zetian (武則天), placed him on the throne under her regency on <htdate0>. However, Li Dan (李旦) also came to disappoint his mother, being deposed by her on <htdate1>, so that she could finally declare herself empress (<htcite0>; <htcite1>).\n\nAfter an act coordinated by his son, Li Longji (李隆基), together with his sister, Princess Taiping (太平), Li Xian (李顯) returned to government on <htdate2> (<htcite2>; <htcite3>). However, it cannot be said that the return to government was serene or that the three acted in peace to secure the family's kingdom. Princess Taiping (太平) and her brother again came into conflict, a fact that led him to pass the throne to his son, who reluctantly assumed it on <htdate3> (<htcite4>).\n\nAfter transferring control of the kingdom to his son, Li Dan (李旦), also known by his name Ruizong (睿宗), assumed the position of Emperor Emeritus (Taishanghuang 太上皇) (<htcite5>).",
+                     "text": "Li Dan (李旦) was emperor twice, like his brother Li Xian (李顯). He is also known as Ruizong (睿宗). His two reigns were linked to the struggles for power inside his own family.\n\n#### The first reign\n\nHis mother, Wu Zetian (武則天), took the throne from Li Xian and gave it to Li Dan on <htdate0>, but she governed as regent. Later, he also disappointed her. On <htdate1>, she removed him from the throne and declared herself emperor (<htcite0>; <htcite1>).\n\n#### The second reign\n\nHis son, Li Longji (李隆基), and his sister, Princess Taiping (太平), acted together to bring him back. Li Dan returned to the throne on <htdate2> (<htcite2>; <htcite3>).\n\nWas there peace in the family after that? No. Princess Taiping and her brother came into conflict again. For this reason, Li Dan passed the throne to his son on <htdate3>. Li Longji accepted it, but not willingly (<htcite4>).\n\nLi Dan then received the title of Emperor Emeritus (Taishanghuang 太上皇), a title for an emperor who has left the throne (<htcite5>).",
                      "source": [
                         {
                            "type": 1,
@@ -2482,8 +2552,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "61312414-3632-4a70-b19f-5093c8026a42",
                      "father_name": "Li Zhi (李治)",
                      "mother_external_family_file": true,
@@ -2538,7 +2608,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "The fact that the new emperor was his son confirms the existence of this person (<htcite0>; <htcite1>).",
+                           "text": "We did not find the name of this woman. We know that she existed because Li Dan (李旦) had a son who became emperor (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -2593,12 +2663,12 @@
                      "id": "fe7d5336-603f-4712-aa6a-77c25fb8805e",
                      "marriage_id": "dc581fdf-c4eb-4fee-8558-5ae71bca71a2",
                      "name": "Li Longji (李隆基)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to researched sources (<htcite0>; <htcite1>).",
+                           "text": "Li Longji (李隆基) helped his father to return to the throne, and became emperor after him (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -2681,7 +2751,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "11e1de4d-708e-4495-96e2-86f2e42b1059",
+         "name": "Descendants of Li Longji (李隆基)",
+         "history": [
+            {
+               "text": "Here you will meet Li Longji (李隆基), the emperor of the Kaiyuan Era, and his closest family: parents, marriages and children. His son Li Heng (李亨) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "fe7d5336-603f-4712-aa6a-77c25fb8805e",
                "name": "Li Longji (李隆基)",
@@ -2694,7 +2781,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "One of the main figures in his father's seizure of power in the year <htdate0>, he eventually assumed governance shortly after, in <htdate1>, when the family was still struggling through the turbulent succession following his grandmother, Empress Wu Zetian (武則天). Governance only stabilized after the authorization for his aunt Taiping (太平) to take her own life (<htcite0>; <htcite1>).\n\nHis years of rule were marked by relative stability and a balance of power that included, even, Buddhist and Daoist religious leaderships (<htcite2>; <htcite3>; <htcite4>). As a consequence of this stability, the period of Li Longji's (李隆基) rule was characterized by social and cultural progress, in addition to an economic boom that led the interval from <htdate2> to <htdate3> to be known as the Kaiyuan Era (<htcite5>; <htcite6>; <htcite7>).\n\nOne of the possible consequences observed due to the advancements of his reign was the direct association of the emperor with figures from popular beliefs, such as Zhong Kui (鍾馗) (**Figure 4**), responsible for capturing and eliminating wandering demons and subsequently consolidated as a figure linked to exorcism practices (<htcite8>).",
+                     "text": "Li Longji (李隆基) ruled during one of the best periods of the Tang Dynasty (唐代). He is also known as Xuanzong (玄宗).\n\n#### A difficult beginning\n\nIn <htdate0>, he was one of the main people who helped his father to take power. He became emperor in <htdate1>. The family was still divided by the struggles that followed the rule of his grandmother, Wu Zetian (武則天). The government became stable only after his aunt, Princess Taiping (太平), was allowed to take her own life (<htcite0>; <htcite1>).\n\n#### The Kaiyuan Era\n\nThe years that followed were calmer. Power was balanced between different groups, and Buddhist and Daoist religious leaders were among them. Daoism is a Chinese religion and way of thinking that seeks harmony with nature (<htcite2>; <htcite3>; <htcite4>).\n\nThere was progress in society and culture, and the economy grew. The years from <htdate2> to <htdate3> are known as the Kaiyuan Era (<htcite5>; <htcite6>; <htcite7>).\n\n#### The emperor and the demon hunter\n\nThe success of his reign may explain why popular stories linked him to Zhong Kui (鍾馗) (**Figure 4**). In these beliefs, Zhong Kui caught and destroyed demons. Later, he was also linked to exorcism, the rituals to drive away evil spirits (<htcite8>).",
                      "source": [
                         {
                            "type": 1,
@@ -2859,7 +2946,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "In addition to the aforementioned advancements, Li Longji (李隆基), also known by his name Xuanzong (玄宗), managed to establish a great army of approximately 600,000 men, which aided in maintaining the stability of the Silk Road and in the dissemination of knowledge from China (Zhongguo 中國) to the West (<htcite0>; <htcite1>).\n\nThe end of Li Longji's (李隆基) rule also marks the end of an era of progress that made China (Zhongguo 中國) one of the most prosperous nations in the world (<htcite2>). In his later years, starting in <htdate0>, the An Lushan (安祿山) Rebellion erupted, an event that marked the beginning of a new stage in the history of China (Zhongguo 中國). Although Li Longji (李隆基) passed away in <htdate1> and barely lived to see the rebellion unfold, it had significant consequences, such as the fragmentation of the kingdom into five regions (<htcite3>).",
+                     "text": "#### A great army\n\nLi Longji (李隆基) also formed an army of about 600,000 men. The soldiers helped to keep the Silk Road safe, and knowledge from China (Zhongguo 中國) reached the west by this route (<htcite0>; <htcite1>).\n\n#### The end of an era\n\nHis reign had made China one of the most prosperous countries in the world. But this time of progress ended with him (<htcite2>). In <htdate0>, a general called An Lushan (安祿山) began a great rebellion.\n\nLi Longji left the throne during the rebellion, and he died in <htdate1> (<htcite3>). The rebellion had serious consequences. One of them was the division of the kingdom into five regions (<htcite4>).",
                      "source": [
                         {
                            "type": 1,
@@ -2899,6 +2986,18 @@
                         },
                         {
                            "type": 1,
+                           "uuid": "7e287b41-583d-4b61-843a-d7668995454d",
+                           "text": "Britannica Editors",
+                           "page": "Xuanzong (玄宗)",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2016",
+                              "month": "",
+                              "day": ""
+                           }
+                        },
+                        {
+                           "type": 1,
                            "uuid": "666c20ee-f1b5-46b9-ae55-1820d2538aaf",
                            "text": "Franke, H. et al",
                            "page": "Prosperity and progress",
@@ -2919,7 +3018,7 @@
                         },
                         {
                            "type": "gregory",
-                           "year": "757",
+                           "year": "762",
                            "month": "",
                            "day": ""
                         }
@@ -3040,8 +3139,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "92c8ee7a-557d-4dae-95fa-525ee302fcdf",
                      "father_name": "Li Dan (李旦)",
                      "mother_external_family_file": false,
@@ -3108,7 +3207,7 @@
                      "name": "Yuanxian",
                      "history": [
                         {
-                           "text": "According to the work of Rebecca Doran (<htcite0>).",
+                           "text": "Rebecca Doran mentions Yuanxian in her study (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -3151,12 +3250,12 @@
                      "id": "c78967c6-e769-4f22-b65c-acecac0e9f99",
                      "marriage_id": "2811cd6e-1a02-4c60-bd06-28ad1d47821d",
                      "name": "Li Heng (李亨)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the studied sources (<htcite0>; <htcite1>).",
+                           "text": "Li Heng (李亨) became emperor during the rebellion of An Lushan, when his father left the throne (<htcite0>; <htcite1>).",
                            "source": [
                               {
                                  "type": 1,
@@ -3239,7 +3338,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "5dc0c9eb-616f-4a8b-96e2-cd9522efde15",
+         "name": "Descendants of Li Heng (李亨)",
+         "history": [
+            {
+               "text": "Here you will meet Li Heng (李亨), who became emperor during a great rebellion, and his closest family: parents, marriages and children. His son Li Yu (李豫) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "c78967c6-e769-4f22-b65c-acecac0e9f99",
                "name": "Li Heng (李亨)",
@@ -3252,7 +3368,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "In the year <htdate0>, his father abdicated his position. Thus, Li Heng (李亨), also known by his name Suzong (肅宗), faced the revolts but did not succeed in completely defeating them (<htcite0>).\n\nHis reign was extremely short, compared to that of his father, with both passing away in the year <htdate1>.",
+                     "text": "Li Heng (李亨) became emperor in the middle of a war. He is also known as Suzong (肅宗).\n\nIn <htdate0>, his father abdicated, that is, he gave up the throne. Li Heng fought against the rebels, but he did not defeat them completely (<htcite0>).\n\nHis reign was very short compared with the reign of his father. Both died in the same year, <htdate1>.",
                      "source": [
                         {
                            "type": 1,
@@ -3309,7 +3425,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "We would like to highlight one final piece of information regarding Li Heng (李亨). His relationship with Buddhism is much more prominent than that of his father, having even practiced asceticism — a practice of self-discipline and moderation, which involves certain renunciations (<htcite0>). This relationship can also be observed in his son, presented next.",
+                     "text": "#### An emperor close to Buddhism\n\nLi Heng (李亨) was much closer to Buddhism than his father. He even practised asceticism, a way of life with self-discipline and few comforts, in which a person gives up certain pleasures (<htcite0>). His son was also close to this religion, as you will see in the next section.",
                      "source": [
                         {
                            "type": 1,
@@ -3334,8 +3450,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "fe7d5336-603f-4712-aa6a-77c25fb8805e",
                      "father_name": "Li Longji (李隆基)",
                      "mother_external_family_file": false,
@@ -3390,7 +3506,7 @@
                      "name": "Dowager Zhangjing (章敬)",
                      "history": [
                         {
-                           "text": "According to research by Mingli Sun (<htcite0>).",
+                           "text": "Mingli Sun names her as the mother of Li Yu (李豫). A dowager is the widow of an emperor (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -3433,12 +3549,12 @@
                      "id": "9fb9ee5f-0528-4ea4-b235-3f92510309d7",
                      "marriage_id": "d81dddf0-9ee7-4c7d-a7f9-50dbc67a5d44",
                      "name": "Li Yu (李豫)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to research by Mingli Sun (<htcite0>).",
+                           "text": "Li Yu (李豫) became emperor after his father. Mingli Sun writes about him and his mother (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -3497,7 +3613,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "3080548e-13c8-44e7-a653-18c5cb448913",
+         "name": "Descendants of Li Yu (李豫)",
+         "history": [
+            {
+               "text": "Here you will meet Li Yu (李豫), who received a country in ruins, and his closest family: parents, marriages and children. His son Li Shi (李適) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "9fb9ee5f-0528-4ea4-b235-3f92510309d7",
                "name": "Li Yu (李豫)",
@@ -3510,7 +3643,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "In <htdate0>, Li Yu (李豫) faced the rebellion, but the country was already in ruins and the emperor's credibility was compromised, with the nation being governed by different warlords (<htcite0>).\n\nThis scenario led Li Yu (李豫), also known by his name Daizong (代宗), to become even closer to Buddhism than his predecessor, even going so far as to place more than 100 images of Buddha in his palace (<htcite1>).",
+                     "text": "Li Yu (李豫) received a country that was already in ruins. He is also known as Daizong (代宗).\n\nIn <htdate0>, he faced the rebellion. But people no longer trusted the emperor as before. Different warlords, that is, military chiefs with their own soldiers, ruled parts of the country (<htcite0>).\n\nIn this difficult situation, Li Yu became even closer to Buddhism than his father. He placed more than 100 images of Buddha in his palace (<htcite1>).",
                      "source": [
                         {
                            "type": 1,
@@ -3543,18 +3676,6 @@
                            "year": "763",
                            "month": "",
                            "day": ""
-                        },
-                        {
-                           "type": "unix",
-                           "year": "",
-                           "month": "",
-                           "day": ""
-                        },
-                        {
-                           "type": "julian",
-                           "year": "",
-                           "month": "",
-                           "day": ""
                         }
                      ],
                      "isTable": false,
@@ -3563,7 +3684,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 4: Chaos and famine lead to...</b><br /><br />Climatic events caused famine, which pushed banditry to reach gigantic levels in the nation (<htcite0>).<br /><br />We see that he and his father grew even closer to religious leaders in the face of problems (<htcite1>).<br /><br />Does this attitude surprise you?<br /><br />Do emperors possess the same religious understanding as you or people you know?<br /><br />Have you seen people with a different religious understanding do the same?</div></div></center>",
+                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 4: Chaos and famine lead to...</b><br /><br />Climatic events caused famine, and many people in the southeast became bandits (<htcite0>).<br /><br />We see that he and his father grew even closer to religious leaders in the face of problems (<htcite1>).<br /><br />Does this attitude surprise you?<br /><br />Do emperors possess the same religious understanding as you or people you know?<br /><br />Have you seen people with a different religious understanding do the same?</div></div></center>",
                      "source": [
                         {
                            "type": 1,
@@ -3597,7 +3718,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "The relationship with Buddhism did not begin with the decline of the Tang Dynasty (唐代), nor did it end with it. The reasons for centuries of relationship between empire and belief have been the subject of study by various researchers in recent years (<htcite0>).",
+                     "text": "The link between the emperors and Buddhism did not begin when the Tang Dynasty (唐代) became weaker, and it did not end with the dynasty. Why did it last for centuries? Several researchers have studied this question in recent years (<htcite0>).",
                      "source": [
                         {
                            "type": 1,
@@ -3651,8 +3772,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "c78967c6-e769-4f22-b65c-acecac0e9f99",
                      "father_name": "Li Heng (李亨)",
                      "mother_external_family_file": false,
@@ -3707,7 +3828,7 @@
                      "name": "Shen (沈)",
                      "history": [
                         {
-                           "text": "According to the source studied (<htcite0>).",
+                           "text": "Yue mentions Shen (沈) in this study (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -3750,12 +3871,12 @@
                      "id": "146b4540-3450-4452-9bf8-0dab3978b97f",
                      "marriage_id": "6be0543e-778d-4866-9c5c-90e0f3dd3beb",
                      "name": "Li Shi (李適)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the researched source (<htcite0>).",
+                           "text": "Li Shi (李適) became emperor after his father (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -3814,7 +3935,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "ee3bb3ce-e76f-4759-8ea9-bf8e3bd9ee84",
+         "name": "Descendants of Li Shi (李適)",
+         "history": [
+            {
+               "text": "Here you will meet Li Shi (李適), who tried to rebuild the central government, and his closest family: parents, marriages and children. His son Li Song (李誦) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "146b4540-3450-4452-9bf8-0dab3978b97f",
                "name": "Li Shi (李適)",
@@ -3827,7 +3965,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Shi (李適), also known by his name Dezong (德宗), adopted a different attitude from that of his father. He was determined to rebuild central power, as well as to confront local forces (<htcite0>).\n\nHis measures again led the northern provinces into rebellion between <htdate0> and <htdate1>, a situation that did not worsen thanks to the alignment maintained by the southern provinces (<htcite1>).\n\nThe military system also underwent changes, with the emperor placing eunuchs in command. In addition to these changes, a new tax system was successfully implemented; it made the state rich and prosperous and lasted for a few centuries, until the Ming dynasty (明代) (<htcite2>; <htcite3>).",
+                     "text": "Li Shi (李適) wanted to give power back to the emperor. He is also known as Dezong (德宗).\n\n#### Against the local chiefs\n\nHe did not act like his father. He decided to rebuild the central government and to face the military chiefs who ruled the provinces (<htcite0>).\n\nThe answer was a new revolt. Leaders of the northern provinces rebelled between <htdate0> and <htdate1>. The situation did not become worse because those who governed the southern provinces stayed on the side of the emperor (<htcite1>).\n\n#### Two changes\n\n- **The army**: Li Shi put eunuchs in command. Eunuchs were castrated men who worked in the palace, and many of them were close to the emperor;\n- **Taxes**: he introduced a new tax system. It worked well, made the state rich, and remained in use for centuries, until the Ming Dynasty (明代) (<htcite2>; <htcite3>).\n\nRemember the eunuchs: they will be important in the lives of the next emperors.",
                      "source": [
                         {
                            "type": 1,
@@ -3898,7 +4036,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 5: Truths more true than truth itself</b><br /><br />Climatic events caused famine, which pushed banditry to gigantic levels in China (Zhongguo 中國) (<htcite0>). The Tang Dynasty (唐代) ended in <htdate0>.<br /><br />In a period close in time to this one, between the years <htdate1> and <htdate2>, but in Mesoamerica, climatic events such as droughts also possibly led to the end of the Classic Period and the abandonment of great Mayan cities (<htcite1>).<br /><br />These examples show two distant regions that suffered from climatic problems that directly affected their societies, leading to collapses.<br /><br />These events occurred more than 1000 years ago. However, have you ever thought that climatic problems could lead today's society to a similar collapse?<br /><br />Could these problems also lead people to draw closer to beliefs as climate change causes their environment to collapse?</div></div></center>",
+                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 5: Truths more true than truth itself</b><br /><br />Climatic events caused famine, and many people in the southeast of China (Zhongguo 中國) became bandits (<htcite0>). The Tang Dynasty (唐代) ended in <htdate0>.<br /><br />In a period close in time to this one, between the years <htdate1> and <htdate2>, but in Mesoamerica, climatic events such as droughts also possibly led to the end of the Classic Period and the abandonment of great Mayan cities (<htcite1>).<br /><br />These examples show two distant regions that suffered from climatic problems that directly affected their societies, leading to collapses.<br /><br />These events occurred more than 1000 years ago. However, have you ever thought that climatic problems could lead today's society to a similar collapse?<br /><br />Could these problems also lead people to draw closer to beliefs as climate change causes their environment to collapse?</div></div></center>",
                      "source": [
                         {
                            "type": 1,
@@ -3983,8 +4121,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "9fb9ee5f-0528-4ea4-b235-3f92510309d7",
                      "father_name": "Li Yu (李豫)",
                      "mother_external_family_file": false,
@@ -4039,7 +4177,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "During the research, it was not possible to determine their name with certainty.",
+                           "text": "We could not find out with certainty who she was.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -4068,13 +4206,13 @@
                      "type": "theory",
                      "id": "4e55f0a4-2a26-4605-83ef-28c199dffa62",
                      "marriage_id": "83aa4e94-6a80-410e-a866-627b62695742",
-                     "name": "Li Song (李婎)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "name": "Li Song (李誦)",
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the researched source (<htcite0>).",
+                           "text": "Li Song (李誦) became emperor after his father (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -4104,7 +4242,7 @@
                      "date": [
                         {
                            "type": "gregory",
-                           "year": "885",
+                           "year": "805",
                            "month": "",
                            "day": ""
                         }
@@ -4133,20 +4271,37 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "c0d769dd-1853-4e27-b55b-41e274a49f9f",
+         "name": "Descendants of Li Song (李誦)",
+         "history": [
+            {
+               "text": "Here you will meet Li Song (李誦), who ruled for a very short time, and his closest family: parents, marriages and children. His son Li Chun (李純) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "4e55f0a4-2a26-4605-83ef-28c199dffa62",
-               "name": "Li Song (李婎)",
+               "name": "Li Song (李誦)",
                "surname": "Li",
                "patronymic": "",
-               "fullname": "Li Song (李婎)",
+               "fullname": "Li Song (李誦)",
                "sex": "male",
                "gender": "male",
                "is_real": true,
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Song (李婎), known after his death as Shunzong (順宗), ruled for a very short period due to an illness (<htcite0>). He showed himself to be religious, bringing Buddhist practices back into his palace (<htcite1>). Little beyond this can be stated about him.",
+                     "text": "Li Song (李誦) is known after his death as Shunzong (順宗).\n\nHe ruled for a very short time, because he was ill (<htcite0>). He was a religious man, and he brought Buddhist practices back to the palace (<htcite1>). We know little more about him.",
                      "source": [
                         {
                            "type": 1,
@@ -4183,8 +4338,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "146b4540-3450-4452-9bf8-0dab3978b97f",
                      "father_name": "Li Shi (李適)",
                      "mother_external_family_file": false,
@@ -4239,7 +4394,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "During the research, it was not possible to determine his name with certainty.",
+                           "text": "We could not find out with certainty who she was.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -4269,12 +4424,12 @@
                      "id": "15ecef31-c173-45af-9871-919b37a63797",
                      "marriage_id": "4ff773db-b186-43ea-9c4e-7691d20e55d0",
                      "name": "Li Chun (李純)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the researched source (<htcite0>).",
+                           "text": "Li Chun (李純) became emperor when his father abdicated (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -4333,7 +4488,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "92e13c36-4c3a-4d70-9b84-97b78118f4c3",
+         "name": "Descendants of Li Chun (李純)",
+         "history": [
+            {
+               "text": "Here you will meet Li Chun (李純), one of the last strong emperors, and his closest family: parents, marriages and children. His sons Li Heng (李恆) and Li Cheng (李忱) have their own sections. To continue the story, click on their names",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "15ecef31-c173-45af-9871-919b37a63797",
                "name": "Li Chun (李純)",
@@ -4346,7 +4518,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Chun (李純), also known by his name Xianzong (憲宗), ascended the throne in <htdate2>, after his father's abdication and before his father's death in <htdate3>. Among the rulers of the last century of the Tang Dynasty (唐代), he is one of the few who accomplished notable feats (<htcite0>; <htcite1>; <htcite2>).\n\nHe revoked his grandfather's measure of placing eunuchs in military command, taking command himself. At the head of his army, he re-established stability in the nation (<htcite3>; <htcite4>).\n\nDespite his success, Li Chun (李純) also faced revolts between <htdate0> and <htdate1> (<htcite5>; <htcite6>).\n\nHis concern for Chinese culture can be seen in the fact that, after years of chaos, he turned his attention to the imperial calligraphy collection, which, despite his efforts, never returned to its former glory (<htcite7>).",
+                     "text": "Li Chun (李純) was one of the few emperors of the last century of the Tang Dynasty (唐代) who achieved important things. He is also known as Xianzong (憲宗).\n\nHe took the throne in <htdate0>, when his father abdicated. His father died in <htdate1> (<htcite0>; <htcite1>; <htcite2>).\n\n#### An emperor at the head of his army\n\nHis grandfather had put eunuchs in command of the army. Li Chun changed this decision and commanded the soldiers himself. In this way, he made the country stable again (<htcite3>; <htcite4>).\n\nIt was not easy: he also had to face revolts between <htdate2> and <htdate3> (<htcite5>; <htcite6>).\n\n#### The art of writing\n\nLi Chun also cared about culture. After years of chaos, he gave attention to the imperial collection of calligraphy, the art of beautiful writing. In spite of his efforts, the collection never recovered its former glory (<htcite7>).",
                      "source": [
                         {
                            "type": 1,
@@ -4448,18 +4620,6 @@
                      "date_time": [
                         {
                            "type": "gregory",
-                           "year": "813",
-                           "month": "",
-                           "day": ""
-                        },
-                        {
-                           "type": "gregory",
-                           "year": "817",
-                           "month": "",
-                           "day": ""
-                        },
-                        {
-                           "type": "gregory",
                            "year": "805",
                            "month": "",
                            "day": ""
@@ -4467,6 +4627,18 @@
                         {
                            "type": "gregory",
                            "year": "806",
+                           "month": "",
+                           "day": ""
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "813",
+                           "month": "",
+                           "day": ""
+                        },
+                        {
+                           "type": "gregory",
+                           "year": "817",
                            "month": "",
                            "day": ""
                         }
@@ -4486,7 +4658,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "At the end of his life, Li Chun (李純) became obsessed with immortality, taking various elixirs that ended up affecting his mental state. It is possible that this prevented him from observing certain events around him. The influence of the eunuchs began to become institutionalized, and one of them ended up assassinating him (<htcite0>; <htcite1>).",
+                     "text": "#### Looking for eternal life\n\nAt the end of his life, Li Chun (李純) became obsessed with immortality. He wanted to live forever, and he took elixirs, drinks or pills that were believed to give a very long life. They damaged his mind.\n\nPerhaps this is why he did not see what was happening around him. The eunuchs were gaining a permanent place in the government, and one of them murdered him (<htcite0>; <htcite1>).",
                      "source": [
                         {
                            "type": 1,
@@ -4576,10 +4748,10 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "4e55f0a4-2a26-4605-83ef-28c199dffa62",
-                     "father_name": "Li Song (李婎)",
+                     "father_name": "Li Song (李誦)",
                      "mother_external_family_file": false,
                      "mother_family": "",
                      "mother_id": "4ff773db-b186-43ea-9c4e-7691d20e55d0",
@@ -4652,12 +4824,12 @@
                      "id": "37954e2e-ba5b-43d3-8e20-b7b1e9518cf6",
                      "marriage_id": "7fb32396-406f-428d-a629-f8d076901e3d",
                      "name": "Li Heng (李恆)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Li Heng (李恆) became emperor after his father (<htcite0>). Do not confuse him with an earlier emperor, Li Heng (李亨): the names sound alike, but they are written with different characters.",
                            "source": [
                               {
                                  "type": 1,
@@ -4686,12 +4858,12 @@
                      "id": "50449363-9f89-4d24-b956-6158b3fcda09",
                      "marriage_id": "7fb32396-406f-428d-a629-f8d076901e3d",
                      "name": "Li Cheng (李忱)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Li Cheng (李忱) became emperor many years later, after three of his nephews (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -4750,7 +4922,24 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
+         "name": "Descendants of Li Heng (李恆)",
+         "history": [
+            {
+               "text": "Here you will meet Li Heng (李恆), who had a short reign, and his closest family: parents, marriages and children. His sons Li Zhan (李湛), Li Ang (李昂) and Li Chan (李炎) are also here, because all three became emperors, one after the other. After them, the throne went to their uncle, Li Cheng (李忱)",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "37954e2e-ba5b-43d3-8e20-b7b1e9518cf6",
                "name": "Li Heng (李恆)",
@@ -4763,7 +4952,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Heng (李恆), also known as Muzong (穆宗), had a brief reign. From the little that is known about him, he apparently spent his time playing polo. During one of these activities, he ended up dying as a result of an accident (<htcite0>). However, this is not the only information we have about his death. There are also publications reporting that he died after ingesting elixirs (<htcite1>). In other words, the accident mentioned in the first publication may be explained by the second.",
+                     "text": "Li Heng (李恆) had a short reign. He is also known as Muzong (穆宗).\n\nWe know little about him. It seems that he spent much of his time playing polo, a game in which the players ride horses and hit a ball with a long stick.\n\n#### How did he die?\n\nThe sources do not give the same answer:\n\n- one says that he died because of an accident while he was playing polo (<htcite0>);\n- another says that he died after taking elixirs, which were believed to give a very long life (<htcite1>).\n\nCan both be true? Perhaps the elixirs explain the accident, but this is only a possibility.",
                      "source": [
                         {
                            "type": 1,
@@ -4795,13 +4984,47 @@
                      "imgdesc": "",
                      "format": "markdown",
                      "PostMention": ""
+                  },
+                  {
+                     "text": "<div class=\"ht_contradictions\"><div class=\"ht_contradictions_title\"><span class=\"ht_contradictions_icon\">⚠</span> <b>Contradictions</b></div><div class=\"ht_contradictions_text\"><p>The sources give versions that contradict each other:</p><ul><li><b>Emily Mark, <i>Tang Dynasty</i></b>: he died because of an accident while he was playing polo (<htcite0>)</li><li><b>X. Zou</b>: he died after taking elixirs (<htcite1>)</li></ul></div></div>",
+                     "source": [
+                        {
+                           "type": 1,
+                           "uuid": "7dd52a21-ac55-4e25-8ff9-e9ea7af0416b",
+                           "text": "Mark, E.",
+                           "page": "Tang Dynasty",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2016",
+                              "month": "02",
+                              "day": "28"
+                           }
+                        },
+                        {
+                           "type": 1,
+                           "uuid": "5e54252f-1a15-4414-90b5-84fae9f15210",
+                           "text": "Zou, X.",
+                           "page": "pp. 44",
+                           "date_time": {
+                              "type": "gregory",
+                              "year": "2017",
+                              "month": "",
+                              "day": ""
+                           }
+                        }
+                     ],
+                     "date_time": null,
+                     "isTable": false,
+                     "imgdesc": "",
+                     "format": "html",
+                     "PostMention": ""
                   }
                ],
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "15ecef31-c173-45af-9871-919b37a63797",
                      "father_name": "Li Chun (李純)",
                      "mother_external_family_file": false,
@@ -4856,7 +5079,7 @@
                      "name": "Guo (郭)",
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Guo (郭) is mentioned in the study of Keith McMahon (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -4901,7 +5124,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "Person used when it was not possible to identify the emperor's mother.",
+                           "text": "We could not find out the name of the mother of some of his children. This entry represents her.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -4931,12 +5154,12 @@
                      "id": "bc6d29b3-e877-4c4e-a316-49578ecfcaed",
                      "marriage_id": "2cfbb6d0-1f4e-4654-b658-158a44695e6f",
                      "name": "Li Zhan (李湛)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "external_family_file": false,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Li Zhan (李湛) became emperor when he was still very young (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -4965,12 +5188,12 @@
                      "id": "9afeaa60-8328-470a-a4ce-aa6e6b72bb99",
                      "marriage_id": "fa66493f-f6c4-495f-8529-d0e07c5e7656",
                      "name": "Li Ang (李昂)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "external_family_file": false,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Li Ang (李昂) became emperor after the murder of his brother Li Zhan (李湛) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -4999,12 +5222,12 @@
                      "id": "5ac6d42f-c31a-445a-9b20-52f14ac8de59",
                      "marriage_id": "fa66493f-f6c4-495f-8529-d0e07c5e7656",
                      "name": "Li Chan (李炎)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "external_family_file": false,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Li Chan (李炎) became emperor after his brother Li Ang (李昂) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -5076,7 +5299,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Zhan (李湛), also known by his name Jingzong (敬宗), assumed governance at only 16 years old, committing numerous mistakes (<htcite0>; <htcite1>).\n\nRight at the beginning of his reign, in <htdate0>, he resumed the quest for immortality, which had already been undertaken by his grandfather, Li Chun (李純), Xianzong (憲宗). One of his actions with this goal was to issue several decrees searching for “uncommon men” in the south (<htcite2>).\n\nThe emperor's immaturity bothered the eunuchs, who tried to persuade his mother, Guo (郭), to take power. However, she did not accept, making a direct reference to Wu Zetian (武則天): “Are you saying that I should become another Empress Wu?” (<htcite3>).\n\nLi Zhan (李湛) was assassinated in the year <htdate1> by his eunuchs (<htcite4>).",
+                     "text": "Li Zhan (李湛) became emperor when he was only 16 years old, and he made many mistakes. He is also known as Jingzong (敬宗) (<htcite0>; <htcite1>).\n\n#### The search for eternal life\n\nHis reign began in <htdate0>. Soon he started to look for immortality, as his grandfather Li Chun (李純) had done. He gave orders to search the south for “uncommon men” (<htcite2>).\n\n#### “Another Empress Wu?”\n\nThe eunuchs were worried because the emperor was so immature. They tried to persuade Guo (郭), who appears in our sources as his mother, to take power. She refused, and she remembered Wu Zetian (武則天), the woman who had ruled as emperor: “Are you saying that I should become another Empress Wu?” (<htcite3>).\n\nIn <htdate1>, his own eunuchs murdered Li Zhan (<htcite4>).",
                      "source": [
                         {
                            "type": 1,
@@ -5197,7 +5420,7 @@
                   {
                      "type": "theory",
                      "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_family": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "father_id": "37954e2e-ba5b-43d3-8e20-b7b1e9518cf6",
                      "father_name": "Li Heng (李恆)",
                      "mother_external_family_file": false,
@@ -5291,7 +5514,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Ang (李昂), also known as Wenzong (文宗), carried out some acts which, on the one hand, allowed for a certain stability in the government (<htcite0>). However, this does not mean that such actions were simple or that they had no consequences, for, as he himself concluded: “To rid Hebei of rebels is easy, to rid the court of factions is difficult!” (<htcite1>).",
+                     "text": "Li Ang (李昂) tried to bring order to the government. He is also known as Wenzong (文宗).\n\nSome of his decisions gave the government a certain stability (<htcite0>). But the court was divided into factions, groups of officials who fought each other for power. The emperor himself complained: “To rid Hebei of rebels is easy, to rid the court of factions is difficult!” Hebei was a region in the north (<htcite1>).",
                      "source": [
                         {
                            "type": 1,
@@ -5334,7 +5557,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "Li Ang (李昂) acted against the eunuchs, who even killed his brother (<htcite0>). However, his plans were frustrated and, in reality, ended up destabilizing the bureaucracy (<htcite1>; <htcite2>; <htcite3>). Furthermore, the emperor's hostility toward Buddhism became evident during his reign (<htcite4>).\n\nAll of Li Ang's actions may have had consequences for his succession. Instead of his son, Li Rong (李溶), succeeding him, the one who assumed the government was his brother, Li Chan (李瀍), with the support of the eunuch Qiu Shiliang (仇士良) (<htcite5>).",
+                     "text": "#### The emperor against the eunuchs\n\nLi Ang (李昂) acted against the eunuchs, who had killed his brother (<htcite0>). His plans failed. In the end, they made the work of the officials of the government more unstable (<htcite1>; <htcite2>; <htcite3>). During his reign, he also showed that he was against Buddhism (<htcite4>).\n\n#### Who would be the next emperor?\n\nThese actions may have had an effect on who ruled after him. The next emperor was not Li Rong (李溶), who appears in our source as his son. It was his brother, Li Chan (李瀍), with the support of the eunuch Qiu Shiliang (仇士良) (<htcite5>).",
                      "source": [
                         {
                            "type": 1,
@@ -5420,7 +5643,7 @@
                   {
                      "type": "theory",
                      "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_family": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "father_id": "37954e2e-ba5b-43d3-8e20-b7b1e9518cf6",
                      "father_name": "Li Heng (李恆)",
                      "mother_external_family_file": false,
@@ -5442,7 +5665,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "In the analyzed works, there is no detailed mention of his marriages.",
+                           "text": "The works that we studied do not give details about his marriages.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -5473,12 +5696,12 @@
                      "marriage_id": "efb81ade-0d19-4ee8-9dad-39ec694eb40e",
                      "name": "Li Rong (李溶)",
                      "sex": "male",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "external_family_file": false,
                      "add_link": false,
                      "history": [
                         {
-                           "text": "According to the source studied (<htcite0>).",
+                           "text": "Li Rong (李溶) did not become emperor: the throne went to Li Chan, brother of Li Ang (李昂) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -5550,7 +5773,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Chan (李炎), also known as Wuzong (武宗), reinstated Li Deyu (李德裕) to the position of grand councilor in <htdate0>. With the full support of the emperor, some rebellions were pacified, in addition to reducing the power of the eunuchs, mainly in the military sphere (<htcite0>; <htcite1>).\n\nReligions other than Daoism, to which the emperor belonged, once again became imperial targets. Buddhism received special persecution, possibly for economic reasons (<htcite2>; <htcite3>; <htcite4>).\n\nUpon his death, in <htdate1>, once again the lineage was not passed to a direct heir — which is why no successor appears among his children in this tree. Instead, his uncle, Li Cheng (李忱), assumed the government (<htcite5>).",
+                     "text": "Li Chan (李炎) is also known as Wuzong (武宗).\n\n#### A trusted adviser\n\nIn <htdate0>, he called Li Deyu (李德裕) back to be grand councillor, one of the main advisers of the emperor. With the full support of the emperor, Li Deyu ended some rebellions. The eunuchs also lost part of their power, mainly in the army (<htcite0>; <htcite1>).\n\n#### The persecution of religions\n\nLi Chan was a Daoist, and he persecuted people of other religions. The Buddhists suffered the most. The reasons may have been economic (<htcite2>; <htcite3>; <htcite4>).\n\n#### An uncle on the throne\n\nLi Chan died in <htdate1>. Again, the throne did not pass from father to son, and so you will not find the next emperor among his children in this tree. The next emperor was his uncle, Li Cheng (李忱) (<htcite5>).",
                      "source": [
                         {
                            "type": 1,
@@ -5645,7 +5868,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 9: The State and religion</b><br /><br />Again we observe divergences between the government and religions.<br /><br />Should they always be separate?<br /><br />Now, expanding on <b>Reflection 8</b>: Could religious people (not to be confused with the religion itself) also seek power through beliefs?</div></div></center>",
+                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 9: The State and religion</b><br /><br />Again we see conflicts between rulers and religious people.<br /><br />Should government and religion always be separate?<br /><br />Now, expanding on <b>Reflection 8</b>: Could religious people (not to be confused with the religion itself) also seek power through beliefs?</div></div></center>",
                      "source": null,
                      "date_time": null,
                      "isTable": false,
@@ -5693,7 +5916,7 @@
                   {
                      "type": "theory",
                      "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_family": "a471ab1e-b68b-4567-9329-18390bcf2dfd",
                      "father_id": "37954e2e-ba5b-43d3-8e20-b7b1e9518cf6",
                      "father_name": "Li Heng (李恆)",
                      "mother_external_family_file": false,
@@ -5774,20 +5997,37 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "5175e5cc-7de0-4305-83b5-a5e82ef512d1",
+         "name": "Descendants of Li Cheng (李忱)",
+         "history": [
+            {
+               "text": "Here you will meet Li Cheng (李忱), who became emperor after three of his nephews, and his closest family: parents, marriages and children. His son Li Cui (李漼) has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "50449363-9f89-4d24-b956-6158b3fcda09",
                "name": "Li Cheng (李忱)",
                "surname": "Li",
                "patronymic": "",
                "fullname": "Li Cheng (李忱)",
-               "sex": "masculino",
-               "gender": "masculino",
+               "sex": "male",
+               "gender": "male",
                "is_real": true,
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Cheng (李忱), also known as Xuanzong (宣宗), like his ancestor Li Longji (李隆基), ascended the throne carrying out positive reforms compared to those of previous emperors. He halted religious persecution, although he allowed only the reopening of Buddhist temples. Furthermore, he removed Li Deyu (李德裕) from his position as grand councilor (<htcite0>; <htcite1>; <htcite2>; <htcite3>).\n\nHe can be considered the last ruler to actually achieve something relevant; after his death, in <htdate0>, the Tang dynasty (唐代) entered its final decline (<htcite4>).\n\nLi Cheng (李忱) died after ingesting an elixir incorrectly (<htcite5>).",
+                     "text": "Li Cheng (李忱) can be considered the last Tang emperor who achieved something important. He is also known as Xuanzong (宣宗).\n\n#### Two emperors called Xuanzong\n\nDo not confuse him with his ancestor Li Longji (李隆基). Both names sound like Xuanzong, but they are written with different characters: 宣宗 and 玄宗. They also have something in common: both began their reigns with reforms that improved the government.\n\n#### What did Li Cheng change?\n\n- He ended the persecution of religions, but he allowed only the Buddhist temples to open again;\n- He dismissed Li Deyu (李德裕), the grand councillor of the previous emperor (<htcite0>; <htcite1>; <htcite2>; <htcite3>).\n\n#### His death\n\nHe died in <htdate0>, and then the final decline of the dynasty began (<htcite4>). The cause of his death was an elixir that he took in the wrong way (<htcite5>).",
                      "source": [
                         {
                            "type": 1,
@@ -5914,8 +6154,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "15ecef31-c173-45af-9871-919b37a63797",
                      "father_name": "Li Chun (李純)",
                      "mother_external_family_file": false,
@@ -5937,7 +6177,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "During the research, it was not possible to determine their name with certainty.",
+                           "text": "We could not find out with certainty who she was.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -5967,12 +6207,12 @@
                      "id": "df970eb5-76b2-4644-be06-131cab1af19c",
                      "marriage_id": "a74327ac-500e-46c7-957c-582bd6bfe846",
                      "name": "Li Cui (李漼)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source consulted (<htcite0>).",
+                           "text": "Li Cui (李漼) became emperor after his father (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -6031,20 +6271,37 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "65a4d538-b023-481b-bc79-3fa048b96b68",
+         "name": "Descendants of Li Cui (李漼)",
+         "history": [
+            {
+               "text": "Here you will meet Li Cui (李漼), who ruled in a time of hunger and revolts, and his closest family: parents, marriages and children. His son Li Xuan (李儇), who became emperor as a child, is also here. His other son, Li Ye (李曄), has his own section. To continue the story, click on his name",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "df970eb5-76b2-4644-be06-131cab1af19c",
                "name": "Li Cui (李漼)",
                "surname": "Li",
                "patronymic": "",
                "fullname": "Li Cui (李漼)",
-               "sex": "masculino",
-               "gender": "masculino",
+               "sex": "male",
+               "gender": "male",
                "is_real": true,
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Cui (李漼), also known as Yizong (懿宗), assumed the government in <htdate0>, maintaining his alignment with Buddhism, one of the few points on which he agreed with his father (<htcite0>; <htcite1>; <htcite2>).\n\nDuring his government, a widespread famine ravaged the country due to drought, but the government did little to help the people (<htcite3>).\n\nAlso during his government, new revolts broke out in <htdate1>, <htdate2> and <htdate3> (<htcite4>). Furthermore, the eunuchs regained relevance (<htcite5>).",
+                     "text": "Li Cui (李漼) became emperor in <htdate0>. He is also known as Yizong (懿宗). He was close to Buddhism, and this was one of the few points on which he agreed with his father (<htcite0>; <htcite1>; <htcite2>).\n\n#### Hunger and revolts\n\nDuring his reign, a drought caused a great famine, that is, a time when many people have nothing to eat. The emperor and his officials did little to help them (<htcite3>).\n\nNew revolts began in <htdate1>, <htdate2> and <htdate3> (<htcite4>). The eunuchs became powerful again too (<htcite5>).",
                      "source": [
                         {
                            "type": 1,
@@ -6154,8 +6411,8 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
                      "father_id": "50449363-9f89-4d24-b956-6158b3fcda09",
                      "father_name": "Li Cheng (李忱)",
                      "mother_external_family_file": false,
@@ -6210,7 +6467,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "During the research, it was not possible to determine the mother's name with certainty.",
+                           "text": "We could not find out the name of the mother with certainty.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -6240,12 +6497,12 @@
                      "id": "caa4eeae-7a45-4bfd-9599-a4424d8b69b3",
                      "marriage_id": "c6f12b96-746a-4e24-82d4-b765421cae41",
                      "name": "Li Xuan (李儇)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "65a4d538-b023-481b-bc79-3fa048b96b68",
                      "external_family_file": false,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the researched source (<htcite0>).",
+                           "text": "Li Xuan (李儇) became emperor when he was a child (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -6274,12 +6531,12 @@
                      "id": "e4bde887-2d9b-41cf-835f-e6b6a8baed69",
                      "marriage_id": "c6f12b96-746a-4e24-82d4-b765421cae41",
                      "name": "Li Ye (李曄)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
-                     "external_family_file": false,
+                     "family_id": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "external_family_file": true,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the researched source (<htcite0>).",
+                           "text": "Li Ye (李曄) became emperor after his brother Li Xuan (李儇) (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -6345,13 +6602,13 @@
                "surname": "Li",
                "patronymic": "",
                "fullname": "Li Xuan (李儇)",
-               "sex": "masculino",
-               "gender": "masculino",
+               "sex": "male",
+               "gender": "male",
                "is_real": true,
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Xuan (李儇), also known by his name Xizong (僖宗), came to power at only 11 years of age, chosen by eunuchs (<htcite0>).\n\nHe took office having to deal with serious flooding problems that occurred shortly before his ascension. Soon after, in <htdate0>, a wave of peasant uprisings occurred (<htcite1>; <htcite2>). However, the worst was yet to come.\n\nHuang Chao (黃巢) organized a monumental rebellion that lasted approximately a decade (<htdate1> to <htdate2>) and took control of different regions of the country. He conquered important cities, including the capture of the capital Chang'an, proclaiming himself emperor (<htcite3>; <htcite4>).\n\nDuring the conquests and in his own government, Huang Chao's (黃巢) cruelty was a hallmark. According to Arab accounts from the year <htdate3>: “The inhabitants opposed him, and he left them besieged for a long period, until he defeated them. Then, he put the inhabitants to the sword. And it is mentioned that more than 120,000 Muslims, Jews, Christians, and Magians died…” (<htcite5>; <htcite6>).\n\nThis scenario of cruelty contributed to Huang Chao being removed from the capital Chang'an in <htdate4>, with the help of a still-loyal army and of provincial generals; he died in <htdate5>. With the help of the Shatuo Turks, the rebellion was finally defeated (<htcite7>).",
+                     "text": "Li Xuan (李儇) became emperor when he was only 11 years old. Eunuchs chose him. He is also known as Xizong (僖宗) (<htcite0>).\n\n#### Floods and hungry farmers\n\nShortly before he took the throne, there had been serious floods. Then, in <htdate0>, farmers rose in many places (<htcite1>; <htcite2>). But the worst was still to come.\n\n#### The rebellion of Huang Chao\n\nHuang Chao (黃巢) led a huge rebellion for about ten years, from <htdate1> to <htdate2>. His men took several regions and important cities. They even took the capital, Chang'an, and Huang Chao declared himself emperor (<htcite3>; <htcite4>).\n\nHe was known for his cruelty. An Arab account, dated in <htdate3>, tells what happened in one city: “The inhabitants opposed him, and he left them besieged for a long period, until he defeated them. Then, he put the inhabitants to the sword. And it is mentioned that more than 120,000 Muslims, Jews, Christians, and Magians died…” (<htcite5>; <htcite6>).\n\nTwo explanations help us to read this text: *besieged* means surrounded by an army, so that nobody can enter or leave, and *Magians* were followers of an old religion of Persia.\n\n#### How did it end?\n\nThis cruelty helped to turn people against Huang Chao. Soldiers who were still loyal to the emperor and generals of the provinces drove him out of Chang'an in <htdate4>. He died in <htdate5>. The Shatuo Turks also helped to defeat the rebellion (<htcite7>).",
                      "source": [
                         {
                            "type": 1,
@@ -6494,7 +6751,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 10: And here we go again...</b><br /><br />This whole scenario leads us to one more reflection. The strongest rebellion of the Tang government did not arise out of nowhere; it had roots in bad governments that taxed the people without solving their problems (<htcite0>). On the other hand, the rebel government also did not solve the difficulties, while also imposing harsh repression and keeping the unfavorable scenario for the population.<br /><br />Have you ever read or heard about governments that increase taxes while the people suffer from hunger?<br /><br />Have you heard of “saviors” who overthrow these governments by force and then oppress the people?<br /><br />And what about foreign intervention to assist one of the sides? Is that something new to you?<br /><br />And about religion being used to appease, while religious people of different beliefs are persecuted (<htcite1>; <htcite2>; <htcite3>)? Is that something new to you?<br /><br />And what about climate change, whether caused by natural or human factors? Have you heard about that?<br /><br />If none of this is new, and the information you have heard is from the present day, have you ever noticed that perhaps what you have been experiencing recently already happened over a thousand years ago — and that you might be seeing the same mistakes repeated?</div></div></center>",
+                     "text": "<center><div class=\"first_steps_reflection_parent\"><div class=\"first_steps_reflection question_mark\"><i class=\"fa-solid fa-brain\"></i></div><div class=\"first_steps_reflection\"><b>Reflection 10: And here we go again...</b><br /><br />This whole scenario leads us to one more reflection. The strongest rebellion of the Tang period did not arise out of nowhere: before it, rulers had taxed the people without solving their problems (<htcite0>). But the rebels who took power did not solve the difficulties either. They used harsh repression, and the people continued to suffer.<br /><br />Have you ever read or heard about governments that increase taxes while the people suffer from hunger?<br /><br />Have you heard of “saviors” who overthrow these governments by force and then oppress the people?<br /><br />And what about foreign intervention to assist one of the sides? Is that something new to you?<br /><br />And about religion being used to appease, while religious people of different beliefs are persecuted (<htcite1>; <htcite2>; <htcite3>)? Is that something new to you?<br /><br />And what about climate change, whether caused by natural or human factors? Have you heard about that?<br /><br />If none of this is new, and the information you have heard is from the present day, have you ever noticed that perhaps what you have been experiencing recently already happened over a thousand years ago — and that you might be seeing the same mistakes repeated?</div></div></center>",
                      "source": [
                         {
                            "type": 1,
@@ -6615,7 +6872,7 @@
                   {
                      "type": "theory",
                      "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_family": "65a4d538-b023-481b-bc79-3fa048b96b68",
                      "father_id": "df970eb5-76b2-4644-be06-131cab1af19c",
                      "father_name": "Li Cui (李漼)",
                      "mother_external_family_file": false,
@@ -6696,20 +6953,37 @@
                      ]
                   }
                ]
-            },
+            }
+         ]
+      },
+      {
+         "id": "c2f1672b-c83b-45da-b84e-1da94a6be01c",
+         "name": "Descendants of Li Ye (李曄)",
+         "history": [
+            {
+               "text": "Here you will meet Li Ye (李曄), the last emperor but one, and his closest family: parents, marriages and children. His son Li Zuo (李祚), the last emperor of the Tang Dynasty (唐代), is also here",
+               "source": null,
+               "date_time": null,
+               "isTable": false,
+               "imgdesc": "",
+               "format": "markdown",
+               "PostMention": "."
+            }
+         ],
+         "people": [
             {
                "id": "e4bde887-2d9b-41cf-835f-e6b6a8baed69",
                "name": "Li Ye (李曄)",
                "surname": "Li",
                "patronymic": "",
                "fullname": "Li Ye (李曄)",
-               "sex": "masculino",
-               "gender": "masculino",
+               "sex": "male",
+               "gender": "male",
                "is_real": true,
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Ye (李曄), also known by his temple name Zhaozong (昭宗), failed to reverse the decline of the Tang dynasty (唐代) (<htcite0>).\n\nApparently, little information is available about this emperor, but it can be stated that the consequences of the Huang Chao (黃巢) rebellion directly affected him. The rebel Zhu Wen (朱溫), who had followed Huang Chao (黃巢), surrendered with his troops and was rewarded with control of the Kaifeng region in central China (Zhongguo 中國). Shortly after the fall of Huang Chao (黃巢), a conflict occurred between Zhu Wen (朱溫) and the Turkish general Li Keyong, who had helped defeat the rebellion. Thanks to his victory, Zhu Wen forced Emperor Zhaozong (昭宗) to move the capital from Chang'an to Luoyang (<htcite1>).\n\nLi Ye (李曄) and most of his children were killed by Zhu Wen (朱溫) in the year <htdate0> (<htcite2>).",
+                     "text": "Li Ye (李曄) could not stop the decline of the Tang Dynasty (唐代). He is also known by his temple name, Zhaozong (昭宗) (<htcite0>).\n\n#### The rebel who changed sides\n\nWe found little information about this emperor, but we know that the rebellion of Huang Chao (黃巢) affected his whole reign. To understand it, let us follow Zhu Wen (朱溫):\n\n- first, he was a rebel and followed Huang Chao;\n- then he surrendered with his soldiers. As a reward, he received control of the region of Kaifeng, in central China (Zhongguo 中國);\n- after the fall of Huang Chao, he fought against Li Keyong, the Turkic general who had helped to defeat the rebellion;\n- Zhu Wen won, and he became so powerful that he forced the emperor to move the capital from Chang'an to Luoyang (<htcite1>).\n\n#### The end of Li Ye\n\nIn <htdate0>, Zhu Wen killed Li Ye and most of his children (<htcite2>).",
                      "source": [
                         {
                            "type": 1,
@@ -6765,14 +7039,14 @@
                "parents": [
                   {
                      "type": "theory",
-                     "father_external_family_file": false,
-                     "father_family": "",
-                     "father_id": "",
-                     "father_name": "",
+                     "father_external_family_file": true,
+                     "father_family": "6b792765-ed45-4289-9350-82bc7204d44e",
+                     "father_id": "df970eb5-76b2-4644-be06-131cab1af19c",
+                     "father_name": "Li Cui (李漼)",
                      "mother_external_family_file": false,
                      "mother_family": "",
-                     "mother_id": "",
-                     "mother_name": ""
+                     "mother_id": "c6f12b96-746a-4e24-82d4-b765421cae41",
+                     "mother_name": "Unknown"
                   }
                ],
                "birth": [
@@ -6821,7 +7095,7 @@
                      "name": "Unknown",
                      "history": [
                         {
-                           "text": "During the research, it was not possible to determine the mother's name with certainty.",
+                           "text": "We could not find out the name of the mother with certainty.",
                            "source": null,
                            "date_time": null,
                            "isTable": false,
@@ -6851,12 +7125,12 @@
                      "id": "94bdeedd-1949-4bf4-8147-9bc66d51109d",
                      "marriage_id": "e93fa99b-b5c0-4005-9cf7-760abfc34ba6",
                      "name": "Li Zuo (李祚)",
-                     "family_id": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "family_id": "c2f1672b-c83b-45da-b84e-1da94a6be01c",
                      "external_family_file": false,
                      "add_link": true,
                      "history": [
                         {
-                           "text": "According to the source studied (<htcite0>).",
+                           "text": "Li Zuo (李祚) was the last emperor of the dynasty (<htcite0>).",
                            "source": [
                               {
                                  "type": 1,
@@ -6928,7 +7202,7 @@
                "haplogroup": null,
                "history": [
                   {
-                     "text": "Li Zuo (李祚), also known by his temple name Aidi (哀帝), which means “Emperor of Sorrow” (<htcite0>), was the last emperor of the Tang dynasty (唐代).\n\nAfter being the only son of Emperor Li Ye (李曄) not initially murdered by Zhu Wen (朱溫), he was elevated to the position of emperor in <htdate0>. He ruled until <htdate1>, when he was finally deposed by Zhu Wen (朱溫), who proclaimed himself emperor, thus ending the Tang dynasty (唐代) (<htcite1>). Shortly thereafter, he was murdered by Zhu Wen (朱溫) (<htcite2>).\n\nAnd we come to the end of our study on the Tang dynasty (唐代). We observe many points in common with what we experience today, in the year <htdate2>, which allows us to make a final reflection. But first, observe the following **Graph 1**:",
+                     "text": "Li Zuo (李祚) was the last emperor of the Tang Dynasty (唐代). He is also known by his temple name, Aidi (哀帝), which means “Emperor of Sorrow” (<htcite0>).\n\n#### An emperor without power\n\nZhu Wen (朱溫) killed the other sons of Li Ye (李曄), but at first he let Li Zuo live. In <htdate0>, he made him emperor.\n\nIn <htdate1>, Zhu Wen removed him from the throne and declared himself emperor. The Tang Dynasty ended there (<htcite1>). Shortly after that, Zhu Wen murdered Li Zuo (<htcite2>).\n\n#### And today?\n\nWe have reached the end of our study of the Tang Dynasty. Many of its problems look like those that we see today, in <htdate2>. This leads us to a last reflection. But first, look at **Graph 1**:",
                      "source": [
                         {
                            "type": 1,
@@ -7002,7 +7276,7 @@
                      "PostMention": ""
                   },
                   {
-                     "text": "Now, see **Graph 2**, which presents the same political ideologies, but from a different perspective (<htcite0>):",
+                     "text": "Now look at **Graph 2**. It shows the same political ideas, but from another point of view (<htcite0>):",
                      "source": [
                         {
                            "type": 1,
@@ -7112,7 +7386,7 @@
                   {
                      "type": "theory",
                      "father_external_family_file": false,
-                     "father_family": "aac00dab-9201-418f-8997-5b7150de3035",
+                     "father_family": "c2f1672b-c83b-45da-b84e-1da94a6be01c",
                      "father_id": "e4bde887-2d9b-41cf-835f-e6b6a8baed69",
                      "father_name": "Li Ye (李曄)",
                      "mother_external_family_file": false,
@@ -7197,26 +7471,129 @@
          ]
       }
    ],
-   "exercise_v2": [
+   "exercise_v2": null,
+   "game_v2": [
       {
-         "question": "Did the Tang Dynasty (唐代) originate among the Han Chinese?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "The Tang Dynasty (唐代) originated among the Hu peoples (胡人) — ethnic minorities who lived in northwest China (Zhongguo 中國), Central Asia, and western Eurasia."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>A name on a tombstone</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Researchers opened a cemetery of the Tang period and found a tombstone. What can this stone tell us?</li><li>The cemetery is in Fudamen, in the province of Shandong, in the east of China.</li><li>The text on the tombstone says that the dead person had the surname An (安).</li><li>Families with this surname could have three different origins: the Sogdians of Bukhara, a prince of Parthia, or a tribe of the Xianbei.</li><li>The researchers also studied the DNA of this person.</li><li><b>Words to know:</b><br /><b>Tombstone</b>: a stone with words that marks a grave.<br /><b>Primary source</b>: a document or object made at the time that we study.<br /><b>DNA</b>: the material inside our cells that we receive from our parents.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">For which fact is the tombstone a primary source?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">For the surname of the person buried there.</span><span class=\"htSrcWhy\">Correct! People of that time wrote the name on the stone.</span></li><li><span class=\"htSrcOption\">For the origin of all the families called An.</span><span class=\"htSrcWhy\">The stone names one person. It does not tell the history of all the families.</span></li><li><span class=\"htSrcOption\">For the origin of the emperors.</span><span class=\"htSrcWhy\">The stone does not speak about the emperors, whose surname was Li.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">The surname had three possible origins. What helped the researchers to learn more?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The DNA of the person, compared with the DNA of other peoples.</span><span class=\"htSrcWhy\">Exactly! When one source leaves a doubt, a different kind of evidence can help.</span></li><li><span class=\"htSrcOption\">To choose the origin that they liked most.</span><span class=\"htSrcWhy\">A preference is not evidence.</span></li><li><span class=\"htSrcOption\">To read the same word again many times.</span><span class=\"htSrcWhy\">The word is clear. The doubt is about its origin, and the stone does not explain it.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "Was Li Shimin (李世民) a highly influential emperor throughout the Tang Dynasty?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "Due to his governance model and the advancements he promoted in Chinese society, Li Shimin (李世民) became a benchmark for future emperors. However, that was not the only reason for his influence. The fact that he chose Wu Zetian (武則天) as his concubine also influenced China's (Zhongguo 中國) future."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Seventeen people and an empire</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> A friend tells you: “A DNA study proved where the Tang emperors came from”. You decide to read the study.</li><li>The researchers studied 17 people buried in the cemetery of Fudamen in the Tang period.</li><li>Most of them had the same origins as the older population of the region.</li><li>Two of them had about 5% of their ancestry from Central Asia or western Eurasia.</li><li>The emperors of the dynasty belonged to the Li family. None of the 17 people is presented as a member of it.</li><li><b>Words to know:</b><br /><b>Ancestry</b>: the origins that we receive from our ancestors.<br /><b>Dynasty</b>: a series of rulers who usually belong to the same family.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What does the study show?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That some people of that cemetery had a small part of their origins far to the west.</span><span class=\"htSrcWhy\">Correct! This is what the DNA of these people can show.</span></li><li><span class=\"htSrcOption\">That the emperors came from Central Asia.</span><span class=\"htSrcWhy\">The study is not about the emperors. Look again at who was buried there.</span></li><li><span class=\"htSrcOption\">That nobody in China had origins in other lands.</span><span class=\"htSrcWhy\">Two of the 17 people had a part of their ancestry from the west.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What would we need to study the origin of the emperors with DNA?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The DNA of members of the Li family.</span><span class=\"htSrcWhy\">Exactly! The evidence must come from the people whom the question is about.</span></li><li><span class=\"htSrcOption\">A bigger map of China.</span><span class=\"htSrcWhy\">A map does not show who the ancestors of a person were.</span></li><li><span class=\"htSrcOption\">Nothing more: living in the same period is enough.</span><span class=\"htSrcWhy\">People of the same period can have very different origins.</span></li></ul></div></div>",
+         "date_time": null
       },
       {
-         "question": "After Wu Zetian (武則天) served as empress, did her children have problems staying in power?",
-         "yesNoAnswer": "Yes",
-         "additionalInfo": "With the fall of the empress, Li Xian (李顯) had a brief rule, being murdered by his own wife, Princess Wei (韋). His son, Li Chongmao (李重茂), who assumed the government with the empress as regent, remained in power for a short time after a coup orchestrated by his cousin Li Longji (李隆基), his uncle Li Dan (李旦), and his aunt, Princess Taiping (太平).<br />Upon assuming the government, Li Dan (李旦) also remained in the position for a short time, transferring power to his son, Li Longji (李隆基), when, finally, the Chinese government returned to a period of stability."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"primary\"><p class=\"htSrcLevelTitle\"><b>Coins far from home</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Chinese coins called Kaiyuan were found in East Africa. How did they get there?</li><li>The British Museum keeps a coin of this type from <htdate0>.</li><li>People in other regions of Asia also used Chinese coins.</li><li>Coins can be used for many years after they are made.</li><li>No document that we studied tells who carried these coins to Africa.</li><li><b>Words to know:</b><br /><b>Primary source</b>: a document or object made at the time that we study.<br /><b>Merchant</b>: a person who buys and sells goods.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can we say with certainty?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That Chinese coins reached East Africa.</span><span class=\"htSrcWhy\">Correct! They were found there, and so they reached the place in some way.</span></li><li><span class=\"htSrcOption\">That a Chinese ship took them there directly.</span><span class=\"htSrcWhy\">It is possible, but other people also used these coins and could have carried them.</span></li><li><span class=\"htSrcOption\">That the emperor sent them as a gift.</span><span class=\"htSrcWhy\">No fact of this level speaks about a gift.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Do the coins show the year in which they arrived in Africa?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No. They could have arrived during the Tang Dynasty or later.</span><span class=\"htSrcWhy\">Exactly! The date when an object was made is not the date when it arrived.</span></li><li><span class=\"htSrcOption\">Yes. They arrived in the year when they were made.</span><span class=\"htSrcWhy\">Think of the coins in your pocket: were they all made today?</span></li><li><span class=\"htSrcOption\">Yes. Every old coin arrived at the same time.</span><span class=\"htSrcWhy\">Coins could travel in different years and with different people.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "621",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       },
       {
-         "question": "Was the last century of the Tang dynasty (唐代) the best of the dynasty?",
-         "yesNoAnswer": "No",
-         "additionalInfo": "The final years of the dynasty were the most complex. The bloodlines were not followed, in addition to countless problems being recorded with eunuchs and religious figures."
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>One drought, one region</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> You read on a poster: “In the Tang period, 80% of the Chinese became bandits!” Is it true?</li><li>A study by Lin and Xie tells of a severe drought in <htdate0> in a large part of the southeast of China.</li><li>It says that between 70% and 80% of the people there had to flee or became bandits.</li><li>The study uses texts written during the Tang Dynasty.</li><li>The great rebellion of An Lushan had begun in <htdate1>.</li><li><b>Words to know:</b><br /><b>Drought</b>: a long period with little or no rain.<br /><b>Bandit</b>: a robber who often attacks in a group.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What is wrong with the poster?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">It takes a number about one region and uses it for the whole country. It also forgets those who only fled.</span><span class=\"htSrcWhy\">Correct! A number is useful only when we know what was counted, where and when.</span></li><li><span class=\"htSrcOption\">Nothing. The number 80 is in the study.</span><span class=\"htSrcWhy\">The number is there, but the poster changed its meaning.</span></li><li><span class=\"htSrcOption\">The drought never happened.</span><span class=\"htSrcWhy\">The study describes the drought and uses texts from that time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Could this drought have caused the beginning of the rebellion of An Lushan?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">No, because the rebellion had begun before it.</span><span class=\"htSrcWhy\">Exactly! A cause must come before its effect. The order of the dates helps us to check.</span></li><li><span class=\"htSrcOption\">Yes, because both were bad events.</span><span class=\"htSrcWhy\">Two bad events are not always cause and effect. Compare the dates.</span></li><li><span class=\"htSrcOption\">Yes, because the study speaks about both.</span><span class=\"htSrcWhy\">To appear in the same text does not make one thing the cause of the other.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "771",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "755",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Two answers for one death</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> The emperor Li Heng (李恆), also known as Muzong, died in <htdate0>. Two modern authors explain his death in different ways.</li><li>Emily Mark writes that he died because of an accident while he was playing polo.</li><li>X. Zou writes that he died after taking elixirs.</li><li>Both authors wrote more than a thousand years after his death.</li><li>People of that time believed that elixirs could give a very long life, but they could harm the body.</li><li><b>Words to know:</b><br /><b>Polo</b>: a game in which the players ride horses and hit a ball with a long stick.<br /><b>Elixir</b>: a drink or pill that was believed to give a very long life.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What is the most careful way to tell this story?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">To give both versions and say who wrote each one.</span><span class=\"htSrcWhy\">Correct! In this way, the reader knows that the sources do not agree.</span></li><li><span class=\"htSrcOption\">To choose the most exciting version.</span><span class=\"htSrcWhy\">A story can be exciting and wrong.</span></li><li><span class=\"htSrcOption\">To say that he did not die.</span><span class=\"htSrcWhy\">Both authors say that he died. They disagree only about the cause.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">How could we find out more?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">By looking for the older texts that each author used.</span><span class=\"htSrcWhy\">Exactly! Modern books depend on older sources, and there we can compare the two versions.</span></li><li><span class=\"htSrcOption\">By counting how many people prefer each version.</span><span class=\"htSrcWhy\">A vote does not tell us what happened.</span></li><li><span class=\"htSrcOption\">By asking a polo player of today.</span><span class=\"htSrcWhy\">A player can explain the game, but not the death of this emperor.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "824",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Was he a weak emperor?</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Some works describe the emperor Li Zhi (李治) as a weak man who let his wife rule. Should we just believe it?</li><li>Li Zhi was emperor from <htdate0> to <htdate1>, for 34 years.</li><li>In <htdate2>, his armies extended his power to the Korean peninsula.</li><li>Some works say that his wife, Wu Zetian (武則天), was the person who really governed.</li><li>Later, Wu Zetian herself became emperor. No other woman in this family did so.</li><li><b>Words to know:</b><br /><b>Reign</b>: the time during which an emperor or a king rules.<br /><b>To govern</b>: to make the decisions for a country.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What is a fact, and what is an opinion?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The length of the reign is a fact that we can check. “Weak” is a judgement of the authors.</span><span class=\"htSrcWhy\">Correct! A judgement needs evidence, and two authors can judge the same person in different ways.</span></li><li><span class=\"htSrcOption\">Both are facts, because they are in books.</span><span class=\"htSrcWhy\">Books also contain opinions. Ask if we can check what they say.</span></li><li><span class=\"htSrcOption\">Both are opinions.</span><span class=\"htSrcWhy\">The years of the reign can be checked in different sources.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What should we do before we repeat that he was weak?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Look at who made the decisions, and compare several sources.</span><span class=\"htSrcWhy\">Exactly! We need examples of decisions, and not only a word.</span></li><li><span class=\"htSrcOption\">Repeat it, because it is a good story.</span><span class=\"htSrcWhy\">A good story can be unfair to a person.</span></li><li><span class=\"htSrcOption\">Say that he did everything alone.</span><span class=\"htSrcWhy\">This would also hide a part of the story: several works speak of the power of Wu Zetian.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "649",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "683",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "668",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>Drinking to live forever</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Several emperors of this family wanted to live forever. What happened to them?</li><li>Li Chun (李純) took elixirs at the end of his life, and they damaged his mind.</li><li>His grandson Li Zhan (李湛) gave orders to look for “uncommon men” who could help him to become immortal.</li><li>Li Cheng (李忱), a son of Li Chun, died after taking an elixir in the wrong way.</li><li>Many people believed that some elixirs could give a very long life.</li><li><b>Words to know:</b><br /><b>Immortal</b>: a person who never dies.<br /><b>Elixir</b>: a drink or pill that was believed to give a very long life.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What do these stories show us?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That the wish to live forever was strong, but the elixirs did not give eternal life.</span><span class=\"htSrcWhy\">Correct! A wish can be so strong that people ignore the results that they see.</span></li><li><span class=\"htSrcOption\">That the elixirs worked.</span><span class=\"htSrcWhy\">Look at what happened to Li Chun and Li Cheng.</span></li><li><span class=\"htSrcOption\">That only poor people believed in elixirs.</span><span class=\"htSrcWhy\">The people in these facts were emperors.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Today, an advertisement promises a pill that cures everything. What would you ask first?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Who tested it, how, and what were the results?</span><span class=\"htSrcWhy\">Exactly! And ask also who wins money when you believe it.</span></li><li><span class=\"htSrcOption\">Is the bottle beautiful?</span><span class=\"htSrcWhy\">A beautiful bottle says nothing about what is inside.</span></li><li><span class=\"htSrcOption\">Is there a famous person who takes it?</span><span class=\"htSrcWhy\">The emperors were famous too, and the elixirs did not help them.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"wish\"><p class=\"htSrcLevelTitle\"><b>The gods who sent the rain</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> In a time of drought, officials led prayers to local gods. Texts of that time say that the gods answered and sent rain.</li><li>Officials and local people prayed together for rain.</li><li>Poems praised the gods because they saved the people from drought.</li><li>During these ceremonies, the officials could quickly gather money and workers.</li><li>This help was also used to repair works that store and distribute water.</li><li><b>Words to know:</b><br /><b>Drought</b>: a long period with little or no rain.<br /><b>Ritual</b>: a ceremony that follows certain steps.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What can a historian say about the gods and the rain?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">That people of that time believed that the gods sent it.</span><span class=\"htSrcWhy\">Correct! The texts show what people believed and wished. They cannot prove who sent the rain.</span></li><li><span class=\"htSrcOption\">That the texts prove that the gods sent it.</span><span class=\"htSrcWhy\">The texts tell us what their authors believed. To believe and to prove are different things.</span></li><li><span class=\"htSrcOption\">That people of that time were foolish.</span><span class=\"htSrcWhy\">They looked for help in a very hard time, and they also repaired works for the water.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which result of the ceremonies can we explain without the gods?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">The works for the water, made with the money and the workers of the community.</span><span class=\"htSrcWhy\">Exactly! People worked together, and it helped their fields and homes.</span></li><li><span class=\"htSrcOption\">The date of the next rain.</span><span class=\"htSrcWhy\">Nobody could decide the day of the rain.</span></li><li><span class=\"htSrcOption\">The end of all droughts in China.</span><span class=\"htSrcWhy\">Droughts continued to happen in other years.</span></li></ul></div></div>",
+         "date_time": null
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"book\"><p class=\"htSrcLevelTitle\"><b>Two emperors with one name</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> A book says: “Xuanzong died after taking an elixir”. Two emperors of this family are called Xuanzong. Which one is it?</li><li>Li Longji (李隆基) is known as Xuanzong (玄宗). He ruled from <htdate0> to <htdate1>.</li><li>Li Cheng (李忱) is known as Xuanzong (宣宗). He died in <htdate2>.</li><li>In Chinese, the two names are written with different characters.</li><li>Li Cheng died after taking an elixir in the wrong way.</li><li><b>Words to know:</b><br /><b>Temple name</b>: a name given to an emperor after his death, to honour him in a temple.<br /><b>Character</b>: a sign used to write Chinese.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Who is the emperor of the sentence?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Li Cheng (李忱), known as 宣宗.</span><span class=\"htSrcWhy\">Correct! The facts of his life show that the sentence is about him.</span></li><li><span class=\"htSrcOption\">Li Longji (李隆基), known as 玄宗.</span><span class=\"htSrcWhy\">The elixir belongs to the story of the other Xuanzong.</span></li><li><span class=\"htSrcOption\">Both: they were the same person.</span><span class=\"htSrcWhy\">They lived in different times. Compare the dates.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What helps us not to confuse two people with the same name?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">Dates, relatives and the characters of the name.</span><span class=\"htSrcWhy\">Exactly! We do the same with people who have the same name in any family.</span></li><li><span class=\"htSrcOption\">To think that they are always the same person.</span><span class=\"htSrcWhy\">This is how two lives become one by mistake.</span></li><li><span class=\"htSrcOption\">To forget one of them.</span><span class=\"htSrcWhy\">Then we would lose a part of the family.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "712",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "756",
+               "month": "-1",
+               "day": "-1"
+            },
+            {
+               "type": "gregory",
+               "year": "859",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
+      },
+      {
+         "imagePath": "",
+         "imageDesc": "<div class=\"htSrcLevel\" data-family=\"6b792765-ed45-4289-9350-82bc7204d44e\" data-kind=\"validate\"><p class=\"htSrcLevelTitle\"><b>Left or right?</b></p><ul class=\"htSrcFacts\"><li><b>The story:</b> Someone asks: “Was the last Tang emperor on the political left or on the right?” Can we answer?</li><li>The Tang Dynasty ended in <htdate0>.</li><li>The political words “left” and “right” were created many centuries later.</li><li>Li Zuo (李祚), the last emperor, received the throne from Zhu Wen (朱溫), who had the real power.</li><li><b>Words to know:</b><br /><b>Anachronism</b>: the mistake of putting in one time something that belongs to another time.</li></ul><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">What is the best answer?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">We cannot use these words for him, because they did not exist in his time with this meaning.</span><span class=\"htSrcWhy\">Correct! To use them would be an anachronism.</span></li><li><span class=\"htSrcOption\">He was on the left.</span><span class=\"htSrcWhy\">This word did not have a political meaning in his time.</span></li><li><span class=\"htSrcOption\">He was on the right.</span><span class=\"htSrcWhy\">This word did not have a political meaning in his time.</span></li></ul></div><div class=\"htSrcStep\" data-answer=\"0\"><p class=\"htSrcQuestion\">Which of these scenes is also an anachronism?</p><ul class=\"htSrcOptions\"><li><span class=\"htSrcOption\">An emperor of the Tang Dynasty who reads a message on a mobile phone.</span><span class=\"htSrcWhy\">Exactly! Mobile phones belong to our time.</span></li><li><span class=\"htSrcOption\">An emperor who rides a horse.</span><span class=\"htSrcWhy\">People rode horses at that time: one of the emperors even played polo.</span></li><li><span class=\"htSrcOption\">An official who writes a poem.</span><span class=\"htSrcWhy\">Many poems were written during the Tang Dynasty.</span></li></ul></div></div>",
+         "date_time": [
+            {
+               "type": "gregory",
+               "year": "907",
+               "month": "-1",
+               "day": "-1"
+            }
+         ]
       }
    ],
    "date_time": null

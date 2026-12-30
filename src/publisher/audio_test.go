@@ -1409,6 +1409,25 @@ func TestHTParseIndexText(t *testing.T) {
 	}
 }
 
+func TestHTParseIndexTextKeepsLinkListParagraphs(t *testing.T) {
+	links := []HTText{
+		{Text: `<p><b><a href="?page=math_games">Math Games</a></b>: Practice mathematics.</p>`, Format: "html"},
+		{Text: `<p><b><a href="?page=text_game">Text Games</a></b>: Practice letters.</p>`, Format: "html"},
+		{Text: "**Historical Game**: Compare documents.", Format: "markdown"},
+	}
+	want := "Math Games : Practice mathematics.\n\nText Games : Practice letters.\n\nHistorical Game : Compare documents."
+
+	got := htParseIndexText(&ClassIdx{Title: "Index", Content: []ClassContent{{HTMLValue: links}}}, "en-US")
+	if !strings.Contains(got, want) {
+		t.Errorf("htParseIndexText = %q, want it to contain %q", got, want)
+	}
+
+	got = htTextFamilyIndex(&IdxFamilyContent{HTMLValue: links}, "en-US")
+	if !strings.Contains(got, want) {
+		t.Errorf("htTextFamilyIndex = %q, want it to contain %q", got, want)
+	}
+}
+
 func TestHTTextFamily(t *testing.T) {
 	oldMarriages := familyMarriagesMap
 	oldFamilyTop := defaultFamilyTop
