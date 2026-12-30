@@ -61,6 +61,7 @@ var (
 	htStaticCite       = regexp.MustCompile(`<htcite\d+>`)
 	htStaticTags       = regexp.MustCompile(`<[^>]*>`)
 	htStaticMDLink     = regexp.MustCompile(`!?\[([^\]]*)\]\([^)]*\)`)
+	htStaticMDEmphasis = regexp.MustCompile(`\*([^\s*](?:[^*\n]*[^\s*])?)\*`)
 	htStaticMDLineMark = regexp.MustCompile(`(?m)^[ \t]*(?:#{1,6}|[-*])[ \t]+`)
 	htStaticEmptyParen = regexp.MustCompile(`[\s\p{Z}]*\([\s\p{Z}]*\)`) // an icon in the original text
 	htStaticSpaces     = regexp.MustCompile(`[\s\p{Z}]+`)
@@ -165,6 +166,7 @@ func htStaticParagraphs(text string, rawDates json.RawMessage) []string {
 		part = htStaticMDLink.ReplaceAllString(part, "$1")
 		part = htStaticMDLineMark.ReplaceAllString(part, "")
 		part = strings.NewReplacer("**", "", "`", "").Replace(part)
+		part = htStaticMDEmphasis.ReplaceAllString(part, "$1")
 		part = htStaticClean(stdhtml.UnescapeString(part))
 		if len(part) > 1 {
 			paragraphs = append(paragraphs, part)

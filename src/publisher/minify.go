@@ -831,7 +831,7 @@ var htSitemapNonUUIDPages = map[string]string{
 	"contact":                  "?page=contact",
 	"genealogical_faq":         "?page=class_content&arg=genealogical_faq",
 	"genealogical_first_steps": "?page=class_content&arg=genealogical_first_steps",
-	"main":                     "?page=class_content&arg=main",
+	"main":                     "/", // the homepage shows this content
 	"partnership":              "?page=class_content&arg=partnership",
 	"release":                  "?page=release",
 	"sources":                  "?page=class_content&arg=sources",
@@ -1139,6 +1139,11 @@ func HTMinifyAllFiles() error {
 	htCopyGEDCOM()
 	htCopyImages()
 	htCopyAgentFiles()
+
+	if err := htWriteFolderPages(); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR creating the folder pages:", err)
+		return err
+	}
 	if verboseFlag {
 		fmt.Println("Completed successfully!")
 	}

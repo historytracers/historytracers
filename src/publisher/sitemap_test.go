@@ -113,7 +113,7 @@ func TestHTUpdateSitemapLastmodUpdatesNonUUIDPage(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		want := `<url><loc>https://www.historytracers.org/?page=class_content&amp;arg=main</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
+		want := `<url><loc>https://www.historytracers.org/</loc><lastmod>2026-09-05T02:48:53Z</lastmod></url>`
 		if !strings.Contains(string(data), want) {
 			t.Errorf("%s: expected updated non-UUID page %q in:\n%s", path, want, string(data))
 		}

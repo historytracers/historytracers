@@ -28,8 +28,8 @@ func TestHTStaticPagePath(t *testing.T) {
 
 func TestHTStaticParagraphs(t *testing.T) {
 	dates := json.RawMessage(`[{"type":"gregory","year":"862","month":"9","day":"26"},{"type":"gregory","year":"-2600","month":"-1","day":"-1"}]`)
-	got := htStaticParagraphs("<p>Born on <htdate0> &amp; <b>known</b> (<htcite0>; <htcite1>).</p><script>x()</script>\n\n## Built in <htdate1>", dates)
-	want := []string{"Born on September 26, 862 & known.", "Built in 2600 BCE"}
+	got := htStaticParagraphs("<p>Born on <htdate0> &amp; <b>known</b> (<htcite0>; <htcite1>).</p><script>x()</script>\n\n## Built in *Abya Yala* in <htdate1>: 2 * 3 * 4", dates)
+	want := []string{"Born on September 26, 862 & known.", "Built in Abya Yala in 2600 BCE: 2 * 3 * 4"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("got %q, want %q", got, want)
 	}
