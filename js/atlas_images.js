@@ -10,7 +10,7 @@ function htSelectAtlas(direction) {
     $("#atlasindex option[value="+value+"]").prop('selected', true);
     htSelectAtlasMap(value);
 
-    var myURL = 'index.html?page=atlas&atlas_page='+value;
+    var myURL = '?page=atlas&atlas_page='+value;
     $("#atlas").val(value);
     window.history.replaceState(null, null, myURL);
 }
@@ -20,7 +20,7 @@ function htLoadContent() {
     $("#atlasindex").on( "change", function() {
         var id = $(this).val();
         htSelectAtlasMap(id);
-        var myURL = 'index.html?page=atlas&atlas_page='+id;
+        var myURL = '?page=atlas&atlas_page='+id;
         $("#atlas").val(id);
         window.history.replaceState(null, null, myURL);
     } );

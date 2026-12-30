@@ -1129,6 +1129,11 @@ func HTMinifyAllFiles() error {
 
 	htMinifyHTML()
 
+	if err := htGenerateStaticPages(); err != nil {
+		fmt.Fprintln(os.Stderr, "ERROR creating the static pages:", err)
+		return err
+	}
+
 	htCopyWebFonts()
 	htCopyCSV()
 	htCopyGEDCOM()
@@ -1182,7 +1187,8 @@ func htSitemapHasUUID(id string) bool {
 //   - lang/<lang>/smGame/<uuid>.json and common/src/smartphone/<lang>/<uuid>.json;
 //   - js/<uuid>.js;
 //   - lang/sources/<uuid>.json, generated from lang/sources/history_tracers.db;
-//   - csv/<uuid>_<lang>.csv and gedcom/<uuid>_<lang>.ged.
+//   - csv/<uuid>_<lang>.csv and gedcom/<uuid>_<lang>.ged;
+//   - pages/<page>/<uuid>.html, the static copy of the page (see pages.go).
 //
 // The sitemap is regenerated only when it does not list the UUID yet (new
 // content). Shared files (index.html, ht_*.js, CSS, images, indexes) are not
@@ -1308,6 +1314,17 @@ func HTMinifyUUIDGroup(id string) error {
 
 	if found == 0 {
 		return fmt.Errorf("no files found for UUID %s", id)
+	}
+
+	// Static copy of the page, served to the first request of its URL.
+	if htFileExists(fmt.Sprintf("%slang/en-US/%s.json", CFG.SrcPath, id)) {
+		index, err := os.ReadFile(CFG.SrcPath + "index.html")
+		if err != nil {
+			return err
+		}
+		if err := htGenerateStaticPage(htStaticMinifier(), string(index), id); err != nil {
+			return err
+		}
 	}
 
 	if !htSitemapHasUUID(id) {
