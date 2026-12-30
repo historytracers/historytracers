@@ -1289,6 +1289,9 @@ function htFillSource(divID, sourceMap, id)
                 if (siteLang) {
                     linkUrl += (linkUrl.indexOf("?") >= 0 ? "&" : "?") + "lang=" + encodeURIComponent(siteLang);
                 }
+                // "/index.html" redirects to "/": link to the final address,
+                // so search engines find only one URL for each page.
+                linkUrl = linkUrl.replace(/^index\.html\?/, "?");
             }
             urlValue += ". "+keywords[23]+" <a target=\"_blank\" href=\""+linkUrl+"\"> "+src.url+"</a>";
         }
@@ -5078,7 +5081,9 @@ function htUpdateMetaDescription(data) {
         return;
     }
     if (htHomepageDescription === null) {
-        htHomepageDescription = meta.getAttribute("content") || "";
+        // The static pages (src/publisher/pages.go) start with their own
+        // description and keep the one of the homepage in this attribute.
+        htHomepageDescription = meta.getAttribute("data-home-description") || meta.getAttribute("content") || "";
     }
     var canonical = document.getElementById("htCanonical");
     if (!data || !canonical || canonical.getAttribute("href") === "https://www.historytracers.org/") {
@@ -5458,16 +5463,14 @@ function htFillWebPage(page, data)
     if (!data?.families) {
         $("#family-book-title").remove();
     }
-    if (data?.title?.length) {
-        $(document).prop("title", data.title);
-    }
     // Only the main file of a page has a title; shared files loaded with it
-    // (e.g. the genealogy prerequisites) must not replace its description.
+    // (e.g. the genealogy prerequisites) must not replace its title or description.
     // Legacy pages without a type (e.g. families, under_construction) are
     // recognized because they are the page on screen; background loads with a
     // title (the menu file "index") and source files never are.
     const isDisplayedPage = isContentPage || (page !== "" && page === htCurrentPage);
     if (isDisplayedPage && data?.title?.length) {
+        $(document).prop("title", data.title);
         htUpdateMetaDescription(data);
     }
 

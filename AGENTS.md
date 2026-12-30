@@ -60,7 +60,7 @@ A "group of files" is identified by a single UUID, e.g. `e0380670-cd02-46e8-abb8
 
 A "main menu entry" is an item in the sidebar navigation shown on every page (e.g. the `Documentation` entry added next to `Gallery`). Steps to add one:
 
-1. Edit `index.html`: insert an `<li class="menu">` inside the desired `ul.sidebar-all` block, next to a related entry (e.g. `sbGallery`). The link must point to `index.html?page=<page>` with `onclick="htLoadPage('<page>','html', '', false); return false;"` and a unique `id` (e.g. `id="sbDocumentation"`). Reuse the `li.menu` class so the responsive sidebar keeps working.
+1. Edit `index.html`: insert an `<li class="menu">` inside the desired `ul.sidebar-all` block, next to a related entry (e.g. `sbGallery`). The link must point to `?page=<page>` (never `index.html?page=<page>`, which redirects and gives search engines a second URL for the page) with `onclick="htLoadPage('<page>','html', '', false); return false;"` and a unique `id` (e.g. `id="sbDocumentation"`). Reuse the `li.menu` class so the responsive sidebar keeps working.
 2. Edit `js/index.js`: in `htParseIndexRequest()`, add `case '<page>':` to the switch branch that ends in `htLoadPage(page, 'html', '', false);` (next to e.g. `case 'gallery':`) so `index.html?page=<page>` loads the page.
 3. Register the menu label in **all three languages** in `lang/<lang>/index.json` (en-US, es-ES, pt-BR): add an object `{ "id": "<menu-id>", "value": "<Localized label>" }` matching the `id` from step 1. Keep each file's existing indentation (6 spaces for `{` / `},`, 9 spaces for keys) and the three files structurally identical.
 4. Create the page's initial index JSON in **all three languages**: `lang/<lang>/<page>.json`, modeled on `src/json/index_template.json` (`type: "index"`, `version: 2`). Keep the three files structurally identical (same line count) — the language test enforces this. Every `group-list` entry `id` must be a real UUID with a matching content file `lang/<lang>/<uuid>.json`; placeholder IDs (e.g. `"Unique identifier (UUID)..."`) break `-audiofiles` and the page.
@@ -94,6 +94,8 @@ The repository root contains static files used by search engines, agents and AI 
 | `index.html` | Meta description, canonical URL, JSON-LD (`Organization`/`WebSite`/`CollectionPage`, `sameAs`, `contactPoint`), Markdown alternate link, the single `<h1>`, footer links or the WebMCP tool registration change. |
 | `.well-known/mcp/server-card.json` | The WebMCP tool name, description, `inputSchema`, transport or endpoint changes. Mirror the same change in the inline WebMCP script in `index.html`. |
 | `.htaccess` | Markdown content negotiation or `Link`/`Vary` headers change. Keep the homepage rewrite restricted to the bare homepage (`RewriteCond %{QUERY_STRING} ^$`) so content pages are not replaced by `index.md`. |
+
+**Static pages (`www/pages/`)**: `-minify` (and `-minify -uuid`) writes one copy of `index.html` per public page, with its own title, description, canonical and English text (`src/publisher/pages.go`), and `.htaccess` serves it at the public `/?page=...` URL. Without them every URL returns the same HTML and Google reports the pages as duplicates. Never edit them. The publisher stops with an error when the `<title>`, meta description, JSON-LD or `#page_data` tags of `index.html` change: update `pages.go` in the same change. Keep `htStaticDescription` in sync with `htFirstParagraph`/`htUpdateMetaDescription` in `src/js/ht_common.js`.
 
 When updating these files:
 

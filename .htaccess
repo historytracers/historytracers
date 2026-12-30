@@ -37,4 +37,33 @@ AddType text/markdown .md
     RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
     RewriteCond %{QUERY_STRING} ^$
     RewriteRule ^(index\.html)?$ index.md [L]
+
+    # Every page is rendered by the same application, but search engines read
+    # the first response before running it. pages/ has one copy of index.html
+    # per page with its own title, description, canonical and text (created by
+    # -minify, see src/publisher/pages.go). They are served at the public URL
+    # and must not be available at a second address.
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+pages/ [NC]
+    RewriteRule ^pages/(class_content|tree)/([0-9a-z_-]+)\.html$ https://www.historytracers.org/?page=$1&arg=$2 [R=301,L]
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+pages/ [NC]
+    RewriteRule ^pages/([0-9a-z_-]+)\.html$ https://www.historytracers.org/?page=$1 [R=301,L]
+
+    # The last condition of each rule repeats the match because %1 refers to
+    # the last condition. Unknown pages keep receiving index.html.
+    RewriteCond %{QUERY_STRING} (?:^|&)page=class_content(?:&|$)
+    RewriteCond %{QUERY_STRING} (?:^|&)arg=([0-9a-z_-]+)(?:&|$)
+    RewriteCond %{DOCUMENT_ROOT}/pages/class_content/%1.html -f
+    RewriteCond %{QUERY_STRING} (?:^|&)arg=([0-9a-z_-]+)(?:&|$)
+    RewriteRule ^(index\.html)?$ pages/class_content/%1.html [L]
+
+    RewriteCond %{QUERY_STRING} (?:^|&)page=tree(?:&|$)
+    RewriteCond %{QUERY_STRING} (?:^|&)arg=([0-9a-z_-]+)(?:&|$)
+    RewriteCond %{DOCUMENT_ROOT}/pages/tree/%1.html -f
+    RewriteCond %{QUERY_STRING} (?:^|&)arg=([0-9a-z_-]+)(?:&|$)
+    RewriteRule ^(index\.html)?$ pages/tree/%1.html [L]
+
+    RewriteCond %{QUERY_STRING} (?:^|&)page=([0-9a-z_-]+)(?:&|$)
+    RewriteCond %{DOCUMENT_ROOT}/pages/%1.html -f
+    RewriteCond %{QUERY_STRING} (?:^|&)page=([0-9a-z_-]+)(?:&|$)
+    RewriteRule ^(index\.html)?$ pages/%1.html [L]
 </IfModule>
