@@ -46,7 +46,7 @@ func htTextFamilyIndex(idx *IdxFamilyContent, lang string) string {
 
 	if len(idx.HTMLValue) > 0 {
 		for i := range idx.HTMLValue {
-			htmlText += htTextToHumanText(&idx.HTMLValue[i], lang, false)
+			htmlText += htTextToHumanText(&idx.HTMLValue[i], lang, false) + "\n\n"
 		}
 	} else if len(idx.Value) > 0 {
 		for i := 0; i < len(idx.Value); i++ {
@@ -510,7 +510,7 @@ func htParseIndexText(index *ClassIdx, lang string) string {
 
 		if len(content.HTMLValue) > 0 {
 			for j := range content.HTMLValue {
-				htmlText += htTextToHumanText(&content.HTMLValue[j], lang, false)
+				htmlText += htTextToHumanText(&content.HTMLValue[j], lang, false) + "\n\n"
 			}
 		} else {
 			if len(content.Value) > 0 {
