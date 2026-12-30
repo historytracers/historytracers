@@ -18,7 +18,7 @@ History Tracers is a free, open-source educational project that teaches mathemat
 
 ## About
 
-- [About the project](https://www.historytracers.org/?page=class_content&arg=main)
+- [About the project](https://www.historytracers.org/)
 - [Sources](https://www.historytracers.org/?page=class_content&arg=sources)
 - [Sitemap](https://www.historytracers.org/sitemap.xml)
 - [llms.txt](https://www.historytracers.org/llms.txt)
