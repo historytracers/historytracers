@@ -1594,3 +1594,25 @@ func TestHTTreeAudioPrefixWithoutPlaceholderMessages(t *testing.T) {
 		t.Errorf("a text with the tag no longer gets the message:\n%s", classText)
 	}
 }
+
+func TestHtHTML2TextTableCellDots(t *testing.T) {
+	for _, tt := range []struct {
+		name string
+		html string
+		want string
+	}{
+		{"cells", `<table><tr><th>Period</th><th>Surname</th></tr><tr><td>531 - 711</td><td>No</td> <td><b>Yes</b></td></tr></table>`, "Period. Surname\n\n531 - 711. No. Yes"},
+		{"existing punctuation", `<table><tr><td>500 B.E.C.</td><td>?</td><td>?</td><td>Why?</td><td>End.</td></tr></table>`, "500 B.E.C. ? ? Why? End."},
+		{"before unknown", `<table><tr><td>Text</td><td>?</td></tr></table>`, "Text. ?"},
+		{"expression", `<table><tr><td>2</td><td>+</td><td>3</td><td>=</td><td>5</td></tr></table>`, "2 + 3 = 5"},
+		{"empty cell", `<table><tr><td></td><td>One</td><td></td></tr></table>`, "One."},
+	} {
+		got, err := htHTML2Text(tt.html, "en-US")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got != tt.want {
+			t.Errorf("%s: got %q, want %q", tt.name, got, tt.want)
+		}
+	}
+}

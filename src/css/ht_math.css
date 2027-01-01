@@ -39,6 +39,24 @@
   background: darkgray;
 }
 
+.surnameTable td,
+.surnameTable th {
+  padding: 0.3em;
+  vertical-align: middle;
+  border-bottom: 1px solid dimgray;
+}
+
+@media screen and (max-width: 600px) {
+  .surnameTable {
+    width: 100%;
+    font-size: 0.65em;
+  }
+  .surnameTable td,
+  .surnameTable th {
+    padding: 0.15em;
+  }
+}
+
 /* Word-based formulas (e.g. "Total supports = Total pieces × number of
    supports"). MathML cannot break lines, so long formulas overflow the
    .first_steps_reflection box on phones. Rendering the words as text with the
@@ -978,6 +996,7 @@
 .design-dark .mathexample td{color:#eceff1}
 .design-dark .mathexample tr:nth-child(1){background:#37474f;color:#eceff1}
 .design-dark .mathexample td:nth-child(1){background:#37474f;color:#eceff1}
+.design-dark .surnameTable td,.design-dark .surnameTable th{border-bottom-color:#90a4ae}
 .design-dark .tawapukllay{background:#37474f;color:#eceff1;box-shadow:0 4px 8px rgba(0,0,0,0.4)}
 .design-dark .tawapukllay th{background:#263238;color:#eceff1}
 .design-dark .tawapukllay td:nth-child(5),
