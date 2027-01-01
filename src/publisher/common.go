@@ -1779,6 +1779,52 @@ func htContainsFilteredControl(n *html.Node, includeButtons bool) bool {
 	return false
 }
 
+// htNextTableCell returns the cell that follows n in the same table row.
+func htNextTableCell(n *html.Node) *html.Node {
+	for s := n.NextSibling; s != nil; s = s.NextSibling {
+		if s.Type == html.ElementNode && (s.Data == "td" || s.Data == "th") {
+			return s
+		}
+	}
+	return nil
+}
+
+// htNeedsTableCellDot reports whether the text of a table cell needs a final
+// dot. Without it the cells of a row are read as a single sentence ("Yes No").
+// The last cell is skipped, because every line receives its own final dot, and
+// so are the cells next to a symbol, which form an expression ("2", "+", "2").
+func htNeedsTableCellDot(n *html.Node, cellText string) bool {
+	if n.Data != "td" && n.Data != "th" {
+		return false
+	}
+	next := htNextTableCell(n)
+	if next == nil || strings.HasSuffix(cellText, "\n") {
+		return false
+	}
+
+	isReadable := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+	if !strings.ContainsFunc(cellText, isReadable) {
+		return false
+	}
+	var nextText strings.Builder
+	var collect func(*html.Node)
+	collect = func(node *html.Node) {
+		if node.Type == html.TextNode {
+			nextText.WriteString(node.Data)
+		}
+		for c := node.FirstChild; c != nil; c = c.NextSibling {
+			collect(c)
+		}
+	}
+	collect(next)
+	following := strings.TrimSpace(nextText.String())
+	if following != "" && following != "?" && !strings.ContainsFunc(following, isReadable) {
+		return false
+	}
+
+	return !strings.ContainsAny(cellText[len(cellText)-1:], ".?!:;,")
+}
+
 func htHTML2Text(htmlStr string, lang string) (string, error) {
 	// Markdown renders plain fractions such as "1/2" as
 	// <sup>1</sup>&frasl;<sub>2</sub>. Turn them back into MathML fractions
@@ -1960,8 +2006,12 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 					b.WriteString(expWord)
 				}
 			} else {
+				start := b.Len()
 				for c := n.FirstChild; c != nil; c = c.NextSibling {
 					walk(c)
+				}
+				if htNeedsTableCellDot(n, b.String()[start:]) {
+					b.WriteByte('.')
 				}
 			}
 
