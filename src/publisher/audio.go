@@ -725,6 +725,8 @@ func htConvertFunctionAbbreviation(text string, lang string) string {
 	powerMap := map[string]map[string]string{
 		"ao quadrado": {"en-US": "squared", "es-ES": "al cuadrado", "pt-BR": "ao quadrado"},
 		"ao cubo":     {"en-US": "cubed", "es-ES": "al cubo", "pt-BR": "ao cubo"},
+		"al cuadrado": {"en-US": "squared", "es-ES": "al cuadrado", "pt-BR": "ao quadrado"},
+		"al cubo":     {"en-US": "cubed", "es-ES": "al cubo", "pt-BR": "ao cubo"},
 		"squared":     {"en-US": "squared", "es-ES": "al cuadrado", "pt-BR": "ao quadrado"},
 		"cubed":       {"en-US": "cubed", "es-ES": "al cubo", "pt-BR": "ao cubo"},
 	}
@@ -778,7 +780,7 @@ func htConvertSuperscript(text string, lang string) string {
 		"⁴":      {"en-US": " to the fourth power", "es-ES": " a la cuarta potencia", "pt-BR": " à quarta potência"},
 		"⁵":      {"en-US": " to the fifth power", "es-ES": " a la quinta potencia", "pt-BR": " à quinta potência"},
 		"⁶":      {"en-US": " to the sixth power", "es-ES": " a la sexta potencia", "pt-BR": " à sexta potência"},
-		"⁷":      {"en-US": " to the seventh power", "es-ES": " a la septima potencia", "pt-BR": " à sétima potência"},
+		"⁷":      {"en-US": " to the seventh power", "es-ES": " a la séptima potencia", "pt-BR": " à sétima potência"},
 		"⁸":      {"en-US": " to the eighth power", "es-ES": " a la octava potencia", "pt-BR": " à oitava potência"},
 		"⁹":      {"en-US": " to the ninth power", "es-ES": " a la novena potencia", "pt-BR": " à nona potência"},
 		"⁰":      {"en-US": " to the zero power", "es-ES": " a la cero potencia", "pt-BR": " à zero potência"},
