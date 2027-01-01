@@ -592,7 +592,7 @@ func TestHTAdjustAudioStringBeforeWriteSymbolsAndDegrees(t *testing.T) {
 		{lang: "en-US", in: "phi (<b>ϕ</b>)", want: "phi."},
 		{lang: "en-US", in: "theta (<b>θ</b>) and phi (<b>ϕ</b>)", want: "theta and phi."},
 		{lang: "en-US", in: "the angle (<b>ϕ</b>) is measured", want: "the angle phi is measured."},
-		{lang: "pt-BR", in: "180° O", want: "cento e oitenta graus O."},
+		{lang: "pt-BR", in: "180° O", want: "cento e oitenta graus oeste."},
 	}
 	for _, tc := range cases {
 		if got := strings.TrimSpace(htAdjustAudioStringBeforeWrite(tc.in, tc.lang)); got != tc.want {
@@ -1098,7 +1098,8 @@ func TestHTHTML2Text(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !strings.Contains(got, "mc 2") {
+		// The power is converted to words later, like "mc²" written in the text.
+		if !strings.Contains(got, "mc²") {
 			t.Errorf("got %q", got)
 		}
 	})
@@ -1335,7 +1336,7 @@ func TestHTBuildSMGameAudioText(t *testing.T) {
 			name:   "html tags and entities",
 			lang:   "en-US",
 			blocks: []HTText{{Text: "<p>Hello <b>world</b></p><p>tom &amp; jerry</p>", Format: "html"}},
-			want:   []string{"Hello world", "tom & jerry"},
+			want:   []string{"Hello world", "tom and jerry"},
 			absent: []string{"<", ">"},
 		},
 		{

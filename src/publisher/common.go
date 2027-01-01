@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 
@@ -509,11 +510,13 @@ func htAdjustAudioStringBeforeWrite(str string, lang string) string {
 	// gloss no longer looks symbol-only and is spoken twice.
 	ret = htRemoveParentheticalSymbolGlosses(ret)
 	ret = htReplaceMath(ret, lang)
+	// The space of "2 x" in an integral (see htConvertIntegrals).
+	ret = strings.ReplaceAll(ret, "\u00a0", " ")
+	ret = htConvertPercentages(ret, lang)
 	ret = htConvertSuperscript(ret, lang)
 	ret = htConvertFunctionAbbreviation(ret, lang)
 	ret = htConvertTemperatures(ret, lang)
 	ret = htRemoveHTMLTags(ret)
-	ret = htReplaceSocialMediaUrls(ret)
 	ret = htRemoveParentheticalGreekSymbols(ret, lang)
 	ret = htConvertDegrees(ret, lang)
 	// A spelled-out number followed by its numeric gloss ("one (1)") is a
@@ -530,6 +533,9 @@ func htAdjustAudioStringBeforeWrite(str string, lang string) string {
 }
 
 func htReplaceSocialMediaUrls(text string) string {
+	if !strings.Contains(text, "://") {
+		return text
+	}
 	socialPatterns := []struct {
 		re   *regexp.Regexp
 		name string
@@ -1148,6 +1154,8 @@ var htMathSymbolTerms = map[rune]htAudioTerm{
 	'∬': {"double integral", "integral doble", "integral dupla"},
 	'∭': {"triple integral", "integral triple", "integral tripla"},
 	'∮': {"contour integral", "integral de contorno", "integral de contorno"},
+	'∯': {"surface integral", "integral de superficie", "integral de superfície"},
+	'∰': {"volume integral", "integral de volumen", "integral de volume"},
 	'∂': {"partial derivative", "derivada parcial", "derivada parcial"},
 	'∇': {"gradient", "gradiente", "gradiente"},
 	'∠': {"angle", "ángulo", "ângulo"},
@@ -1443,13 +1451,9 @@ func htLoadKeywordsDirect(lang string, name string) ([]string, error) {
 func htReplaceAllExceptions(text string, lang string) string {
 	ret := strings.ReplaceAll(text, "(#)", "")
 
-	for _, letter := range htGreekLetters {
-		ret = strings.ReplaceAll(ret, letter, htConvertGreekLetter(letter, lang))
-	}
-
-	for _, mathSymbol := range []string{"ℕ", "ℤ", "ℚ", "ℝ", "ℂ", "ℙ", "ℕ₀", "ℕ*", "ℕ⁺"} {
-		ret = strings.ReplaceAll(ret, mathSymbol, "")
-	}
+	ret = htConvertNumberSets(ret, lang)
+	ret = htConvertNotation(ret, lang)
+	ret = htConvertGreekLetters(ret, lang)
 
 	ret = htRemoveDuplicateParentheses(ret)
 
@@ -1457,7 +1461,7 @@ func htReplaceAllExceptions(text string, lang string) string {
 }
 
 func htRemoveDuplicateParentheses(text string) string {
-	duplicateParenRegex := regexp.MustCompile(`(\w+)\s*\(\s*(\w+)\s*\)`)
+	duplicateParenRegex := regexp.MustCompile(`([\p{L}\p{N}_]+)\s*\(\s*([\p{L}\p{N}_]+)\s*\)`)
 	return duplicateParenRegex.ReplaceAllStringFunc(text, func(match string) string {
 		matches := duplicateParenRegex.FindStringSubmatch(match)
 		if len(matches) == 3 && matches[1] == matches[2] {
@@ -1476,7 +1480,7 @@ func htSuperscriptToWord(exp string, lang string) string {
 		"4": {"en-US": " to the fourth power", "es-ES": " a la cuarta potencia", "pt-BR": " à quarta potência"},
 		"5": {"en-US": " to the fifth power", "es-ES": " a la quinta potencia", "pt-BR": " à quinta potência"},
 		"6": {"en-US": " to the sixth power", "es-ES": " a la sexta potencia", "pt-BR": " à sexta potência"},
-		"7": {"en-US": " to the seventh power", "es-ES": " a la septima potencia", "pt-BR": " à sétima potência"},
+		"7": {"en-US": " to the seventh power", "es-ES": " a la séptima potencia", "pt-BR": " à sétima potência"},
 		"8": {"en-US": " to the eighth power", "es-ES": " a la octava potencia", "pt-BR": " à oitava potência"},
 		"9": {"en-US": " to the ninth power", "es-ES": " a la novena potencia", "pt-BR": " à nona potência"},
 	}
@@ -1485,6 +1489,9 @@ func htSuperscriptToWord(exp string, lang string) string {
 		if replacement, ok := langMap[lang]; ok {
 			return replacement
 		}
+	}
+	if lang == "es-ES" || lang == "pt-BR" {
+		return " elevado a " + exp
 	}
 	return " to the " + exp + " power"
 }
@@ -1545,41 +1552,6 @@ func htIsFullyParenthesized(text string) bool {
 	}
 
 	return depth == 0
-}
-
-func htMathNodeToText(node *html.Node, lang string) string {
-	if node == nil {
-		return ""
-	}
-
-	if node.Type == html.TextNode {
-		return strings.TrimSpace(node.Data)
-	}
-
-	if node.Type == html.ElementNode && node.Data == "mfrac" {
-		child := node.FirstChild
-		if child == nil {
-			return ""
-		}
-		numerator := htMathNodeToText(child, lang)
-		denominator := ""
-		if child.NextSibling != nil {
-			denominator = htMathNodeToText(child.NextSibling, lang)
-		}
-		if numerator == "" || denominator == "" {
-			return ""
-		}
-		return htRenderMathFraction(numerator, denominator, lang)
-	}
-
-	var parts []string
-	for child := node.FirstChild; child != nil; child = child.NextSibling {
-		if part := htMathNodeToText(child, lang); part != "" {
-			parts = append(parts, part)
-		}
-	}
-
-	return strings.Join(parts, " ")
 }
 
 func htRenderMathFraction(numerator string, denominator string, lang string) string {
@@ -1859,22 +1831,22 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 		}
 	}
 
-	// helper to collect text from a node for MathML
-	var collectMathMLText func(*html.Node, *strings.Builder, bool)
-	collectMathMLText = func(node *html.Node, ab *strings.Builder, addSpace bool) {
-		if node == nil {
+	writeWord := func(text string) {
+		if text == "" {
 			return
 		}
-		if node.Type == html.TextNode {
-			ab.WriteString(strings.TrimSpace(node.Data))
-			if addSpace {
-				ab.WriteByte(' ')
+		if b.Len() > 0 {
+			last := b.String()[b.Len()-1]
+			if last != ' ' && last != '\n' {
+				b.WriteByte(' ')
 			}
 		}
-		for c := node.FirstChild; c != nil; c = c.NextSibling {
-			collectMathMLText(c, ab, addSpace)
-		}
+		b.WriteString(text)
 	}
+
+	// glued is set after a <sup> or <sub> that belongs to the previous word, so
+	// the text that touches it ("H<sub>2</sub>O") stays in the same word.
+	glued := false
 
 	// main recursive traversal
 	var walk func(*html.Node)
@@ -1902,13 +1874,13 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 		case html.TextNode:
 			text := strings.TrimSpace(n.Data)
 			if text != "" {
-				if b.Len() > 0 {
-					last := b.String()[b.Len()-1]
-					if last != ' ' && last != '\n' {
-						b.WriteByte(' ')
-					}
+				first, _ := utf8.DecodeRuneInString(n.Data)
+				if glued && !unicode.IsSpace(first) && !unicode.IsLower(first) {
+					b.WriteString(text)
+				} else {
+					writeWord(text)
 				}
-				b.WriteString(text)
+				glued = false
 			}
 
 		case html.ElementNode:
@@ -1938,7 +1910,7 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 					}
 					b.WriteString(anchorText)
 				}
-				if href != "" && !htIsInternalContentLink(href) {
+				if href != "" && !htIsInternalContentLink(href) && href != "mailto:"+anchorText {
 					b.WriteString(" (")
 					b.WriteString(href)
 					b.WriteString(")")
@@ -1971,40 +1943,20 @@ func htHTML2Text(htmlStr string, lang string) (string, error) {
 						b.WriteString(fractionText)
 					}
 				}
-			} else if n.Data == "msup" || n.Data == "sup" {
-				var base, exponent strings.Builder
-				child := n.FirstChild
-				if n.Data == "sup" && child != nil && child.NextSibling == nil {
-					// Ordinary HTML <sup>2</sup>: keep the superscript text.
-					collectMathMLText(child, &exponent, false)
-				} else if child != nil {
-					collectMathMLText(child, &base, false)
-					child = child.NextSibling
-					if child != nil {
-						collectMathMLText(child, &exponent, false)
-					}
+			} else if n.Data == "math" || n.Data == "msup" {
+				writeWord(htMathNodeToText(n, lang))
+			} else if n.Data == "sup" || n.Data == "sub" {
+				var content strings.Builder
+				collectAnchorText(n, &content)
+				result, isGlued := htScriptElementToText(n, strings.Join(strings.Fields(content.String()), " "), b.String(), lang)
+				if isGlued {
+					b.WriteString(result)
+				} else {
+					writeWord(result)
 				}
-				baseText := strings.TrimSpace(base.String())
-				expText := strings.TrimSpace(exponent.String())
-				if baseText == "" && expText != "" {
-					if b.Len() > 0 {
-						last := b.String()[b.Len()-1]
-						if last != ' ' && last != '\n' {
-							b.WriteByte(' ')
-						}
-					}
-					b.WriteString(expText)
-				} else if baseText != "" && expText != "" {
-					if b.Len() > 0 {
-						last := b.String()[b.Len()-1]
-						if last != ' ' && last != '\n' {
-							b.WriteByte(' ')
-						}
-					}
-					expWord := htSuperscriptToWord(expText, lang)
-					b.WriteString(baseText)
-					b.WriteString(expWord)
-				}
+				glued = isGlued
+			} else if title, ok := htNodeAttribute(n, "title"); n.Data == "abbr" && ok && strings.TrimSpace(title) != "" {
+				writeWord(strings.TrimSpace(title))
 			} else {
 				start := b.Len()
 				for c := n.FirstChild; c != nil; c = c.NextSibling {
