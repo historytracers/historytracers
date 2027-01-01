@@ -730,3 +730,30 @@ test('haplogroups are deduced along the proved maternal and paternal lines', () 
   assert.equal(list('m') + list('x') + list('n'), '');
   assert.equal(list('d'), 'mtDNAA2');
 });
+
+test('htLinkPrefs adds the language and calendar only when a new page would open with others', () => {
+  const { sandbox, run } = createSandbox();
+  const values = { '#site_language': 'pt-BR', '#site_calendar': 'hebrew' };
+  const stored = {};
+  sandbox.$ = (selector) => ({ val: () => values[selector] });
+  sandbox.document.querySelector = () => ({});
+  sandbox.localStorage = { getItem: (key) => stored[key] || null, setItem() {} };
+
+  // Nothing stored: the new page would open in English and Gregorian.
+  assert.equal(run('htLinkPrefs()'), '&lang=pt-BR&cal=hebrew');
+
+  // The stored choice is restored by the new page.
+  stored.ht_lang = 'pt-BR';
+  stored.ht_calendar = 'hebrew';
+  assert.equal(run('htLinkPrefs()'), '');
+
+  // Another tab stored a different choice.
+  stored.ht_lang = 'es-ES';
+  assert.equal(run('htLinkPrefs()'), '&lang=pt-BR');
+
+  // Defaults without storage, as search engines see the page.
+  delete sandbox.localStorage;
+  values['#site_language'] = 'en-US';
+  values['#site_calendar'] = 'gregory';
+  assert.equal(run('htLinkPrefs()'), '');
+});
