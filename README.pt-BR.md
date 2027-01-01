@@ -186,6 +186,27 @@ No Windows, o script configure define automaticamente os caminhos padrão:
 
 A ferramenta de linha de comando do publisher processa tarefas de geração de conteúdo (minify, audio, GEDCOM, etc.). Execute com `--help` para ver as opções disponíveis.
 
+### Publicar o Site
+
+O diretório `www/` é o site que vai para o servidor. Crie ou atualize-o com:
+
+```sh
+$ build/historytracers-publisher -minify
+```
+
+**Envie sempre o diretório `www/` completo.** O Git o ignora (veja `.gitignore`), por isso `git diff` e `git status` nunca mostram os arquivos ou diretórios novos que estão nele. Lembre-se também dos arquivos ocultos, como `.htaccess` e `.well-known/`.
+
+Dois de seus diretórios têm nomes parecidos, mas usos diferentes:
+
+- **`www/bodies/`**: modelos das páginas, copiados de `bodies/`. O JavaScript os carrega no navegador do leitor e os preenche com o conteúdo de `lang/`.
+- **`www/pages/`**: uma página HTML completa para cada endereço público, com seu próprio título, descrição e texto. Somente o publisher a cria (`src/publisher/pages.go`), por isso não existe um diretório `pages/` no código-fonte. As regras do `.htaccess` enviam esses arquivos quando alguém abre um endereço como `/?page=families`.
+
+Sem `www/pages/`, os leitores continuam vendo o site, mas todos os endereços retornam primeiro o mesmo HTML, e os buscadores podem informar que as páginas estão duplicadas. Para verificar depois do envio, execute o comando abaixo. Ele deve mostrar o título da página, e não apenas `History Tracers`:
+
+```sh
+$ curl -s "https://www.historytracers.org/?page=families" | grep -o "<title>[^<]*"
+```
+
 ### Testes
 
 ```sh

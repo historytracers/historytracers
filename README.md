@@ -180,6 +180,27 @@ On Windows, the configure script automatically sets appropriate default paths:
 
 The publisher CLI tool processes content generation tasks (minify, audio, GEDCOM, etc.). Run with `--help` to see available flags.
 
+### Publishing the Website
+
+The `www/` directory is the website that goes to the server. Create or update it with:
+
+```sh
+$ build/historytracers-publisher -minify
+```
+
+**Upload the whole `www/` directory each time.** Git ignores it (see `.gitignore`), so `git diff` and `git status` never show new files or new directories inside it. Remember the hidden files too, such as `.htaccess` and `.well-known/`.
+
+Two of its directories have similar names but different uses:
+
+- **`www/bodies/`**: page templates, copied from `bodies/`. JavaScript loads them in the reader's browser and fills them with the content of `lang/`.
+- **`www/pages/`**: one complete HTML page for each public address, with its own title, description and text. Only the publisher creates it (`src/publisher/pages.go`), so there is no `pages/` directory in the source code. The rules in `.htaccess` send these files when someone opens an address such as `/?page=families`.
+
+Without `www/pages/`, readers still see the website, but every address first returns the same HTML, and search engines can report the pages as duplicates. To check it after the upload, run the command below. It must show the title of the page, not only `History Tracers`:
+
+```sh
+$ curl -s "https://www.historytracers.org/?page=families" | grep -o "<title>[^<]*"
+```
+
 ### Testing
 
 ```sh
