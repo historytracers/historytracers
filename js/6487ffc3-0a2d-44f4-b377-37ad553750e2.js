@@ -43,6 +43,7 @@ function htLoadContent() {
     htSetImageSrc("imgSaqqaraBM", "images/BritishMuseum/mid_EPF1915.jpg");
     htSetImageSrc("imgItalianChess", "images/BritishMuseum/mid_00137035_001.jpg");
     htSetImageSrc("imgChanggiSet", "images/BritishMuseum/mid_00269266_001.jpg");
+    htSetImageSrc("imgPorcelain", "images/BritishMuseum/mid_01551761_001.jpg");
     htPlusDivs(0);
 
     return false;
